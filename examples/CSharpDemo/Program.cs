@@ -1,0 +1,111 @@
+using System.Globalization;
+using System.Numerics;
+using Qadiff.Accounting;
+
+if (args.Length != 1)
+    throw new ArgumentException("Usage: CSharpDemo /absolute/path/to/accounting-core");
+var core = new AccountingCoreClient(args[0]);
+var input = new AccountingInput(
+    [new("JPY", 0), new("USD", 2)],
+    [new("cash", "JPY", "100"), new("capital", "JPY", "-100")],
+    [new("sale-1", [new("cash", "JPY", "30"), new("sales", "JPY", "-30")]),
+     new("sale-2", [new("cash", "USD", "125"), new("sales", "USD", "-125")])]);
+
+// Mode 1: C# calls the Lean implementation.
+var calculated = await core.CalculateAsync(input);
+Expect(calculated.Rows.Single(r => r.Account == "cash" && r.Unit == "JPY").Closing == "130", "cash closing");
+Expect((await core.CheckAsync(input, calculated)).Valid, "Lean output checks");
+
+// Mode 2: a separately written C# calculation is checked against Core's reference meaning.
+var independent = CalculateInCSharp(input);
+Expect((await core.CheckAsync(input, independent)).Valid, "independent C# result");
+var changed = independent with
+{
+    Rows = independent.Rows.Select(r => r.Account == "cash" && r.Unit == "JPY"
+        ? r with { Closing = "131" } : r).ToArray()
+};
+Expect(!(await core.CheckAsync(input, changed)).Valid, "one-unit error is rejected");
+Expect(!(await core.CheckAsync(input, independent with { Rows = [] })).Valid, "missing rows rejected");
+Expect(!(await core.CheckAsync(input, independent with { Rows = [.. independent.Rows, .. independent.Rows] })).Valid,
+    "duplicate rows rejected");
+
+// The hook edits drafts and is followed by complete Core input validation.
+var proposed = await core.CalculateDraftAsync(input, new AdjustmentPolicy(false));
+Expect(proposed.Before.Entries.Count == 2 && proposed.Proposed.Entries.Count == 3, "before-image retained");
+Expect(proposed.Result.Rows.Single(r => r.Account == "cash" && r.Unit == "JPY").Closing == "125", "hook calculated");
+var replaced = await core.CalculateDraftAsync(input, new ReplacingPolicy());
+Expect(replaced.Before.Entries[0].Postings[0].Account == "cash", "hook cannot mutate before-image");
+Expect(replaced.Proposed.Entries[0].Postings[0].Account == "bank", "draft account replacement allowed");
+Expect(replaced.Result.Rows.Single(r => r.Account == "bank" && r.Unit == "JPY").Closing == "30", "replacement revalidated");
+try
+{
+    await core.CalculateDraftAsync(input, new AdjustmentPolicy(true));
+    throw new Exception("Unbalanced hook was accepted.");
+}
+catch (CoreInputException) { }
+
+// A full reversal must cancel each account in each unit, including values beyond Int64.
+var huge = BigInteger.Pow(10, 80);
+var hugeText = huge.ToString(CultureInfo.InvariantCulture);
+var reversed = input with
+{
+    Opening = [],
+    Entries = [new("huge", [new("cash", "USD", hugeText), new("capital", "USD", "-" + hugeText)]),
+        new("huge-reversal", [new("cash", "USD", "-" + hugeText), new("capital", "USD", hugeText)])]
+};
+var cancelled = await core.CalculateAsync(reversed);
+Expect(cancelled.Rows.All(r => r.Closing == "0") && cancelled.CarryForward.Count == 0, "exact reversal");
+Expect((await core.CheckAsync(reversed, CalculateInCSharp(reversed))).Valid, "BigInteger agreement");
+Console.WriteLine("C# integration passed: Lean calls, independent calculation, mismatch rejection, hooks and exact reversal.");
+
+static void Expect(bool value, string name)
+{
+    if (!value) throw new Exception($"Failed: {name}");
+}
+
+static AccountingResult CalculateInCSharp(AccountingInput input)
+{
+    var rows = new Dictionary<(string Account, string Unit), (BigInteger Opening, BigInteger Debit, BigInteger Credit)>();
+    foreach (var p in input.Opening)
+    {
+        var key = (p.Account, p.Unit);
+        var r = rows.GetValueOrDefault(key);
+        r.Opening += BigInteger.Parse(p.Amount, CultureInfo.InvariantCulture);
+        rows[key] = r;
+    }
+    foreach (var p in input.Entries.SelectMany(e => e.Postings))
+    {
+        var key = (p.Account, p.Unit);
+        var r = rows.GetValueOrDefault(key);
+        var n = BigInteger.Parse(p.Amount, CultureInfo.InvariantCulture);
+        r.Debit += BigInteger.Max(n, 0);
+        r.Credit += BigInteger.Max(-n, 0);
+        rows[key] = r;
+    }
+    string Text(BigInteger n) => n.ToString(CultureInfo.InvariantCulture);
+    var report = rows.Select(p => new BalanceRow(p.Key.Account, p.Key.Unit, Text(p.Value.Opening),
+        Text(p.Value.Debit), Text(p.Value.Credit), Text(p.Value.Opening + p.Value.Debit - p.Value.Credit))).ToArray();
+    return new(report, report.Where(r => r.Closing != "0")
+        .Select(r => new Posting(r.Account, r.Unit, r.Closing)).ToArray());
+}
+
+sealed class AdjustmentPolicy(bool broken) : IDraftJournalPolicy
+{
+    public string Id => "example-adjustment";
+    public string Version => "1.0.0";
+    public IReadOnlyList<JournalEntry> Propose(IReadOnlyList<JournalEntry> entries) =>
+        [.. entries, new("adjustment-1", [new("cash", "JPY", "-5"), new("expense", "JPY", broken ? "4" : "5")])];
+}
+
+sealed class ReplacingPolicy : IDraftJournalPolicy
+{
+    public string Id => "example-account-mapping";
+    public string Version => "1.0.0";
+    public IReadOnlyList<JournalEntry> Propose(IReadOnlyList<JournalEntry> entries)
+    {
+        // Deliberately mutate the supplied copy to test before-image isolation.
+        var postings = (Posting[])entries[0].Postings;
+        postings[0] = postings[0] with { Account = "bank" };
+        return entries;
+    }
+}

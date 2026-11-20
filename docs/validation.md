@@ -1,0 +1,24 @@
+# Executed validation
+
+## 2026-11-20
+
+Local checks passed on macOS arm64 with .NET SDK 10.0.402.
+
+- `dotnet build --no-restore --disable-build-servers -p:UseSharedCompilation=false examples/CSharpDemo/CSharpDemo.csproj` passed with zero warnings or errors.
+- `dotnet run --disable-build-servers -p:UseSharedCompilation=false --project tests/ProtocolRegression` passed. The stub exercised malformed envelopes and well-formed input rejections in both SDK modes, malformed success payloads, a calculation result and a mismatch verdict.
+- `dotnet run --no-build --project examples/CSharpDemo -- /absolute/path/to/accounting-core` passed against the local Lean Core executable.
+- The Python CLI forwarded a check request to the same executable and returned `ok: true` and `valid: true`.
+
+## 2026-11-14
+
+Date: 2026-11-14 (Asia/Tokyo). macOS arm64, .NET SDK 10.0.402, locally built Lean Core 4.35.0 executable.
+
+- `dotnet build examples/CSharpDemo/CSharpDemo.csproj`: passed, zero warnings/errors, no external NuGet packages.
+- `dotnet run --no-build --project examples/CSharpDemo -- /absolute/path/to/accounting-core`: passed.
+- Demonstrated direct Lean calculation and checking a separately written C# dictionary/`BigInteger` implementation over the same snapshot.
+- Rejected an incorrect closing amount, missing rows and duplicate rows.
+- Applied an added draft adjustment and an account-replacing draft policy. A deliberately mutating policy did not change the retained before-image. Rejected an unbalanced policy proposal through Core's full validation gate.
+- Calculated and checked an 80-digit amount and its full reversal, with zero closing carry and exact gross turnover.
+- Python CLI forwarded the example request to the same Core executable and returned its JSON result successfully.
+
+These are local executable integration checks, not a universal proof of the SDK, C# calculation or policy correctness. Cancellation/timeout handling exists in the SDK but has not had failure-injection coverage in this prototype. No hosted CI, package publication, production app, database, real customer data or GAAP/tax certification is involved.

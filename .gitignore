@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+.dotnet/
+__pycache__/
+.DS_Store

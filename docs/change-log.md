@@ -1,0 +1,12 @@
+# Change log
+
+## 0.1.0 working tree — 2026-11-19
+
+- Validate required fields and types in .NET Core responses before accepting a result or reporting an input rejection.
+- Add standalone SDK protocol regression checks that exercise both client operations against a stub process.
+
+## 0.1.0 working tree — 2026-11-14
+
+- Created standalone local Git repository, CLI, .NET process SDK and independent C# example.
+- Added source-input rejection/transport exception distinction, request cancellation, draft-policy proposal and before-image handling.
+- Added documentation of the future app/policy boundary. No remote, package or release yet.
