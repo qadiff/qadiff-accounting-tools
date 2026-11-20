@@ -13,7 +13,7 @@ var input = new AccountingInput(
 
 // Mode 1: C# calls the Lean implementation.
 var calculated = await core.CalculateAsync(input);
-Expect(calculated.Rows.Single(r => r.Account == "cash" && r.Unit == "JPY").Closing == "130", "cash closing");
+Expect(ClosingBalance(calculated, "cash", "JPY") == "130", "cash closing");
 Expect((await core.CheckAsync(input, calculated)).Valid, "Lean output checks");
 
 // Mode 2: a separately written C# calculation is checked against Core's reference meaning.
@@ -32,11 +32,12 @@ Expect(!(await core.CheckAsync(input, independent with { Rows = [.. independent.
 // The hook edits drafts and is followed by complete Core input validation.
 var proposed = await core.CalculateDraftAsync(input, new AdjustmentPolicy(false));
 Expect(proposed.Before.Entries.Count == 2 && proposed.Proposed.Entries.Count == 3, "before-image retained");
-Expect(proposed.Result.Rows.Single(r => r.Account == "cash" && r.Unit == "JPY").Closing == "125", "hook calculated");
+Expect(ClosingBalance(proposed.Result, "cash", "JPY") == "125", "hook calculated");
 var replaced = await core.CalculateDraftAsync(input, new ReplacingPolicy());
+Expect(input.Entries[0].Postings[0].Account == "cash", "hook cannot mutate caller input");
 Expect(replaced.Before.Entries[0].Postings[0].Account == "cash", "hook cannot mutate before-image");
 Expect(replaced.Proposed.Entries[0].Postings[0].Account == "bank", "draft account replacement allowed");
-Expect(replaced.Result.Rows.Single(r => r.Account == "bank" && r.Unit == "JPY").Closing == "30", "replacement revalidated");
+Expect(ClosingBalance(replaced.Result, "bank", "JPY") == "30", "replacement revalidated");
 try
 {
     await core.CalculateDraftAsync(input, new AdjustmentPolicy(true));
@@ -62,6 +63,9 @@ static void Expect(bool value, string name)
 {
     if (!value) throw new Exception($"Failed: {name}");
 }
+
+static string ClosingBalance(AccountingResult result, string account, string unit) =>
+    result.Rows.Single(row => row.Account == account && row.Unit == unit).Closing;
 
 static AccountingResult CalculateInCSharp(AccountingInput input)
 {

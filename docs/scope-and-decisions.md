@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-20
+
+- Derive both the draft entries and the proposed input's units and opening balances from the retained snapshot. Copy the policy's returned entries before submitting the complete proposal to Core.
+- Classify a nonzero Core exit as a transport failure before interpreting stdout as a protocol response.
+
 ## 2026-11-19
 
 - Require the version 1 response envelope and operation-specific payload in the .NET SDK. A well-formed Core rejection raises `CoreInputException`, malformed responses raise `InvalidDataException`, and a candidate mismatch returns a verdict.

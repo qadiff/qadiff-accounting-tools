@@ -54,17 +54,19 @@ public sealed class AccountingCoreClient
             throw new ArgumentException("A policy requires an id and version.", nameof(policy));
 
         // Separate copies: a policy cannot rewrite the before-image by mutating its argument.
-        var before = Copy(input);
-        var drafts = Copy(input).Entries;
+        var before = CopySnapshot(input, input.Entries);
+        var drafts = CopyEntries(before.Entries);
         var entries = policy.Propose(drafts) ?? throw new InvalidDataException("Policy returned null.");
-        var proposed = Copy(before with { Entries = entries });
+        var proposed = CopySnapshot(before, entries);
         var result = await CalculateAsync(proposed, ct); // Always validates the complete proposed input.
         return new(policyId, version, before, proposed, result);
     }
 
-    private static AccountingInput Copy(AccountingInput input) => new(
-        input.Units.ToArray(), input.Opening.ToArray(),
-        input.Entries.Select(e => e with { Postings = e.Postings.ToArray() }).ToArray());
+    private static AccountingInput CopySnapshot(AccountingInput source, IReadOnlyList<JournalEntry> entries) =>
+        new(source.Units.ToArray(), source.Opening.ToArray(), CopyEntries(entries));
+
+    private static JournalEntry[] CopyEntries(IReadOnlyList<JournalEntry> entries) =>
+        entries.Select(entry => entry with { Postings = entry.Postings.ToArray() }).ToArray();
 
     private async Task<Envelope> SendAsync(object request, CancellationToken ct)
     {
@@ -87,6 +89,7 @@ public sealed class AccountingCoreClient
         };
         process.Start();
         string output;
+        string error;
         try
         {
             // Drain both pipes concurrently so an error cannot deadlock the caller.
@@ -96,9 +99,7 @@ public sealed class AccountingCoreClient
             process.StandardInput.Close();
             await process.WaitForExitAsync(token);
             output = await outputTask;
-            var error = await errorTask;
-            if (process.ExitCode != 0)
-                throw new InvalidOperationException($"Core exited with code {process.ExitCode}: {error}");
+            error = await errorTask;
         }
         catch
         {
@@ -106,6 +107,9 @@ public sealed class AccountingCoreClient
             await process.WaitForExitAsync(CancellationToken.None);
             throw;
         }
+        if (process.ExitCode != 0)
+            throw new InvalidOperationException($"Core exited with code {process.ExitCode}: {error}");
+
         return ParseResponse(output);
     }
 

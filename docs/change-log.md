@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.0 working tree — 2026-11-20
+
+- Copy only journal entries for the draft policy argument and derive the proposal from the captured input snapshot.
+- Handle nonzero Core exit status after the subprocess exchange completes.
+- Verify that a mutating policy leaves caller input intact and that a nonzero Core exit preserves its stderr diagnostic.
+
 ## 0.1.0 working tree — 2026-11-19
 
 - Validate required fields and types in .NET Core responses before accepting a result or reporting an input rejection.

@@ -8,6 +8,7 @@ Local checks passed on macOS arm64 with .NET SDK 10.0.402.
 - `dotnet run --disable-build-servers -p:UseSharedCompilation=false --project tests/ProtocolRegression` passed. The stub exercised malformed envelopes and well-formed input rejections in both SDK modes, malformed success payloads, a calculation result and a mismatch verdict.
 - `dotnet run --no-build --project examples/CSharpDemo -- /absolute/path/to/accounting-core` passed against the local Lean Core executable.
 - The Python CLI forwarded a check request to the same executable and returned `ok: true` and `valid: true`.
+- After the draft and process refactor, the demo build, protocol regression, real-Core demo and CLI check passed again. The regression covered a nonzero subprocess exit with valid JSON on stdout and a diagnostic on stderr. The demo confirmed that a mutating policy leaves caller input intact.
 
 ## 2026-11-14
 

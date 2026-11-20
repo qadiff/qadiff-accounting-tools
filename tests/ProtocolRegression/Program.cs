@@ -1,10 +1,18 @@
 using Qadiff.Accounting;
 
 const string stubResponseVariable = "QADIFF_PROTOCOL_REGRESSION_RESPONSE";
+const string stubErrorVariable = "QADIFF_PROTOCOL_REGRESSION_ERROR";
+const int stubFailureExitCode = 23;
 if (Environment.GetEnvironmentVariable(stubResponseVariable) is { } stubResponse)
 {
     await Console.In.ReadToEndAsync();
     Console.WriteLine(stubResponse);
+    if (Environment.GetEnvironmentVariable(stubErrorVariable) is { } stubError)
+    {
+        Console.Error.Write(stubError);
+        Environment.ExitCode = stubFailureExitCode;
+    }
+
     return;
 }
 
@@ -44,7 +52,8 @@ await ExpectException<InvalidDataException>(() => core.CheckAsync(input, result)
 RespondWith("""{"protocolVersion":1,"ok":true,"valid":false,"errors":[null]}""");
 await ExpectException<InvalidDataException>(() => core.CheckAsync(input, result), "check null error");
 
-RespondWith("""{"protocolVersion":1,"ok":true,"result":{"rows":[],"carryForward":[]}}""");
+const string emptyResult = """{"protocolVersion":1,"ok":true,"result":{"rows":[],"carryForward":[]}}""";
+RespondWith(emptyResult);
 var calculated = await core.CalculateAsync(input);
 if (calculated.Rows.Count != 0 || calculated.CarryForward.Count != 0)
     throw new Exception("Expected an empty calculation result.");
@@ -54,9 +63,17 @@ var verdict = await core.CheckAsync(input, result);
 if (verdict.Valid || !verdict.Errors.SequenceEqual(["mismatch"]))
     throw new Exception("Expected a mismatch verdict with its diagnostic.");
 
+RespondWith(emptyResult, error: "stub failure");
+await ExpectException<InvalidOperationException>(() => core.CalculateAsync(input), "nonzero process exit",
+    $"Core exited with code {stubFailureExitCode}: stub failure");
+
 Console.WriteLine("C# protocol regression checks passed.");
 
-static void RespondWith(string response) => Environment.SetEnvironmentVariable(stubResponseVariable, response);
+static void RespondWith(string response, string? error = null)
+{
+    Environment.SetEnvironmentVariable(stubResponseVariable, response);
+    Environment.SetEnvironmentVariable(stubErrorVariable, error);
+}
 
 static async Task ExpectException<T>(Func<Task> operation, string scenario, string? message = null) where T : Exception
 {
