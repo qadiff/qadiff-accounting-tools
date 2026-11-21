@@ -2,8 +2,8 @@ using System.Globalization;
 using System.Numerics;
 using Qadiff.Accounting;
 
-if (args.Length != 1)
-    throw new ArgumentException("Usage: CSharpDemo /absolute/path/to/accounting-core");
+if (args is not [_] and not [_, "--statements"])
+    throw new ArgumentException("Usage: CSharpDemo /absolute/path/to/accounting-core [--statements]");
 var core = new AccountingCoreClient(args[0]);
 var input = new AccountingInput(
     [new("JPY", 0), new("USD", 2)],
@@ -58,6 +58,58 @@ var cancelled = await core.CalculateAsync(reversed);
 Expect(cancelled.Rows.All(r => r.Closing == "0") && cancelled.CarryForward.Count == 0, "exact reversal");
 Expect((await core.CheckAsync(reversed, CalculateInCSharp(reversed))).Valid, "BigInteger agreement");
 Console.WriteLine("C# integration passed: Lean calls, independent calculation, mismatch rejection, hooks and exact reversal.");
+
+if (args.Length == 2)
+    await VerifyStatements(core, input);
+
+static async Task VerifyStatements(AccountingCoreClient core, AccountingInput input)
+{
+    var statementInput = input with
+    {
+        Entries = [.. input.Entries,
+            new("purchase", [new("cash", "JPY", "-40"), new("expense", "JPY", "12"), new("equipment", "JPY", "28")]),
+            new("funding", [new("cash", "JPY", "50"), new("capital", "JPY", "-50")]),
+            new("transfer", [new("cash", "JPY", "-15"), new("savings", "JPY", "15")])]
+    };
+    var reporting = new StatementReporting(
+        [new("cash", AccountKind.Cash), new("capital", AccountKind.Equity), new("sales", AccountKind.Revenue),
+            new("expense", AccountKind.Expense), new("equipment", AccountKind.Asset), new("savings", AccountKind.Cash)],
+        [new("sale-1", 0, [new(CashActivity.Operating, "30")]),
+            new("sale-2", 0, [new(CashActivity.Operating, "125")]),
+            new("purchase", 0, [new(CashActivity.Operating, "-12"), new(CashActivity.Investing, "-28")]),
+            new("funding", 0, [new(CashActivity.Financing, "50")]),
+            new("transfer", 0, [new(CashActivity.Transfer, "-15")]),
+            new("transfer", 1, [new(CashActivity.Transfer, "15")])]);
+
+    var statements = await core.CalculateStatementsAsync(statementInput, reporting);
+    var jpy = statements.Statements.Single(statement => statement.Unit == "JPY");
+    var usd = statements.Statements.Single(statement => statement.Unit == "USD");
+    Expect(jpy.ProfitAndLoss.NetIncome == "18" && jpy.BalanceSheet.PeriodNetIncome == "18", "JPY net income linkage");
+    Expect(jpy.BalanceSheet.Assets.Total == "168" && jpy.BalanceSheet.TotalEquity == "168", "JPY balance sheet");
+    Expect(jpy.CashFlow == new CashFlow("100", "18", "-28", "50", "40", "140") &&
+        jpy.CashFlow.ClosingCash == jpy.BalanceSheet.CashAndEquivalents, "JPY cash flow linkage");
+    Expect(usd.ProfitAndLoss.NetIncome == "125" && usd.CashFlow.ClosingCash == "125", "USD statements are separate");
+    Expect((await core.CheckStatementsAsync(statementInput, reporting, statements)).Valid, "generated statements check");
+    var changedStatements = statements with
+    {
+        Statements = statements.Statements.Select(statement => statement.Unit == "JPY"
+            ? statement with { CashFlow = statement.CashFlow with { ClosingCash = "141" } } : statement).ToArray()
+    };
+    Expect(!(await core.CheckStatementsAsync(statementInput, reporting, changedStatements)).Valid,
+        "incorrect statement cash rejected");
+    var reportingWithoutTransferReceipt = reporting with
+    {
+        CashAllocations = reporting.CashAllocations.Where(a => a.EntryId != "transfer" || a.PostingIndex != 1).ToArray()
+    };
+    try
+    {
+        await core.CalculateStatementsAsync(statementInput, reportingWithoutTransferReceipt);
+        throw new Exception("Missing cash allocation was accepted.");
+    }
+    catch (CoreInputException) { }
+
+    Console.WriteLine("C# integration passed for linked statements.");
+}
 
 static void Expect(bool value, string name)
 {

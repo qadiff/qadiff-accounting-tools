@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-21
+
+- Expose Core's additive linked statement operations through the existing versioned subprocess interface. Reuse the ledger input and verdict contracts and add typed reporting and result records.
+- Require caller-supplied account kinds and cash posting allocations. Use Core's direct cash flow projection and validation without adding classification or jurisdiction policy to the SDK.
+
 ## 2026-11-20
 
 - Derive both the draft entries and the proposed input's units and opening balances from the retained snapshot. Copy the policy's returned entries before submitting the complete proposal to Core.

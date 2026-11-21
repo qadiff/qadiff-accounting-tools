@@ -14,6 +14,26 @@ public sealed record AccountingResult(
     IReadOnlyList<BalanceRow> Rows, IReadOnlyList<Posting> CarryForward);
 public sealed record CheckResult(bool Valid, IReadOnlyList<string> Errors);
 
+public enum AccountKind { Cash, Asset, Liability, Equity, Revenue, Expense }
+public enum CashActivity { Operating, Investing, Financing, Transfer }
+
+public sealed record ReportAccount(string Account, AccountKind Kind);
+public sealed record CashAllocationPart(CashActivity Activity, string Amount);
+/// <summary>Allocates the cash posting at the zero-based index in the named journal entry.</summary>
+public sealed record CashAllocation(string EntryId, int PostingIndex, IReadOnlyList<CashAllocationPart> Parts);
+public sealed record StatementReporting(IReadOnlyList<ReportAccount> Accounts, IReadOnlyList<CashAllocation> CashAllocations);
+
+public sealed record StatementLine(string Account, string Amount);
+public sealed record StatementSection(IReadOnlyList<StatementLine> Lines, string Total);
+public sealed record ProfitAndLoss(StatementSection Revenue, StatementSection Expenses, string NetIncome);
+public sealed record BalanceSheet(
+    StatementSection Assets, StatementSection Liabilities, StatementSection Equity,
+    string OpeningUnclosedIncome, string PeriodNetIncome, string TotalEquity, string CashAndEquivalents);
+public sealed record CashFlow(
+    string OpeningCash, string Operating, string Investing, string Financing, string NetChange, string ClosingCash);
+public sealed record UnitStatements(string Unit, ProfitAndLoss ProfitAndLoss, BalanceSheet BalanceSheet, CashFlow CashFlow);
+public sealed record StatementsResult(IReadOnlyList<UnitStatements> Statements);
+
 /// <summary>A trusted, external transformation of draft entries. It has no authority to post.</summary>
 public interface IDraftJournalPolicy
 {

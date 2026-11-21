@@ -1,13 +1,21 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Qadiff.Accounting;
 
-/// <summary>Both supported modes call the same locally installed, versioned Core binary.</summary>
+/// <summary>Calls a locally installed, versioned Core binary.</summary>
 public sealed class AccountingCoreClient
 {
-    private static readonly JsonSerializerOptions RequestJson = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions RequestJson = new(JsonSerializerDefaults.Web)
+    {
+        Converters =
+        {
+            new JsonStringEnumConverter<AccountKind>(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
+            new JsonStringEnumConverter<CashActivity>(JsonNamingPolicy.CamelCase, allowIntegerValues: false)
+        }
+    };
     private static readonly JsonSerializerOptions ResponseJson = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -27,7 +35,7 @@ public sealed class AccountingCoreClient
 
     public async Task<AccountingResult> CalculateAsync(AccountingInput input, CancellationToken ct = default)
     {
-        var response = await SendAsync(new { protocolVersion = 1, operation = "calculate", input }, ct);
+        var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "calculate", input }, ct);
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
         if (result.Rows.Any(row => row is null) || result.CarryForward.Any(posting => posting is null))
             throw new InvalidDataException("Core result contained a null row or carry-forward posting.");
@@ -37,11 +45,35 @@ public sealed class AccountingCoreClient
     public async Task<CheckResult> CheckAsync(
         AccountingInput input, AccountingResult result, CancellationToken ct = default)
     {
-        var response = await SendAsync(new { protocolVersion = 1, operation = "check", input, result }, ct);
-        var valid = response.Valid ?? throw new InvalidDataException("Core response omitted valid.");
-        var errors = response.Errors ?? throw new InvalidDataException("Core response omitted errors.");
-        if (errors.Any(error => error is null)) throw new InvalidDataException("Core response contained a null error.");
-        return new(valid, errors);
+        var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "check", input, result }, ct);
+        return ReadVerdict(response);
+    }
+
+    public async Task<StatementsResult> CalculateStatementsAsync(
+        AccountingInput input, StatementReporting reporting, CancellationToken ct = default)
+    {
+        var response = await SendAsync<StatementsResult>(
+            new { protocolVersion = 1, operation = "calculateStatements", input, reporting }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        foreach (var statement in result.Statements)
+        {
+            if (statement is null)
+                throw new InvalidDataException("Core result contained a null unit statement.");
+            CheckSectionLines(statement.ProfitAndLoss.Revenue);
+            CheckSectionLines(statement.ProfitAndLoss.Expenses);
+            CheckSectionLines(statement.BalanceSheet.Assets);
+            CheckSectionLines(statement.BalanceSheet.Liabilities);
+            CheckSectionLines(statement.BalanceSheet.Equity);
+        }
+        return result;
+    }
+
+    public async Task<CheckResult> CheckStatementsAsync(
+        AccountingInput input, StatementReporting reporting, StatementsResult result, CancellationToken ct = default)
+    {
+        var response = await SendAsync<StatementsResult>(
+            new { protocolVersion = 1, operation = "checkStatements", input, reporting, result }, ct);
+        return ReadVerdict(response);
     }
 
     public async Task<PolicyCalculation> CalculateDraftAsync(
@@ -62,13 +94,27 @@ public sealed class AccountingCoreClient
         return new(policyId, version, before, proposed, result);
     }
 
+    private static void CheckSectionLines(StatementSection section)
+    {
+        if (section.Lines.Any(line => line is null))
+            throw new InvalidDataException("Core statement section contained a null line.");
+    }
+
+    private static CheckResult ReadVerdict<TResult>(Envelope<TResult> response) where TResult : class
+    {
+        var valid = response.Valid ?? throw new InvalidDataException("Core response omitted valid.");
+        var errors = response.Errors ?? throw new InvalidDataException("Core response omitted errors.");
+        if (errors.Any(error => error is null)) throw new InvalidDataException("Core response contained a null error.");
+        return new(valid, errors);
+    }
+
     private static AccountingInput CopySnapshot(AccountingInput source, IReadOnlyList<JournalEntry> entries) =>
         new(source.Units.ToArray(), source.Opening.ToArray(), CopyEntries(entries));
 
     private static JournalEntry[] CopyEntries(IReadOnlyList<JournalEntry> entries) =>
         entries.Select(entry => entry with { Postings = entry.Postings.ToArray() }).ToArray();
 
-    private async Task<Envelope> SendAsync(object request, CancellationToken ct)
+    private async Task<Envelope<TResult>> SendAsync<TResult>(object request, CancellationToken ct) where TResult : class
     {
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(timeout);
@@ -110,15 +156,15 @@ public sealed class AccountingCoreClient
         if (process.ExitCode != 0)
             throw new InvalidOperationException($"Core exited with code {process.ExitCode}: {error}");
 
-        return ParseResponse(output);
+        return ParseResponse<TResult>(output);
     }
 
-    private static Envelope ParseResponse(string output)
+    private static Envelope<TResult> ParseResponse<TResult>(string output) where TResult : class
     {
-        Envelope response;
+        Envelope<TResult> response;
         try
         {
-            response = JsonSerializer.Deserialize<Envelope>(output, ResponseJson)
+            response = JsonSerializer.Deserialize<Envelope<TResult>>(output, ResponseJson)
                 ?? throw new InvalidDataException("Empty Core response.");
         }
         catch (JsonException exception)
@@ -133,7 +179,7 @@ public sealed class AccountingCoreClient
         throw new CoreInputException(response.Error);
     }
 
-    private sealed record Envelope(
-        int ProtocolVersion, bool Ok, AccountingResult? Result = null, bool? Valid = null,
-        IReadOnlyList<string>? Errors = null, string? Error = null);
+    private sealed record Envelope<TResult>(
+        int ProtocolVersion, bool Ok, TResult? Result = null, bool? Valid = null,
+        IReadOnlyList<string>? Errors = null, string? Error = null) where TResult : class;
 }

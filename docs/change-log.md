@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.0 working tree — 2026-11-21
+
+- Add typed C# methods to calculate and check linked profit and loss, balance sheet and cash flow summaries per unit.
+- Extend the SDK regression executable for nested statement responses and the C# example for a mixed cash payment, funding, an internal transfer, and statement checking.
+
 ## 0.1.0 working tree — 2026-11-20
 
 - Copy only journal entries for the draft policy argument and derive the proposal from the captured input snapshot.

@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-21
+
+Local checks passed on macOS arm64 with .NET SDK 10.0.402.
+
+- `dotnet run --disable-build-servers -p:UseSharedCompilation=false --project tests/ProtocolRegression` passed. The stub covered linked statement decoding, malformed nested fields and collection elements, caller-input rejection, and a statement mismatch verdict.
+- `dotnet build --no-restore --disable-build-servers -p:UseSharedCompilation=false examples/CSharpDemo/CSharpDemo.csproj` passed with zero warnings or errors.
+- The original C# demo passed against the previously built Core executable using the original invocation.
+- `dotnet run --no-build --project examples/CSharpDemo -- /absolute/path/to/accounting-core --statements` passed against the rebuilt Lean Core. The demo checked the links between net income, equity and closing cash, kept JPY and USD separate, and exercised a mixed payment, financing and an internal transfer. Core rejected a missing allocation and reported a mismatched closing cash candidate.
+- The Python CLI forwarded the Core `examples/calculate-statements.json` fixture and checked the returned candidate. Changing JPY closing cash yielded `valid: false` with `CASH_FLOW_MISMATCH:JPY`.
+
 ## 2026-11-20
 
 Local checks passed on macOS arm64 with .NET SDK 10.0.402.
