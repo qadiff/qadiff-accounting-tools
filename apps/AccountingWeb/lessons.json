@@ -1,0 +1,312 @@
+[
+  {
+    "id": "credit-sale",
+    "grade": 3,
+    "category": "商業簿記",
+    "title": "掛売上と売掛金の回収",
+    "description": "役務を提供して代金を掛けとし、その一部を当期中に回収します。売上を計上する時点と現金を受け取る時点を比べます。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "bank-deposits", "name": "普通預金", "kind": "cash" },
+      { "id": "accounts-receivable", "name": "売掛金", "kind": "asset" },
+      { "id": "capital", "name": "資本金", "kind": "equity" },
+      { "id": "sales", "name": "売上", "kind": "revenue" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "300000" },
+      { "account": "capital", "side": "credit", "amount": "300000" }
+    ],
+    "entries": [
+      {
+        "id": "sale",
+        "memo": "提供した役務の代金を掛けとした",
+        "lines": [
+          { "account": "accounts-receivable", "side": "debit", "amount": "120000" },
+          { "account": "sales", "side": "credit", "amount": "120000" }
+        ]
+      },
+      {
+        "id": "collection",
+        "memo": "売掛金の一部を現金で回収した",
+        "lines": [
+          { "account": "cash", "side": "debit", "amount": "90000", "activity": "operating" },
+          { "account": "accounts-receivable", "side": "credit", "amount": "90000" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、役務を提供した時点の売上120,000円がそのまま当期利益です。回収時には売掛金が減ります。",
+      "balanceSheet": "初期値では、期末現金390,000円と未回収の売掛金30,000円を合わせて資産420,000円です。純資産は資本金300,000円と当期利益120,000円の合計です。",
+      "cashFlow": "初期値では、売掛金を回収した90,000円が営業活動の収入です。期首現金300,000円と合わせて期末現金は390,000円です。",
+      "tryIt": "回収仕訳の借方と貸方を両方とも60,000円に変え、当期利益120,000円のまま、売掛金と期末現金がどう変わるか確かめましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記3級 第1問 サンプル5（設問5）",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2026/04/3%E7%B4%9A_%E7%AC%AC1%E5%95%8F_%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB5_%E5%95%8F%E9%A1%8C.pdf"
+    }
+  },
+  {
+    "id": "depreciation",
+    "grade": 3,
+    "category": "商業簿記",
+    "title": "備品の購入と減価償却",
+    "description": "期首に備品を現金で購入し、耐用年数4年、残存価額0円の定額法で1年分の減価償却を行います。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "equipment", "name": "備品", "kind": "asset" },
+      { "id": "accumulated-depreciation", "name": "備品減価償却累計額", "kind": "asset" },
+      { "id": "capital", "name": "資本金", "kind": "equity" },
+      { "id": "depreciation-expense", "name": "減価償却費", "kind": "expense" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "500000" },
+      { "account": "capital", "side": "credit", "amount": "500000" }
+    ],
+    "entries": [
+      {
+        "id": "purchase",
+        "memo": "備品を現金で購入した",
+        "lines": [
+          { "account": "equipment", "side": "debit", "amount": "240000" },
+          { "account": "cash", "side": "credit", "amount": "240000", "activity": "investing" }
+        ]
+      },
+      {
+        "id": "depreciation",
+        "memo": "定額法で1年分の減価償却を計上した",
+        "lines": [
+          { "account": "depreciation-expense", "side": "debit", "amount": "60000" },
+          { "account": "accumulated-depreciation", "side": "credit", "amount": "60000" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、取得原価240,000円を4年で割った60,000円が当期の減価償却費です。売上がないため、当期損失は60,000円です。",
+      "balanceSheet": "初期値では、備品240,000円から減価償却累計額60,000円を差し引いた帳簿価額が180,000円です。期末現金260,000円を加えると資産は440,000円です。",
+      "cashFlow": "初期値では、備品の購入による投資活動の支出240,000円で期末現金は260,000円になります。減価償却の仕訳には現金の動きがありません。",
+      "tryIt": "耐用年数を6年と仮定し、減価償却仕訳の両側を40,000円に変えます。備品の帳簿価額と当期損失を計算し、期末現金も確認しましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記3級 第3問 サンプル3（決算整理）",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2025/03/3Q_3_sample3_question.pdf"
+    }
+  },
+  {
+    "id": "bad-debt-allowance",
+    "grade": 3,
+    "category": "商業簿記",
+    "title": "貸倒引当金の差額補充",
+    "description": "決算日に売掛金残高の2％を貸倒引当金として見積もります。既存の貸倒引当金残高を使い、不足額を繰り入れます。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "accounts-receivable", "name": "売掛金", "kind": "asset" },
+      { "id": "bad-debt-allowance", "name": "貸倒引当金", "kind": "asset" },
+      { "id": "capital", "name": "資本金", "kind": "equity" },
+      { "id": "bad-debt-expense", "name": "貸倒引当金繰入", "kind": "expense" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "100000" },
+      { "account": "accounts-receivable", "side": "debit", "amount": "250000" },
+      { "account": "bad-debt-allowance", "side": "credit", "amount": "2000" },
+      { "account": "capital", "side": "credit", "amount": "348000" }
+    ],
+    "entries": [
+      {
+        "id": "adjustment",
+        "memo": "貸倒引当金の不足額を繰り入れた",
+        "lines": [
+          { "account": "bad-debt-expense", "side": "debit", "amount": "3000" },
+          { "account": "bad-debt-allowance", "side": "credit", "amount": "3000" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、必要な引当額は250,000円の2％で5,000円です。既存の2,000円を差し引いた3,000円が繰入費用となり、当期損失は3,000円です。",
+      "balanceSheet": "初期値では、売掛金250,000円から貸倒引当金5,000円を差し引き、期末現金100,000円を加えると資産は345,000円です。",
+      "cashFlow": "初期値では、引当金の設定に現金の動きがないので、現金増減は0円で期末現金は100,000円です。",
+      "tryIt": "見積率を3％と仮定し、必要な引当額から既存残高2,000円を引いて繰入額を求め、仕訳の両側を変更しましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記3級 第3問 サンプル3（決算整理）",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2025/03/3Q_3_sample3_question.pdf"
+    }
+  },
+  {
+    "id": "asset-sale",
+    "grade": 3,
+    "category": "商業簿記",
+    "title": "備品の売却",
+    "description": "減価償却を反映済みの備品を現金で売却します。取得原価と減価償却累計額を取り崩し、帳簿価額と売却代金の差を求めます。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "equipment", "name": "備品", "kind": "asset" },
+      { "id": "accumulated-depreciation", "name": "備品減価償却累計額", "kind": "asset" },
+      { "id": "capital", "name": "資本金", "kind": "equity" },
+      { "id": "asset-disposal-loss", "name": "固定資産売却損", "kind": "expense" },
+      { "id": "asset-disposal-gain", "name": "固定資産売却益", "kind": "revenue" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "100000" },
+      { "account": "equipment", "side": "debit", "amount": "160000" },
+      { "account": "accumulated-depreciation", "side": "credit", "amount": "100000" },
+      { "account": "capital", "side": "credit", "amount": "160000" }
+    ],
+    "entries": [
+      {
+        "id": "disposal",
+        "memo": "備品を売却し、代金を現金で受け取った",
+        "lines": [
+          { "account": "cash", "side": "debit", "amount": "45000", "activity": "investing" },
+          { "account": "accumulated-depreciation", "side": "debit", "amount": "100000" },
+          { "account": "asset-disposal-loss", "side": "debit", "amount": "15000" },
+          { "account": "equipment", "side": "credit", "amount": "160000" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、帳簿価額60,000円から売却代金45,000円を引いた15,000円が固定資産売却損です。",
+      "balanceSheet": "初期値では、売却時に備品と減価償却累計額の残高が消え、期末の資産は現金145,000円です。純資産は資本金160,000円から当期損失15,000円を引いた145,000円です。",
+      "cashFlow": "初期値では、受け取った45,000円が投資活動の収入で、期末現金は145,000円です。",
+      "tryIt": "売却代金を70,000円に変え、固定資産売却損の行を貸方の固定資産売却益10,000円に入れ替えます。当期損益と投資活動の金額を比べましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記3級 第1問 サンプル5（設問10）",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2026/04/3%E7%B4%9A_%E7%AC%AC1%E5%95%8F_%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB5_%E5%95%8F%E9%A1%8C.pdf"
+    }
+  },
+  {
+    "id": "construction",
+    "grade": 2,
+    "category": "商業簿記",
+    "title": "建設仮勘定と建物の完成",
+    "description": "建設資金を借り入れ、工事代金を2回に分けて現金で支払います。建物が完成した時点で建設仮勘定から建物に振り替えます。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "construction-in-progress", "name": "建設仮勘定", "kind": "asset" },
+      { "id": "building", "name": "建物", "kind": "asset" },
+      { "id": "loan-payable", "name": "借入金", "kind": "liability" },
+      { "id": "capital", "name": "資本金", "kind": "equity" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "400000" },
+      { "account": "capital", "side": "credit", "amount": "400000" }
+    ],
+    "entries": [
+      {
+        "id": "loan",
+        "memo": "建設資金を借り入れた",
+        "lines": [
+          { "account": "cash", "side": "debit", "amount": "160000", "activity": "financing" },
+          { "account": "loan-payable", "side": "credit", "amount": "160000" }
+        ]
+      },
+      {
+        "id": "first-payment",
+        "memo": "工事代金の一部を支払った",
+        "lines": [
+          { "account": "construction-in-progress", "side": "debit", "amount": "180000" },
+          { "account": "cash", "side": "credit", "amount": "180000", "activity": "investing" }
+        ]
+      },
+      {
+        "id": "completion",
+        "memo": "建物が完成し、残代金を支払った",
+        "lines": [
+          { "account": "building", "side": "debit", "amount": "300000" },
+          { "account": "construction-in-progress", "side": "credit", "amount": "180000" },
+          { "account": "cash", "side": "credit", "amount": "120000", "activity": "investing" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、工事代金は建物の取得原価となります。この教材の期間内に費用や収益の仕訳はなく、当期損益は0円です。",
+      "balanceSheet": "初期値では、期末現金260,000円と建物300,000円で資産は560,000円です。負債の借入金160,000円と純資産400,000円の合計と一致します。",
+      "cashFlow": "初期値では、投資活動が工事代金2回分でマイナス300,000円、財務活動が借入による160,000円です。期首現金400,000円から140,000円減り、期末現金は260,000円です。",
+      "tryIt": "借入仕訳の借方と貸方を両方とも200,000円に変え、負債と期末現金への影響を確認しましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記2級 第1問 サンプル5（設問1）",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2026/04/2%E7%B4%9A_%E7%AC%AC1%E5%95%8F_%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB5_%E5%95%8F%E9%A1%8C.pdf"
+    }
+  },
+  {
+    "id": "manufacturing",
+    "grade": 2,
+    "category": "工業簿記",
+    "title": "製造原価と売上原価",
+    "description": "材料費と直接労務費が仕掛品、製品を経て売上原価になる流れを追います。材料、仕掛品、製品は期末にも残ります。",
+    "accounts": [
+      { "id": "cash", "name": "現金", "kind": "cash" },
+      { "id": "materials", "name": "材料", "kind": "asset" },
+      { "id": "work-in-process", "name": "仕掛品", "kind": "asset" },
+      { "id": "finished-goods", "name": "製品", "kind": "asset" },
+      { "id": "capital", "name": "資本金", "kind": "equity" },
+      { "id": "sales", "name": "売上", "kind": "revenue" },
+      { "id": "cost-of-sales", "name": "売上原価", "kind": "expense" }
+    ],
+    "opening": [
+      { "account": "cash", "side": "debit", "amount": "300000" },
+      { "account": "capital", "side": "credit", "amount": "300000" }
+    ],
+    "entries": [
+      {
+        "id": "buy-materials",
+        "memo": "材料を現金で購入した",
+        "lines": [
+          { "account": "materials", "side": "debit", "amount": "100000" },
+          { "account": "cash", "side": "credit", "amount": "100000", "activity": "operating" }
+        ]
+      },
+      {
+        "id": "use-materials",
+        "memo": "製造に使用した材料を仕掛品に振り替えた",
+        "lines": [
+          { "account": "work-in-process", "side": "debit", "amount": "80000" },
+          { "account": "materials", "side": "credit", "amount": "80000" }
+        ]
+      },
+      {
+        "id": "direct-labor",
+        "memo": "当期に支払って消費した直接労務費を仕掛品に計上した",
+        "lines": [
+          { "account": "work-in-process", "side": "debit", "amount": "40000" },
+          { "account": "cash", "side": "credit", "amount": "40000", "activity": "operating" }
+        ]
+      },
+      {
+        "id": "complete-products",
+        "memo": "完成分の原価を製品に振り替えた",
+        "lines": [
+          { "account": "finished-goods", "side": "debit", "amount": "90000" },
+          { "account": "work-in-process", "side": "credit", "amount": "90000" }
+        ]
+      },
+      {
+        "id": "sell-products",
+        "memo": "製品を販売し、代金を現金で受け取った",
+        "lines": [
+          { "account": "cash", "side": "debit", "amount": "150000", "activity": "operating" },
+          { "account": "sales", "side": "credit", "amount": "150000" }
+        ]
+      },
+      {
+        "id": "recognize-cost",
+        "memo": "販売した製品の原価を売上原価に振り替えた",
+        "lines": [
+          { "account": "cost-of-sales", "side": "debit", "amount": "60000" },
+          { "account": "finished-goods", "side": "credit", "amount": "60000" }
+        ]
+      }
+    ],
+    "guide": {
+      "profitAndLoss": "初期値では、販売分の原価60,000円を売上150,000円から引き、当期利益は90,000円です。",
+      "balanceSheet": "初期値では、材料20,000円、仕掛品30,000円、製品30,000円が期末に残ります。期末現金310,000円を加えると資産は390,000円です。",
+      "cashFlow": "初期値では、販売代金150,000円から材料購入100,000円と賃金支払40,000円を差し引き、営業活動による現金増加は10,000円です。期末現金は310,000円です。",
+      "tryIt": "販売数量はそのままで販売代金を170,000円とし、現金販売仕訳の両側を変更します。当期利益と営業活動による増加額を確かめましょう。"
+    },
+    "source": {
+      "label": "日本商工会議所 日商簿記2級 第4問(2) サンプル3",
+      "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2025/03/2Q_42_sample3_question.pdf"
+    }
+  }
+]

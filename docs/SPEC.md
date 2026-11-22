@@ -1,6 +1,6 @@
-# Tools initial specification
+# Tools specification
 
-Status: local prototype 0.1.0. First deliverables are CLI, C# SDK and examples; future applications can coexist in this repository.
+The current local prototype is 0.1.0. This repository contains a CLI, C# SDK, examples and a Web worksheet.
 
 ## External contract
 
@@ -17,6 +17,18 @@ The additive version 1 operations are `calculateStatements` and `checkStatements
 Report every nonzero journal cash posting exactly once. Its parts use distinct activities, match the posting sign and sum exactly to that posting's amount. Transfer parts cancel within each journal entry and unit. Opening balances, zero postings and noncash postings require no cash allocation. Core uses the caller's account and activity classifications. Determining the correct classifications and whether the statements meet jurisdiction-specific reporting rules remains the caller's responsibility.
 
 Supply the period ledger with its adjusting entries and before transfers that close its profit and loss accounts. When using the result of a draft policy, assign cash allocations to the resulting posting positions.
+
+## Bookkeeping Web worksheet
+
+The worksheet presents six original Japanese exercises grounded in the topics of official 日商簿記 grade 3 and 2 questions. Each lesson supplies a JPY (scale 0) chart of accounts, balanced opening balances, an editable draft of one period, explanations and a source link.
+
+- `GET /api/lessons` returns the lesson catalog. `GET /health` indicates the ASP.NET host is running.
+- `POST /api/calculate` accepts `{lessonId, entries}`. Each entry contains `{id, memo, lines}` and each line contains `{account, side, amount, activity?}`. Side is `debit` or `credit`. Amount is a canonical positive integer string with at most 18 digits. Each cash line requires one activity. Divide a cash posting into separate lines if the transaction has multiple activities. The draft supports up to 100 entries with up to 20 lines each and a 256 KiB request body.
+- The Web host resolves opening balances and classifications from the lesson, maps the draft to SDK inputs and calls `CalculateStatementsAsync`. The JSON response is the single `UnitStatements` for JPY. A journal or transfer imbalance returned by Core responds with HTTP 422 and identifies the entry. Transport failures and exhausted calculation capacity respond with HTTP 503.
+- The browser displays returned account lines, subtotals and the links between PL income, BS equity and CS closing cash. A change to posting inputs prompts recalculation. Drafts are independent for each exercise within the open page and start from the lesson default after a reload.
+- CS groups the period's net cash movements into operating, investing and financing activities. Cash transfers stay within cash and have zero net effect. The learner sets the activity; the lesson explains each suggested posting and classification. The app uses pre-closing journal snapshots.
+
+Set `ACCOUNTING_CORE_BIN` (or the ASP.NET setting `Accounting:CoreExecutable`) to the absolute Core executable path. The default listener is `http://localhost:5080`. Tools builds independently of Core and the browser tests. The separate `qadiff-accounting-tools-test` project exercises the app with the real Core binary.
 
 ## Draft policies
 

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日商簿記3級・2級の題材を使い、仕訳から損益計算書・貸借対照表・キャッシュフローを確認できます。">
+  <title>Qadiff Accounting | 仕訳と財務3表</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Qadiff <small>Accounting</small></span>
+      </a>
+      <nav class="page-nav" aria-label="ページ内">
+        <a href="#journal">仕訳帳</a>
+        <a href="#statements">財務3表</a>
+        <a href="#guide">解説</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <div class="page-intro">
+      <h1>仕訳から財務3表へ</h1>
+      <p>日商簿記3級・2級の題材を選び、仕訳が利益・残高・現金にどう反映されるかを確かめます。</p>
+    </div>
+
+    <div class="workspace">
+      <aside class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">練習テーマ</h2>
+        <div class="grade-filter" role="group" aria-label="級で絞り込む">
+          <button type="button" data-grade="all" data-testid="grade-all" aria-pressed="true">すべて</button>
+          <button type="button" data-grade="3" data-testid="grade-3" aria-pressed="false">3級</button>
+          <button type="button" data-grade="2" data-testid="grade-2" aria-pressed="false">2級</button>
+        </div>
+        <nav id="lesson-list" aria-label="テーマを選ぶ"></nav>
+        <p class="topic-source"><a href="https://www.kentei.ne.jp/bookkeeping/sample" target="_blank" rel="noopener noreferrer">日商簿記の公式問題 <span aria-hidden="true">↗</span></a></p>
+      </aside>
+
+      <div id="workspace-loading" class="workspace-message" role="status">練習テーマを読み込んでいます。</div>
+      <div class="workspace-main" id="workspace-main" hidden>
+        <section class="lesson" aria-labelledby="lesson-title">
+          <div class="lesson-copy">
+            <p class="lesson-level" id="lesson-level"></p>
+            <h2 id="lesson-title"></h2>
+            <p class="lesson-description" id="lesson-description"></p>
+          </div>
+          <details id="opening" class="opening">
+            <summary>期首残高を見る</summary>
+            <div id="opening-table"></div>
+          </details>
+        </section>
+
+        <div class="work-panels">
+          <section class="card" id="journal" aria-labelledby="journal-title">
+            <div class="card-heading">
+              <h2 id="journal-title">仕訳帳</h2>
+              <p>現金・預金の明細にはCS区分も指定します。</p>
+            </div>
+            <form id="journal-form" data-testid="journal" novalidate>
+              <div id="entries"></div>
+              <button type="button" id="add-entry" class="secondary-button add-entry" data-testid="add-entry">＋ 仕訳を追加</button>
+              <div class="journal-actions">
+                <button type="submit" id="calculate" class="primary-button" data-testid="calculate">財務3表を計算</button>
+                <button type="button" id="reset" class="text-button" data-testid="reset">例題に戻す</button>
+              </div>
+              <p id="calculation-status" class="calculation-status" role="status" data-testid="calculation-status"></p>
+              <p id="calculation-error" class="calculation-error" role="alert" data-testid="calculation-error" hidden></p>
+            </form>
+          </section>
+
+          <section class="card statements" id="statements" aria-labelledby="statements-title">
+            <div class="card-heading statement-heading">
+              <div>
+                <h2 id="statements-title">財務3表</h2>
+                <p>入力した仕訳から計算した結果</p>
+              </div>
+              <span class="currency">単位 円</span>
+            </div>
+            <p class="statement-empty" id="report-empty">計算すると財務3表がここに表示されます。</p>
+            <div id="report-body" hidden>
+              <dl class="statement-overview">
+                <div><dt>当期純利益</dt><dd id="overview-income"></dd></div>
+                <div><dt>資産合計</dt><dd id="overview-assets"></dd></div>
+                <div><dt>期末現金</dt><dd id="overview-cash"></dd></div>
+              </dl>
+              <div class="statement-tabs" role="tablist" aria-label="財務諸表を切り替える">
+                <button type="button" role="tab" id="tab-pl" data-testid="tab-pl" aria-controls="panel-pl" aria-selected="true"><strong>PL</strong><span>損益計算書</span></button>
+                <button type="button" role="tab" id="tab-bs" data-testid="tab-bs" aria-controls="panel-bs" aria-selected="false" tabindex="-1"><strong>BS</strong><span>貸借対照表</span></button>
+                <button type="button" role="tab" id="tab-cs" data-testid="tab-cs" aria-controls="panel-cs" aria-selected="false" tabindex="-1"><strong>CS</strong><span>キャッシュフロー</span></button>
+              </div>
+              <div role="tabpanel" id="panel-pl" data-testid="panel-pl" aria-labelledby="tab-pl" tabindex="0"></div>
+              <div role="tabpanel" id="panel-bs" data-testid="panel-bs" aria-labelledby="tab-bs" tabindex="0" hidden></div>
+              <div role="tabpanel" id="panel-cs" data-testid="panel-cs" aria-labelledby="tab-cs" tabindex="0" hidden></div>
+              <div class="statement-links">
+                <h3>3表のつながり</h3>
+                <dl>
+                  <div><dt>PLの当期純利益 → BSの純資産</dt><dd id="link-income"></dd></div>
+                  <div><dt>CSの期末現金 ＝ BSの現金・預金</dt><dd id="link-cash"></dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card lesson-guide" id="guide" aria-labelledby="guide-title">
+          <div class="card-heading">
+            <h2 id="guide-title">例題の解説</h2>
+            <p>最初に入っている仕訳の読み方</p>
+          </div>
+          <dl class="guide-grid" id="guide-grid">
+            <div><dt>PL 損益計算書</dt><dd id="guide-pl"></dd></div>
+            <div><dt>BS 貸借対照表</dt><dd id="guide-bs"></dd></div>
+            <div><dt>CS キャッシュフロー</dt><dd id="guide-cs"></dd></div>
+          </dl>
+          <div class="guide-exercise"><h3>仕訳を変えてみる</h3><p id="guide-try"></p></div>
+          <p class="source-row">参考問題 <a id="source-link" data-testid="source-link" target="_blank" rel="noopener noreferrer"></a></p>
+        </section>
+      </div>
+    </div>
+    <footer class="page-footer">架空の取引を使った練習用ワークシートです。CSは活動区分ごとの現金の純増減を表示します。</footer>
+  </main>
+
+  <template id="entry-template">
+    <section class="entry">
+      <div class="entry-heading">
+        <span class="entry-number"></span>
+        <input class="entry-memo" type="text" maxlength="500" placeholder="摘要">
+        <button class="icon-button remove-entry" type="button" title="仕訳を削除">×</button>
+      </div>
+      <div class="column-headings posting-grid" aria-hidden="true">
+        <span>区分</span><span>勘定科目</span><span>金額（円）</span><span>CS区分</span>
+      </div>
+      <div class="posting-lines"></div>
+      <div class="entry-footer">
+        <button class="text-button add-line" type="button" data-testid="add-line">＋ 明細を追加</button>
+        <span class="entry-balance"></span>
+      </div>
+    </section>
+  </template>
+
+  <template id="line-template">
+    <div class="posting-grid posting-row">
+      <label class="posting-field"><span>区分</span><select class="side"><option value="debit">借方</option><option value="credit">貸方</option></select></label>
+      <label class="posting-field"><span>勘定科目</span><select class="account"></select></label>
+      <label class="posting-field"><span>金額（円）</span><input class="amount" type="text" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="0"></label>
+      <label class="posting-field"><span>CS区分</span><select class="activity"><option value="">—</option><option value="operating">営業</option><option value="investing">投資</option><option value="financing">財務</option><option value="transfer">振替</option></select></label>
+      <button class="icon-button remove-line" type="button" title="明細を削除">×</button>
+    </div>
+  </template>
+</body>
+</html>

@@ -1,4 +1,4 @@
-name: SDK build
+name: Tools build
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,6 +11,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: dotnet build examples/CSharpDemo/CSharpDemo.csproj
+      - run: dotnet build apps/AccountingWeb/AccountingWeb.csproj
       - run: dotnet run --project tests/ProtocolRegression
       # Cross-repository integration runs locally with an explicit Core binary.
       # Pin a published Core artifact/digest before adding hosted integration here.

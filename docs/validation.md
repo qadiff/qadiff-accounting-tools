@@ -1,5 +1,14 @@
 # Executed validation
 
+## 2026-11-22
+
+Local checks passed on macOS arm64 with .NET SDK 10.0.402, Lean 4.35.0 and Chromium.
+
+- Built the Web project with zero warnings and errors. Published a local Release build, started the DLL from outside the source tree, loaded the browser assets and queried the real Core through the calculation endpoint.
+- Passed all 10 tests and the TypeScript typecheck in the sibling `qadiff-accounting-tools-test` project. The browser checks compare six lessons with independently computed account details and totals. They also cover entry edits and reset, journal and transfer imbalance, large integer amounts, and the 390px layout.
+- Verified a batch of 12 concurrent calculation requests, an opening-only draft and rejected HTTP input against the local host.
+- Passed the existing SDK protocol regression and C# linked statements demo with the rebuilt Core binary.
+
 ## 2026-11-21
 
 Local checks passed on macOS arm64 with .NET SDK 10.0.402.

@@ -1,8 +1,20 @@
 # Qadiff Accounting Tools
 
-CLI and .NET consumers of the independently built **Qadiff Accounting Core**. This repository will also hold future accounting applications and jurisdiction/company policy adapters; the first deliverables are CLI, SDK and executable examples.
+Web and command-line applications and a .NET SDK for the independently built **Qadiff Accounting Core**.
 
-[Specification](docs/SPEC.md) · [Decisions](docs/scope-and-decisions.md) · [Validation](docs/validation.md) · [Future applications](apps/README.md)
+[Specification](docs/SPEC.md) · [Decisions](docs/scope-and-decisions.md) · [Validation](docs/validation.md) · [Applications](apps/README.md)
+
+## Run the bookkeeping Web app
+
+Build Accounting Core in its own repository. From this repository, point the Web app to the native executable with linked statement support.
+
+```sh
+ACCOUNTING_CORE_BIN=/absolute/path/to/accounting-core dotnet run --project apps/AccountingWeb
+```
+
+Open [http://localhost:5080](http://localhost:5080). The Japanese worksheet has six original exercises drawn from the topics in official 日商簿記 grade 3 and 2 sample problems. Edit the journals and view each period's profit and loss, balance sheet and net cash flows by activity. The app sends the draft to the Lean Core through the SDK on each calculation.
+
+See the [Japanese learner guide](apps/AccountingWeb/guide.md) for worked entries and hand calculations. The independent `qadiff-accounting-tools-test` repository runs Playwright against this app and the real Core executable.
 
 ## Run the C# example
 
@@ -41,4 +53,4 @@ The CLI forwards JSON and preserves the Core response. For statements, use the p
 
 ## Development and distribution
 
-Target: .NET 10. No source reference to a sibling Core repository is required. An explicit local binary path is supported during development; a future release must pin a Core artifact/revision/digest. Native C ABI bindings, a published NuGet package and full accounting UI are not implemented in this prototype. No remote or release has been created.
+Target .NET 10. The Web app, SDK and examples build with no external NuGet packages or Core source reference. During development, supply a local Core executable explicitly. A distributed build must pin a Core artifact or digest. The Web app currently serves a local teaching worksheet with in-memory drafts.

@@ -1,0 +1,78 @@
+using Qadiff.Accounting;
+
+internal enum PostingSide { Debit, Credit }
+
+internal sealed record Lesson(
+    string Id, int Grade, string Category, string Title, string Description,
+    IReadOnlyList<LessonAccount> Accounts, IReadOnlyList<OpeningLine> Opening,
+    IReadOnlyList<DraftEntry> Entries, LessonGuide Guide, LessonSource Source);
+internal sealed record LessonAccount(string Id, string Name, AccountKind Kind);
+internal sealed record OpeningLine(string Account, PostingSide Side, string Amount);
+internal sealed record LessonGuide(string ProfitAndLoss, string BalanceSheet, string CashFlow, string TryIt);
+internal sealed record LessonSource(string Label, string Url);
+
+internal sealed record CalculationRequest(string LessonId, IReadOnlyList<DraftEntry?> Entries);
+internal sealed record DraftEntry(string Id, string Memo, IReadOnlyList<DraftLine?> Lines);
+internal sealed record DraftLine(string Account, PostingSide Side, string Amount, CashActivity? Activity = null);
+
+internal sealed class LessonLedger(Lesson lesson)
+{
+    public const string Unit = "JPY";
+    private static readonly UnitDefinition[] Units = [new(Unit, 0)];
+    private readonly Dictionary<string, AccountKind> accountKinds =
+        lesson.Accounts.ToDictionary(account => account.Id, account => account.Kind, StringComparer.Ordinal);
+    private readonly ReportAccount[] accounts =
+        lesson.Accounts.Select(account => new ReportAccount(account.Id, account.Kind)).ToArray();
+    private readonly Posting[] opening = lesson.Opening
+        .Select(line => ToPosting(line.Account, line.Side, line.Amount)).ToArray();
+
+    public (AccountingInput Input, StatementReporting Reporting) Prepare(IReadOnlyList<DraftEntry?> drafts)
+    {
+        if (drafts.Count > 100)
+            throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
+
+        var entryIds = new HashSet<string>(StringComparer.Ordinal);
+        var entries = new List<JournalEntry>(drafts.Count);
+        var allocations = new List<CashAllocation>();
+        foreach (var draft in drafts)
+        {
+            if (draft is null || draft.Id.Length is 0 or > 128 || draft.Id != draft.Id.Trim() ||
+                draft.Id.Any(char.IsControl))
+                throw new DraftInputException("INVALID_DRAFT", "仕訳IDは前後に空白のない1〜128文字で入力してください。");
+            if (!entryIds.Add(draft.Id))
+                throw new DraftInputException("DUPLICATE_ENTRY_ID", "仕訳IDが重複しています。", draft.Id);
+            if (draft.Memo.Length > 500 || draft.Lines.Count is 0 or > 20)
+                throw new DraftInputException("INVALID_DRAFT", "摘要は500文字以内、明細は1〜20行で入力してください。", draft.Id);
+
+            var postings = new List<Posting>(draft.Lines.Count);
+            foreach (var line in draft.Lines)
+            {
+                if (line is null || !accountKinds.TryGetValue(line.Account, out var kind))
+                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
+                if (line.Amount.Length is 0 or > 18 || line.Amount[0] == '0' ||
+                    !line.Amount.All(char.IsAsciiDigit))
+                    throw new DraftInputException("INVALID_AMOUNT", "金額は1円以上の整数を18桁以内で入力してください。", draft.Id);
+                if ((kind == AccountKind.Cash) != line.Activity.HasValue)
+                    throw new DraftInputException("INVALID_ACTIVITY", "現金・現金同等物の明細にだけキャッシュフロー区分を指定してください。", draft.Id);
+
+                var posting = ToPosting(line.Account, line.Side, line.Amount);
+                if (line.Activity is { } activity)
+                    allocations.Add(new(draft.Id, postings.Count, [new(activity, posting.Amount)]));
+                postings.Add(posting);
+            }
+
+            entries.Add(new(draft.Id, postings));
+        }
+
+        return (new(Units, opening, entries), new(accounts, allocations));
+    }
+
+    private static Posting ToPosting(string account, PostingSide side, string amount) =>
+        new(account, Unit, side == PostingSide.Credit ? $"-{amount}" : amount);
+}
+
+internal sealed class DraftInputException(string code, string message, string? entryId = null) : Exception(message)
+{
+    public string Code { get; } = code;
+    public string? EntryId { get; } = entryId;
+}

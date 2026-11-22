@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.0 working tree — 2026-11-22
+
+- Add the Japanese bookkeeping Web worksheet with six exercises, editable multi-line entries, per-line cash activity and linked PL, BS and CS from Accounting Core.
+- Add worked calculations and official question links. Exercise all six lessons and draft editing in the companion Playwright project.
+
 ## 0.1.0 working tree — 2026-11-21
 
 - Add typed C# methods to calculate and check linked profit and loss, balance sheet and cash flow summaries per unit.
