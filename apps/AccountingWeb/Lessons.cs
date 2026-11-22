@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Numerics;
+using System.Text.Json;
 using Qadiff.Accounting;
 
 internal enum PostingSide { Debit, Credit }
@@ -5,7 +8,9 @@ internal enum PostingSide { Debit, Credit }
 internal sealed record Lesson(
     string Id, int Grade, string Category, string Title, string Description,
     IReadOnlyList<LessonAccount> Accounts, IReadOnlyList<OpeningLine> Opening,
-    IReadOnlyList<DraftEntry> Entries, LessonGuide Guide, LessonSource Source);
+    IReadOnlyList<DraftEntry> Entries, LessonGuide Guide, LessonSource Source,
+    IReadOnlyList<string>? TopicIds = null, IReadOnlyList<LessonQuestion>? Questions = null,
+    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null);
 internal sealed record LessonAccount(string Id, string Name, AccountKind Kind);
 internal sealed record OpeningLine(string Account, PostingSide Side, string Amount);
 internal sealed record LessonGuide(string ProfitAndLoss, string BalanceSheet, string CashFlow, string TryIt);
@@ -25,6 +30,10 @@ internal sealed class LessonLedger(Lesson lesson)
         lesson.Accounts.Select(account => new ReportAccount(account.Id, account.Kind)).ToArray();
     private readonly Posting[] opening = lesson.Opening
         .Select(line => ToPosting(line.Account, line.Side, line.Amount)).ToArray();
+    private readonly string[] example = Signatures(lesson.Entries);
+
+    public bool MatchesExample(IReadOnlyList<DraftEntry?> drafts) =>
+        example.SequenceEqual(Signatures(drafts), StringComparer.Ordinal);
 
     public (AccountingInput Input, StatementReporting Reporting) Prepare(IReadOnlyList<DraftEntry?> drafts)
     {
@@ -69,6 +78,25 @@ internal sealed class LessonLedger(Lesson lesson)
 
     private static Posting ToPosting(string account, PostingSide side, string amount) =>
         new(account, Unit, side == PostingSide.Credit ? $"-{amount}" : amount);
+
+    private static string[] Signatures(IEnumerable<DraftEntry?> entries) => entries
+        .Select(entry => JsonSerializer.Serialize(entry!.Lines
+            .Select(line => line!)
+            .GroupBy(line => (line.Account, line.Side, line.Activity))
+            .OrderBy(group => group.Key.Account, StringComparer.Ordinal)
+            .ThenBy(group => group.Key.Side)
+            .ThenBy(group => group.Key.Activity)
+            .Select(group => new
+            {
+                group.Key.Account,
+                group.Key.Side,
+                group.Key.Activity,
+                Amount = group.Aggregate(BigInteger.Zero, (sum, line) =>
+                    sum + BigInteger.Parse(line.Amount, CultureInfo.InvariantCulture))
+                    .ToString(CultureInfo.InvariantCulture)
+            })))
+        .Order(StringComparer.Ordinal)
+        .ToArray();
 }
 
 internal sealed class DraftInputException(string code, string message, string? entryId = null) : Exception(message)

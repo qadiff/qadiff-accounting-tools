@@ -20,6 +20,7 @@
       <nav class="page-nav" aria-label="ページ内">
         <a href="#journal">仕訳帳</a>
         <a href="#statements">財務3表</a>
+        <a href="#worksheet" id="worksheet-nav" hidden>確認問題</a>
         <a href="#guide">解説</a>
       </nav>
     </div>
@@ -39,7 +40,25 @@
           <button type="button" data-grade="3" data-testid="grade-3" aria-pressed="false">3級</button>
           <button type="button" data-grade="2" data-testid="grade-2" aria-pressed="false">2級</button>
         </div>
+        <label class="topic-search" for="lesson-search">
+          <span>論点・勘定科目で検索</span>
+          <input id="lesson-search" type="search" placeholder="例　連結、貸倒、先入先出" data-testid="lesson-search">
+        </label>
+        <label class="topic-search" for="subject">
+          <span>科目</span>
+          <select id="subject">
+            <option value="">すべての科目</option>
+            <option>商業簿記</option>
+            <option>工業簿記</option>
+          </select>
+        </label>
         <nav id="lesson-list" aria-label="テーマを選ぶ"></nav>
+        <div class="topic-page" aria-label="テーマ一覧のページ">
+          <button type="button" class="text-button" id="previous-lessons" aria-label="前のテーマ一覧">‹</button>
+          <span id="lesson-count" role="status"></span>
+          <button type="button" class="text-button" id="next-lessons" aria-label="次のテーマ一覧">›</button>
+        </div>
+        <p class="topic-coverage"><a href="#coverage">出題範囲から探す</a></p>
         <p class="topic-source"><a href="https://www.kentei.ne.jp/bookkeeping/sample" target="_blank" rel="noopener noreferrer">日商簿記の公式問題 <span aria-hidden="true">↗</span></a></p>
       </aside>
 
@@ -48,7 +67,7 @@
         <section class="lesson" aria-labelledby="lesson-title">
           <div class="lesson-copy">
             <p class="lesson-level" id="lesson-level"></p>
-            <h2 id="lesson-title"></h2>
+            <h2 id="lesson-title" tabindex="-1" data-testid="lesson-title"></h2>
             <p class="lesson-description" id="lesson-description"></p>
           </div>
           <details id="opening" class="opening">
@@ -72,6 +91,10 @@
               </div>
               <p id="calculation-status" class="calculation-status" role="status" data-testid="calculation-status"></p>
               <p id="calculation-error" class="calculation-error" role="alert" data-testid="calculation-error" hidden></p>
+              <div class="example-check" id="example-check" hidden>
+                <button type="button" id="check-example" class="text-button" data-testid="check-example">例題の仕訳と照合</button>
+                <p id="example-result" role="status" data-testid="example-result"></p>
+              </div>
             </form>
           </section>
 
@@ -105,9 +128,53 @@
                   <div><dt>CSの期末現金 ＝ BSの現金・預金</dt><dd id="link-cash"></dd></div>
                 </dl>
               </div>
+              <details class="books" id="books">
+                <summary data-testid="show-books">試算表・総勘定元帳</summary>
+                <p class="book-note">残高のプラスは借方、マイナスは貸方です。</p>
+                <div class="scroll-table" id="trial-balance"></div>
+                <label class="ledger-picker" for="ledger-account">元帳の勘定科目</label>
+                <select id="ledger-account"></select>
+                <div class="scroll-table" id="account-ledger"></div>
+                <a id="workpaper-link" class="workpaper-link" href="#workpaper" hidden>8桁精算表を見る</a>
+                <details class="carry-balances">
+                  <summary>締切前の残高一覧</summary>
+                  <p class="book-note">次期に繰り越すには、この残高から収益・費用を締め切ります。</p>
+                  <div id="carry-balances"></div>
+                </details>
+              </details>
             </div>
           </section>
         </div>
+
+        <details class="card workpaper" id="workpaper" hidden>
+          <summary data-testid="show-workpaper">8桁精算表</summary>
+          <p class="book-note">教材で指定した決算整理仕訳を修正記入欄に集計します。表は横にスクロールできます。</p>
+          <div class="scroll-table" id="workpaper-table"></div>
+        </details>
+
+        <section class="card worksheet" id="worksheet" aria-labelledby="worksheet-title" hidden>
+          <div class="card-heading">
+            <h2 id="worksheet-title">確認問題</h2>
+            <p>分かった項目から答え合わせできます。</p>
+          </div>
+          <div id="break-even" class="break-even" hidden>
+            <h3>損益分岐図</h3>
+            <canvas id="cvp-chart" width="720" height="310" aria-hidden="true"></canvas>
+            <p class="cvp-legend"><span>■ 売上高</span><span>■ 総費用</span><span>● 損益分岐点</span></p>
+            <label class="cvp-volume" for="cvp-quantity">販売数量 <output id="cvp-volume"></output></label>
+            <input id="cvp-quantity" type="range" min="0" step="1">
+            <dl class="cvp-values">
+              <div><dt>売上高</dt><dd id="cvp-sales"></dd></div>
+              <div><dt>総費用</dt><dd id="cvp-cost"></dd></div>
+              <div><dt>利益</dt><dd id="cvp-profit"></dd></div>
+            </dl>
+          </div>
+          <form id="worksheet-form">
+            <div id="questions"></div>
+            <button type="submit" id="check-answers" class="primary-button" data-testid="check-answers">答え合わせ</button>
+            <p id="answer-status" class="calculation-status" role="status" data-testid="answer-status"></p>
+          </form>
+        </section>
 
         <section class="card lesson-guide" id="guide" aria-labelledby="guide-title">
           <div class="card-heading">
@@ -119,8 +186,18 @@
             <div><dt>BS 貸借対照表</dt><dd id="guide-bs"></dd></div>
             <div><dt>CS キャッシュフロー</dt><dd id="guide-cs"></dd></div>
           </dl>
-          <div class="guide-exercise"><h3>仕訳を変えてみる</h3><p id="guide-try"></p></div>
-          <p class="source-row">参考問題 <a id="source-link" data-testid="source-link" target="_blank" rel="noopener noreferrer"></a></p>
+          <div class="guide-exercise"><h3 id="guide-try-title">仕訳を変えてみる</h3><p id="guide-try"></p></div>
+          <div id="lesson-topics" class="lesson-topics" hidden></div>
+          <p class="source-row"><span id="source-label">参考問題</span> <a id="source-link" data-testid="source-link" target="_blank" rel="noopener noreferrer"></a></p>
+        </section>
+
+        <section class="card coverage" id="coverage" aria-labelledby="coverage-title" hidden>
+          <div class="card-heading">
+            <h2 id="coverage-title">出題範囲と例題</h2>
+            <p id="coverage-summary"></p>
+          </div>
+          <div id="coverage-groups"></div>
+          <p class="source-row"><a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener noreferrer">日本商工会議所の出題区分表</a></p>
         </section>
       </div>
     </div>

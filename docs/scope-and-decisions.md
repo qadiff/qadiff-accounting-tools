@@ -1,9 +1,16 @@
 # Scope and decisions
 
+## 2026-11-22, expanded curriculum
+
+- Use the 2026 日商簿記 syllabus and original exercises. Keep the grade, page and official section link on each topic. Maintain the required syllabus positions and independent expected results in the companion test repository.
+- Present Core's trial balance, general ledger and linked statements for each draft. Apply the syllabus-specific measurement assumptions through the exercise data and exact answer formulas in the Web app.
+- Compare journal entries with the worked example separately from Core's arithmetic validation. Exercise equivalence uses posting groups within a journal entry and preserves the statement cash classifications.
+- Keep the workbook and CVP views within their lesson inputs. Two dedicated views show how adjusted balances and sales quantities affect the calculations.
+
 ## 2026-11-22
 
 - Offer a Japanese learning worksheet in `apps/AccountingWeb` with .NET 10, static browser assets and the existing SDK. A single-period draft is kept in browser memory with fixed lesson opening balances and classifications. The draft workflow needs no database or posting state.
-- Use six original exercises based on Japanese Chamber of Commerce and Industry sample question topics. Maintain source attribution and worked calculations with the lesson assets. Use a net cash activity summary to show how the input journals affect all three reports.
+- Start with six original exercises based on Japanese Chamber of Commerce and Industry sample question topics. Maintain source attribution and worked calculations with the lesson assets. Use a net cash activity summary to show how the input journals affect all three reports.
 - Keep the real-browser tests in an independent `qadiff-accounting-tools-test` repository. Its runner starts the Web host using an explicit local Core binary.
 
 ## 2026-11-21

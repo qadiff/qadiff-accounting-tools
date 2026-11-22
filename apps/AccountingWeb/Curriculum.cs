@@ -1,0 +1,87 @@
+using System.Text.Json;
+
+internal sealed record CurriculumTopic(string Id, string Title, string Section, int Page);
+internal sealed record CurriculumLesson(
+    string Id, string Title, string Description, IReadOnlyList<string> TopicIds,
+    IReadOnlyList<OpeningLine> Opening, IReadOnlyList<DraftEntry> Entries,
+    LessonGuide Guide, IReadOnlyList<LessonQuestion> Questions, IReadOnlyList<string>? ExtraAccounts = null,
+    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null);
+internal sealed record BreakEvenChart(string Price, string VariableCost, string FixedCost, int MaxQuantity);
+internal sealed record CurriculumPack(
+    int Grade, string Category, LessonSource Source, IReadOnlyList<CurriculumTopic> Topics,
+    IReadOnlyList<LessonAccount> Accounts, IReadOnlyList<CurriculumLesson> Lessons);
+internal sealed record TopicCoverage(
+    string Id, int Grade, string Category, string Title, string Section, int Page,
+    LessonSource Source, IReadOnlyList<string> LessonIds);
+
+internal sealed record Curriculum(IReadOnlyList<Lesson> Lessons, IReadOnlyList<TopicCoverage> Topics)
+{
+    public static Curriculum Load(string root, JsonSerializerOptions json)
+    {
+        var lessons = Read<Lesson[]>(Path.Combine(root, "lessons.json"), json).ToList();
+        var topics = new List<TopicCoverage>();
+        var directory = Path.Combine(root, "curriculum");
+        if (!Directory.Exists(directory))
+            return new(lessons, topics);
+
+        foreach (var file in Directory.EnumerateFiles(directory, "*.json").Order(StringComparer.Ordinal))
+        {
+            var pack = Read<CurriculumPack>(file, json);
+            var packTopics = pack.Topics.ToDictionary(topic => topic.Id, StringComparer.Ordinal);
+            var references = packTopics.Keys.ToDictionary(id => id, _ => new List<string>(), StringComparer.Ordinal);
+            var accountIds = pack.Accounts.Select(account => account.Id).ToHashSet(StringComparer.Ordinal);
+            if (accountIds.Count != pack.Accounts.Count)
+                throw new InvalidDataException($"Duplicate account IDs in {file}.");
+
+            foreach (var lesson in pack.Lessons)
+            {
+                if (lesson.TopicIds.Count == 0 || lesson.Questions.Count == 0 ||
+                    lesson.TopicIds.Distinct(StringComparer.Ordinal).Count() != lesson.TopicIds.Count)
+                    throw new InvalidDataException($"Lesson {lesson.Id} must have unique topics and at least one question.");
+                if (lesson.AdjustmentEntryIds?.Any(id => !lesson.Entries.Any(entry => entry.Id == id)) == true)
+                    throw new InvalidDataException($"Lesson {lesson.Id} has an unknown adjusting entry.");
+                foreach (var id in lesson.TopicIds)
+                {
+                    if (!references.TryGetValue(id, out var owners))
+                        throw new InvalidDataException($"Lesson {lesson.Id} references unknown topic {id}.");
+                    owners.Add(lesson.Id);
+                }
+
+                var used = lesson.Opening.Select(line => line.Account)
+                    .Concat(lesson.Entries.SelectMany(entry => entry.Lines.Select(line => line!.Account)))
+                    .Concat(lesson.ExtraAccounts ?? [])
+                    .ToHashSet(StringComparer.Ordinal);
+                if (!used.IsSubsetOf(accountIds))
+                    throw new InvalidDataException($"Lesson {lesson.Id} references unknown accounts.");
+                var firstTopic = packTopics[lesson.TopicIds[0]];
+                lessons.Add(new(
+                    lesson.Id, pack.Grade, pack.Category, lesson.Title, lesson.Description,
+                    pack.Accounts.Where(account => used.Contains(account.Id)).ToArray(),
+                    lesson.Opening, lesson.Entries, lesson.Guide, SourcePage(pack.Source, firstTopic),
+                    lesson.TopicIds, lesson.Questions, lesson.AdjustmentEntryIds, lesson.BreakEven));
+            }
+
+            foreach (var topic in pack.Topics)
+            {
+                if (topic.Page <= 0 || references[topic.Id].Count == 0)
+                    throw new InvalidDataException($"Topic {topic.Id} must have a source page and a lesson.");
+                topics.Add(new(
+                    topic.Id, pack.Grade, pack.Category, topic.Title, topic.Section, topic.Page,
+                    SourcePage(pack.Source, topic), references[topic.Id]));
+            }
+        }
+        if (topics.Select(topic => topic.Id).Distinct(StringComparer.Ordinal).Count() != topics.Count)
+            throw new InvalidDataException("Duplicate curriculum topic IDs.");
+        return new(lessons, topics);
+    }
+
+    private static LessonSource SourcePage(LessonSource source, CurriculumTopic topic) =>
+        new($"{source.Label} p.{topic.Page}（{topic.Section}）", $"{source.Url}#page={topic.Page}");
+
+    private static T Read<T>(string path, JsonSerializerOptions json)
+    {
+        using var stream = File.OpenRead(path);
+        return JsonSerializer.Deserialize<T>(stream, json)
+            ?? throw new InvalidDataException($"Unable to read {path}.");
+    }
+}

@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-22, expanded curriculum
+
+Local runs used macOS arm64, .NET SDK 10.0.402, Lean 4.35.0 and Chromium via Playwright 1.65.1.
+
+- The independent syllabus list matched 225 positions in the 2026 grade 3 and grade 2 source table. The catalogue contains 306 mapped topics, 161 exercises and 393 questions.
+- `npm run typecheck` and `npm test` in `qadiff-accounting-tools-test` passed 170 tests. The browser used the live ASP.NET Core and native Lean Core. All lesson reports matched the TypeScript reference for ledger rows, carry-forward candidates and every line of PL, BS and CS. The test project also supplied independent expected values for the reports and checked all 393 questions through the browser.
+- The browser checks include an edited expense allocation in the eight-column workpaper, an interactive move along the break-even chart, a balanced journal with an incorrect example account, and a 390px search and navigation flow. API checks preserve large integer amounts across 100 entries and 2,000 lines, and compare concurrently submitted ledgers and a rejected over-limit input.
+- The published local Release artifact served the three curriculum packs and browser assets from outside the source directory. It called Lean Core for the eight-column worksheet case and graded a full-width numeric answer.
+- `lake build`, `lake exe core-tests`, the standard-axiom audit for 20 theorems, the protocol suite with 152 Core calls and the statement suite with 114 calls passed. The .NET SDK protocol regression and the C# linked statements demo also passed.
+
 ## 2026-11-22
 
 Local checks passed on macOS arm64 with .NET SDK 10.0.402, Lean 4.35.0 and Chromium.

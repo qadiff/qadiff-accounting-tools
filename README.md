@@ -12,9 +12,9 @@ Build Accounting Core in its own repository. From this repository, point the Web
 ACCOUNTING_CORE_BIN=/absolute/path/to/accounting-core dotnet run --project apps/AccountingWeb
 ```
 
-Open [http://localhost:5080](http://localhost:5080). The Japanese worksheet has six original exercises drawn from the topics in official 日商簿記 grade 3 and 2 sample problems. Edit the journals and view each period's profit and loss, balance sheet and net cash flows by activity. The app sends the draft to the Lean Core through the SDK on each calculation.
+Open [http://localhost:5080](http://localhost:5080). The Japanese worksheet uses 161 original exercises and 393 questions to cover the 2026 日商簿記 grade 3 and 2 syllabus. Search by topic or account, edit entries and view the trial balance, general ledger, profit and loss, balance sheet and net cash flows by activity. The app calls Lean Core through the SDK for each journal calculation.
 
-See the [Japanese learner guide](apps/AccountingWeb/guide.md) for worked entries and hand calculations. The independent `qadiff-accounting-tools-test` repository runs Playwright against this app and the real Core executable.
+The independent `qadiff-accounting-tools-test` repository runs Playwright against this app and the real Core executable. [Learner guide](apps/AccountingWeb/guide.md) · [Syllabus coverage and evidence](docs/curriculum-evidence.ja.md)
 
 ## Run the C# example
 

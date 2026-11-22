@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.0 working tree — expanded curriculum — 2026-11-22
+
+- Expand the 2026 日商簿記 workbook to 161 exercises, 306 tracked topics and 393 answer checks across grade 3 and grade 2.
+- Add topic search, syllabus navigation, journal comparison, trial balance and general ledger views, an eight-column workpaper and an interactive break-even chart.
+- Add grade-specific expected results and executable syllabus coverage in the companion Playwright project.
+
 ## 0.1.0 working tree — 2026-11-22
 
 - Add the Japanese bookkeeping Web worksheet with six exercises, editable multi-line entries, per-line cash activity and linked PL, BS and CS from Accounting Core.

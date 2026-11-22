@@ -101,7 +101,10 @@ export function createJournal(onEdit) {
     const memo = card.querySelector(".entry-memo");
     memo.value = entry.memo;
     memo.setAttribute("aria-label", number + "の摘要");
-    memo.addEventListener("input", () => { entry.memo = memo.value; });
+    memo.addEventListener("input", () => {
+      entry.memo = memo.value;
+      onEdit();
+    });
 
     const remove = card.querySelector(".remove-entry");
     remove.dataset.testid = "remove-entry";
@@ -137,8 +140,12 @@ export function createJournal(onEdit) {
   function render() {
     container.replaceChildren(...entries.map(makeEntry));
     if (entries.length === 0) {
-      container.append(element("p", "仕訳がない場合は期首残高で計算します。", "calculation-status"));
+      const description = accounts.length
+        ? "仕訳がない場合は期首残高で計算します。"
+        : "この例題は確認問題で計算します。";
+      container.append(element("p", description, "calculation-status"));
     }
+    addEntry.hidden = accounts.length === 0;
     addEntry.disabled = entries.length >= maxEntries;
   }
 

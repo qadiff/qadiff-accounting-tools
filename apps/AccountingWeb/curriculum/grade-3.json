@@ -1,0 +1,6135 @@
+{
+  "grade": 3,
+  "category": "商業簿記",
+  "source": {
+    "label": "日本商工会議所 簿記検定試験出題区分表（2022年4月施行、2026年度適用）",
+    "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2024/12/shogyouboki_kubun.pdf"
+  },
+  "topics": [
+    {
+      "id": "g3-equation",
+      "title": "資産・負債・資本の関係",
+      "section": "第一 1 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-income-expense",
+      "title": "収益と費用の区分",
+      "section": "第一 1 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-statement-link",
+      "title": "損益計算書と貸借対照表のつながり",
+      "section": "第一 1 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-transactions",
+      "title": "簿記上の取引と交換・損益・混合取引",
+      "section": "第一 2 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-eight-elements",
+      "title": "取引の8要素と借方・貸方の組合せ",
+      "section": "第一 2 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-classify",
+      "title": "勘定の役割と5つの分類",
+      "section": "第一 3 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-posting-rules",
+      "title": "勘定の増減と記入側",
+      "section": "第一 3 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-journal",
+      "title": "取引から仕訳を作る手順",
+      "section": "第一 3 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-debit-credit",
+      "title": "仕訳と全勘定の貸借一致",
+      "section": "第一 3 エ",
+      "page": 1
+    },
+    {
+      "id": "g3-main-books",
+      "title": "仕訳帳と総勘定元帳への転記",
+      "section": "第一 4 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-subsidiary-books",
+      "title": "補助簿と統制勘定の使い分け",
+      "section": "第一 4 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-evidence",
+      "title": "請求書・領収書と仕訳の照合",
+      "section": "第一 5 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-slips",
+      "title": "入金・出金・振替の3伝票",
+      "section": "第一 5 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-slip-summary",
+      "title": "仕訳日計表と伝票番号による集計・管理",
+      "section": "第一 5 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-cash",
+      "title": "通貨・他人振出小切手・自己振出小切手の扱い",
+      "section": "第二 1 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-cash-book",
+      "title": "現金出納帳の受入・支払・差引残高",
+      "section": "第二 1 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-cash-difference",
+      "title": "実査差額と現金過不足の精算",
+      "section": "第二 1 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-bank",
+      "title": "当座預金・普通預金と複数銀行口座",
+      "section": "第二 1 エ",
+      "page": 1
+    },
+    {
+      "id": "g3-bank-book",
+      "title": "当座預金出納帳の受入・支払・残高",
+      "section": "第二 1 オ",
+      "page": 1
+    },
+    {
+      "id": "g3-petty-cash",
+      "title": "小口現金と定額資金前渡法",
+      "section": "第二 1 キ",
+      "page": 1
+    },
+    {
+      "id": "g3-petty-cash-book",
+      "title": "小口現金出納帳の費目別集計と補給",
+      "section": "第二 1 ク",
+      "page": 1
+    },
+    {
+      "id": "g3-trade-ar",
+      "title": "掛売上・回収と売掛金",
+      "section": "第二 3 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-trade-ap",
+      "title": "掛仕入・支払と買掛金",
+      "section": "第二 3 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-ar-book",
+      "title": "得意先別の売掛金元帳",
+      "section": "第二 3 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-ap-book",
+      "title": "仕入先別の買掛金元帳",
+      "section": "第二 3 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-loans-out",
+      "title": "貸付金の実行・回収",
+      "section": "第二 4 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-loans-in",
+      "title": "借入金の受入・返済",
+      "section": "第二 4 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-other-receivable",
+      "title": "商品以外の売却で生じる未収入金",
+      "section": "第二 4 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-other-payable",
+      "title": "商品以外の購入で生じる未払金",
+      "section": "第二 4 イ",
+      "page": 1
+    },
+    {
+      "id": "g3-advances-paid",
+      "title": "商品購入の前払金と引渡時の充当",
+      "section": "第二 4 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-advances-received",
+      "title": "商品販売の前受金と引渡時の充当",
+      "section": "第二 4 ウ",
+      "page": 1
+    },
+    {
+      "id": "g3-reimbursable",
+      "title": "従業員のための立替金と精算",
+      "section": "第二 4 オ",
+      "page": 1
+    },
+    {
+      "id": "g3-withholding",
+      "title": "給与の控除・納付と預り金",
+      "section": "第二 4 オ",
+      "page": 1
+    },
+    {
+      "id": "g3-suspense-paid",
+      "title": "用途が未確定の仮払金と精算",
+      "section": "第二 4 カ",
+      "page": 1
+    },
+    {
+      "id": "g3-suspense-received",
+      "title": "入金理由が未確定の仮受金と振替",
+      "section": "第二 4 カ",
+      "page": 1
+    },
+    {
+      "id": "g3-vouchers",
+      "title": "他社発行の商品券の受取りと換金",
+      "section": "第二 4 キ",
+      "page": 1
+    },
+    {
+      "id": "g3-security-deposit",
+      "title": "差入保証金の支払いと返還（簡易）",
+      "section": "第二 4 ク",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-receivable",
+      "title": "受取手形の受入と満期取立",
+      "section": "第二 5 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-payable",
+      "title": "支払手形の振出と満期決済",
+      "section": "第二 5 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-electronic-ar",
+      "title": "電子記録債権の発生と決済",
+      "section": "第二 5 エ",
+      "page": 1
+    },
+    {
+      "id": "g3-electronic-ap",
+      "title": "電子記録債務の発生と決済",
+      "section": "第二 5 エ",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-receivable-book",
+      "title": "受取手形記入帳の期日・取立管理",
+      "section": "第二 5 オ",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-payable-book",
+      "title": "支払手形記入帳の期日・支払管理",
+      "section": "第二 5 オ",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-loan-out",
+      "title": "金銭貸付を表す手形貸付金",
+      "section": "第二 5 カ",
+      "page": 1
+    },
+    {
+      "id": "g3-notes-loan-in",
+      "title": "金銭借入を表す手形借入金",
+      "section": "第二 5 カ",
+      "page": 1
+    },
+    {
+      "id": "g3-card",
+      "title": "カード販売・クレジット売掛金・手数料",
+      "section": "第二 6 ア",
+      "page": 1
+    },
+    {
+      "id": "g3-allowance",
+      "title": "実績率による貸倒引当金の差額補充",
+      "section": "第二 7 ア",
+      "page": 2
+    },
+    {
+      "id": "g3-periodic",
+      "title": "三分法での仕入・売上・期末商品",
+      "section": "第二 9 ア",
+      "page": 2
+    },
+    {
+      "id": "g3-purchase-returns",
+      "title": "品違いによる仕入返品",
+      "section": "第二 9 エ",
+      "page": 2
+    },
+    {
+      "id": "g3-sales-returns",
+      "title": "品違いによる売上返品",
+      "section": "第二 9 エ",
+      "page": 2
+    },
+    {
+      "id": "g3-purchase-book",
+      "title": "仕入帳の集計",
+      "section": "第二 9 カ",
+      "page": 2
+    },
+    {
+      "id": "g3-sales-book",
+      "title": "売上帳の集計",
+      "section": "第二 9 カ",
+      "page": 2
+    },
+    {
+      "id": "g3-fifo",
+      "title": "商品有高帳と先入先出法",
+      "section": "第二 9 キ",
+      "page": 2
+    },
+    {
+      "id": "g3-moving-average",
+      "title": "商品有高帳と移動平均法",
+      "section": "第二 9 キ",
+      "page": 2
+    },
+    {
+      "id": "g3-asset-purchase",
+      "title": "有形固定資産の取得原価と付随費用",
+      "section": "第二 12 ア",
+      "page": 2
+    },
+    {
+      "id": "g3-asset-sale",
+      "title": "有形固定資産の売却損益",
+      "section": "第二 12 イ",
+      "page": 2
+    },
+    {
+      "id": "g3-depreciation",
+      "title": "定額法による減価償却と間接法",
+      "section": "第二 12 オ",
+      "page": 2
+    },
+    {
+      "id": "g3-asset-register",
+      "title": "固定資産台帳の取得原価・経過月数・簿価",
+      "section": "第二 12 ク",
+      "page": 2
+    },
+    {
+      "id": "g3-fee",
+      "title": "受取手数料",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-rent",
+      "title": "受取家賃・受取地代・支払家賃・支払地代",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-payroll",
+      "title": "給料と会社負担の法定福利費",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-office-expenses",
+      "title": "広告宣伝費・旅費交通費・通信費・消耗品費・水道光熱費・雑費",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-interest",
+      "title": "受取利息と支払利息",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-write-off",
+      "title": "貸倒損失と引当金の取崩しの使い分け",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-recover",
+      "title": "償却済み債権の回収と償却債権取立益",
+      "section": "第二 20",
+      "page": 3
+    },
+    {
+      "id": "g3-property-tax",
+      "title": "固定資産税と租税公課",
+      "section": "第二 21 ア",
+      "page": 3
+    },
+    {
+      "id": "g3-income-tax",
+      "title": "法人税・住民税・事業税の中間納付と期末処理（簡易）",
+      "section": "第二 21 イ",
+      "page": 3
+    },
+    {
+      "id": "g3-consumption-tax",
+      "title": "消費税の税抜記帳と仮払・仮受の精算",
+      "section": "第二 21 ウ",
+      "page": 3
+    },
+    {
+      "id": "g3-trial-balance",
+      "title": "合計試算表・残高試算表の作成",
+      "section": "第三 1",
+      "page": 3
+    },
+    {
+      "id": "g3-worksheet",
+      "title": "8桁精算表の4つの借貸欄",
+      "section": "第三 2",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-overdraft",
+      "title": "決算整理：当座借越への振替",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-inventory",
+      "title": "決算整理：商品棚卸と売上原価",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-allowance",
+      "title": "決算整理：貸倒見積りと債権純額",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-depreciation",
+      "title": "決算整理：減価償却と期末簿価",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-supplies",
+      "title": "決算整理：貯蔵品の棚卸",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-deferred-income",
+      "title": "決算整理：前受収益の繰延べ",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-prepaid-expenses",
+      "title": "決算整理：前払費用の繰延べ",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-accrued-income",
+      "title": "決算整理：未収収益の見越し",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-closing-accrued-expenses",
+      "title": "決算整理：未払費用の見越し",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-monthly",
+      "title": "月次決算での期間配分（簡易）",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g3-adjusted-trial",
+      "title": "決算整理後残高試算表",
+      "section": "第三 4",
+      "page": 3
+    },
+    {
+      "id": "g3-close-income",
+      "title": "収益・費用の損益勘定への振替",
+      "section": "第三 5",
+      "page": 3
+    },
+    {
+      "id": "g3-close-retained",
+      "title": "純利益・純損失の繰越利益剰余金への振替",
+      "section": "第三 6",
+      "page": 3
+    },
+    {
+      "id": "g3-close-ledger",
+      "title": "仕訳帳・総勘定元帳の締切と残高繰越（英米式）",
+      "section": "第三 8 ア",
+      "page": 3
+    },
+    {
+      "id": "g3-close-subsidiary",
+      "title": "補助簿の締切・繰越と統制勘定との照合",
+      "section": "第三 8 イ",
+      "page": 3
+    },
+    {
+      "id": "g3-profit-and-loss",
+      "title": "勘定式の損益計算書を作成",
+      "section": "第三 9",
+      "page": 3
+    },
+    {
+      "id": "g3-balance-sheet",
+      "title": "勘定式の貸借対照表を作成",
+      "section": "第三 9",
+      "page": 3
+    },
+    {
+      "id": "g3-incorporation",
+      "title": "株式会社の設立と資本金",
+      "section": "第四 1 ア",
+      "page": 3
+    },
+    {
+      "id": "g3-stock-issue",
+      "title": "新株発行による増資",
+      "section": "第四 1 イ",
+      "page": 3
+    },
+    {
+      "id": "g3-legal-reserve",
+      "title": "配当に伴う利益準備金の振替（指定額）",
+      "section": "第四 3 ア",
+      "page": 4
+    },
+    {
+      "id": "g3-retained-earnings",
+      "title": "繰越利益剰余金の増減と残高",
+      "section": "第四 3 イ",
+      "page": 4
+    },
+    {
+      "id": "g3-dividends",
+      "title": "剰余金の配当の決議と支払い（簡易）",
+      "section": "第四 4 ア",
+      "page": 4
+    }
+  ],
+  "accounts": [
+    {
+      "id": "cash",
+      "name": "現金",
+      "kind": "cash"
+    },
+    {
+      "id": "bank",
+      "name": "普通預金",
+      "kind": "cash"
+    },
+    {
+      "id": "checking-a",
+      "name": "当座預金（青波銀行）",
+      "kind": "cash"
+    },
+    {
+      "id": "checking-b",
+      "name": "当座預金（梢銀行）",
+      "kind": "cash"
+    },
+    {
+      "id": "petty",
+      "name": "小口現金",
+      "kind": "cash"
+    },
+    {
+      "id": "ar",
+      "name": "売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "lending",
+      "name": "貸付金",
+      "kind": "asset"
+    },
+    {
+      "id": "other-ar",
+      "name": "未収入金",
+      "kind": "asset"
+    },
+    {
+      "id": "advance-paid",
+      "name": "前払金",
+      "kind": "asset"
+    },
+    {
+      "id": "reimbursable",
+      "name": "立替金",
+      "kind": "asset"
+    },
+    {
+      "id": "suspense-paid",
+      "name": "仮払金",
+      "kind": "asset"
+    },
+    {
+      "id": "gift-card",
+      "name": "受取商品券",
+      "kind": "asset"
+    },
+    {
+      "id": "deposit",
+      "name": "差入保証金",
+      "kind": "asset"
+    },
+    {
+      "id": "notes-ar",
+      "name": "受取手形",
+      "kind": "asset"
+    },
+    {
+      "id": "e-ar",
+      "name": "電子記録債権",
+      "kind": "asset"
+    },
+    {
+      "id": "note-lending",
+      "name": "手形貸付金",
+      "kind": "asset"
+    },
+    {
+      "id": "card-ar",
+      "name": "クレジット売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "allowance",
+      "name": "貸倒引当金",
+      "kind": "asset"
+    },
+    {
+      "id": "inventory",
+      "name": "繰越商品",
+      "kind": "asset"
+    },
+    {
+      "id": "buildings",
+      "name": "建物",
+      "kind": "asset"
+    },
+    {
+      "id": "equipment",
+      "name": "備品",
+      "kind": "asset"
+    },
+    {
+      "id": "accum-dep",
+      "name": "備品減価償却累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "income-tax-prepaid",
+      "name": "仮払法人税等",
+      "kind": "asset"
+    },
+    {
+      "id": "vat-in",
+      "name": "仮払消費税",
+      "kind": "asset"
+    },
+    {
+      "id": "supplies",
+      "name": "貯蔵品",
+      "kind": "asset"
+    },
+    {
+      "id": "prepaid-insurance",
+      "name": "前払保険料",
+      "kind": "asset"
+    },
+    {
+      "id": "accrued-rent",
+      "name": "未収家賃",
+      "kind": "asset"
+    },
+    {
+      "id": "cash-difference",
+      "name": "現金過不足",
+      "kind": "asset"
+    },
+    {
+      "id": "ap",
+      "name": "買掛金",
+      "kind": "liability"
+    },
+    {
+      "id": "borrowing",
+      "name": "借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "other-ap",
+      "name": "未払金",
+      "kind": "liability"
+    },
+    {
+      "id": "advance-received",
+      "name": "前受金",
+      "kind": "liability"
+    },
+    {
+      "id": "withheld",
+      "name": "預り金",
+      "kind": "liability"
+    },
+    {
+      "id": "suspense-received",
+      "name": "仮受金",
+      "kind": "liability"
+    },
+    {
+      "id": "notes-ap",
+      "name": "支払手形",
+      "kind": "liability"
+    },
+    {
+      "id": "e-ap",
+      "name": "電子記録債務",
+      "kind": "liability"
+    },
+    {
+      "id": "note-borrowing",
+      "name": "手形借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "income-tax-payable",
+      "name": "未払法人税等",
+      "kind": "liability"
+    },
+    {
+      "id": "vat-out",
+      "name": "仮受消費税",
+      "kind": "liability"
+    },
+    {
+      "id": "vat-payable",
+      "name": "未払消費税",
+      "kind": "liability"
+    },
+    {
+      "id": "overdraft",
+      "name": "当座借越",
+      "kind": "liability"
+    },
+    {
+      "id": "unearned-rent",
+      "name": "前受家賃",
+      "kind": "liability"
+    },
+    {
+      "id": "accrued-interest",
+      "name": "未払利息",
+      "kind": "liability"
+    },
+    {
+      "id": "dividend-payable",
+      "name": "未払配当金",
+      "kind": "liability"
+    },
+    {
+      "id": "capital",
+      "name": "資本金",
+      "kind": "equity"
+    },
+    {
+      "id": "retained",
+      "name": "繰越利益剰余金",
+      "kind": "equity"
+    },
+    {
+      "id": "reserve",
+      "name": "利益準備金",
+      "kind": "equity"
+    },
+    {
+      "id": "sales",
+      "name": "売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "fee",
+      "name": "受取手数料",
+      "kind": "revenue"
+    },
+    {
+      "id": "rent-income",
+      "name": "受取家賃",
+      "kind": "revenue"
+    },
+    {
+      "id": "land-income",
+      "name": "受取地代",
+      "kind": "revenue"
+    },
+    {
+      "id": "interest-income",
+      "name": "受取利息",
+      "kind": "revenue"
+    },
+    {
+      "id": "recover",
+      "name": "償却債権取立益",
+      "kind": "revenue"
+    },
+    {
+      "id": "gain-on-sale",
+      "name": "固定資産売却益",
+      "kind": "revenue"
+    },
+    {
+      "id": "misc-income",
+      "name": "雑益",
+      "kind": "revenue"
+    },
+    {
+      "id": "purchases",
+      "name": "仕入",
+      "kind": "expense"
+    },
+    {
+      "id": "card-fee",
+      "name": "支払手数料",
+      "kind": "expense"
+    },
+    {
+      "id": "bad-debt",
+      "name": "貸倒損失",
+      "kind": "expense"
+    },
+    {
+      "id": "allowance-charge",
+      "name": "貸倒引当金繰入",
+      "kind": "expense"
+    },
+    {
+      "id": "depreciation",
+      "name": "減価償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "salaries",
+      "name": "給料",
+      "kind": "expense"
+    },
+    {
+      "id": "payroll-benefits",
+      "name": "法定福利費",
+      "kind": "expense"
+    },
+    {
+      "id": "advertising",
+      "name": "広告宣伝費",
+      "kind": "expense"
+    },
+    {
+      "id": "travel",
+      "name": "旅費交通費",
+      "kind": "expense"
+    },
+    {
+      "id": "communications",
+      "name": "通信費",
+      "kind": "expense"
+    },
+    {
+      "id": "supplies-expense",
+      "name": "消耗品費",
+      "kind": "expense"
+    },
+    {
+      "id": "utilities",
+      "name": "水道光熱費",
+      "kind": "expense"
+    },
+    {
+      "id": "rent-expense",
+      "name": "支払家賃",
+      "kind": "expense"
+    },
+    {
+      "id": "land-expense",
+      "name": "支払地代",
+      "kind": "expense"
+    },
+    {
+      "id": "misc-expense",
+      "name": "雑費",
+      "kind": "expense"
+    },
+    {
+      "id": "interest-expense",
+      "name": "支払利息",
+      "kind": "expense"
+    },
+    {
+      "id": "loss-on-sale",
+      "name": "固定資産売却損",
+      "kind": "expense"
+    },
+    {
+      "id": "misc-loss",
+      "name": "雑損",
+      "kind": "expense"
+    },
+    {
+      "id": "tax-expense",
+      "name": "租税公課",
+      "kind": "expense"
+    },
+    {
+      "id": "income-tax",
+      "name": "法人税、住民税及び事業税",
+      "kind": "expense"
+    },
+    {
+      "id": "insurance",
+      "name": "保険料",
+      "kind": "expense"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "g3-basic-equation",
+      "title": "財産・もうけ・取引の8要素",
+      "description": "開業済みの文具店で、借入、現金売上、費用の支払いを記録します。商品の売上原価はここでは扱わず、収益と費用の見分け方を確認します。",
+      "topicIds": [
+        "g3-equation",
+        "g3-income-expense",
+        "g3-statement-link",
+        "g3-transactions",
+        "g3-eight-elements",
+        "g3-classify",
+        "g3-posting-rules",
+        "g3-journal",
+        "g3-debit-credit"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "120000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "銀行から40,000円を借り、普通預金に入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "40000",
+              "activity": "financing"
+            },
+            {
+              "account": "borrowing",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品を現金で27,000円販売。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "27000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "27000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "広告費6,000円を現金で支払い。",
+          "lines": [
+            {
+              "account": "advertising",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "6000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "純利益は収益27,000円から費用6,000円を引いた21,000円です。",
+        "balanceSheet": "資産181,000円＝負債40,000円＋純資産141,000円。PLの利益が純資産に加わります。",
+        "cashFlow": "売上入金と広告支払は営業、借入入金は財務です。",
+        "tryIt": "借入金の一部を返済する仕訳を考え、資産と負債の減少を確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "equity",
+          "prompt": "期末の純資産はいくらですか。",
+          "explanation": "期首資本金120,000円に純利益21,000円を足します。",
+          "formula": [
+            "120000",
+            "27000",
+            "+",
+            "6000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "elements",
+          "prompt": "8要素のうち、すべて借方に記入する組合せはどれですか。",
+          "explanation": "借方は資産増加・負債減少・資本減少・費用発生です。貸方は資産減少・負債増加・資本増加・収益発生です。",
+          "answer": "資産増加・負債減少・資本減少・費用発生",
+          "options": [
+            "資産増加・負債減少・資本減少・費用発生",
+            "資産減少・負債減少・資本増加・費用発生",
+            "資産増加・負債増加・資本減少・収益発生"
+          ]
+        },
+        {
+          "id": "classify",
+          "prompt": "借入金・資本金・売上・広告宣伝費は順にどの勘定グループですか。",
+          "explanation": "売上と広告宣伝費は当期業績、借入金と資本金は期末の財政状態に関わります。現金と普通預金は資産です。",
+          "answer": "負債・資本・収益・費用",
+          "options": [
+            "資本・負債・費用・収益",
+            "負債・資本・収益・費用",
+            "資産・資本・収益・負債"
+          ]
+        },
+        {
+          "id": "transaction",
+          "prompt": "備品を現金5,000円で購入する場合、どの種類の取引ですか。備品は全額を資産とします。",
+          "explanation": "資産である備品と現金の増減だけです。費用を現金で支払う例は損益取引、帳簿価額5,000円の備品を7,000円で売って売却益が生じる例は混合取引です。",
+          "answer": "交換取引",
+          "options": [
+            "損益取引",
+            "混合取引",
+            "交換取引"
+          ]
+        },
+        {
+          "id": "balanced",
+          "prompt": "広告を現金で支払った仕訳の正しい貸借はどれですか。",
+          "explanation": "費用が発生するので広告宣伝費を借方、資産が減るので現金を貸方に同額記入します。",
+          "answer": "借方 広告宣伝費6,000円／貸方 現金6,000円",
+          "options": [
+            "借方 広告宣伝費6,000円／貸方 現金6,000円",
+            "借方 現金6,000円／貸方 広告宣伝費6,000円",
+            "借方 広告宣伝費6,000円／貸方 現金5,000円"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-posting-to-ledger",
+      "title": "取引を仕訳帳から元帳へ転記",
+      "description": "4月8日に現金で手数料を受け取り、4月11日に通信費を支払います。期首現金16,000円から現金勘定の借方・貸方を集計します。",
+      "topicIds": [
+        "g3-main-books",
+        "g3-subsidiary-books",
+        "g3-cash-book",
+        "g3-fee"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "16000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "16000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "4/8　取次の対価7,200円を現金で受領。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "7200",
+              "activity": "operating"
+            },
+            {
+              "account": "fee",
+              "side": "credit",
+              "amount": "7200"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "4/11　通信料金1,600円を現金で支払い。",
+          "lines": [
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "1600"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "1600",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "受取手数料7,200円から通信費1,600円を引きます。",
+        "balanceSheet": "現金勘定は借方が期首16,000円と入金7,200円、貸方が支払い1,600円です。",
+        "cashFlow": "現金出納帳で受入と支払を集計すると営業活動の純増5,600円になります。",
+        "tryIt": "4/11の仕訳を転記するとき、現金勘定の相手科目欄に何を書くか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "journal",
+          "prompt": "4/11の取引を日付順に記入する主要簿はどれですか。",
+          "explanation": "日付順の仕訳帳をもとに、総勘定元帳の通信費（借方）と現金（貸方）へ転記します。現金勘定の相手科目は通信費です。",
+          "answer": "仕訳帳",
+          "options": [
+            "現金出納帳",
+            "仕訳帳",
+            "売掛金元帳"
+          ]
+        },
+        {
+          "id": "book",
+          "prompt": "現金の日々の受入と支払を詳しく記録する補助簿はどれですか。",
+          "explanation": "現金出納帳の差引残高を、総勘定元帳の現金勘定と照合します。",
+          "answer": "現金出納帳",
+          "options": [
+            "試算表",
+            "現金出納帳",
+            "総勘定元帳"
+          ]
+        },
+        {
+          "id": "balance",
+          "prompt": "4/11時点の現金出納帳の差引残高はいくらですか。",
+          "explanation": "期首16,000円に受入7,200円を足し、支払1,600円を引きます。",
+          "formula": [
+            "16000",
+            "7200",
+            "+",
+            "1600",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-receipts-and-vouchers",
+      "title": "証ひょう・3伝票と仕訳日計表",
+      "description": "同日の領収書控え、支払領収書、掛売上の請求書控えから3種類の伝票を起票し、一部現金の販売は取引を分解します。売上原価はこの演習では扱いません。",
+      "topicIds": [
+        "g3-evidence",
+        "g3-slips",
+        "g3-slip-summary"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "25000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "25000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "伝票101　領収書控えA：現金売上18,000円。入金伝票の相手は売上。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "18000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "伝票102　領収書B：旅費交通費2,400円を現金払い。出金伝票の相手は旅費交通費。",
+          "lines": [
+            {
+              "account": "travel",
+              "side": "debit",
+              "amount": "2400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "2400",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "伝票103　請求書控えC：掛売上6,500円。振替伝票に売掛金と売上を記入。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "6500"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "6500"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "伝票104　請求書控えD：販売13,000円のうち、現金受取9,000円分は入金伝票に記入。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "9000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "9000"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "伝票105　同じ請求書控えD：掛代金4,000円分は振替伝票に記入。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "仕訳日計表の売上貸方には、伝票101・103・104・105の売上貸方合計を記入します。",
+        "balanceSheet": "入金・出金伝票の現金欄も仕訳日計表の借方・貸方に集計します。",
+        "cashFlow": "日計表の現金借方27,000円と貸方2,400円から当日の現金の増減を確認します。",
+        "tryIt": "伝票番号、日付、金額、相手先を証ひょうと突き合わせ、二重計上がないか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "type",
+          "prompt": "101・102・103に対応する伝票は順にどれですか。",
+          "explanation": "現金受入は入金、現金支払は出金、現金を伴わない掛売上は振替伝票に記入します。",
+          "answer": "入金・出金・振替",
+          "options": [
+            "入金・出金・振替",
+            "出金・入金・振替",
+            "振替・出金・入金"
+          ]
+        },
+        {
+          "id": "evidence",
+          "prompt": "103の取引金額と売上先を裏付ける証ひょうはどれですか。",
+          "explanation": "掛売上の請求書控えCの記載を伝票103と照合します。",
+          "answer": "請求書控えC",
+          "options": [
+            "領収書B",
+            "請求書控えC",
+            "領収書控えA"
+          ]
+        },
+        {
+          "id": "summary",
+          "prompt": "仕訳日計表の売上勘定の貸方合計はいくらですか。",
+          "explanation": "伝票101の18,000円、103の6,500円、請求書控えDの取引の両伝票9,000円と4,000円を合算します。",
+          "formula": [
+            "18000",
+            "6500",
+            "+",
+            "9000",
+            "+",
+            "4000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "mixed",
+          "prompt": "請求書控えDの販売を取引分解法で起票すると、現金分と掛代金にはどの伝票を使いますか。",
+          "explanation": "実際に受け取った9,000円は入金伝票、残りの掛代金4,000円は振替伝票です。",
+          "answer": "現金分は入金伝票・掛代金は振替伝票",
+          "options": [
+            "両方とも入金伝票",
+            "現金分は入金伝票・掛代金は振替伝票",
+            "現金分は出金伝票・掛代金は振替伝票"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-checks-and-bank-accounts",
+      "title": "小切手と複数の預金口座",
+      "description": "得意先振出の小切手を受け取って青波銀行に預け、梢銀行の当座口座から自社振出の小切手で仕入代金を支払います。",
+      "topicIds": [
+        "g3-cash",
+        "g3-bank",
+        "g3-bank-book",
+        "g3-trade-ar",
+        "g3-trade-ap"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "8000"
+        },
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "18000"
+        },
+        {
+          "account": "checking-a",
+          "side": "debit",
+          "amount": "30000"
+        },
+        {
+          "account": "checking-b",
+          "side": "debit",
+          "amount": "24000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "14000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "10000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "84000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "得意先の都合で、売掛金14,000円を得意先振出小切手で回収。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "14000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "14000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "小切手全額を青波銀行の当座口座へ預入。",
+          "lines": [
+            {
+              "account": "checking-a",
+              "side": "debit",
+              "amount": "14000",
+              "activity": "transfer"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "14000",
+              "activity": "transfer"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "買掛金10,000円を梢銀行を支払人とする自社振出小切手で支払い。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "checking-b",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "梢銀行当座口座から普通預金へ4,000円を移動。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "4000",
+              "activity": "transfer"
+            },
+            {
+              "account": "checking-b",
+              "side": "credit",
+              "amount": "4000",
+              "activity": "transfer"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売掛金の回収、買掛金の支払い、口座間振替ではいずれも当期損益が動きません。",
+        "balanceSheet": "銀行別の当座預金出納帳に預入・支払いを記録します。梢銀行の受入は期首の24,000円、当期の支払欄は2件です。",
+        "cashFlow": "他人振出の小切手は受取時に現金として扱い、預入時は振替です。自社振出の小切手では該当する当座預金を減らします。",
+        "tryIt": "2行の当座口座と普通預金の残高を個別に計算し、CFの期末残高と照らしましょう。"
+      },
+      "questions": [
+        {
+          "id": "received-check",
+          "prompt": "最初の小切手は、受取時にどの勘定で記録しますか。",
+          "explanation": "受け取った他人振出小切手は現金です。貸方は売掛金です。",
+          "answer": "現金",
+          "options": [
+            "支払手形",
+            "青波銀行の当座預金",
+            "現金"
+          ]
+        },
+        {
+          "id": "cash-items",
+          "prompt": "現金勘定に含むものはどれですか。",
+          "explanation": "通貨や他人振出の小切手は現金です。購入した未使用の切手は貯蔵品となり、自社振出小切手での支払は当座預金を減らします。",
+          "answer": "紙幣と受け取った他人振出小切手",
+          "options": [
+            "未使用の切手だけ",
+            "紙幣と受け取った他人振出小切手",
+            "振り出した自社の小切手だけ"
+          ]
+        },
+        {
+          "id": "bank-a",
+          "prompt": "青波銀行の当座預金の期末残高はいくらですか。",
+          "explanation": "期首30,000円に小切手の預入14,000円を足します。",
+          "formula": [
+            "30000",
+            "14000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "bank-b",
+          "prompt": "梢銀行の当座預金の支払欄を集計したとき、差引残高はいくらですか。",
+          "explanation": "24,000円から小切手10,000円と普通預金への振替4,000円を引きます。",
+          "formula": [
+            "24000",
+            "10000",
+            "-",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-cash-count",
+      "title": "現金実査と過不足の精算",
+      "description": "帳簿の現金は52,000円、実査は51,100円でした。後日、未記帳の通信費600円が判明し、決算までに残りの原因は分かりませんでした。",
+      "topicIds": [
+        "g3-cash-difference"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "52000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "52000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "実査時に不足900円を現金過不足に振替。現金計数差はここでは営業区分。",
+          "lines": [
+            {
+              "account": "cash-difference",
+              "side": "debit",
+              "amount": "900"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "900",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "判明した通信費600円を計上。",
+          "lines": [
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "600"
+            },
+            {
+              "account": "cash-difference",
+              "side": "credit",
+              "amount": "600"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "決算時に未判明の現金不足300円を雑損へ。",
+          "lines": [
+            {
+              "account": "misc-loss",
+              "side": "debit",
+              "amount": "300"
+            },
+            {
+              "account": "cash-difference",
+              "side": "credit",
+              "amount": "300"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "通信費600円と雑損300円の合計900円が当期の費用です。",
+        "balanceSheet": "実査後の現金は51,100円、現金過不足は精算後にゼロとなります。",
+        "cashFlow": "不足額は実査時に反映済みです。その後の科目振替で現金を再度減らしません。",
+        "tryIt": "反対に帳簿より現金が多く、決算まで原因が分からない場合の振替を考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "loss",
+          "prompt": "決算で雑損に振り替える額はいくらですか。",
+          "explanation": "不足900円のうち、記帳漏れと判明した600円を除きます。",
+          "formula": [
+            "900",
+            "600",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "surplus",
+          "prompt": "実査が帳簿を上回り、決算まで原因不明の場合に使う収益科目はどれですか。",
+          "explanation": "実査差額の貸方に仮計上した現金過不足を借方に戻し、雑益を貸方に記入します。",
+          "answer": "雑益",
+          "options": [
+            "雑益",
+            "雑損",
+            "受取手数料"
+          ]
+        }
+      ],
+      "extraAccounts": [
+        "misc-income"
+      ]
+    },
+    {
+      "id": "g3-petty-cash-float",
+      "title": "定額資金前渡法と小口現金出納帳",
+      "description": "小口係に18,000円を前渡しし、旅費交通費と通信費の支払報告を受け、期中に金額を補給します。",
+      "topicIds": [
+        "g3-petty-cash",
+        "g3-petty-cash-book"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "60000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "小口係に現金18,000円を前渡し。",
+          "lines": [
+            {
+              "account": "petty",
+              "side": "debit",
+              "amount": "18000",
+              "activity": "transfer"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "transfer"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "小口現金出納帳の支払報告：旅費交通費2,400円、通信費1,850円。",
+          "lines": [
+            {
+              "account": "travel",
+              "side": "debit",
+              "amount": "2400"
+            },
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "1850"
+            },
+            {
+              "account": "petty",
+              "side": "credit",
+              "amount": "4250",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "同額を小口現金に補給。定額18,000円に戻す。",
+          "lines": [
+            {
+              "account": "petty",
+              "side": "debit",
+              "amount": "4250",
+              "activity": "transfer"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "4250",
+              "activity": "transfer"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "小口係の費目別報告に従い、旅費交通費2,400円と通信費1,850円を集計します。",
+        "balanceSheet": "小口現金は補給前13,750円、補給後18,000円です。",
+        "cashFlow": "支払報告分を営業支出とし、前渡し・補給は現金間の振替にします。",
+        "tryIt": "小口現金出納帳で「受入」「支払」「内訳」のどこに補給額と費目を記入するか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "top-up",
+          "prompt": "定額資金前渡法で補給する金額はいくらですか。",
+          "explanation": "旅費交通費2,400円と通信費1,850円を合計し、支払総額を補給します。",
+          "formula": [
+            "2400",
+            "1850",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "classification",
+          "prompt": "費目別集計の通信費欄に記入するものはどれですか。",
+          "explanation": "支払いを費目別の内訳欄に記入します。資金の補給は受入欄に記入します。",
+          "answer": "通信費の支払1,850円",
+          "options": [
+            "小口現金の補給4,250円",
+            "前渡し18,000円",
+            "通信費の支払1,850円"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-subledgers",
+      "title": "得意先別・仕入先別の掛勘定",
+      "description": "期首は得意先「楓」への売掛金12,000円、仕入先「浜」への買掛金8,000円です。別の取引先の取引も補助元帳へ記入します。",
+      "topicIds": [
+        "g3-trade-ar",
+        "g3-trade-ap",
+        "g3-ar-book",
+        "g3-ap-book"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "70000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "12000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "8000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "74000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "得意先「楓」に15,000円を掛販売。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "得意先「風」に9,000円を掛販売。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "9000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "「楓」から普通預金へ20,000円入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "20000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "「浜」から13,000円を掛仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "13000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "13000"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "「森」から16,000円を掛仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "16000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "16000"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "memo": "「浜」へ普通預金から10,000円支払い。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上と仕入の期中集計です。売上原価への決算整理は別の演習で扱います。",
+        "balanceSheet": "得意先別の売掛金残高合計、仕入先別の買掛金残高合計を総勘定元帳と照合します。",
+        "cashFlow": "掛販売・掛仕入は非資金取引で、回収20,000円と支払10,000円が営業CFです。",
+        "tryIt": "楓と風、浜と森の補助元帳を分け、入金・支払を相手先別に適用しましょう。"
+      },
+      "questions": [
+        {
+          "id": "ar-maple",
+          "prompt": "売掛金元帳の「楓」の差引残高はいくらですか。",
+          "explanation": "期首12,000円に同社への掛売上15,000円を足し、回収20,000円を引きます。",
+          "formula": [
+            "12000",
+            "15000",
+            "+",
+            "20000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ap-total",
+          "prompt": "買掛金元帳で全仕入先を合計すると残高はいくらですか。",
+          "explanation": "「浜」は8,000＋13,000−10,000＝11,000円、「森」は16,000円です。",
+          "formula": [
+            "8000",
+            "13000",
+            "+",
+            "10000",
+            "-",
+            "16000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-loans-and-interest",
+      "title": "貸付金・借入金と利息",
+      "description": "短期の貸付30,000円を実行して元利金を回収し、別の借入50,000円のうち20,000円と利息を返済します。",
+      "topicIds": [
+        "g3-loans-out",
+        "g3-loans-in",
+        "g3-interest"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "150000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "150000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "取引先への貸付金30,000円を普通預金から支出。",
+          "lines": [
+            {
+              "account": "lending",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "30000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "貸付元本30,000円と利息600円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "30000",
+              "activity": "investing"
+            },
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "600",
+              "activity": "operating"
+            },
+            {
+              "account": "lending",
+              "side": "credit",
+              "amount": "30000"
+            },
+            {
+              "account": "interest-income",
+              "side": "credit",
+              "amount": "600"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "金融機関から借入50,000円を普通預金で受領。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "50000",
+              "activity": "financing"
+            },
+            {
+              "account": "borrowing",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "元本20,000円と利息800円を普通預金で支払い。",
+          "lines": [
+            {
+              "account": "borrowing",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "800"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "20000",
+              "activity": "financing"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "800",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "受取利息600円と支払利息800円を区分します。元本は資産・負債です。",
+        "balanceSheet": "貸付金は全額回収済み、借入金は30,000円が残ります。",
+        "cashFlow": "この演習では貸付元本を投資、借入元本を財務、受取・支払利息を営業に分けます。",
+        "tryIt": "元本と利息の明細を分けたまま、返済額を変更して各区分の動きを比較しましょう。"
+      },
+      "questions": [
+        {
+          "id": "loan-balance",
+          "prompt": "返済後の借入金残高はいくらですか。",
+          "explanation": "入金の元本50,000円から返済の元本20,000円を引きます。利息800円は費用です。",
+          "formula": [
+            "50000",
+            "20000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "interest-net",
+          "prompt": "受取利息から支払利息を差し引くと純損益への影響はいくらですか。",
+          "explanation": "600円の収益と800円の費用の差で、純損益への影響額は−200円です。",
+          "formula": [
+            "600",
+            "800",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-equipment-on-credit",
+      "title": "商品以外の掛取引と固定資産の取得・売却",
+      "description": "配送用の備品を購入し、取付費も取得原価に含めます。別の備品は帳簿価額7,000円で、10,000円で後日入金の条件で売却します。",
+      "topicIds": [
+        "g3-other-receivable",
+        "g3-other-payable",
+        "g3-asset-purchase",
+        "g3-asset-sale"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "21000"
+        },
+        {
+          "account": "accum-dep",
+          "side": "credit",
+          "amount": "14000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "97000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "配送用備品31,000円を後日払いで購入、取付費2,000円は普通預金から支払い。",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "33000"
+            },
+            {
+              "account": "other-ap",
+              "side": "credit",
+              "amount": "31000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "2000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "旧備品を10,000円で売却、代金は後日入金。旧備品の原価21,000円・累計額14,000円を除去。",
+          "lines": [
+            {
+              "account": "other-ar",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "accum-dep",
+              "side": "debit",
+              "amount": "14000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "21000"
+            },
+            {
+              "account": "gain-on-sale",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "旧備品の代金10,000円を普通預金で回収。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "10000",
+              "activity": "investing"
+            },
+            {
+              "account": "other-ar",
+              "side": "credit",
+              "amount": "10000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "新しい配送用備品の代金31,000円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "other-ap",
+              "side": "debit",
+              "amount": "31000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "31000",
+              "activity": "investing"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "帳簿価額7,000円と売却代金10,000円の差が売却益になります。",
+        "balanceSheet": "取得原価は配送用備品本体31,000円＋取付費2,000円です。掛取引のうち商品以外は未収入金・未払金を使います。",
+        "cashFlow": "備品の購入代金、取付費、売却代金の実際の支払・入金は投資です。",
+        "tryIt": "旧備品を6,000円で売却した場合の固定資産売却損と資産の除去額も計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "acquisition-cost",
+          "prompt": "新しく取得した配送用備品の取得原価はいくらですか。",
+          "explanation": "使える状態にするための取付費を本体代金に含めます。",
+          "formula": [
+            "31000",
+            "2000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "credit-classification",
+          "prompt": "商品の取引以外の後日決済に使う勘定の組合せはどれですか。",
+          "explanation": "備品売却の代金債権は未収入金、備品購入の代金債務は未払金に計上します。",
+          "answer": "未収入金・未払金",
+          "options": [
+            "売掛金・買掛金",
+            "未収入金・未払金",
+            "貸付金・借入金"
+          ]
+        },
+        {
+          "id": "sale-loss",
+          "prompt": "旧備品を6,000円で売却したと仮定すると、固定資産売却損はいくらですか。",
+          "explanation": "帳簿価額21,000−14,000＝7,000円から売却額6,000円を引きます。",
+          "formula": [
+            "21000",
+            "14000",
+            "-",
+            "6000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "extraAccounts": [
+        "loss-on-sale"
+      ]
+    },
+    {
+      "id": "g3-product-advances",
+      "title": "商品の手付金を引渡時に充当",
+      "description": "商品の発注時に仕入先へ前金を払い、顧客から販売の手付金を受け取ります。同じ商品を入荷し、当期中に全量を販売します。",
+      "topicIds": [
+        "g3-advances-paid",
+        "g3-advances-received"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "80000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "仕入予約の前金9,000円を普通預金から振込。",
+          "lines": [
+            {
+              "account": "advance-paid",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "9000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "顧客から手付金13,000円を普通預金へ受領。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "13000",
+              "activity": "operating"
+            },
+            {
+              "account": "advance-received",
+              "side": "credit",
+              "amount": "13000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "商品が入荷し、仕入25,000円に前金を充当。残りは掛け。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "25000"
+            },
+            {
+              "account": "advance-paid",
+              "side": "credit",
+              "amount": "9000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "16000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "顧客に商品を引渡し、売上42,000円に手付金を充当。残りは掛け。",
+          "lines": [
+            {
+              "account": "advance-received",
+              "side": "debit",
+              "amount": "13000"
+            },
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "29000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "42000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "仕入25,000円と売上42,000円はそれぞれ引渡し時に全額記録します。期末商品はありません。",
+        "balanceSheet": "前払金と前受金は充当により残高ゼロです。未決済額は売掛金・買掛金に残ります。",
+        "cashFlow": "手付金の支払いと受け取りを営業に分類します。引渡し時の仕訳は非資金取引です。",
+        "tryIt": "手付金だけ受け取った時点の仕訳で、売上と前受金を見分けましょう。"
+      },
+      "questions": [
+        {
+          "id": "purchase-rest",
+          "prompt": "入荷時に計上する買掛金はいくらですか。",
+          "explanation": "仕入代金25,000円からすでに支払った前払金9,000円を引きます。",
+          "formula": [
+            "25000",
+            "9000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "sale-rest",
+          "prompt": "販売時に計上する売掛金はいくらですか。",
+          "explanation": "販売額42,000円から顧客の前受金13,000円を引きます。",
+          "formula": [
+            "42000",
+            "13000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "when-revenue",
+          "prompt": "顧客から手付金だけを受け取ったときの貸方はどれですか。",
+          "explanation": "商品を引き渡す義務を前受金として記録し、引渡時の売上に充当します。",
+          "answer": "前受金",
+          "options": [
+            "売上",
+            "前受家賃",
+            "前受金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-employee-balances",
+      "title": "給与の預り金と従業員の立替金",
+      "description": "給料を支給するときに、従業員の私用費を立て替えた金額と、従業員負担分の社会保険料を差し引きます。問題で指定された会社負担分もあわせて納付します。",
+      "topicIds": [
+        "g3-reimbursable",
+        "g3-withholding",
+        "g3-payroll"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "従業員本人の負担となる費用2,100円を会社の普通預金で一時支払い。",
+          "lines": [
+            {
+              "account": "reimbursable",
+              "side": "debit",
+              "amount": "2100"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "2100",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "給料36,000円から社会保険料の預り3,300円と立替2,100円を控除し、差引を振込。",
+          "lines": [
+            {
+              "account": "salaries",
+              "side": "debit",
+              "amount": "36000"
+            },
+            {
+              "account": "withheld",
+              "side": "credit",
+              "amount": "3300"
+            },
+            {
+              "account": "reimbursable",
+              "side": "credit",
+              "amount": "2100"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "30600",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "預り分3,300円と会社負担3,600円を普通預金から納付。",
+          "lines": [
+            {
+              "account": "withheld",
+              "side": "debit",
+              "amount": "3300"
+            },
+            {
+              "account": "payroll-benefits",
+              "side": "debit",
+              "amount": "3600"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "6900",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "給料は控除前36,000円、法定福利費は会社負担額3,600円です。",
+        "balanceSheet": "立替金は従業員に対する債権、預り金は納付までの負債です。両者は精算後ゼロです。",
+        "cashFlow": "立替、給与振込、保険料納付をそれぞれ営業CFの支出とします。",
+        "tryIt": "給与仕訳を2人分に拡張し、立替や預りの科目残高と振込額を照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "net-pay",
+          "prompt": "従業員へ振り込む手取額はいくらですか。",
+          "explanation": "給料36,000円から、預り3,300円と立替2,100円を引きます。",
+          "formula": [
+            "36000",
+            "3300",
+            "-",
+            "2100",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "benefits",
+          "prompt": "納付時の法定福利費はいくらですか。",
+          "explanation": "納付額6,900円から従業員負担として預かっていた3,300円を除きます。",
+          "formula": [
+            "6900",
+            "3300",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "employee-advance",
+          "prompt": "立替金は精算前にはどの区分ですか。",
+          "explanation": "従業員から回収する権利なので資産で、給与の控除で消滅します。",
+          "answer": "資産",
+          "options": [
+            "負債",
+            "費用",
+            "資産"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-temporary-amounts",
+      "title": "使途不明の仮払金と理由不明の仮受金",
+      "description": "出張前に現金8,000円を渡し、帰社後に精算します。別に普通預金への入金15,000円を調べると、売掛金の回収でした。",
+      "topicIds": [
+        "g3-suspense-paid",
+        "g3-suspense-received"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "45000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "15000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "出張費として現金8,000円を仮払い。",
+          "lines": [
+            {
+              "account": "suspense-paid",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "8000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "出張の旅費は6,700円。残り1,300円を現金で受領。",
+          "lines": [
+            {
+              "account": "travel",
+              "side": "debit",
+              "amount": "6700"
+            },
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "1300",
+              "activity": "operating"
+            },
+            {
+              "account": "suspense-paid",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "入金理由が判明していない15,000円を普通預金で受領。営業先からの入金と仮定。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "15000",
+              "activity": "operating"
+            },
+            {
+              "account": "suspense-received",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "入金が売掛金回収と判明し、仮受金を売掛金へ振替。",
+          "lines": [
+            {
+              "account": "suspense-received",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "旅費交通費は確定した6,700円です。売掛金は回収済みで当期の収益を追加しません。",
+        "balanceSheet": "仮払金は資産、仮受金は負債です。この例では理由確定後にともにゼロになります。",
+        "cashFlow": "仮払額・返金・普通預金への入金が現金に反映されます。仮受金の振替では現金が動きません。",
+        "tryIt": "残額が返金ではなく追加精算となる例を考え、現金の記入側を確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "remainder",
+          "prompt": "出張者が会社へ返金する額はいくらですか。",
+          "explanation": "仮払8,000円と確定旅費6,700円の差を現金で回収します。",
+          "formula": [
+            "8000",
+            "6700",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "identified",
+          "prompt": "入金理由が確定したときの振替仕訳はどれですか。",
+          "explanation": "貸方の仮受金を借方で取り消し、既存の売掛金を貸方で取り消します。",
+          "answer": "借方 仮受金／貸方 売掛金",
+          "options": [
+            "借方 普通預金／貸方 売上",
+            "借方 仮受金／貸方 売掛金",
+            "借方 売掛金／貸方 仮受金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-gift-vouchers",
+      "title": "他社の商品券を受け取って換金",
+      "description": "販売代金12,000円のうち8,000円を他社発行の商品券、4,000円を現金で受け取ります。商品券は後日、手数料なしで換金します。売上原価はこの演習では扱いません。",
+      "topicIds": [
+        "g3-vouchers"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "11000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "11000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "売上12,000円。商品券8,000円と現金4,000円を受領。",
+          "lines": [
+            {
+              "account": "gift-card",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "4000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品券8,000円を発行元に渡し、普通預金へ受領。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "8000",
+              "activity": "operating"
+            },
+            {
+              "account": "gift-card",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上は商品券と現金の合計12,000円です。換金で新たな収益は生じません。",
+        "balanceSheet": "受取商品券は換金するまで資産です。換金後に同額が普通預金に入ります。",
+        "cashFlow": "商品券受取分の営業入金は換金時です。受取時の営業入金は現金分4,000円です。",
+        "tryIt": "商品券が期末まで未換金の場合、BSとCFの期末残高がどう変わるか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "pending",
+          "prompt": "商品券を受け取った直後の受取商品券残高はいくらですか。",
+          "explanation": "販売代金12,000円から現金受取分4,000円を除いた金額です。",
+          "formula": [
+            "12000",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "settlement",
+          "prompt": "商品券を後日換金したとき借方・貸方はどれですか。",
+          "explanation": "増加した普通預金を借方に、消滅した受取商品券を貸方にします。",
+          "answer": "借方 普通預金／貸方 受取商品券",
+          "options": [
+            "借方 普通預金／貸方 売上",
+            "借方 普通預金／貸方 受取商品券",
+            "借方 受取商品券／貸方 普通預金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-lease-security-deposit",
+      "title": "敷金を差し入れて返還を受ける",
+      "description": "賃借する事務所の敷金35,000円を全額返還する契約です。契約終了時に普通預金で全額が返還されます。",
+      "topicIds": [
+        "g3-security-deposit"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "75000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "75000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "返還予定の敷金35,000円を普通預金から差入れ。",
+          "lines": [
+            {
+              "account": "deposit",
+              "side": "debit",
+              "amount": "35000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "35000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "契約が終了し、敷金全額が普通預金に返還。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "35000",
+              "activity": "investing"
+            },
+            {
+              "account": "deposit",
+              "side": "credit",
+              "amount": "35000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "全額返還される敷金は資産の移動です。この例では費用も収益も生じません。",
+        "balanceSheet": "差入時に差入保証金35,000円を資産計上し、返還時に取り崩します。",
+        "cashFlow": "この演習では長期の敷金の差入れと返還をともに投資区分にし、純額はゼロです。",
+        "tryIt": "決算日が返還より前の場合、BSのどの科目にいくら残るか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "account",
+          "prompt": "敷金を差し入れたときの借方はどれですか。",
+          "explanation": "契約に基づく返還請求権を差入保証金で記録します。",
+          "answer": "差入保証金",
+          "options": [
+            "支払家賃",
+            "預り金",
+            "差入保証金"
+          ]
+        },
+        {
+          "id": "cash-after-deposit",
+          "prompt": "敷金を支払った直後、普通預金の残高はいくらですか。",
+          "explanation": "期首75,000円から差し入れた敷金35,000円を引きます。",
+          "formula": [
+            "75000",
+            "35000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-promissory-notes",
+      "title": "約束手形の受入・振出・取立・支払",
+      "description": "既存の掛代金を約束手形で決済します。受取手形の期日と支払手形の期日をそれぞれ管理し、期到来の決済を記録します。",
+      "topicIds": [
+        "g3-notes-receivable",
+        "g3-notes-payable",
+        "g3-notes-receivable-book",
+        "g3-notes-payable-book"
+      ],
+      "opening": [
+        {
+          "account": "checking-a",
+          "side": "debit",
+          "amount": "76000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "24000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "18000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "82000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "4/15　売掛金24,000円を回収する約束手形を受入。取引先「柊」、6/19満期。",
+          "lines": [
+            {
+              "account": "notes-ar",
+              "side": "debit",
+              "amount": "24000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "24000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "4/20　買掛金18,000円の支払用に約束手形を振出。取引先「菫」、6/23満期。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "notes-ap",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "6/19　受取手形を取立て、当座預金へ入金。",
+          "lines": [
+            {
+              "account": "checking-a",
+              "side": "debit",
+              "amount": "24000",
+              "activity": "operating"
+            },
+            {
+              "account": "notes-ar",
+              "side": "credit",
+              "amount": "24000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "6/23　支払手形の満期決済で当座預金から引落し。",
+          "lines": [
+            {
+              "account": "notes-ap",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "checking-a",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "既存の債権・債務を切り替えて決済するため、当期損益は動きません。",
+        "balanceSheet": "売掛金・買掛金を受取手形・支払手形に振り替え、満期時に取り消します。",
+        "cashFlow": "受入・振出は非資金取引、取立・支払は営業CFです。",
+        "tryIt": "受取手形記入帳と支払手形記入帳を分け、受入・振出日、取引先、金額、満期日、決済日を記録しましょう。"
+      },
+      "questions": [
+        {
+          "id": "incoming-note",
+          "prompt": "4/15の仕訳の借方はどれですか。",
+          "explanation": "受取手形が増えて資産の借方に記入し、既存の売掛金は貸方で減らします。",
+          "answer": "受取手形",
+          "options": [
+            "受取手形",
+            "支払手形",
+            "売掛金"
+          ]
+        },
+        {
+          "id": "outgoing-note",
+          "prompt": "4/20に買掛金を減らす仕訳の貸方はどれですか。",
+          "explanation": "自社が振り出した約束手形の支払義務が増えます。買掛金は借方で減ります。",
+          "answer": "支払手形",
+          "options": [
+            "支払手形",
+            "受取手形",
+            "買掛金"
+          ]
+        },
+        {
+          "id": "payment-register",
+          "prompt": "6/23の満期予定はどちらの記入帳で管理しますか。",
+          "explanation": "振り出した手形は支払手形記入帳で管理し、受け入れた手形の6/19の取立予定は受取手形記入帳で管理します。",
+          "answer": "支払手形記入帳",
+          "options": [
+            "支払手形記入帳",
+            "受取手形記入帳",
+            "売掛金元帳"
+          ]
+        },
+        {
+          "id": "bank-after-collection",
+          "prompt": "6/19の取立直後、当座預金残高はいくらですか。",
+          "explanation": "期首76,000円に受取手形24,000円の入金を加えます。6/23の支払いはまだです。",
+          "formula": [
+            "76000",
+            "24000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-electronically-recorded-claims",
+      "title": "電子記録債権と電子記録債務",
+      "description": "売掛金37,000円のうち25,000円、買掛金31,000円のうち20,000円について電子記録を行い、記録した分を満期に決済します。",
+      "topicIds": [
+        "g3-electronic-ar",
+        "g3-electronic-ap"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "54000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "37000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "31000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "60000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "25,000円の債権について発生記録が行われた。",
+          "lines": [
+            {
+              "account": "e-ar",
+              "side": "debit",
+              "amount": "25000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "25000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "20,000円の買掛金について電子債務の発生記録を依頼し、記録された。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "e-ap",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "満期日に電子記録債権25,000円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "25000",
+              "activity": "operating"
+            },
+            {
+              "account": "e-ar",
+              "side": "credit",
+              "amount": "25000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "満期日に電子記録債務20,000円が普通預金から引落し。",
+          "lines": [
+            {
+              "account": "e-ap",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "20000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "既存の取引債権・債務の振替と決済です。売上や仕入を二重計上しません。",
+        "balanceSheet": "発生記録された部分を電子記録債権・債務へ振り替え、決済後も残った掛勘定を区別します。",
+        "cashFlow": "銀行入金・引落しの2件が営業CFです。",
+        "tryIt": "発生記録直後の電子記録債権と売掛金の合計が元の37,000円と一致するか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "remaining-ar",
+          "prompt": "電子記録後に売掛金勘定へ残る金額はいくらですか。",
+          "explanation": "37,000円のうち25,000円を電子記録債権へ振り替えています。",
+          "formula": [
+            "37000",
+            "25000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "debtor",
+          "prompt": "電子記録債務の満期決済仕訳の借方はどれですか。",
+          "explanation": "負債の減少は借方に記録します。貸方は普通預金です。",
+          "answer": "電子記録債務",
+          "options": [
+            "買掛金",
+            "電子記録債務",
+            "普通預金"
+          ]
+        },
+        {
+          "id": "creditor",
+          "prompt": "電子記録債権の満期入金時、消滅する科目はどれですか。",
+          "explanation": "振替後は電子記録債権として管理しているので、入金時に貸方で減額します。",
+          "answer": "電子記録債権",
+          "options": [
+            "売掛金",
+            "電子記録債務",
+            "電子記録債権"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-notes-for-money-lent-or-borrowed",
+      "title": "金銭の貸借に用いる手形",
+      "description": "取引先への現金貸付12,000円で約束手形を受け取り、別の相手から18,000円を借りた際に約束手形を振り出します。期間中に貸付金を全額回収します。",
+      "topicIds": [
+        "g3-notes-loan-out",
+        "g3-notes-loan-in"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "40000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "12,000円を貸し付けて相手振出の約束手形を受領。",
+          "lines": [
+            {
+              "account": "note-lending",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "12000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "18,000円の借入時に自社振出の約束手形を渡した。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "18000",
+              "activity": "financing"
+            },
+            {
+              "account": "note-borrowing",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "貸付手形が満期となり、貸付金を回収。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "12000",
+              "activity": "investing"
+            },
+            {
+              "account": "note-lending",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "例示の期間中に利息は発生しません。元本を収益・費用に含めません。",
+        "balanceSheet": "商品売買で用いる受取手形・支払手形と分け、手形貸付金・手形借入金を用います。",
+        "cashFlow": "貸付・回収は投資、借入入金は財務に分類します。",
+        "tryIt": "次期に借入手形を決済する仕訳を作り、貸付手形の満期取立と比較しましょう。"
+      },
+      "questions": [
+        {
+          "id": "cash-loan",
+          "prompt": "貸付時と借入時に用いる手形勘定は順にどれですか。",
+          "explanation": "金銭の貸借にともなう手形は手形貸付金と手形借入金です。",
+          "answer": "手形貸付金・手形借入金",
+          "options": [
+            "受取手形・支払手形",
+            "手形貸付金・手形借入金",
+            "支払手形・受取手形"
+          ]
+        },
+        {
+          "id": "debt",
+          "prompt": "期末の手形借入金残高はいくらですか。",
+          "explanation": "借入手形はまだ決済していないので18,000円が残ります。回収した12,000円は別の貸付手形です。",
+          "formula": [
+            "18000"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-credit-card-sale",
+      "title": "クレジット売掛金とカード手数料",
+      "description": "カード販売36,000円の手数料は売上時に2％で確定し、カード会社からは手数料を引いた金額が振り込まれます。この演習では売上原価を扱いません。",
+      "topicIds": [
+        "g3-card"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "24000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "24000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "売上36,000円、手数料720円を販売時に計上。",
+          "lines": [
+            {
+              "account": "card-ar",
+              "side": "debit",
+              "amount": "35280"
+            },
+            {
+              "account": "card-fee",
+              "side": "debit",
+              "amount": "720"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "36000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "カード会社から手数料控除後の代金35,280円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "35280",
+              "activity": "operating"
+            },
+            {
+              "account": "card-ar",
+              "side": "credit",
+              "amount": "35280"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上は総額36,000円です。カード会社へ支払う720円は支払手数料です。",
+        "balanceSheet": "カード会社から受領する35,280円をクレジット売掛金に記録し、入金時に取り消します。",
+        "cashFlow": "この取引は差引額が実際に入金されるため、入金額35,280円を営業に分類します。",
+        "tryIt": "カード会社の振込が次期になる場合、期末の債権と当期の営業入金はいくらになるか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "fee",
+          "prompt": "販売時に支払手数料として記録する額はいくらですか。",
+          "explanation": "売上36,000円に手数料率2％を掛けます。",
+          "formula": [
+            "36000",
+            "2",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-receivable",
+          "prompt": "販売時のクレジット売掛金はいくらですか。",
+          "explanation": "売上36,000円から720円を引いた差引額がカード会社への債権です。",
+          "formula": [
+            "36000",
+            "36000",
+            "2",
+            "*",
+            "100",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-allowance-estimate",
+      "title": "実績率による貸倒引当金の差額補充",
+      "description": "期末の売掛金は110,000円、受取手形は40,000円です。両方を見積対象として過去の貸倒実績率2％を用い、期末整理前の引当金1,200円を差し引きます。",
+      "topicIds": [
+        "g3-allowance",
+        "g3-closing-allowance"
+      ],
+      "opening": [
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "110000"
+        },
+        {
+          "account": "notes-ar",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "allowance",
+          "side": "credit",
+          "amount": "1200"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "148800"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "対象150,000円×2％＝3,000円が必要。既存1,200円との差額1,800円を繰入れ。",
+          "lines": [
+            {
+              "account": "allowance-charge",
+              "side": "debit",
+              "amount": "1800"
+            },
+            {
+              "account": "allowance",
+              "side": "credit",
+              "amount": "1800"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "当期の費用は差額の1,800円です。",
+        "balanceSheet": "貸倒引当金3,000円は債権から控除する評価勘定です。債権の貸借対照表価額は合計147,000円です。",
+        "cashFlow": "貸倒れを見積もる期末調整では金銭を支払わないため、CFは変わりません。",
+        "tryIt": "見積率を1％へ変え、必要額と差額補充額を別々に計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "required",
+          "prompt": "決算整理後に必要な引当金残高はいくらですか。",
+          "explanation": "見積対象の債権は売掛金110,000円と受取手形40,000円です。",
+          "formula": [
+            "110000",
+            "40000",
+            "+",
+            "2",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "addition",
+          "prompt": "当期の引当金繰入額はいくらですか。",
+          "explanation": "必要額3,000円から決算整理前残高1,200円を引きます。",
+          "formula": [
+            "110000",
+            "40000",
+            "+",
+            "2",
+            "*",
+            "100",
+            "/",
+            "1200",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-receivable",
+          "prompt": "整理後の対象債権の純額はいくらですか。",
+          "explanation": "債権の額面合計150,000円から引当金3,000円を引きます。",
+          "formula": [
+            "110000",
+            "40000",
+            "+",
+            "3000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-bad-debt-and-recovery",
+      "title": "前期・当期の貸倒れと償却済み債権の回収",
+      "description": "前期発生の売掛金12,000円が貸し倒れ、期首引当金9,000円を全額取り崩します。当期に発生した別の売掛金5,000円も貸し倒れ、過年度償却済みの別債権から2,500円を回収します。",
+      "topicIds": [
+        "g3-write-off",
+        "g3-recover"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "12000"
+        },
+        {
+          "account": "allowance",
+          "side": "credit",
+          "amount": "9000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "23000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "前期売掛金12,000円が貸倒れ。引当金9,000円を取り崩し、差額を貸倒損失に。",
+          "lines": [
+            {
+              "account": "allowance",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "bad-debt",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品5,000円を掛販売。売上原価はこの演習では扱わない。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "当期の売掛金5,000円が貸倒れ。全額を貸倒損失に。",
+          "lines": [
+            {
+              "account": "bad-debt",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "過年度に償却した別債権から2,500円を現金で回収。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "2500",
+              "activity": "operating"
+            },
+            {
+              "account": "recover",
+              "side": "credit",
+              "amount": "2500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "貸倒損失は前期債権分3,000円と当期債権分5,000円です。2,500円は償却債権取立益です。",
+        "balanceSheet": "貸倒れの発生した債権と使用した引当金を消去します。",
+        "cashFlow": "取立の現金2,500円だけが当期の資金移動です。",
+        "tryIt": "前期発生分の貸倒額が7,000円だった場合、引当金残高と貸倒損失はいくらか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "loss",
+          "prompt": "当期PLに計上する貸倒損失の合計はいくらですか。",
+          "explanation": "前期発生分は引当金を超える3,000円、当期発生分は5,000円です。",
+          "formula": [
+            "12000",
+            "9000",
+            "-",
+            "5000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "recovered",
+          "prompt": "過年度に償却した債権から現金を回収したとき、貸方の科目はどれですか。",
+          "explanation": "帳簿上すでに消滅した債権の回収は、償却債権取立益として計上します。",
+          "answer": "償却債権取立益",
+          "options": [
+            "売掛金",
+            "貸倒引当金",
+            "償却債権取立益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-three-account-inventory",
+      "title": "三分法と期末商品の振替",
+      "description": "期首商品18,000円、当期仕入43,000円、当期売上77,000円です。期末実査では商品21,000円が残っています。仕入勘定で売上原価を計算します。",
+      "topicIds": [
+        "g3-periodic",
+        "g3-closing-inventory"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "18000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "118000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "商品43,000円を現金で仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "43000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "43000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品を現金で77,000円販売。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "77000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "77000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "期首の繰越商品18,000円を仕入勘定へ振替。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "期末商品21,000円を仕入勘定から繰越商品へ振替。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "21000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "整理後の仕入勘定40,000円がこの方法での売上原価です。",
+        "balanceSheet": "期首商品は原価に加え、売れ残った期末商品21,000円は翌期に繰り越す資産とします。",
+        "cashFlow": "現金仕入と現金売上が営業CFです。棚卸の決算整理は非資金取引です。",
+        "tryIt": "実地棚卸高を23,000円に変え、原価と期末商品がどう動くか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "cost",
+          "prompt": "整理後の売上原価はいくらですか。",
+          "explanation": "期首18,000円＋当期仕入43,000円−期末21,000円で求めます。",
+          "formula": [
+            "18000",
+            "43000",
+            "+",
+            "21000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "gross-margin",
+          "prompt": "売上総利益はいくらですか。",
+          "explanation": "売上77,000円から売上原価40,000円を引きます。",
+          "formula": [
+            "77000",
+            "18000",
+            "43000",
+            "+",
+            "21000",
+            "-",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ending-inventory-journal",
+          "prompt": "期末の繰越商品を計上する仕訳の貸方はどれですか。",
+          "explanation": "仕入勘定で売上原価を計算するときは繰越商品を借方、仕入を貸方に記入します。",
+          "answer": "仕入",
+          "options": [
+            "売上",
+            "仕入",
+            "繰越商品"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-merchandise-returns",
+      "title": "仕入返品・売上返品と仕入帳・売上帳",
+      "description": "取引先から商品58,000円を仕入れた後、品違い8,000円分を返品します。掛販売82,000円のうち品違い5,000円分が戻り、期末に商品原価6,000円が残りました。",
+      "topicIds": [
+        "g3-purchase-returns",
+        "g3-sales-returns",
+        "g3-purchase-book",
+        "g3-sales-book"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "40000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "7/4　商品58,000円を掛仕入。仕入帳の摘要に品目と仕入先を記入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "58000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "58000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "7/6　品違い商品8,000円を返品。仕入帳に返品額を記入。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "7/10　商品82,000円を掛販売。売上帳に品目と得意先を記入。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "82000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "82000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "7/12　品違い5,000円相当の売上返品。売上帳に返品額を記入。",
+          "lines": [
+            {
+              "account": "sales",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "商品の期末棚卸高6,000円を繰越商品に計上。期首商品はゼロ。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上帳の純売上高は77,000円で、仕入帳の純仕入高は50,000円です。売上原価は期末商品6,000円を除く44,000円です。",
+        "balanceSheet": "掛売上返品は売掛金の減少、掛仕入返品は買掛金の減少です。",
+        "cashFlow": "販売・仕入・返品のすべてが掛取引なので、現金増減は生じません。",
+        "tryIt": "仕入帳・売上帳で総額から返品を控除する段階と、売上原価のために棚卸調整する段階を分けましょう。"
+      },
+      "questions": [
+        {
+          "id": "purchases",
+          "prompt": "仕入帳の純仕入高はいくらですか。",
+          "explanation": "仕入総額58,000円から仕入返品8,000円を引きます。棚卸の振替を含めない仕入の集計額です。",
+          "formula": [
+            "58000",
+            "8000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "sales",
+          "prompt": "売上帳の純売上高はいくらですか。",
+          "explanation": "売上総額82,000円から売上返品5,000円を引きます。",
+          "formula": [
+            "82000",
+            "5000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "returns",
+          "prompt": "返品したときに減る債権・債務の組合せを、仕入返品・売上返品の順で選んでください。",
+          "explanation": "掛仕入の返品は借方の買掛金、掛売上の返品は貸方の売掛金でそれぞれの残高を減らします。",
+          "answer": "買掛金・売掛金",
+          "options": [
+            "売掛金・買掛金",
+            "買掛金・売掛金",
+            "未払金・未収入金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-fifo-inventory",
+      "title": "商品有高帳の先入先出法",
+      "description": "期首に単価480円の商品10個があります。単価620円で15個仕入れた後、18個を単価950円で販売します。商品有高帳で払出と残高の原価を計算します。",
+      "topicIds": [
+        "g3-fifo"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "4800"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "44800"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "単価620円で15個を現金仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "9300"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "9300",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "単価950円で18個を現金販売。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "17100",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "17100"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "期首在庫を仕入勘定へ振替。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "4800"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "4800"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "先入先出法による期末在庫7個×620円を計上。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "4340"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "4340"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "払出原価は先に受け入れた10個×480円と、次の8個×620円です。",
+        "balanceSheet": "末尾の仕入ロットが7個残るため、期末商品は4,340円です。",
+        "cashFlow": "営業CFは販売代金17,100円から仕入支払9,300円を引きます。原価選択はこの取引の資金移動を変えません。",
+        "tryIt": "払出数量を9個とした場合に、商品有高帳の残高が何種類の単価に分かれるか確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "outgoing-cost",
+          "prompt": "商品有高帳の18個分の払出原価はいくらですか。",
+          "explanation": "先に入った480円の商品10個、次に620円の商品8個を払い出します。",
+          "formula": [
+            "10",
+            "480",
+            "*",
+            "18",
+            "10",
+            "-",
+            "620",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ending-balance",
+          "prompt": "商品の期末残高は原価でいくらですか。",
+          "explanation": "15個の仕入ロットから8個販売したため、残り7個を620円で評価します。",
+          "formula": [
+            "15",
+            "18",
+            "10",
+            "-",
+            "-",
+            "620",
+            "*"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-moving-average-inventory",
+      "title": "商品有高帳の移動平均法",
+      "description": "期首は単価300円の商品10個です。単価420円で20個仕入れた後に15個、続いて単価480円で10個仕入れた後に10個販売します。売値は1個650円です。",
+      "topicIds": [
+        "g3-moving-average"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "3000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "43000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "単価420円で20個を現金仕入。受入直後の平均単価を再計算。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "8400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "8400",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "単価650円で15個を現金販売。商品有高帳は移動平均単価380円で払出。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "9750",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "9750"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "単価480円で10個を現金仕入。残った15個と合算して平均単価を再計算。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "4800"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "4800",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "単価650円で10個を現金販売。商品有高帳は移動平均単価420円で払出。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "6500",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "6500"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "期首商品3,000円を仕入勘定へ振替。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "memo": "期末残の15個×420円を繰越商品に計上。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "6300"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "6300"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "払出原価は、1回目が15個×380円、2回目が10個×420円です。",
+        "balanceSheet": "商品を受け入れるごとに直前残の原価と受入原価を合計し、その時点の数量で割って平均単価を更新します。",
+        "cashFlow": "現金で仕入れた13,200円と、現金で売った16,250円の差額が営業CFです。",
+        "tryIt": "2回目の仕入までに販売がなければ平均単価はいくらになるか考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "first-unit",
+          "prompt": "1回目の仕入直後の移動平均単価はいくらですか。",
+          "explanation": "前残3,000円と仕入8,400円を足し、合計30個で割ります。",
+          "formula": [
+            "3000",
+            "8400",
+            "+",
+            "30",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "second-unit",
+          "prompt": "2回目の仕入直後の移動平均単価はいくらですか。",
+          "explanation": "残り15個×380円と仕入10個×480円を足し、25個で割ります。",
+          "formula": [
+            "15",
+            "380",
+            "*",
+            "10",
+            "480",
+            "*",
+            "+",
+            "25",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "closing-inventory",
+          "prompt": "商品有高帳の期末有高はいくらですか。",
+          "explanation": "最後に残った25−10＝15個を420円で評価します。",
+          "formula": [
+            "25",
+            "10",
+            "-",
+            "420",
+            "*"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-fixed-asset-register",
+      "title": "固定資産台帳と定額法の月割償却",
+      "description": "年度の最初から使う備品の取得原価は120,000円です。10月1日には別の備品90,000円が稼働し、決算は3月末です。残存価額はともにゼロ、耐用年数は5年です。",
+      "topicIds": [
+        "g3-depreciation",
+        "g3-asset-register",
+        "g3-closing-depreciation"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "150000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "accum-dep",
+          "side": "credit",
+          "amount": "48000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "222000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "10/1　新備品90,000円を普通預金で支払い、同日から使用。台帳に取得日と原価を登録。",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "90000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "90000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "3/31　旧備品は12か月24,000円、新備品は6か月9,000円を間接法で償却。",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "33000"
+            },
+            {
+              "account": "accum-dep",
+              "side": "credit",
+              "amount": "33000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "旧備品は年額24,000円、新備品は年額18,000円のうち6か月分です。合計33,000円を減価償却費に計上します。",
+        "balanceSheet": "資産台帳の原価、耐用年数、残存価額、使用月数から当期償却を計算します。間接法では取得原価と累計額を区別します。",
+        "cashFlow": "取得時の90,000円だけが投資CFです。期末償却は非資金取引です。",
+        "tryIt": "新備品の使用開始が12月1日だったと仮定し、使用月数と期末簿価を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "new-depreciation",
+          "prompt": "新備品の当期減価償却費はいくらですか。",
+          "explanation": "90,000円を5年で割り、10月から3月までの6か月分を計算します。",
+          "formula": [
+            "90000",
+            "5",
+            "/",
+            "6",
+            "*",
+            "12",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "register-value",
+          "prompt": "固定資産台帳に記す新備品の期末帳簿価額はいくらですか。",
+          "explanation": "取得原価90,000円から累計額9,000円を引きます。",
+          "formula": [
+            "90000",
+            "9000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "credit",
+          "prompt": "間接法の決算整理仕訳で貸方に記録する勘定はどれですか。",
+          "explanation": "間接法では原価を備品勘定に残し、備品減価償却累計額を別勘定で貸方に積み上げます。",
+          "answer": "備品減価償却累計額",
+          "options": [
+            "備品",
+            "減価償却費",
+            "備品減価償却累計額"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-operating-accounts",
+      "title": "家賃・地代と営業上の費用を分類",
+      "description": "自社が貸す建物・土地の家賃と地代を受け取り、自社が借りる建物・土地の家賃と地代を支払います。そのほかの営業上の支払いも費目ごとに集計します。",
+      "topicIds": [
+        "g3-rent",
+        "g3-office-expenses"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "自社所有の建物の家賃23,000円と土地の地代14,000円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "37000",
+              "activity": "operating"
+            },
+            {
+              "account": "rent-income",
+              "side": "credit",
+              "amount": "23000"
+            },
+            {
+              "account": "land-income",
+              "side": "credit",
+              "amount": "14000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "別の事務所の支払家賃11,000円と倉庫用地の支払地代7,000円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "rent-expense",
+              "side": "debit",
+              "amount": "11000"
+            },
+            {
+              "account": "land-expense",
+              "side": "debit",
+              "amount": "7000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "広告2,400円、業務交通費1,600円、通信費1,100円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "advertising",
+              "side": "debit",
+              "amount": "2400"
+            },
+            {
+              "account": "travel",
+              "side": "debit",
+              "amount": "1600"
+            },
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "1100"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "5100",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "文具800円、水道光熱費2,300円、他に該当科目のない少額雑費300円を普通預金から支払い。文具は当期中に消費。",
+          "lines": [
+            {
+              "account": "supplies-expense",
+              "side": "debit",
+              "amount": "800"
+            },
+            {
+              "account": "utilities",
+              "side": "debit",
+              "amount": "2300"
+            },
+            {
+              "account": "misc-expense",
+              "side": "debit",
+              "amount": "300"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "3400",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "受取家賃と受取地代は収益です。支払家賃、支払地代とその他の費用を用途別に集計します。",
+        "balanceSheet": "この例ではすべて当期分で決済済みなので、期末に未払・先払いの残高はありません。",
+        "cashFlow": "この例の入金37,000円と支出26,500円は営業区分です。",
+        "tryIt": "いずれかの支払を翌月払いにして、費用と現金支払いの時点の違いを確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "land",
+          "prompt": "自社の土地を貸して受け取った14,000円はどの勘定ですか。",
+          "explanation": "土地の賃貸は地代、建物の賃貸は家賃です。受け取る地代は受取地代です。",
+          "answer": "受取地代",
+          "options": [
+            "受取家賃",
+            "受取地代",
+            "支払地代"
+          ]
+        },
+        {
+          "id": "building",
+          "prompt": "別の事務所の建物を借りた料金11,000円はどの勘定ですか。",
+          "explanation": "建物を借りて支払った当期の賃料は支払家賃です。",
+          "answer": "支払家賃",
+          "options": [
+            "支払家賃",
+            "支払地代",
+            "受取家賃"
+          ]
+        },
+        {
+          "id": "other-expense",
+          "prompt": "広告・旅費・通信・消耗品・水道光熱・雑費の6費目合計はいくらですか。",
+          "explanation": "2,400円、1,600円、1,100円、800円、2,300円、300円を足します。",
+          "formula": [
+            "2400",
+            "1600",
+            "+",
+            "1100",
+            "+",
+            "800",
+            "+",
+            "2300",
+            "+",
+            "300",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-property-tax-expense",
+      "title": "固定資産税と租税公課",
+      "description": "倉庫の固定資産税の通知額は8,600円です。通知額をそのまま使い、全額を普通預金から納付した取引を記録します。",
+      "topicIds": [
+        "g3-property-tax"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "72000"
+        },
+        {
+          "account": "buildings",
+          "side": "debit",
+          "amount": "54000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "126000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "保有する倉庫の固定資産税8,600円を普通預金で納付。",
+          "lines": [
+            {
+              "account": "tax-expense",
+              "side": "debit",
+              "amount": "8600"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "8600",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "通常の固定資産税は租税公課に8,600円を記録します。",
+        "balanceSheet": "支払いで普通預金が減少します。税の納付により既存資産の取得原価を増やしません。",
+        "cashFlow": "この例の固定資産税納付は営業CFの支出です。",
+        "tryIt": "法人税等と固定資産税で、納付仕訳に使う費用勘定を見比べましょう。"
+      },
+      "questions": [
+        {
+          "id": "expense",
+          "prompt": "納付時の借方科目はどれですか。",
+          "explanation": "事業のために保有する固定資産の固定資産税は租税公課です。",
+          "answer": "租税公課",
+          "options": [
+            "建物",
+            "租税公課",
+            "法人税、住民税及び事業税"
+          ]
+        },
+        {
+          "id": "cash",
+          "prompt": "納付後の普通預金残高はいくらですか。",
+          "explanation": "期首72,000円から納付額8,600円を引きます。",
+          "formula": [
+            "72000",
+            "8600",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-corporate-tax-settlement",
+      "title": "法人税等の中間納付と決算整理",
+      "description": "問題で与えられた法人税・住民税・事業税の年税額は38,600円です。中間納付額12,000円を仮払処理し、期末に確定額を計上します。",
+      "topicIds": [
+        "g3-income-tax"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "中間納付額12,000円を普通預金から支払った。",
+          "lines": [
+            {
+              "account": "income-tax-prepaid",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "12000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "当期に提供したサービスの手数料120,000円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "120000",
+              "activity": "operating"
+            },
+            {
+              "account": "fee",
+              "side": "credit",
+              "amount": "120000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "問題で指定された年税額38,600円を法人税等費用に計上し、中間納付額を充当。",
+          "lines": [
+            {
+              "account": "income-tax",
+              "side": "debit",
+              "amount": "38600"
+            },
+            {
+              "account": "income-tax-prepaid",
+              "side": "credit",
+              "amount": "12000"
+            },
+            {
+              "account": "income-tax-payable",
+              "side": "credit",
+              "amount": "26600"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "PLの法人税、住民税及び事業税には年税額38,600円の全額を計上します。",
+        "balanceSheet": "年税額から仮払法人税等を相殺し、未納の26,600円を負債にします。",
+        "cashFlow": "当期の支払は中間納付分12,000円です。確定仕訳は非資金取引です。",
+        "tryIt": "翌期に未払分を普通預金から納付したときに使う貸方と借方を考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "payable",
+          "prompt": "決算時の未払法人税等はいくらですか。",
+          "explanation": "年税額38,600円から仮払済みの12,000円を引きます。",
+          "formula": [
+            "38600",
+            "12000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "after-tax",
+          "prompt": "法人税等の計上後の当期純利益はいくらですか。",
+          "explanation": "税引前120,000円から年税額38,600円を引きます。",
+          "formula": [
+            "120000",
+            "38600",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-consumption-tax-exclusive",
+      "title": "税抜方式での消費税の記帳と精算",
+      "description": "商品の税抜仕入額は30,000円、全量を売ったときの税抜売上額は50,000円です。両取引の消費税は問題で指定した10％とし、購入時に支払い、売上代金は後日回収します。",
+      "topicIds": [
+        "g3-consumption-tax"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "85000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "85000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "商品仕入：本体30,000円、消費税3,000円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "vat-in",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "33000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品掛販売：本体50,000円、消費税5,000円。",
+          "lines": [
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "55000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "50000"
+            },
+            {
+              "account": "vat-out",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "売掛金55,000円が普通預金に入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "55000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "55000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "決算で仮受と仮払を相殺し、差額2,000円を未払消費税に振替。",
+          "lines": [
+            {
+              "account": "vat-out",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "vat-in",
+              "side": "credit",
+              "amount": "3000"
+            },
+            {
+              "account": "vat-payable",
+              "side": "credit",
+              "amount": "2000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "税抜方式のため、税抜の売上50,000円と仕入30,000円が損益に反映されます。",
+        "balanceSheet": "取引時には仮払消費税と仮受消費税を分け、相殺後の納付予定額を未払消費税に計上します。",
+        "cashFlow": "実際に払った33,000円と受け取った55,000円を営業区分とします。決算での相殺は非資金取引です。",
+        "tryIt": "掛売上の回収を翌期に移した場合、売掛金と営業CFはどう変わるか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "sales-tax",
+          "prompt": "掛売上時に仮受消費税として計上する額はいくらですか。",
+          "explanation": "税抜売上50,000円の10％を仮受消費税に分けます。",
+          "formula": [
+            "50000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "tax-payable",
+          "prompt": "期末に計上する未払消費税はいくらですか。",
+          "explanation": "仮受5,000円から仮払3,000円を相殺します。",
+          "formula": [
+            "5000",
+            "3000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "tax-exclusive",
+          "prompt": "掛販売で貸方に計上するものはどれですか。",
+          "explanation": "税抜本体50,000円を売上、消費税5,000円を仮受消費税に記帳します。",
+          "answer": "売上50,000円と仮受消費税5,000円",
+          "options": [
+            "売上50,000円と仮受消費税5,000円",
+            "売上55,000円のみ",
+            "売上50,000円と仮払消費税5,000円"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-overdraft-at-close",
+      "title": "当座預金の貸方残高を当座借越へ",
+      "description": "当座借越契約のある銀行に当座預金16,000円があり、買掛金21,000円の支払小切手を決済します。一勘定制の当座取引を期末に整理します。",
+      "topicIds": [
+        "g3-closing-overdraft"
+      ],
+      "opening": [
+        {
+          "account": "checking-a",
+          "side": "debit",
+          "amount": "16000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "30000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "21000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "25000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "仕入先への小切手21,000円が決済。借越可能な当座預金勘定に一括記録。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "checking-a",
+              "side": "credit",
+              "amount": "21000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "期末決算で当座預金の貸方残高5,000円を借越に振り替える。このCF例では、支払と同時の借越利用を財務資金流入と表示。",
+          "lines": [
+            {
+              "account": "checking-a",
+              "side": "debit",
+              "amount": "5000",
+              "activity": "financing"
+            },
+            {
+              "account": "overdraft",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "買掛金の支払と借越への振替で当期損益は動きません。",
+        "balanceSheet": "当座預金に残った貸方5,000円を借方で戻し、当座借越として負債に表示します。",
+        "cashFlow": "営業支払21,000円とそれを補う財務調達5,000円を分け、期末現金はゼロです。2件目の仕訳は実際の借越利用をCFに一度だけ取り込むための表示です。",
+        "tryIt": "期末の振替を外したとき、当座預金の貸方残高がBSにどう現れるか確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "overdraft",
+          "prompt": "期末に当座借越として表示する額はいくらですか。",
+          "explanation": "当座預金残高16,000円に対して21,000円の支払があり、不足5,000円が借越です。",
+          "formula": [
+            "21000",
+            "16000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "journal",
+          "prompt": "期末の振替仕訳はどれですか。",
+          "explanation": "当座預金の負の残高を借方でゼロにし、借越の返済義務を貸方に記帳します。",
+          "answer": "借方 当座預金／貸方 当座借越",
+          "options": [
+            "借方 当座借越／貸方 当座預金",
+            "借方 当座預金／貸方 当座借越",
+            "借方 買掛金／貸方 当座借越"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-supplies-at-close",
+      "title": "貯蔵品の棚卸と未使用分の振替",
+      "description": "今期の切手・はがき6,400円を購入時に通信費にしました。決算日に未使用の切手・はがき1,750円を確認し、貯蔵品へ振り替えます。",
+      "topicIds": [
+        "g3-closing-supplies"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "24000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "24000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "切手・はがき6,400円を現金で購入し全額を通信費に記帳。",
+          "lines": [
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "6400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "6400",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "決算日に未使用の切手・はがき1,750円を貯蔵品に振替。",
+          "lines": [
+            {
+              "account": "supplies",
+              "side": "debit",
+              "amount": "1750"
+            },
+            {
+              "account": "communications",
+              "side": "credit",
+              "amount": "1750"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "購入額から未使用分を引いた4,650円が今期の通信費です。",
+        "balanceSheet": "期末に未使用の分は貯蔵品1,750円として翌期に繰り越します。",
+        "cashFlow": "購入時に現金6,400円を支出し、決算整理では資金が動きません。",
+        "tryIt": "翌期首に再振替して未使用分を通信費へ戻すときの借方・貸方を確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "consumed",
+          "prompt": "当期のPLに計上する通信費はいくらですか。",
+          "explanation": "購入時の費用6,400円から未使用分1,750円を引きます。",
+          "formula": [
+            "6400",
+            "1750",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ending-asset",
+          "prompt": "未使用分への振替時に借方に記入する勘定はどれですか。",
+          "explanation": "切手・はがきの未使用分を貯蔵品にして資産計上します。",
+          "answer": "貯蔵品",
+          "options": [
+            "貯蔵品",
+            "繰越商品",
+            "仮払金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-prepaid-and-deferred-monthly",
+      "title": "月次の前払費用と前受収益",
+      "description": "6月1日に6月〜8月の保険料18,000円を払い、同日に6月〜8月の家賃33,000円を受け取ります。6月末に均等月割で整理します。",
+      "topicIds": [
+        "g3-closing-deferred-income",
+        "g3-closing-prepaid-expenses",
+        "g3-monthly"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "80000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "6/1　3か月分の保険料18,000円を普通預金で支払い。",
+          "lines": [
+            {
+              "account": "insurance",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "6/1　3か月分の家賃33,000円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "33000",
+              "activity": "operating"
+            },
+            {
+              "account": "rent-income",
+              "side": "credit",
+              "amount": "33000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "6月末　翌月以降の保険料12,000円を前払保険料へ振替。",
+          "lines": [
+            {
+              "account": "prepaid-insurance",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "insurance",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "6月末　翌月以降の家賃22,000円を前受家賃へ振替。",
+          "lines": [
+            {
+              "account": "rent-income",
+              "side": "debit",
+              "amount": "22000"
+            },
+            {
+              "account": "unearned-rent",
+              "side": "credit",
+              "amount": "22000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "6月の保険料は6,000円、受取家賃は11,000円です。",
+        "balanceSheet": "前払保険料12,000円は資産、前受家賃22,000円は負債です。",
+        "cashFlow": "6月の入出金は33,000円と18,000円です。期間を配分しても現金収支は動きません。",
+        "tryIt": "7月末までの累計を考え、前払保険料と前受家賃が各1か月分に減ることを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "prepaid",
+          "prompt": "6月末の前払保険料はいくらですか。",
+          "explanation": "18,000円のうち翌月以降の2か月分です。",
+          "formula": [
+            "18000",
+            "3",
+            "/",
+            "2",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "deferred",
+          "prompt": "6月末の前受家賃はいくらですか。",
+          "explanation": "33,000円のうち貸付期間が到来していない翌月以降の2か月分です。",
+          "formula": [
+            "33000",
+            "3",
+            "/",
+            "2",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "monthly-income",
+          "prompt": "6月の純利益はいくらですか。この例に他の取引はありません。",
+          "explanation": "6月分の受取家賃11,000円から、保険料6,000円を引きます。",
+          "formula": [
+            "33000",
+            "3",
+            "/",
+            "18000",
+            "3",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-accrued-income-expenses",
+      "title": "未収収益と未払費用の見越し",
+      "description": "決算日は12月末です。12月分家賃9,600円は翌1月に受け取ります。10月〜翌3月の借入利息12,000円は3月末に支払います。利息は均等月割です。",
+      "topicIds": [
+        "g3-closing-accrued-income",
+        "g3-closing-accrued-expenses"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "borrowing",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "30000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "12月末　当期に発生済みの12月分家賃9,600円を未収家賃で見越し。",
+          "lines": [
+            {
+              "account": "accrued-rent",
+              "side": "debit",
+              "amount": "9600"
+            },
+            {
+              "account": "rent-income",
+              "side": "credit",
+              "amount": "9600"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "12月末　10〜12月の3か月分の支払利息6,000円を未払利息で見越し。",
+          "lines": [
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "accrued-interest",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "現金決済が翌期でも、当期分の家賃9,600円と利息6,000円を当期に帰属させます。",
+        "balanceSheet": "未収家賃は資産、未払利息は負債で、支払期日まで残ります。",
+        "cashFlow": "見越しの2件には現金移動がないので、当期の各CFはゼロです。",
+        "tryIt": "翌期の再振替と受取・支払の仕訳を書き、翌期損益に翌期分だけ残ることを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "interest",
+          "prompt": "当期の未払利息はいくらですか。",
+          "explanation": "全期間6か月の12,000円のうち、当期3か月分を見越します。",
+          "formula": [
+            "12000",
+            "6",
+            "/",
+            "3",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "rent",
+          "prompt": "12月分の未入金家賃を整理する借方科目はどれですか。",
+          "explanation": "期間に応じて発生した家賃の未受領分は未収家賃です。",
+          "answer": "未収家賃",
+          "options": [
+            "未収家賃",
+            "前受家賃",
+            "普通預金"
+          ]
+        },
+        {
+          "id": "interest-credit",
+          "prompt": "期末の利息見越しの貸方はどれですか。",
+          "explanation": "利息の支払いはまだなので、支払利息の相手は負債の未払利息です。",
+          "answer": "未払利息",
+          "options": [
+            "支払利息",
+            "未払利息",
+            "普通預金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-trial-balance-totals",
+      "title": "合計試算表と残高試算表",
+      "description": "現金20,000円と資本金20,000円の期首残高があります。現金で受取手数料12,000円を受け取り、通信費3,200円を支払います。期首残高を含めて元帳を集計します。",
+      "topicIds": [
+        "g3-trial-balance"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "20000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "取次に対する手数料12,000円を現金で受領。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "12000",
+              "activity": "operating"
+            },
+            {
+              "account": "fee",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "通信料金3,200円を現金払い。",
+          "lines": [
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "3200"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "3200",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "収益12,000円、費用3,200円から純利益8,800円が求まります。",
+        "balanceSheet": "合計試算表には各勘定の借方・貸方合計、残高試算表には両者の差額を載せます。",
+        "cashFlow": "当期営業CFは8,800円の増加です。期首残高20,000円は当期の入金から除きます。",
+        "tryIt": "合計試算表の貸借が一致していても見つからない誤りの例として、貸借両方の転記漏れを考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "debit-totals",
+          "prompt": "合計試算表の借方総合計はいくらですか。",
+          "explanation": "現金の借方合計20,000＋12,000円と通信費の借方3,200円を加えます。貸方総合計も同額になります。",
+          "formula": [
+            "20000",
+            "12000",
+            "+",
+            "3200",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "balance-totals",
+          "prompt": "残高試算表の借方総合計はいくらですか。",
+          "explanation": "現金の借方残高28,800円と通信費3,200円を加えます。",
+          "formula": [
+            "20000",
+            "12000",
+            "+",
+            "3200",
+            "-",
+            "3200",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "balanced-error",
+          "prompt": "借方と貸方の総合計が一致していても起こり得る誤りはどれですか。",
+          "explanation": "同額で記帳する仕訳を両側とも落とすと合計は一致したままです。",
+          "answer": "仕訳1件の貸借両側の転記漏れ",
+          "options": [
+            "貸方だけの転記漏れ",
+            "借方だけの計算誤り",
+            "仕訳1件の貸借両側の転記漏れ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-eight-column-worksheet",
+      "title": "8桁精算表と決算整理後残高試算表",
+      "description": "期首商品11,000円、期末商品8,000円です。当期仕入は22,000円、売上は30,000円です。通信費として処理した切手・はがき購入額6,000円のうち1,400円は未使用です。",
+      "adjustmentEntryIds": ["e4", "e5", "e6"],
+      "topicIds": [
+        "g3-worksheet",
+        "g3-adjusted-trial"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "52000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "11000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "9000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "54000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "現金売上30,000円。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "30000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品を22,000円で掛仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "22000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "22000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "切手・はがきを現金6,000円で購入し、通信費とした。",
+          "lines": [
+            {
+              "account": "communications",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "6000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "整理記入：期首商品の原価11,000円を仕入勘定へ振替。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "11000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "11000"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "整理記入：期末商品8,000円を繰越商品へ振替。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "memo": "整理記入：未使用の切手・はがき1,400円を貯蔵品へ振替。",
+          "lines": [
+            {
+              "account": "supplies",
+              "side": "debit",
+              "amount": "1400"
+            },
+            {
+              "account": "communications",
+              "side": "credit",
+              "amount": "1400"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "精算表の損益計算書欄は売上30,000円、売上原価25,000円、通信費4,600円です。",
+        "balanceSheet": "貸借対照表欄の借方に現金76,000円、繰越商品8,000円、貯蔵品1,400円を並べます。",
+        "cashFlow": "精算表の4組8列は試算表・修正記入・損益計算書・貸借対照表の各借方と貸方です。修正記入にある3件の決算整理はCFを動かしません。",
+        "tryIt": "まず整理前残高を写し、修正記入欄を反映した残高を資産・負債・純資産と収益・費用に分けましょう。"
+      },
+      "questions": [
+        {
+          "id": "columns",
+          "prompt": "8桁精算表の借方・貸方4組はどの並びですか。",
+          "explanation": "試算表に決算整理の修正記入を加え、整理後に残る勘定を損益計算書欄と貸借対照表欄へ振り分けます。",
+          "answer": "試算表・修正記入・損益計算書・貸借対照表",
+          "options": [
+            "仕訳帳・総勘定元帳・当座預金出納帳・現金出納帳",
+            "試算表・修正記入・損益計算書・貸借対照表",
+            "仕訳日計表・利益剰余金・修正記入・総勘定元帳"
+          ]
+        },
+        {
+          "id": "adjusted-purchases",
+          "prompt": "決算整理後残高試算表の仕入の借方残高はいくらですか。",
+          "explanation": "整理前22,000円に期首商品11,000円を足し、期末商品8,000円を引きます。",
+          "formula": [
+            "22000",
+            "11000",
+            "+",
+            "8000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "adjusted-debit",
+          "prompt": "決算整理後残高試算表の借方総合計はいくらですか。",
+          "explanation": "現金76,000円、繰越商品8,000円、貯蔵品1,400円、仕入25,000円、通信費4,600円を足します。",
+          "formula": [
+            "76000",
+            "8000",
+            "+",
+            "1400",
+            "+",
+            "25000",
+            "+",
+            "4600",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "profit-placement",
+          "prompt": "この精算表で当期純利益400円を記入する側はどれですか。",
+          "explanation": "利益は損益計算書欄の費用側（借方）で貸借を合わせ、貸借対照表欄の純資産側（貸方）に加えます。",
+          "answer": "損益計算書欄の借方・貸借対照表欄の貸方",
+          "options": [
+            "損益計算書欄の貸方・貸借対照表欄の借方",
+            "損益計算書欄と貸借対照表欄の両方の貸方",
+            "損益計算書欄の借方・貸借対照表欄の貸方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-closing-and-carryforward",
+      "title": "損益勘定への振替と帳簿の締切",
+      "description": "期首の売掛金22,000円は得意先「雨」14,000円と「霧」8,000円です。当期に「雨」から10,000円を回収し、手数料収入と費用も記録します。",
+      "topicIds": [
+        "g3-close-income",
+        "g3-close-retained",
+        "g3-close-ledger",
+        "g3-close-subsidiary",
+        "g3-retained-earnings"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "48000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "22000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "14000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "retained",
+          "side": "credit",
+          "amount": "6000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "得意先「雨」から売掛金10,000円を現金で回収。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "10000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "10000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "当期の取次手数料18,000円を現金で受領。",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "18000",
+              "activity": "operating"
+            },
+            {
+              "account": "fee",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "当期の給料7,200円を現金で支払い。",
+          "lines": [
+            {
+              "account": "salaries",
+              "side": "debit",
+              "amount": "7200"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "7200",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "当期の水道光熱費3,000円の請求書を受領。支払いは翌期。",
+          "lines": [
+            {
+              "account": "utilities",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "other-ap",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "画面のPLは締切仕訳を入れる直前です。締切の手書き例は、借方 受取手数料18,000円／貸方 損益18,000円、借方 損益10,200円／貸方 給料7,200円・水道光熱費3,000円です。",
+        "balanceSheet": "純利益は借方 損益7,800円／貸方 繰越利益剰余金7,800円で振り替えます。締切後の繰越利益剰余金は貸方13,800円です。",
+        "cashFlow": "締切仕訳で資金は動きません。実際に資金が動いたのは回収・手数料入金・給与支払の3件です。",
+        "tryIt": "英米式で、資産・負債・純資産の各元帳を「次期繰越」で締め、次期に「前期繰越」として開始します。「雨」「霧」の補助元帳も残高を繰り越し、統制勘定と照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "revenue",
+          "prompt": "締切のために収益を振り替える仕訳はどれですか。",
+          "explanation": "収益の貸方残高を借方で消し、同額を損益勘定の貸方に振り替えます。",
+          "answer": "借方 受取手数料／貸方 損益",
+          "options": [
+            "借方 受取手数料／貸方 損益",
+            "借方 損益／貸方 受取手数料",
+            "借方 繰越利益剰余金／貸方 受取手数料"
+          ]
+        },
+        {
+          "id": "expense",
+          "prompt": "費用を損益へ振り替える際に借方に記入するものはどれですか。",
+          "explanation": "費用勘定の借方残高を貸方で消し、同額を損益勘定の借方に移します。",
+          "answer": "損益10,200円",
+          "options": [
+            "給料7,200円と水道光熱費3,000円",
+            "損益10,200円",
+            "繰越利益剰余金10,200円"
+          ]
+        },
+        {
+          "id": "retained",
+          "prompt": "純利益を締め切った後の繰越利益剰余金はいくらですか。",
+          "explanation": "収益18,000円から費用7,200円と3,000円を引いた利益7,800円を、期首残高6,000円に加えます。",
+          "formula": [
+            "18000",
+            "7200",
+            "-",
+            "3000",
+            "-",
+            "6000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-loss",
+          "prompt": "当期純損失4,500円だった場合、損益勘定の振替はどれですか。",
+          "explanation": "損益勘定の借方残高4,500円を貸方で消し、繰越利益剰余金を借方で減らします。",
+          "answer": "借方 繰越利益剰余金／貸方 損益",
+          "options": [
+            "借方 損益／貸方 繰越利益剰余金",
+            "借方 繰越利益剰余金／貸方 現金",
+            "借方 繰越利益剰余金／貸方 損益"
+          ]
+        },
+        {
+          "id": "ledger",
+          "prompt": "英米式で現金勘定の借方残高を締め切るとき、元帳の貸方に何を記入しますか。",
+          "explanation": "貸方に次期繰越を記入して残高勘定を締め、次期の借方に前期繰越として記入します。",
+          "answer": "次期繰越",
+          "options": [
+            "次期繰越",
+            "損益への振替",
+            "繰越利益剰余金"
+          ]
+        },
+        {
+          "id": "subsidiary",
+          "prompt": "得意先別元帳を締め、売掛金の統制勘定へ照合する繰越合計はいくらですか。",
+          "explanation": "「雨」は14,000−10,000＝4,000円、「霧」は8,000円をそれぞれ繰り越します。",
+          "formula": [
+            "14000",
+            "10000",
+            "-",
+            "8000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g3-incorporation-and-new-shares",
+      "title": "会社設立と新株発行による増資",
+      "description": "設立時に1株1,700円で100株を発行し、後日1株1,900円で40株を追加発行します。問題の指示に従い、払込額は各回すべて資本金に組み入れます。間接費の支出はありません。",
+      "topicIds": [
+        "g3-incorporation",
+        "g3-stock-issue"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "株式会社設立時に普通預金へ払込額170,000円を受領し、全額を資本金に組入れ。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "170000",
+              "activity": "financing"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "170000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "新株発行により普通預金へ76,000円を受領し、全額を資本金に組入れ。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "76000",
+              "activity": "financing"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "76000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "株主からの払込みは資本取引です。純利益はゼロです。",
+        "balanceSheet": "増資後の資本金と普通預金はいずれも246,000円です。",
+        "cashFlow": "設立・増資の払込は財務CFです。",
+        "tryIt": "増資の単価・株数を変え、資本金と財務CFへの影響を照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "startup",
+          "prompt": "設立時の資本金はいくらですか。",
+          "explanation": "100株の払込単価1,700円を掛け、全額を資本金とします。",
+          "formula": [
+            "100",
+            "1700",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "capital",
+          "prompt": "増資後の資本金はいくらですか。",
+          "explanation": "設立時の170,000円に、追加40株の払込額76,000円を加えます。",
+          "formula": [
+            "100",
+            "1700",
+            "*",
+            "40",
+            "1900",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "activity",
+          "prompt": "設立時の出資金の受取はどのCFに分類しますか。",
+          "explanation": "株主からの資金調達なので財務活動です。",
+          "answer": "財務活動",
+          "options": [
+            "営業活動",
+            "財務活動",
+            "投資活動"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-dividends-and-legal-reserve",
+      "title": "配当の決議・利益準備金・支払い",
+      "description": "期首の繰越利益剰余金は28,000円です。株主総会で配当12,000円と利益準備金への振替1,200円を決議し、後日配当を支払います。準備金額は問題で指定します。",
+      "topicIds": [
+        "g3-legal-reserve",
+        "g3-dividends",
+        "g3-retained-earnings"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "retained",
+          "side": "credit",
+          "amount": "28000"
+        },
+        {
+          "account": "reserve",
+          "side": "credit",
+          "amount": "2000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "配当12,000円と利益準備金への振替1,200円を決議。",
+          "lines": [
+            {
+              "account": "retained",
+              "side": "debit",
+              "amount": "13200"
+            },
+            {
+              "account": "dividend-payable",
+              "side": "credit",
+              "amount": "12000"
+            },
+            {
+              "account": "reserve",
+              "side": "credit",
+              "amount": "1200"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "配当12,000円を株主へ普通預金から振込。",
+          "lines": [
+            {
+              "account": "dividend-payable",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "12000",
+              "activity": "financing"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "配当と利益準備金の振替は純利益を変えません。",
+        "balanceSheet": "決議時に繰越利益剰余金から配当と準備金振替の計13,200円を減らします。未払配当金は支払いで消滅し、利益準備金は3,200円となります。",
+        "cashFlow": "配当の振込時に12,000円を財務CFから控除します。決議と準備金への振替では資金が動きません。",
+        "tryIt": "配当の支払いが次期だった場合、期末の未払配当金、普通預金、財務CFを比べましょう。"
+      },
+      "questions": [
+        {
+          "id": "retained",
+          "prompt": "決議後の繰越利益剰余金はいくらですか。",
+          "explanation": "期首28,000円から、配当12,000円と準備金振替1,200円を減らします。",
+          "formula": [
+            "28000",
+            "12000",
+            "-",
+            "1200",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "reserve",
+          "prompt": "決議後の利益準備金はいくらですか。",
+          "explanation": "期首2,000円に今回の振替1,200円を足します。",
+          "formula": [
+            "2000",
+            "1200",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "pay-dividend",
+          "prompt": "配当を支払う仕訳の借方科目はどれですか。",
+          "explanation": "決議時に生じた支払義務が消えるので、未払配当金を借方で減らします。",
+          "answer": "未払配当金",
+          "options": [
+            "支払手数料",
+            "繰越利益剰余金",
+            "未払配当金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3-integrated-final-statements",
+      "title": "勘定式のPL・BSと資金の増減",
+      "description": "商品の掛・現金販売、債権回収、債務の支払、備品購入と借入を行います。在庫の棚卸と備品の償却後に勘定式のPL・BSを組み立て、補足でCFと照合します。",
+      "topicIds": [
+        "g3-profit-and-loss",
+        "g3-balance-sheet",
+        "g3-statement-link"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "93000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "12000"
+        },
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "16000"
+        },
+        {
+          "account": "ap",
+          "side": "credit",
+          "amount": "14000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "107000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "memo": "商品32,000円を掛仕入。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "32000"
+            },
+            {
+              "account": "ap",
+              "side": "credit",
+              "amount": "32000"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "memo": "商品68,000円を販売。30,000円は普通預金に入金、残りは掛け。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "30000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "debit",
+              "amount": "38000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "68000"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "memo": "売掛金20,000円が普通預金へ入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "20000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "memo": "買掛金18,000円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "ap",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "memo": "備品39,000円を普通預金から購入。",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "39000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "39000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "memo": "借入金50,000円が普通預金に入金。",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "50000",
+              "activity": "financing"
+            },
+            {
+              "account": "borrowing",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "e7",
+          "memo": "広告宣伝費4,000円を普通預金から支払い。",
+          "lines": [
+            {
+              "account": "advertising",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "4000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "e8",
+          "memo": "期首商品の原価12,000円を仕入に振替。",
+          "lines": [
+            {
+              "account": "purchases",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "e9",
+          "memo": "期末商品の棚卸高15,000円を繰越商品に振替。",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "purchases",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "e10",
+          "memo": "当期の定額法による償却額3,000円を間接法で計上。",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "accum-dep",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "勘定式PLの右側に売上68,000円、左側に売上原価29,000円・広告宣伝費4,000円・減価償却費3,000円と差額の当期純利益32,000円を置きます。",
+        "balanceSheet": "勘定式BSの左側に資産217,000円、右側に負債78,000円と純資産139,000円を置きます。純資産にはPLの当期純利益32,000円を含めます。",
+        "cashFlow": "この画面のCFは補足です。営業＋28,000円、投資−39,000円、財務＋50,000円の結果、期末の現金等は132,000円です。",
+        "tryIt": "掛売上の一部を当期中に追加回収して、PLとBSの科目構成、営業CFのどれが動くか確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "profit",
+          "prompt": "勘定式PLの左側に差額として記入する当期純利益はいくらですか。",
+          "explanation": "売上68,000円から売上原価29,000円、広告宣伝費4,000円、減価償却費3,000円を引きます。",
+          "formula": [
+            "68000",
+            "12000",
+            "32000",
+            "+",
+            "15000",
+            "-",
+            "-",
+            "4000",
+            "-",
+            "3000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "balance-sheet-total",
+          "prompt": "勘定式BSの左側の資産合計はいくらですか。",
+          "explanation": "普通預金132,000円、売掛金34,000円、商品15,000円と備品の純額36,000円を合算します。",
+          "formula": [
+            "132000",
+            "34000",
+            "+",
+            "15000",
+            "+",
+            "39000",
+            "3000",
+            "-",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "equity",
+          "prompt": "勘定式BSの右側に示す純資産合計はいくらですか。",
+          "explanation": "資本金107,000円に当期純利益32,000円を加えます。負債78,000円とは別に表示します。",
+          "formula": [
+            "107000",
+            "32000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "closing-cash",
+          "prompt": "補足：期首現金等93,000円と営業・投資・財務CFから、期末現金等はいくらになりますか。",
+          "explanation": "93,000円に営業28,000円と財務50,000円を足し、投資39,000円を引きます。",
+          "formula": [
+            "93000",
+            "28000",
+            "+",
+            "39000",
+            "-",
+            "50000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    }
+  ]
+}

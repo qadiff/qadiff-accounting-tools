@@ -15,6 +15,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 if (string.IsNullOrWhiteSpace(builder.Configuration["urls"]))
     builder.WebHost.UseUrls("http://localhost:5080");
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = maxRequestBytes);
+builder.Services.AddResponseCompression();
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     var json = options.SerializerOptions;
@@ -36,14 +37,21 @@ if (string.IsNullOrWhiteSpace(executable))
 var core = new AccountingCoreClient(executable);
 
 var app = builder.Build();
-Lesson[] catalog;
-using (var stream = File.OpenRead(Path.Combine(app.Environment.ContentRootPath, "lessons.json")))
+var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
+var curriculum = Curriculum.Load(app.Environment.ContentRootPath, json);
+var catalog = curriculum.Lessons.Select(lesson => new
 {
-    var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
-    catalog = JsonSerializer.Deserialize<Lesson[]>(stream, json)
-        ?? throw new InvalidDataException("The lesson catalog must be a JSON array.");
-}
-var ledgers = catalog.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
+    lesson.Id, lesson.Grade, lesson.Category, lesson.Title, lesson.Description,
+    lesson.Accounts, lesson.Opening, lesson.Entries, lesson.Guide, lesson.Source, lesson.TopicIds,
+    lesson.AdjustmentEntryIds, lesson.BreakEven,
+    Questions = lesson.Questions?.Select(question => new
+    {
+        question.Id, question.Prompt, question.Unit, question.Options
+    }).ToArray()
+}).ToArray();
+var ledgers = curriculum.Lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
+var worksheets = curriculum.Lessons.Where(lesson => lesson.Questions is { Count: > 0 })
+    .ToDictionary(lesson => lesson.Id, lesson => new Worksheet(lesson), StringComparer.Ordinal);
 using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
 {
     PermitLimit = 2,
@@ -51,37 +59,40 @@ using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
     QueueProcessingOrder = QueueProcessingOrder.OldestFirst
 });
 
+app.UseResponseCompression();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapGet("/health", () => Results.Ok());
 app.MapGet("/api/lessons", () => Results.Ok(catalog));
-app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) =>
+app.MapGet("/api/coverage", () => Results.Ok(new
 {
-    if (request.ContentLength > maxRequestBytes)
-        return RequestTooLarge();
-    if (!request.HasJsonContentType())
-        return Error(415, "INVALID_CONTENT_TYPE", "Content-Type に application/json を指定してください。");
-
-    CalculationRequest? calculation;
+    Edition = "2026年度",
+    SourceUrl = "https://www.kentei.ne.jp/bookkeeping/exam-list",
+    LessonCount = catalog.Length,
+    curriculum.Topics
+}));
+app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpRequest request, CancellationToken ct) =>
+{
+    if (!worksheets.TryGetValue(lessonId, out var sheet))
+        return Error(404, "UNKNOWN_WORKSHEET", "この確認問題は見つかりません。");
+    var (submission, invalid) = await ReadJson<WorksheetSubmission>(request, ct);
+    if (invalid is not null)
+        return invalid;
     try
     {
-        calculation = await request.ReadFromJsonAsync<CalculationRequest>(ct);
+        return Results.Ok(new { Answers = sheet.Check(submission!.Answers) });
     }
-    catch (BadHttpRequestException exception) when (exception.StatusCode == 413)
+    catch (DraftInputException exception)
     {
-        return RequestTooLarge();
+        return Error(400, exception.Code, exception.Message);
     }
-    catch (JsonException)
-    {
-        return Error(400, "INVALID_JSON", "仕訳データの形式を確認してください。金額は文字列で入力してください。");
-    }
-    catch (InvalidOperationException)
-    {
-        return Error(415, "INVALID_CONTENT_TYPE", "Content-Type の文字コードを確認してください。");
-    }
-    if (calculation is null)
-        return Error(400, "INVALID_JSON", "仕訳データを入力してください。");
-    if (!ledgers.TryGetValue(calculation.LessonId, out var ledger))
+});
+app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) =>
+{
+    var (calculation, invalid) = await ReadJson<CalculationRequest>(request, ct);
+    if (invalid is not null)
+        return invalid;
+    if (!ledgers.TryGetValue(calculation!.LessonId, out var ledger))
         return Error(404, "UNKNOWN_LESSON", "指定されたレッスンが見つかりません。");
 
     AccountingInput input;
@@ -103,7 +114,13 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
         var result = await core.CalculateStatementsAsync(input, reporting, ct);
         if (result.Statements is not [var statement] || statement.Unit != LessonLedger.Unit)
             throw new InvalidDataException("Core returned an unexpected set of units.");
-        return Results.Ok(statement);
+        var trialBalance = await core.CalculateAsync(input, ct);
+        return Results.Ok(new
+        {
+            statement.Unit, statement.ProfitAndLoss, statement.BalanceSheet, statement.CashFlow,
+            Ledger = trialBalance,
+            MatchesExample = ledger.MatchesExample(calculation.Entries)
+        });
     }
     catch (CoreInputException exception)
     {
@@ -132,6 +149,33 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
 });
 
 await app.RunAsync();
+
+static async Task<(T? Data, IResult? Error)> ReadJson<T>(HttpRequest request, CancellationToken ct) where T : class
+{
+    if (request.ContentLength > maxRequestBytes)
+        return (null, RequestTooLarge());
+    if (!request.HasJsonContentType())
+        return (null, Error(415, "INVALID_CONTENT_TYPE", "Content-Type に application/json を指定してください。"));
+    try
+    {
+        var data = await request.ReadFromJsonAsync<T>(ct);
+        return data is null
+            ? (null, Error(400, "INVALID_JSON", "入力データを確認してください。"))
+            : (data, null);
+    }
+    catch (BadHttpRequestException exception) when (exception.StatusCode == 413)
+    {
+        return (null, RequestTooLarge());
+    }
+    catch (JsonException)
+    {
+        return (null, Error(400, "INVALID_JSON", "入力データの形式を確認してください。金額と回答は文字列で入力してください。"));
+    }
+    catch (InvalidOperationException)
+    {
+        return (null, Error(415, "INVALID_CONTENT_TYPE", "Content-Type の文字コードを確認してください。"));
+    }
+}
 
 static IResult RequestTooLarge() => Error(413, "REQUEST_TOO_LARGE", "送信した仕訳データが大きすぎます。");
 
