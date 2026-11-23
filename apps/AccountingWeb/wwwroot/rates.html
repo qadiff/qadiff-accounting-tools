@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="割合を正確に掛け、指定した方式で丸める計算と確認問題です。">
+  <title>割合計算 | Qadiff Accounting</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/rates.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Qadiff <small>Accounting</small></span>
+      </a>
+      <nav class="page-nav" aria-label="ナビゲーション">
+        <a href="/">仕訳と財務3表</a>
+        <a href="/rates.html" aria-current="page">割合計算</a>
+        <a href="/settings.html">計算設定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell tool-page" id="main">
+    <div class="page-intro">
+      <h1>割合計算</h1>
+      <p>元の金額に率を掛けて、指定した桁数と方式で端数を処理します。</p>
+    </div>
+    <section class="settings-banner" aria-labelledby="rate-settings-title">
+      <div>
+        <h2 id="rate-settings-title">現在の計算設定</h2>
+        <p id="rate-settings" data-testid="rate-settings" role="status">設定を読み込んでいます。</p>
+      </div>
+      <a href="/settings.html">設定を変更</a>
+    </section>
+    <div class="rates-layout">
+      <section class="card rate-card" aria-labelledby="calculator-title">
+        <div class="card-heading"><h2 id="calculator-title">金額を計算</h2></div>
+        <form id="rate-form">
+          <fieldset class="rate-fields" id="rate-fields" disabled>
+            <div class="rate-field">
+              <label for="rate-amounts">元の金額</label>
+              <textarea id="rate-amounts" rows="3" required autocomplete="off" data-testid="rate-amounts" aria-describedby="amount-note">12320</textarea>
+              <p class="field-note" id="amount-note">同じ単位の金額を、1行に1件ずつ入力します。</p>
+            </div>
+            <div class="rate-field">
+              <label for="rate-percentage">割合（％）</label>
+              <input id="rate-percentage" type="text" inputmode="decimal" value="2.12345" maxlength="128" required autocomplete="off" data-testid="rate-percentage">
+            </div>
+            <button type="submit" class="primary-button" id="calculate-rate" data-testid="calculate-rate">金額を計算</button>
+          </fieldset>
+          <p id="rate-status" class="rate-status" role="status"></p>
+        </form>
+        <div class="rate-output" id="rate-output" hidden>
+          <div class="rate-total">
+            <span>丸め後の金額</span>
+            <output id="rate-result" data-testid="rate-result"></output>
+          </div>
+          <details class="rate-detail" id="rate-detail" data-testid="rate-detail">
+            <summary>率と丸めの内訳</summary>
+            <div id="rate-calculation-detail"></div>
+          </details>
+          <button type="button" class="text-button rate-download" id="download-rate" data-testid="download-rate">計算記録を保存（JSON）</button>
+        </div>
+      </section>
+
+      <section class="card rate-card" aria-labelledby="rate-exercises-title">
+        <div class="card-heading"><h2 id="rate-exercises-title">割合の確認問題</h2></div>
+        <form id="rate-exercise-form">
+          <fieldset class="rate-fields" id="rate-exercise-fields" disabled>
+            <div class="rate-field">
+              <label for="rate-exercise">問題を選ぶ</label>
+              <select id="rate-exercise" data-testid="rate-exercise"></select>
+            </div>
+            <div class="rate-prompt" id="rate-prompt"></div>
+            <div class="rate-field">
+              <label for="rate-answer">丸め後の金額</label>
+              <input id="rate-answer" type="text" inputmode="decimal" maxlength="128" autocomplete="off" data-testid="rate-answer" required aria-describedby="rate-prompt">
+            </div>
+            <button type="submit" class="primary-button" id="check-rate-answer" data-testid="check-rate-answer">答え合わせ</button>
+          </fieldset>
+          <p class="rate-status" id="rate-answer-status" role="status"></p>
+        </form>
+        <div class="rate-output" id="rate-exercise-output" hidden>
+          <div class="rate-total">
+            <span id="rate-answer-result" data-testid="rate-answer-result" role="status"></span>
+            <output id="rate-expected" data-testid="rate-expected"></output>
+          </div>
+          <details class="rate-detail">
+            <summary>答えの計算過程</summary>
+            <div id="rate-answer-detail"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+    <p class="page-footer">仕訳に入力する額は、通貨や取引に適用する丸め条件で確定してください。</p>
+  </main>
+</body>
+</html>

@@ -13,7 +13,8 @@ public sealed class AccountingCoreClient
         Converters =
         {
             new JsonStringEnumConverter<AccountKind>(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
-            new JsonStringEnumConverter<CashActivity>(JsonNamingPolicy.CamelCase, allowIntegerValues: false)
+            new JsonStringEnumConverter<CashActivity>(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
+            new JsonStringEnumConverter<RoundingMode>(JsonNamingPolicy.CamelCase, allowIntegerValues: false)
         }
     };
     private static readonly JsonSerializerOptions ResponseJson = new()
@@ -46,6 +47,18 @@ public sealed class AccountingCoreClient
         AccountingInput input, AccountingResult result, CancellationToken ct = default)
     {
         var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "check", input, result }, ct);
+        return ReadVerdict(response);
+    }
+
+    public async Task<RateResult> CalculateRateAsync(RateInput input, CancellationToken ct = default)
+    {
+        var response = await SendAsync<RateResult>(new { protocolVersion = 1, operation = "calculateRate", input }, ct);
+        return response.Result ?? throw new InvalidDataException("Core response omitted result.");
+    }
+
+    public async Task<CheckResult> CheckRateAsync(RateInput input, RateResult result, CancellationToken ct = default)
+    {
+        var response = await SendAsync<RateResult>(new { protocolVersion = 1, operation = "checkRate", input, result }, ct);
         return ReadVerdict(response);
     }
 

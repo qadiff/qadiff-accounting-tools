@@ -14,6 +14,13 @@ public sealed record AccountingResult(
     IReadOnlyList<BalanceRow> Rows, IReadOnlyList<Posting> CarryForward);
 public sealed record CheckResult(bool Valid, IReadOnlyList<string> Errors);
 
+public enum RoundingMode { Floor, Ceiling, TowardZero, AwayFromZero, HalfAwayFromZero }
+public sealed record RoundingRule(RoundingMode Mode, int Scale);
+/// <summary>An amount in minor units at the source scale, a signed rational rate, and the output rounding rule.</summary>
+public sealed record RateInput(string Amount, int SourceScale, string Numerator, string Denominator, RoundingRule Rounding);
+/// <summary>Rounded minor units at the requested scale and the unreduced exact fraction in major units.</summary>
+public sealed record RateResult(string Amount, int Scale, string ExactNumerator, string ExactDenominator);
+
 public enum AccountKind { Cash, Asset, Liability, Equity, Revenue, Expense }
 public enum CashActivity { Operating, Investing, Financing, Transfer }
 

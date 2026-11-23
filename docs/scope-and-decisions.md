@@ -1,5 +1,11 @@
 # Scope and decisions
 
+## 2026-11-23, rate application and rounding settings
+
+- Route percentage rounding through the SDK to Core's exact rate operations, with the source and output scales exposed in the trace.
+- Store one versioned Web-host rounding setting, defaulting to nearest with ties away from zero, four retained fractional digits and rounding after adding the source amounts. Treat the setting as a snapshot during a request.
+- Apply the same Web setting to the rate calculator and the four percentage exercises. Compare answers without rounding the submitted amount. Download the original inputs, exact fractions, applied settings and results as a calculation record.
+
 ## 2026-11-22, expanded curriculum
 
 - Use the 2026 日商簿記 syllabus and original exercises. Keep the grade, page and official section link on each topic. Maintain the required syllabus positions and independent expected results in the companion test repository.

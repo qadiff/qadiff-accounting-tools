@@ -1,5 +1,13 @@
 # Executed validation
 
+## 2026-11-23, rate rounding and settings
+
+Local checks used macOS arm64, .NET SDK 10.0.402, Lean 4.35.0 and Chromium via Playwright 1.65.1.
+
+- Built the Web app with zero warnings and errors. The SDK regression passed, and a separate C# smoke test called the native Core calculator and checked both an exact result and a candidate with a changed amount. The CLI forwarded the working calculation example to the same executable.
+- Started a local published Release artifact from outside the source directory with an isolated settings file. After saving a two-digit, per-line rounding rule and restarting the host, the rule and revision persisted and the signed amounts went through the live calculation.
+- The companion test project passed the TypeScript typecheck and 173 Playwright tests. Browser cases cover the four percentage exercises, shared settings, negative and tied amounts, rounding order, precision and downloadable records with the exact input and result.
+
 ## 2026-11-22, expanded curriculum
 
 Local runs used macOS arm64, .NET SDK 10.0.402, Lean 4.35.0 and Chromium via Playwright 1.65.1.

@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.0 working tree — rate application — 2026-11-23
+
+- Expose the native exact rate calculation and checker through the C# SDK.
+- Add shared Web rounding settings with 0 to 18 fractional digits, five modes, and line or total rounding. Persist each changed setting with its revision.
+- Add the percentage calculator, downloadable calculation records and four graded practice cases.
+
 ## 0.1.0 working tree — expanded curriculum — 2026-11-22
 
 - Expand the 2026 日商簿記 workbook to 161 exercises, 306 tracked topics and 393 answer checks across grade 3 and grade 2.

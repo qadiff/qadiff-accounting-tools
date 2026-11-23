@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accounting Toolsの割合計算と端数処理に使う全体設定です。">
+  <title>計算設定 | Qadiff Accounting</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/settings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Qadiff <small>Accounting</small></span>
+      </a>
+      <nav class="page-nav" aria-label="ナビゲーション">
+        <a href="/">仕訳と財務3表</a>
+        <a href="/rates.html">割合計算</a>
+        <a href="/settings.html" aria-current="page">計算設定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell tool-page" id="main">
+    <div class="page-intro">
+      <h1>計算設定</h1>
+      <p>割合計算と確認問題に使う、このWebサービス共通の設定です。</p>
+    </div>
+    <div class="settings-layout">
+      <section class="card rate-card" aria-labelledby="rounding-title">
+        <div class="card-heading"><h2 id="rounding-title">端数処理</h2></div>
+        <form id="rounding-form">
+          <fieldset class="rate-fields" id="rounding-fields" disabled>
+            <div class="rate-field">
+              <label for="rounding-scale">小数点以下に残す桁数</label>
+              <input id="rounding-scale" data-testid="rounding-scale" type="number" min="0" max="18" step="1" inputmode="numeric" required aria-describedby="scale-note">
+              <p class="field-note" id="scale-note">0〜18桁を指定できます。</p>
+            </div>
+            <div class="rate-field">
+              <label for="rounding-mode">丸め方式</label>
+              <select id="rounding-mode" data-testid="rounding-mode" aria-describedby="mode-note">
+                <option value="halfAwayFromZero">四捨五入（ちょうど半分は0から遠い方）</option>
+                <option value="ceiling">切り上げ（＋∞方向）</option>
+                <option value="floor">切り下げ（−∞方向）</option>
+                <option value="towardZero">切り捨て（0に近い方）</option>
+                <option value="awayFromZero">絶対値を切り上げ（0から遠い方）</option>
+              </select>
+              <p class="field-note" id="mode-note"></p>
+            </div>
+            <div class="rate-field">
+              <label for="rounding-basis">丸めるタイミング</label>
+              <select id="rounding-basis" data-testid="rounding-basis">
+                <option value="total">合計してから丸める</option>
+                <option value="line">明細ごとに丸めて合計する</option>
+              </select>
+            </div>
+            <button type="submit" class="primary-button" id="save-rounding" data-testid="save-rounding">設定を保存</button>
+          </fieldset>
+          <p class="rate-status" id="settings-status" data-testid="settings-status" role="status">設定を読み込んでいます。</p>
+          <button type="button" class="secondary-button" id="reload-rounding" hidden>設定を読み直す</button>
+        </form>
+      </section>
+      <aside class="rate-note" aria-labelledby="scale-guide">
+        <h2 id="scale-guide">桁数の決め方</h2>
+        <p>初期値は小数4桁です。小数第5位以降を使って丸め方を判定します。</p>
+        <p>円の仕訳に使う整数額は、0桁を指定して元の金額と率から計算します。例えば12.49995を小数4桁に四捨五入すると12.5000です。同じ値を整数へ直接四捨五入すると12です。</p>
+        <a href="/rates.html">割合計算で結果を見る</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

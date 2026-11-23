@@ -18,6 +18,12 @@ Report every nonzero journal cash posting exactly once. Its parts use distinct a
 
 Supply the period ledger with its adjusting entries and before transfers that close its profit and loss accounts. When using the result of a draft policy, assign cash allocations to the resulting posting positions.
 
+## Exact rates
+
+`CalculateRateAsync(RateInput)` calls `calculateRate`. Supply the amount as a signed minor-unit string, its source scale, the numerator and a strictly positive denominator as integer strings, and a rounding rule with mode and target scale. Both scales range from 0 to 18. Passing scale 4 retains four fractional digits. Passing scale 0 produces a whole-unit amount directly from the original input.
+
+`CheckRateAsync(RateInput, RateResult)` calls `checkRate` with the same input. The result contains the rounded minor-unit string, its scale, and the exact unreduced fraction before rounding. The SDK uses the same subprocess and error envelope as the ledger operations. The Web settings are defaults for the Web endpoints. SDK and CLI callers supply the rule relevant to each operation.
+
 ## Bookkeeping Web worksheet
 
 The worksheet presents 161 original exercises on the 2026 日商簿記 grade 3 and 2 syllabus. Each ledger exercise supplies a JPY (scale 0) chart of accounts, balanced opening balances, an editable draft of one period, explanations and a source link. Analytical exercises include questions grounded in the stated facts.
@@ -31,6 +37,14 @@ The worksheet presents 161 original exercises on the 2026 日商簿記 grade 3 a
 - CS groups the period's net cash movements into operating, investing and financing activities. Cash transfers stay within cash and have zero net effect. The learner sets the activity; the lesson explains each suggested posting and classification. The app uses pre-closing journal snapshots.
 
 Set `ACCOUNTING_CORE_BIN` (or the ASP.NET setting `Accounting:CoreExecutable`) to the absolute Core executable path. The default listener is `http://localhost:5080`. Tools builds independently of Core and the browser tests. The separate `qadiff-accounting-tools-test` project exercises the app with the real Core binary.
+
+## Web rounding settings and practice
+
+- `/settings.html` edits the service's shared default rounding. `GET /api/settings/rounding` returns `{mode, scale, basis, revision}`. `PUT` on the same path accepts `{mode, scale, basis}`. The initial configuration is `halfAwayFromZero`, scale 4, basis `total`, revision 1. Changing the rule increments the revision.
+- Settings saves are serialized in the Web host and replace the local file atomically. The default file is `Qadiff/AccountingWeb/rounding.json` under the OS local application data directory. `ACCOUNTING_SETTINGS_PATH` or `Accounting:SettingsPath` specifies a path for that host.
+- `/rates.html` uses `POST /api/rates/calculate` with `{amounts, percentage}`. Both accept decimal strings, with up to 20 input amounts and up to 18 fractional digits. Supply `"2.12345"` for 2.12345%. The host takes one settings snapshot and passes the exact fraction and rounding rule to Lean through the SDK. Basis `line` rounds each result before summing. Basis `total` sums the source amounts exactly before calling Lean once.
+- The response records the input decimals, settings revision, each exact Lean input and result, and the final amount and scale. The calculator can download the response as JSON. For currency posting, run the original inputs at the posting scale to avoid double rounding.
+- `GET /api/rates/exercises` lists four percentage practice cases. `POST /api/rates/exercises/{id}/check` accepts `{answer, revision}`. The grader compares the submitted decimal with the result calculated by Core from the lesson inputs and exact settings snapshot. HTTP 409 indicates the revision changed before grading. The original bookkeeping worksheets retain their stated exercise conditions.
 
 ## Draft policies
 

@@ -27,6 +27,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     json.Converters.Add(new JsonStringEnumConverter<AccountKind>(JsonNamingPolicy.CamelCase, allowIntegerValues: false));
     json.Converters.Add(new JsonStringEnumConverter<PostingSide>(JsonNamingPolicy.CamelCase, allowIntegerValues: false));
     json.Converters.Add(new JsonStringEnumConverter<CashActivity>(JsonNamingPolicy.CamelCase, allowIntegerValues: false));
+    json.Converters.Add(new JsonStringEnumConverter<RoundingMode>(JsonNamingPolicy.CamelCase, allowIntegerValues: false));
 });
 
 var executable = builder.Configuration["ACCOUNTING_CORE_BIN"];
@@ -38,6 +39,7 @@ var core = new AccountingCoreClient(executable);
 
 var app = builder.Build();
 var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
+using var roundingSettings = new RoundingSettingsStore(app.Configuration, json);
 var curriculum = Curriculum.Load(app.Environment.ContentRootPath, json);
 var catalog = curriculum.Lessons.Select(lesson => new
 {
@@ -71,6 +73,54 @@ app.MapGet("/api/coverage", () => Results.Ok(new
     LessonCount = catalog.Length,
     curriculum.Topics
 }));
+var rateApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
+{
+    context.HttpContext.Response.Headers.CacheControl = "no-store";
+    return await next(context);
+});
+rateApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
+rateApi.MapPut("/settings/rounding", async (HttpRequest request, CancellationToken ct) =>
+{
+    var (update, invalid) = await ReadJson<RoundingSettingsUpdate>(request, ct);
+    if (invalid is not null)
+        return invalid;
+    if (!RoundingSettings.IsValid(update!.Mode, update.Scale, update.Basis))
+        return Error(400, "INVALID_ROUNDING_SETTINGS", "丸め方式、計算単位、小数点以下の桁数（0〜18）を確認してください。");
+
+    try
+    {
+        return Results.Ok(await roundingSettings.SaveAsync(update, ct));
+    }
+    catch (Exception exception) when (!ct.IsCancellationRequested &&
+        exception is IOException or UnauthorizedAccessException or OverflowException)
+    {
+        app.Logger.LogError("Could not save rounding settings ({ErrorType}).", exception.GetType().Name);
+        return Error(503, "SETTINGS_UNAVAILABLE", "丸め設定を保存できませんでした。時間をおいてもう一度お試しください。");
+    }
+});
+rateApi.MapPost("/rates/calculate", async (HttpRequest request, CancellationToken ct) =>
+{
+    var (calculation, invalid) = await ReadJson<RateCalculationRequest>(request, ct);
+    return invalid ?? await RunRate(calculation!, roundingSettings.Current, null, ct);
+});
+rateApi.MapGet("/rates/exercises", () => Results.Ok(Rates.Exercises));
+rateApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest request, CancellationToken ct) =>
+{
+    var exercise = Rates.Exercises.FirstOrDefault(candidate => candidate.Id == id);
+    if (exercise is null)
+        return Error(404, "UNKNOWN_RATE_EXERCISE", "この練習問題は見つかりません。");
+
+    var (submission, invalid) = await ReadJson<RateExerciseSubmission>(request, ct);
+    if (invalid is not null)
+        return invalid;
+
+    var settings = roundingSettings.Current;
+    if (submission!.Revision != settings.Revision)
+        return Error(409, "SETTINGS_CHANGED", "丸め設定が変更されました。最新の設定で解き直してください。");
+    if (!RateDecimal.TryParse(submission.Answer, out var answer))
+        return Error(400, "INVALID_ANSWER", "回答は小数点以下 18 桁以内の数値で入力してください。");
+    return await RunRate(new RateCalculationRequest(exercise.Amounts, exercise.Percentage), settings, answer, ct);
+});
 app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpRequest request, CancellationToken ct) =>
 {
     if (!worksheets.TryGetValue(lessonId, out var sheet))
@@ -149,6 +199,33 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
 });
 
 await app.RunAsync();
+
+async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, CancellationToken ct)
+{
+    RateInput[] inputs;
+    try
+    {
+        inputs = Rates.Prepare(request, settings);
+    }
+    catch (DraftInputException exception)
+    {
+        return Error(400, exception.Code, exception.Message);
+    }
+
+    using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
+    if (!lease.IsAcquired)
+        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
+    try
+    {
+        return Results.Ok(await Rates.CalculateAsync(core, request, inputs, settings, answer, ct));
+    }
+    catch (Exception exception) when (!ct.IsCancellationRequested &&
+        exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException)
+    {
+        return CoreUnavailable(app.Logger, exception);
+    }
+}
 
 static async Task<(T? Data, IResult? Error)> ReadJson<T>(HttpRequest request, CancellationToken ct) where T : class
 {

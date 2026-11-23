@@ -6,13 +6,15 @@ Web and command-line applications and a .NET SDK for the independently built **Q
 
 ## Run the bookkeeping Web app
 
-Build Accounting Core in its own repository. From this repository, point the Web app to the native executable with linked statement support.
+Build Accounting Core in its own repository. From this repository, point the Web app to the native executable with the statement and rate operations.
 
 ```sh
 ACCOUNTING_CORE_BIN=/absolute/path/to/accounting-core dotnet run --project apps/AccountingWeb
 ```
 
 Open [http://localhost:5080](http://localhost:5080). The Japanese worksheet uses 161 original exercises and 393 questions to cover the 2026 日商簿記 grade 3 and 2 syllabus. Search by topic or account, edit entries and view the trial balance, general ledger, profit and loss, balance sheet and net cash flows by activity. The app calls Lean Core through the SDK for each journal calculation.
+
+The calculation settings page controls the Web service's percentage rounding. Choose 0 to 18 fractional digits, the rounding mode, and whether to round each line or the total. The initial setting retains 4 fractional digits. The rate page includes four additional practice problems and a downloadable JSON calculation record. [Calculation settings](http://localhost:5080/settings.html) · [Percentage calculation](http://localhost:5080/rates.html)
 
 The independent `qadiff-accounting-tools-test` repository runs Playwright against this app and the real Core executable. [Learner guide](apps/AccountingWeb/guide.md) · [Syllabus coverage and evidence](docs/curriculum-evidence.ja.md)
 
@@ -37,6 +39,15 @@ var statements = await client.CalculateStatementsAsync(input, reporting);
 var statementVerdict = await client.CheckStatementsAsync(input, reporting, statements);
 ```
 
+For a rate of 2.12345%, supply the exact fraction and the target rounding scale. In this example the result `Amount` is `"2616090"` at scale 4, which is 261.6090.
+
+```csharp
+var rateInput = new RateInput("12320", 0, "212345", "10000000",
+    new RoundingRule(RoundingMode.HalfAwayFromZero, 4));
+var rateResult = await client.CalculateRateAsync(rateInput);
+var rateVerdict = await client.CheckRateAsync(rateInput, rateResult);
+```
+
 `myCSharpResult` must describe the **same input snapshot**, including the same unit definitions/scales. A timeout, subprocess error, malformed response or rejected input raises an exception. A candidate mismatch returns a verdict with `Valid == false`.
 
 `reporting` is a `StatementReporting` record with caller-supplied account kinds and cash activity allocations. Key each allocation by journal entry ID and zero-based posting index. Each unit has a linked profit and loss statement, balance sheet and cash flow summary of net amounts by activity. Check a candidate using the same input and reporting records.
@@ -49,8 +60,8 @@ var statementVerdict = await client.CheckStatementsAsync(input, reporting, state
 python3 scripts/accounting_cli.py --core-bin /absolute/path/to/accounting-core < request.json
 ```
 
-The CLI forwards JSON and preserves the Core response. For statements, use the protocol version 1 operations `calculateStatements` and `checkStatements` with a top-level `reporting` object. Inspect `ok`/`valid` as well as process exit status.
+The CLI forwards JSON and preserves the Core response. Protocol version 1 includes `calculateStatements` and `checkStatements` with a top-level `reporting` object, and `calculateRate` and `checkRate` with explicit rounding in the input. Inspect `ok`/`valid` as well as process exit status.
 
 ## Development and distribution
 
-Target .NET 10. The Web app, SDK and examples build with no external NuGet packages or Core source reference. During development, supply a local Core executable explicitly. A distributed build must pin a Core artifact or digest. The Web app currently serves a local teaching worksheet with in-memory drafts.
+Target .NET 10. The Web app, SDK and examples build with no external NuGet packages or Core source reference. During development, supply a local Core executable explicitly. A distributed build must pin a Core artifact or digest. Journal drafts stay in browser memory and the Web service stores its rounding settings in a local settings file. Override its location with `ACCOUNTING_SETTINGS_PATH` or `Accounting:SettingsPath`.

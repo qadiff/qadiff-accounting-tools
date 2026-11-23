@@ -1,11 +1,21 @@
+using System.Text.Json;
 using Qadiff.Accounting;
 
 const string stubResponseVariable = "QADIFF_PROTOCOL_REGRESSION_RESPONSE";
 const string stubErrorVariable = "QADIFF_PROTOCOL_REGRESSION_ERROR";
+const string stubRequestVariable = "QADIFF_PROTOCOL_REGRESSION_REQUEST";
 const int stubFailureExitCode = 23;
 if (Environment.GetEnvironmentVariable(stubResponseVariable) is { } stubResponse)
 {
-    await Console.In.ReadToEndAsync();
+    var request = await Console.In.ReadToEndAsync();
+    if (Environment.GetEnvironmentVariable(stubRequestVariable) is { } expectedRequest)
+    {
+        using var actual = JsonDocument.Parse(request);
+        using var expected = JsonDocument.Parse(expectedRequest);
+        if (!JsonElement.DeepEquals(actual.RootElement, expected.RootElement))
+            throw new InvalidDataException($"Expected request {expectedRequest}, received {request}");
+    }
+
     Console.WriteLine(stubResponse);
     if (Environment.GetEnvironmentVariable(stubErrorVariable) is { } stubError)
     {
@@ -113,16 +123,82 @@ var statementVerdict = await core.CheckStatementsAsync(input, reporting, stateme
 if (statementVerdict.Valid || !statementVerdict.Errors.SequenceEqual(["statement mismatch"]))
     throw new Exception("Expected a statement mismatch verdict with its diagnostic.");
 
+var rateInput = new RateInput("-1050", 2, "-2", "3", new(RoundingMode.HalfAwayFromZero, 1));
+var rateResult = new RateResult("70", 1, "2100", "300");
+const string rateResponse = """
+    {"protocolVersion":1,"ok":true,"result":{"amount":"70","scale":1,"exactNumerator":"2100","exactDenominator":"300"}}
+    """;
+var roundingModes = new (RoundingMode Mode, string WireName)[]
+{
+    (RoundingMode.Floor, "floor"),
+    (RoundingMode.Ceiling, "ceiling"),
+    (RoundingMode.TowardZero, "towardZero"),
+    (RoundingMode.AwayFromZero, "awayFromZero"),
+    (RoundingMode.HalfAwayFromZero, "halfAwayFromZero")
+};
+foreach (var (mode, wireName) in roundingModes)
+{
+    var rateRequest = $$"""
+        {
+          "protocolVersion":1,"operation":"calculateRate",
+          "input":{
+            "amount":"-1050","sourceScale":2,"numerator":"-2","denominator":"3",
+            "rounding":{"mode":"{{wireName}}","scale":1}
+          }
+        }
+        """;
+    RespondWith(rateResponse, request: rateRequest);
+    var calculatedRate = await core.CalculateRateAsync(rateInput with { Rounding = new(mode, 1) });
+    if (calculatedRate != rateResult)
+        throw new Exception($"Expected rounded minor units and the unreduced exact fraction for {mode}.");
+}
+
+const string checkRateRequest = """
+    {"protocolVersion":1,"operation":"checkRate","input":{
+      "amount":"-1050","sourceScale":2,"numerator":"-2","denominator":"3","rounding":{"mode":"halfAwayFromZero","scale":1}},
+      "result":{"amount":"71","scale":1,"exactNumerator":"2100","exactDenominator":"300"}}
+    """;
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":false,"errors":["RATE_MISMATCH"]}""", request: checkRateRequest);
+var rateVerdict = await core.CheckRateAsync(rateInput, rateResult with { Amount = "71" });
+if (rateVerdict.Valid || !rateVerdict.Errors.SequenceEqual(["RATE_MISMATCH"]))
+    throw new Exception("Expected a rate mismatch verdict with its diagnostic.");
+
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":true,"errors":[]}""");
+var validRateVerdict = await core.CheckRateAsync(rateInput, rateResult);
+if (!validRateVerdict.Valid || validRateVerdict.Errors.Count != 0)
+    throw new Exception("Expected a successful rate verdict.");
+
+RespondWith("""{"protocolVersion":1,"ok":false,"error":"invalid rate input"}""");
+await ExpectException<CoreInputException>(() => core.CalculateRateAsync(rateInput), "calculate rate rejection", "invalid rate input");
+await ExpectException<CoreInputException>(() => core.CheckRateAsync(rateInput, rateResult), "check rate rejection", "invalid rate input");
+
+var malformedRateResults = new[]
+{
+    """{"protocolVersion":1,"ok":true}""",
+    """{"protocolVersion":1,"ok":true,"result":{"amount":"70","scale":1,"exactNumerator":"2100"}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"amount":"70","scale":1,"exactNumerator":"2100","exactDenominator":null}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"amount":"70","scale":"1","exactNumerator":"2100","exactDenominator":"300"}}"""
+};
+foreach (var response in malformedRateResults)
+{
+    RespondWith(response);
+    await ExpectException<InvalidDataException>(() => core.CalculateRateAsync(rateInput), response);
+}
+
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":false}""");
+await ExpectException<InvalidDataException>(() => core.CheckRateAsync(rateInput, rateResult), "check rate missing errors");
+
 RespondWith(emptyResult, error: "stub failure");
 await ExpectException<InvalidOperationException>(() => core.CalculateAsync(input), "nonzero process exit",
     $"Core exited with code {stubFailureExitCode}: stub failure");
 
 Console.WriteLine("C# protocol regression checks passed.");
 
-static void RespondWith(string response, string? error = null)
+static void RespondWith(string response, string? error = null, string? request = null)
 {
     Environment.SetEnvironmentVariable(stubResponseVariable, response);
     Environment.SetEnvironmentVariable(stubErrorVariable, error);
+    Environment.SetEnvironmentVariable(stubRequestVariable, request);
 }
 
 static async Task ExpectException<T>(Func<Task> operation, string scenario, string? message = null) where T : Exception
