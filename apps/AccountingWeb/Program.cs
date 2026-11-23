@@ -41,17 +41,19 @@ var app = builder.Build();
 var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
 using var roundingSettings = new RoundingSettingsStore(app.Configuration, json);
 var curriculum = Curriculum.Load(app.Environment.ContentRootPath, json);
-var catalog = curriculum.Lessons.Select(lesson => new
+var lessons = curriculum.Lessons.Select(PeriodClosing.AddRetainedAccount).ToArray();
+var catalog = lessons.Select(lesson => new
 {
     lesson.Id, lesson.Grade, lesson.Category, lesson.Title, lesson.Description,
     lesson.Accounts, lesson.Opening, lesson.Entries, lesson.Guide, lesson.Source, lesson.TopicIds,
-    lesson.AdjustmentEntryIds, lesson.BreakEven,
+    lesson.AdjustmentEntryIds, lesson.BreakEven, lesson.SourceTables, lesson.Allowance,
+    ClosingAccount = PeriodClosing.DefaultAccount(lesson),
     Questions = lesson.Questions?.Select(question => new
     {
         question.Id, question.Prompt, question.Unit, question.Options
     }).ToArray()
 }).ToArray();
-var ledgers = curriculum.Lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
+var ledgers = lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
 var worksheets = curriculum.Lessons.Where(lesson => lesson.Questions is { Count: > 0 })
     .ToDictionary(lesson => lesson.Id, lesson => new Worksheet(lesson), StringComparer.Ordinal);
 using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
@@ -64,6 +66,7 @@ using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
 app.UseResponseCompression();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+Registers.Map(app, core, coreCapacity);
 app.MapGet("/health", () => Results.Ok());
 app.MapGet("/api/lessons", () => Results.Ok(catalog));
 app.MapGet("/api/coverage", () => Results.Ok(new
@@ -137,7 +140,13 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         return Error(400, exception.Code, exception.Message);
     }
 });
-app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) =>
+app.MapPost("/api/calculate", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Statements, ct));
+app.MapPost("/api/close-period", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Closing, ct));
+app.MapPost("/api/adjust-allowance", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Allowance, ct));
+
+await app.RunAsync();
+
+async Task<IResult> RunBook(HttpRequest request, BookOperation operation, CancellationToken ct)
 {
     var (calculation, invalid) = await ReadJson<CalculationRequest>(request, ct);
     if (invalid is not null)
@@ -149,11 +158,21 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
     StatementReporting reporting;
     try
     {
-        (input, reporting) = ledger.Prepare(calculation.Entries);
+        (input, reporting) = ledger.Prepare(calculation.Entries, calculation.Opening);
     }
     catch (DraftInputException exception)
     {
         return Error(400, exception.Code, exception.Message, exception.EntryId);
+    }
+    if (operation == BookOperation.Closing && !PeriodClosing.IsClosingAccount(reporting, calculation.ClosingAccount))
+        return Error(400, "INVALID_CLOSING_ACCOUNT", "純損益の振替先に純資産の勘定科目を指定してください。");
+    RateDecimal rate = default;
+    if (operation == BookOperation.Allowance)
+    {
+        if (ledger.Allowance is null)
+            return Error(400, "UNSUPPORTED_ALLOWANCE", "この例題に貸倒引当金の調整方法はありません。");
+        if (!AllowanceAdjustment.TryRate(calculation.AllowanceRate, out rate))
+            return Error(400, "INVALID_ALLOWANCE_RATE", "見積率は0〜100％の数値で入力してください。");
     }
 
     using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
@@ -164,17 +183,28 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
         var result = await core.CalculateStatementsAsync(input, reporting, ct);
         if (result.Statements is not [var statement] || statement.Unit != LessonLedger.Unit)
             throw new InvalidDataException("Core returned an unexpected set of units.");
+        if (operation == BookOperation.Closing)
+            return Results.Ok(await PeriodClosing.CalculateAsync(core, calculation, input, reporting, statement, ct));
+        if (operation == BookOperation.Allowance)
+            return Results.Ok(await AllowanceAdjustment.CalculateAsync(core, ledger.Allowance!, input, reporting,
+                rate, roundingSettings.Current, ct));
         var trialBalance = await core.CalculateAsync(input, ct);
         return Results.Ok(new
         {
             statement.Unit, statement.ProfitAndLoss, statement.BalanceSheet, statement.CashFlow,
             Ledger = trialBalance,
-            MatchesExample = ledger.MatchesExample(calculation.Entries)
+            MatchesExample = calculation.Opening is null && ledger.MatchesExample(calculation.Entries)
         });
+    }
+    catch (DraftInputException exception)
+    {
+        return Error(400, exception.Code, exception.Message, exception.EntryId);
     }
     catch (CoreInputException exception)
     {
         var error = exception.Message;
+        if (error == $"UNBALANCED_OPENING:{LessonLedger.Unit}")
+            return Error(422, "UNBALANCED_OPENING", "期首残高の借方と貸方の合計が一致していません。");
         var separator = error.IndexOf(':');
         var lastSeparator = error.LastIndexOf(':');
         if (separator > 0 && lastSeparator > separator && error[(lastSeparator + 1)..] == LessonLedger.Unit)
@@ -196,9 +226,7 @@ app.MapPost("/api/calculate", async (HttpRequest request, CancellationToken ct) 
     {
         return CoreUnavailable(app.Logger, exception);
     }
-});
-
-await app.RunAsync();
+}
 
 async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, CancellationToken ct)
 {
@@ -264,3 +292,5 @@ static IResult CoreUnavailable(ILogger logger, Exception exception)
 
 static IResult Error(int status, string code, string message, string? entryId = null) =>
     Results.Json(new { code, message, entryId }, statusCode: status);
+
+internal enum BookOperation { Statements, Closing, Allowance }

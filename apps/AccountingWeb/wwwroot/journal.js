@@ -105,6 +105,12 @@ export function createJournal(onEdit) {
       entry.memo = memo.value;
       onEdit();
     });
+    const adjustment = card.querySelector(".is-adjustment");
+    adjustment.checked = Boolean(entry.isAdjustment);
+    adjustment.addEventListener("change", () => {
+      entry.isAdjustment = adjustment.checked;
+      onEdit();
+    });
 
     const remove = card.querySelector(".remove-entry");
     remove.dataset.testid = "remove-entry";

@@ -20,8 +20,10 @@
       <nav class="page-nav" aria-label="ナビゲーション">
         <a href="#journal">仕訳帳</a>
         <a href="#statements">財務3表</a>
+        <a href="#closing" id="closing-nav" hidden>決算と繰越</a>
         <a href="#worksheet" id="worksheet-nav" hidden>確認問題</a>
         <a href="#guide">解説</a>
+        <a href="/registers.html">補助簿・台帳</a>
         <a href="/rates.html">割合計算</a>
         <a href="/settings.html">計算設定</a>
       </nav>
@@ -71,6 +73,7 @@
             <p class="lesson-level" id="lesson-level"></p>
             <h2 id="lesson-title" tabindex="-1" data-testid="lesson-title"></h2>
             <p class="lesson-description" id="lesson-description"></p>
+            <div id="lesson-source-tables" hidden></div>
           </div>
           <details id="opening" class="opening">
             <summary>期首残高を見る</summary>
@@ -85,12 +88,15 @@
               <p>現金・預金の明細にはCS区分も指定します。</p>
             </div>
             <form id="journal-form" data-testid="journal" novalidate>
-              <div id="entries"></div>
-              <button type="button" id="add-entry" class="secondary-button add-entry" data-testid="add-entry">＋ 仕訳を追加</button>
-              <div class="journal-actions">
-                <button type="submit" id="calculate" class="primary-button" data-testid="calculate">財務3表を計算</button>
-                <button type="button" id="reset" class="text-button" data-testid="reset">例題に戻す</button>
-              </div>
+              <fieldset class="journal-fields" id="journal-fields">
+                <div id="entries"></div>
+                <button type="button" id="add-entry" class="secondary-button add-entry" data-testid="add-entry">＋ 仕訳を追加</button>
+                <div class="journal-actions">
+                  <button type="submit" id="calculate" class="primary-button" data-testid="calculate">財務3表を計算</button>
+                  <button type="button" id="reset" class="text-button" data-testid="reset">例題に戻す</button>
+                  <button type="button" id="start-from-blank" class="text-button" data-testid="start-from-blank">白紙から解く</button>
+                </div>
+              </fieldset>
               <p id="calculation-status" class="calculation-status" role="status" data-testid="calculation-status"></p>
               <p id="calculation-error" class="calculation-error" role="alert" data-testid="calculation-error" hidden></p>
               <div class="example-check" id="example-check" hidden>
@@ -150,9 +156,57 @@
 
         <details class="card workpaper" id="workpaper" hidden>
           <summary data-testid="show-workpaper">8桁精算表</summary>
-          <p class="book-note">教材で指定した決算整理仕訳を修正記入欄に集計します。表は横にスクロールできます。</p>
+          <p class="book-note">決算整理と指定した仕訳を修正記入欄に集計します。表は横にスクロールできます。</p>
           <div class="scroll-table" id="workpaper-table"></div>
         </details>
+
+        <section class="card" id="allowance-adjustment" aria-labelledby="allowance-title" hidden>
+          <div class="card-heading">
+            <h2 id="allowance-title">貸倒引当金の調整</h2>
+            <p>現在の売掛金に見積率を掛け、円単位の必要額と既存の引当額を比較します。</p>
+          </div>
+          <form id="allowance-form">
+            <fieldset class="journal-fields closing-controls" id="allowance-fields">
+              <label for="allowance-rate">見積率（％）</label>
+              <input id="allowance-rate" data-testid="allowance-rate" type="text" inputmode="decimal" maxlength="24" required>
+              <button type="submit" id="calculate-allowance" data-testid="calculate-allowance" class="primary-button">調整額を計算</button>
+            </fieldset>
+          </form>
+          <p id="allowance-status" data-testid="allowance-status" class="calculation-status" role="status"></p>
+          <div id="allowance-output" hidden>
+            <dl class="statement-overview allowance-values">
+              <div><dt>売掛金残高</dt><dd id="allowance-receivables" data-testid="allowance-receivables"></dd></div>
+              <div><dt>既存の引当額</dt><dd id="allowance-existing" data-testid="allowance-existing"></dd></div>
+              <div><dt>必要な引当額</dt><dd id="allowance-required" data-testid="allowance-required"></dd></div>
+              <div><dt>繰入額</dt><dd id="allowance-increase" data-testid="allowance-increase"></dd></div>
+              <div><dt>戻入額</dt><dd id="allowance-reversal" data-testid="allowance-reversal"></dd></div>
+            </dl>
+            <div class="scroll-table" id="allowance-proposal" data-testid="allowance-proposal"></div>
+            <button type="button" id="apply-allowance" data-testid="apply-allowance" class="secondary-button">決算整理仕訳に追加</button>
+          </div>
+        </section>
+
+        <section class="card closing" id="closing" aria-labelledby="closing-title" hidden>
+          <div class="card-heading">
+            <h2 id="closing-title">決算と繰越</h2>
+            <p id="period-label" data-testid="period-label"></p>
+          </div>
+          <div class="closing-controls">
+            <label for="closing-account">純損益の振替先</label>
+            <select id="closing-account" data-testid="closing-account"></select>
+            <button type="button" id="close-period" class="primary-button" data-testid="close-period">締切を実行</button>
+            <button type="button" id="start-next-period" class="primary-button" data-testid="start-next-period" hidden>翌期を開始</button>
+          </div>
+          <p id="closing-status" class="calculation-status" role="status" data-testid="closing-status"></p>
+          <div id="closing-history" hidden>
+            <div class="closing-controls">
+              <label for="closed-period">締切記録</label>
+              <select id="closed-period" data-testid="closed-period"></select>
+              <button type="button" id="download-period" class="text-button" data-testid="download-period">記録を保存（JSON）</button>
+            </div>
+            <div id="closing-details"></div>
+          </div>
+        </section>
 
         <section class="card worksheet" id="worksheet" aria-labelledby="worksheet-title" hidden>
           <div class="card-heading">
@@ -219,6 +273,7 @@
       <div class="posting-lines"></div>
       <div class="entry-footer">
         <button class="text-button add-line" type="button" data-testid="add-line">＋ 明細を追加</button>
+        <label class="adjusting-entry"><input type="checkbox" class="is-adjustment" data-testid="adjusting-entry">決算整理</label>
         <span class="entry-balance"></span>
       </div>
     </section>

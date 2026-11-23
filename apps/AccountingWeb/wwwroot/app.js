@@ -1,20 +1,31 @@
 import { byId, element } from "./dom.js";
+import { createAllowance } from "./allowance.js";
 import { createBooks } from "./books.js";
 import { createCatalog } from "./catalog.js";
+import { createClosing } from "./closing.js";
 import { createJournal } from "./journal.js";
+import { showSourceTables } from "./source-tables.js";
 import { createReports, openingTable } from "./statements.js";
 import { createWorksheet } from "./worksheet.js";
 
-const drafts = new Map();
+const periods = new Map();
 const calculation = byId("calculate");
+const journalFields = byId("journal-fields");
 const status = byId("calculation-status");
 const error = byId("calculation-error");
 const reports = createReports();
 const books = createBooks();
 const worksheet = createWorksheet();
+const closing = createClosing(account => calculate(account), startNextPeriod);
+const allowance = createAllowance(draftRequest, entry => {
+  period.entries.push(entry);
+  journal.open(selected.accounts, period.entries);
+  void calculate();
+});
 const catalog = createCatalog(openLesson);
 const journal = createJournal(() => {
   cancelCalculation();
+  allowance.invalidate();
   setError();
   setExampleMatch(null);
   status.textContent = "";
@@ -22,6 +33,7 @@ const journal = createJournal(() => {
   reports.hide("仕訳を変更しました。財務3表を再計算してください。");
 });
 let selected;
+let period;
 let names;
 let pending;
 let exampleMatches = null;
@@ -50,63 +62,130 @@ function cancelCalculation() {
   pending?.abort();
   pending = undefined;
   calculation.disabled = false;
+  closing.setBusy(false);
 }
 
-async function calculate() {
+function showReports(statement, ledger, entries) {
+  reports.show(statement, names);
+  books.show(ledger, selected.accounts, names, entries);
+  status.textContent = "3表を更新しました。";
+}
+
+function draftRequest() {
+  return { lessonId: selected.id, entries: journal.payload(), opening: period.opening };
+}
+
+async function calculate(closingAccount) {
+  if (period.closed) return;
   cancelCalculation();
   const request = new AbortController();
+  const close = closingAccount !== undefined;
   pending = request;
   calculation.disabled = true;
+  if (close) {
+    journalFields.disabled = true;
+    allowance.setLocked(true);
+    closing.setBusy(true);
+    closing.message("締切仕訳を計算しています。");
+  }
   setError();
   setExampleMatch(null);
   status.textContent = "計算しています。";
   books.hideWorkpaper();
   reports.hide("入力した仕訳から財務3表を計算しています。");
   try {
-    const entries = journal.payload();
-    const response = await fetch("/api/calculate", {
+    const payload = { ...draftRequest(), closingAccount };
+    const { entries } = payload;
+    const response = await fetch(close ? "/api/close-period" : "/api/calculate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lessonId: selected.id, entries }),
+      body: JSON.stringify(payload),
       signal: request.signal,
     });
     const result = await response.json();
     if (request.signal.aborted) return;
     if (response.ok) {
-      reports.show(result, names);
-      books.show(result.ledger, selected, names, entries);
-      setExampleMatch(result.matchesExample);
-      status.textContent = "3表を更新しました。";
+      if (close) {
+        period.closed = { period: period.number, input: { ...payload, opening: period.opening ?? selected.opening }, result };
+        period.history.push(period.closed);
+        closing.open(selected, period, names);
+        showReports(result.statements, result.adjusted, entries);
+      } else {
+        showReports(result, result.ledger, entries);
+        if (period.opening === null) setExampleMatch(result.matchesExample);
+      }
     } else {
       status.textContent = "";
       reports.hide("仕訳を見直してから、もう一度計算してください。");
       setError(result.message ?? "財務3表を計算できませんでした。", result.entryId);
+      if (close) closing.message(result.message ?? "締切を実行できませんでした。");
     }
   } catch {
     if (request.signal.aborted) return;
     status.textContent = "";
     reports.hide("財務3表を表示できませんでした。");
     setError("計算結果を取得できませんでした。もう一度お試しください。");
+    if (close) closing.message("締切の結果を取得できませんでした。もう一度お試しください。");
   } finally {
     if (pending === request) {
       pending = undefined;
       calculation.disabled = false;
+      journalFields.disabled = Boolean(period.closed);
+      allowance.setLocked(Boolean(period.closed));
+      closing.setBusy(false);
     }
   }
 }
 
+function showPeriod() {
+  const opening = period.opening ?? selected.opening;
+  byId("opening-table").replaceChildren(openingTable(opening, names));
+  byId("opening").open = period.opening !== null;
+  byId("books").open = false;
+  byId("workpaper").open = false;
+  byId("start-from-blank").hidden = period.opening !== null || selected.entries.length === 0;
+  byId("reset").textContent = period.opening === null ? "例題に戻す" : "当期の仕訳を消去";
+  journalFields.disabled = Boolean(period.closed);
+  journal.open(selected.accounts, period.entries);
+  closing.open(selected, period, names);
+  allowance.open(selected, Boolean(period.closed), names);
+  worksheet.open(period.opening === null ? selected : { id: selected.id });
+  showSourceTables(period.opening === null ? selected : {});
+  reports.selectFirst();
+
+  if (period.closed) {
+    const { input, result } = period.closed;
+    showReports(result.statements, result.adjusted, input.entries);
+    setExampleMatch(null);
+    setError();
+  } else {
+    void calculate();
+  }
+}
+
+function startNextPeriod() {
+  if (!period.closed) return;
+  period.number++;
+  period.opening = period.closed.result.nextOpening;
+  period.entries = [];
+  period.closed = null;
+  showPeriod();
+  byId("opening").scrollIntoView({ block: "nearest" });
+}
+
 function openLesson(lesson) {
+  cancelCalculation();
   selected = lesson;
   names = new Map(lesson.accounts.map(account => [account.id, account.name]));
-  if (!drafts.has(lesson.id)) drafts.set(lesson.id, structuredClone(lesson.entries));
+  if (!periods.has(lesson.id)) periods.set(lesson.id, {
+    number: 1, opening: null, entries: structuredClone(lesson.entries), closed: null, history: [],
+    closingAccount: lesson.closingAccount,
+  });
+  period = periods.get(lesson.id);
   byId("lesson-level").textContent = lesson.grade + "級  ·  " + lesson.category;
   byId("lesson-title").textContent = lesson.title;
   byId("lesson-title").dataset.lessonId = lesson.id;
   byId("lesson-description").textContent = lesson.description;
-  byId("opening-table").replaceChildren(openingTable(lesson.opening, names));
-  byId("opening").open = false;
-  byId("books").open = false;
-  byId("workpaper").open = false;
   byId("guide-pl").textContent = lesson.guide.profitAndLoss;
   byId("guide-bs").textContent = lesson.guide.balanceSheet;
   byId("guide-cs").textContent = lesson.guide.cashFlow;
@@ -119,10 +198,7 @@ function openLesson(lesson) {
   source.replaceChildren(lesson.source.label, external);
   byId("source-label").textContent = lesson.topicIds ? "出題範囲" : "参考問題";
   catalog.showLessonTopics(lesson);
-  worksheet.open(lesson);
-  journal.open(lesson.accounts, drafts.get(lesson.id));
-  reports.selectFirst();
-  void calculate();
+  showPeriod();
 }
 
 async function loadLessons() {
@@ -149,9 +225,17 @@ byId("journal-form").addEventListener("submit", event => {
   void calculate();
 });
 byId("reset").addEventListener("click", () => {
-  drafts.set(selected.id, structuredClone(selected.entries));
-  journal.open(selected.accounts, drafts.get(selected.id));
+  allowance.invalidate();
+  period.entries = period.opening === null ? structuredClone(selected.entries) : [];
+  journal.open(selected.accounts, period.entries);
   void calculate();
+});
+byId("start-from-blank").addEventListener("click", () => {
+  allowance.invalidate();
+  period.entries = [];
+  journal.open(selected.accounts, period.entries);
+  void calculate();
+  byId("add-entry").focus();
 });
 
 void loadLessons();

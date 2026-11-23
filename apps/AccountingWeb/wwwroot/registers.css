@@ -1,0 +1,48 @@
+.register-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .8rem;
+}
+.register-choices button[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.register-card + .register-card { margin-top: 1rem; }
+.register-card :is(h3, summary) { font-size: .95rem; font-weight: 720; }
+.register-fields { display: grid; gap: 1.2rem; border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.register-fields > button { justify-self: start; }
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .6rem;
+}
+.register-grid label[hidden] { display: none; }
+.register-grid .rate-field { font-size: .78rem; font-weight: 720; }
+.register-grid input, .register-grid select { width: 100%; min-inline-size: 0; }
+.register-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.register-row {
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  margin: .55rem 0;
+  padding: .4rem .65rem .65rem;
+  min-inline-size: 0;
+}
+.register-row legend { padding-inline: .25rem; font-size: .83rem; font-weight: 700; }
+.register-row .register-toolbar { justify-content: flex-end; }
+.register-external { background: var(--green-light); border-radius: .55rem; padding: .8rem; }
+.register-external .register-grid { margin-top: .55rem; }
+.register-report { margin-bottom: 1.15rem; }
+.register-report h3 { margin-bottom: .25rem; }
+.register-report tr[data-mismatch="true"] { background: #fff2e8; }
+.register-report .scroll-table { border: 1px solid var(--line); border-radius: .55rem; }
+.register-report .book-table td { text-align: left; }
+.register-report .book-table :is(td, th).numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.register-card details > summary { color: var(--green-dark); cursor: pointer; }
+.register-card details > div { margin-top: .65rem; }
+
+@media (max-width: 415px) {
+  .register-page .header-inner { flex-wrap: wrap; padding-block: .45rem; }
+  .register-page .page-nav { display: flex; justify-content: flex-start; gap: .2rem .55rem; }
+}

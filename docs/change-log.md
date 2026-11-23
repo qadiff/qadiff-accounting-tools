@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.0 working tree — close and subsidiary books — 2026-11-23
+
+- Add two-stage closing and carry-forward in the Web app and typed closing operations in the .NET SDK.
+- Generate and verify allowance increase and reversal proposals from the edited trial balance.
+- Add four register views for receivables, payables, inventory and fixed assets, with dated inputs and general-ledger reconciliation.
+- Add a Grade 3 closing adjustment case, nine Grade 2 commercial cases and eleven Grade 2 industrial cases with source data and independent test expectations.
+
 ## 0.1.0 working tree — rate application — 2026-11-23
 
 - Expose the native exact rate calculation and checker through the C# SDK.

@@ -38,8 +38,7 @@ public sealed class AccountingCoreClient
     {
         var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "calculate", input }, ct);
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
-        if (result.Rows.Any(row => row is null) || result.CarryForward.Any(posting => posting is null))
-            throw new InvalidDataException("Core result contained a null row or carry-forward posting.");
+        CheckLedger(result);
         return result;
     }
 
@@ -47,6 +46,25 @@ public sealed class AccountingCoreClient
         AccountingInput input, AccountingResult result, CancellationToken ct = default)
     {
         var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "check", input, result }, ct);
+        return ReadVerdict(response);
+    }
+
+    public async Task<ClosingResult> CalculateClosingAsync(
+        AccountingInput input, ClosingRule closing, CancellationToken ct = default)
+    {
+        var response = await SendAsync<ClosingResult>(new { protocolVersion = 1, operation = "calculateClosing", input, closing }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        if (result.ClosingEntries.Count > 1 || result.ClosingEntries.Any(entry =>
+            entry is null || entry.Postings.Count == 0 || entry.Postings.Any(posting => posting is null)))
+            throw new InvalidDataException("Core response contained invalid closing entries.");
+        CheckLedger(result.Ledger);
+        return result;
+    }
+
+    public async Task<CheckResult> CheckClosingAsync(
+        AccountingInput input, ClosingRule closing, ClosingResult result, CancellationToken ct = default)
+    {
+        var response = await SendAsync<ClosingResult>(new { protocolVersion = 1, operation = "checkClosing", input, closing, result }, ct);
         return ReadVerdict(response);
     }
 
@@ -111,6 +129,12 @@ public sealed class AccountingCoreClient
     {
         if (section.Lines.Any(line => line is null))
             throw new InvalidDataException("Core statement section contained a null line.");
+    }
+
+    private static void CheckLedger(AccountingResult result)
+    {
+        if (result.Rows.Any(row => row is null) || result.CarryForward.Any(posting => posting is null))
+            throw new InvalidDataException("Core result contained a null row or carry-forward posting.");
     }
 
     private static CheckResult ReadVerdict<TResult>(Envelope<TResult> response) where TResult : class

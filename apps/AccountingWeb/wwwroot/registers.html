@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="得意先・仕入先別の明細、在庫、固定資産を入力し、統制勘定と照合します。">
+  <title>補助元帳・台帳 | Qadiff Accounting</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/registers.css">
+  <script type="module" src="/registers.js"></script>
+</head>
+<body class="register-page">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Qadiff <small>Accounting</small></span>
+      </a>
+      <nav class="page-nav" aria-label="ナビゲーション">
+        <a href="/">仕訳と財務3表</a>
+        <a href="/registers.html" aria-current="page">補助簿・台帳</a>
+        <a href="/rates.html">割合計算</a>
+        <a href="/settings.html">計算設定</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell tool-page" id="main">
+    <div class="page-intro">
+      <h1>補助元帳・台帳</h1>
+      <p>明細から期末残高と仕訳案を計算し、統制勘定の残高と照合します。</p>
+    </div>
+    <div class="register-choices" role="group" aria-label="台帳の種類">
+      <button type="button" class="secondary-button" data-register="receivables" aria-pressed="true">売掛金</button>
+      <button type="button" class="secondary-button" data-register="payables" aria-pressed="false">買掛金</button>
+      <button type="button" class="secondary-button" data-register="inventory" aria-pressed="false">在庫</button>
+      <button type="button" class="secondary-button" data-register="assets" aria-pressed="false">固定資産</button>
+    </div>
+    <section class="card register-card" aria-labelledby="register-title">
+      <div class="card-heading">
+        <h2 id="register-title"></h2>
+        <p id="register-note"></p>
+      </div>
+      <form id="register-form">
+        <fieldset id="register-fields" class="register-fields">
+          <div id="register-settings" class="register-grid">
+            <label class="rate-field" for="register-unit">単位ID
+              <input id="register-unit" maxlength="128" autocomplete="off" required>
+            </label>
+            <label class="rate-field" for="register-scale">金額の小数桁数
+              <input id="register-scale" type="number" min="0" max="18" step="1" required>
+            </label>
+            <label class="rate-field" for="register-as-of">基準日（任意）
+              <input id="register-as-of" type="date">
+            </label>
+            <label class="rate-field" for="register-method" id="register-method-label" hidden>払出方法
+              <select id="register-method">
+                <option value="fifo">先入先出法</option>
+                <option value="movingAverage">移動平均法</option>
+              </select>
+            </label>
+          </div>
+          <section aria-labelledby="register-entry-title">
+            <div class="register-toolbar">
+              <h3 id="register-entry-title">取引明細</h3>
+              <button type="button" class="text-button" id="register-example">記入例を読み込む</button>
+            </div>
+            <p class="field-note">日付順で計算し、同じ日付は入力順で処理します。期首行は通常取引より前に置いてください。</p>
+            <div id="register-rows"></div>
+            <button type="button" class="secondary-button" id="register-add">取引を追加</button>
+          </section>
+          <section aria-labelledby="external-heading" class="register-external">
+            <h3 id="external-heading">総勘定元帳との照合（任意）</h3>
+            <p class="field-note" id="external-note">別に用意した総勘定元帳の基準日残高を、借方は正、貸方は負で入力します。</p>
+            <div class="register-grid" id="register-gl"></div>
+          </section>
+          <button type="submit" class="primary-button" id="register-calculate">台帳を計算</button>
+        </fieldset>
+      </form>
+      <p id="register-status" class="rate-status" role="status"></p>
+    </section>
+    <section class="card register-card" id="register-output" aria-labelledby="register-result-title" hidden>
+      <div class="register-toolbar">
+        <div class="card-heading">
+          <h2 id="register-result-title">台帳の計算結果</h2>
+          <p id="register-result-note"></p>
+        </div>
+        <button type="button" class="secondary-button" id="register-download">計算記録を保存（JSON）</button>
+      </div>
+      <div id="register-reconciliation"></div>
+      <div id="register-balances"></div>
+      <div id="register-movements"></div>
+      <details>
+        <summary>仕訳案とCoreの残高</summary>
+        <div id="register-drafts"></div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

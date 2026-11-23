@@ -1,5 +1,11 @@
 # Executed validation
 
+## 2026-11-23, period close, allowance and subsidiary books
+
+- The .NET Web build and the SDK protocol regression passed. The CLI forwarded a closing request with a profit in JPY and a loss in USD and returned both retained balances in their original units.
+- The TypeScript typecheck and all 223 Playwright tests passed with the live ASP.NET Core app and native Lean Core. Browser checks cover the new source-based commercial and industrial exercises, edited allowance increases and reversals, two sequential closes, carry to the next period, saved records and four subsidiary registers. API tests cover losses, zero transfers, invalid opening accounts and unbalanced drafts.
+- A published Release build ran from outside the source tree. It applied a 2,500 yen allowance reversal, closed the ledger, opened the next period with the 2,000 yen allowance, reflected zero initial profit in the new period and reconciled a USD receivable register to a supplied general-ledger amount.
+
 ## 2026-11-23, rate rounding and settings
 
 Local checks used macOS arm64, .NET SDK 10.0.402, Lean 4.35.0 and Chromium via Playwright 1.65.1.

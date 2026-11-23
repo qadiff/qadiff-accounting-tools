@@ -851,6 +851,11 @@
       "kind": "expense"
     },
     {
+      "id": "allowance-reversal",
+      "name": "貸倒引当金戻入",
+      "kind": "revenue"
+    },
+    {
       "id": "allowance-charge",
       "name": "貸倒引当金繰入",
       "kind": "expense"
@@ -5454,6 +5459,128 @@
             "損益計算書欄と貸借対照表欄の両方の貸方",
             "損益計算書欄の借方・貸借対照表欄の貸方"
           ]
+        }
+      ]
+    },
+    {
+      "id": "g3-bad-debt-allowance-reversal",
+      "title": "貸倒引当金の戻入と決算整理",
+      "description": "月初の売掛金は100,000円、貸倒引当金は貸方4,500円です。月中に売掛金20,000円を現金で回収しました。月末の売掛金の2.5％を引き当てるものとします。貸倒引当金を計算し、決算整理仕訳に追加してから締め切ってください。",
+      "topicIds": [
+        "g3-allowance",
+        "g3-closing-allowance"
+      ],
+      "opening": [
+        {
+          "account": "ar",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "allowance",
+          "side": "credit",
+          "amount": "4500"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "115500"
+        }
+      ],
+      "entries": [
+        {
+          "id": "collection",
+          "memo": "売掛金20,000円を現金で回収",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "20000",
+              "activity": "operating"
+            },
+            {
+              "account": "ar",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        }
+      ],
+      "extraAccounts": [
+        "allowance-charge",
+        "allowance-reversal"
+      ],
+      "allowance": {
+        "receivableAccount": "ar",
+        "allowanceAccount": "allowance",
+        "chargeAccount": "allowance-charge",
+        "reversalAccount": "allowance-reversal",
+        "defaultRate": "2.5"
+      },
+      "sourceTables": [
+        {
+          "title": "決算整理の資料",
+          "headers": [
+            "項目",
+            "金額・率"
+          ],
+          "rows": [
+            [
+              "月初売掛金",
+              "100,000円"
+            ],
+            [
+              "当月の回収",
+              "20,000円"
+            ],
+            [
+              "整理前の引当金",
+              "4,500円"
+            ],
+            [
+              "月末の見積率",
+              "2.5％"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "引当金の戻入2,500円を仕訳に追加すると、当期純利益が2,500円増えます。",
+        "balanceSheet": "必要な貸倒引当金は2,000円です。売掛金80,000円と引当金を合算した残高は78,000円です。",
+        "cashFlow": "売掛金の回収20,000円が営業活動です。引当金を調整する仕訳に現金の動きはありません。",
+        "tryIt": "見積率を6％にすると、調整前の必要額が4,800円になります。差額の繰入仕訳も確認してみましょう。"
+      },
+      "questions": [
+        {
+          "id": "required",
+          "prompt": "決算整理後に必要な貸倒引当金はいくらですか。",
+          "explanation": "売掛金100,000円から回収20,000円を引き、その2.5％を計算します。",
+          "formula": [
+            "100000",
+            "20000",
+            "-",
+            "25",
+            "*",
+            "1000",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "reversal",
+          "prompt": "貸倒引当金の戻入額はいくらですか。",
+          "explanation": "既存の貸方残高4,500円から必要額2,000円を差し引きます。",
+          "formula": [
+            "4500",
+            "2000",
+            "-"
+          ],
+          "unit": "円"
         }
       ]
     },

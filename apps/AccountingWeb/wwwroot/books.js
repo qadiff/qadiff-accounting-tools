@@ -1,6 +1,6 @@
 import { byId, element, formatAmount } from "./dom.js";
 
-function bookTable(headers, rows) {
+export function bookTable(headers, rows) {
   const table = element("table", undefined, "book-table");
   const head = table.createTHead().insertRow();
   for (const label of headers) {
@@ -21,22 +21,21 @@ function bookTable(headers, rows) {
 
 const sides = amount => amount < 0n ? [0n, -amount] : [amount, 0n];
 
-function showWorkpaper(rows, lesson, names, journal) {
+function showWorkpaper(rows, accounts, names, journal) {
   const paper = byId("workpaper");
-  paper.hidden = !lesson.adjustmentEntryIds;
+  const adjustingEntries = journal.filter(entry => entry.isAdjustment);
+  paper.hidden = adjustingEntries.length === 0;
   byId("workpaper-link").hidden = paper.hidden;
   if (paper.hidden) return;
-  const adjust = new Set(lesson.adjustmentEntryIds);
   const totals = new Map();
-  for (const entry of journal) {
-    if (!adjust.has(entry.id)) continue;
+  for (const entry of adjustingEntries) {
     for (const line of entry.lines) {
       const pair = totals.get(line.account) ?? [0n, 0n];
       pair[line.side === "debit" ? 0 : 1] += BigInt(line.amount);
       totals.set(line.account, pair);
     }
   }
-  const income = new Set(lesson.accounts.filter(account =>
+  const income = new Set(accounts.filter(account =>
     account.kind === "revenue" || account.kind === "expense").map(account => account.id));
   let profit = 0n;
   const display = rows.map(row => {
@@ -90,7 +89,7 @@ export function createBooks() {
     accountLedger.replaceChildren(bookTable(["摘要", "借方", "貸方", "残高"], movements));
   }
 
-  function show(ledger, lesson, names, journal) {
+  function show(ledger, accounts, names, journal) {
     current = { ledger, journal };
     const trial = byId("trial-balance");
     const empty = ledger.rows.length === 0;
@@ -110,7 +109,7 @@ export function createBooks() {
       trial.replaceChildren(bookTable(["勘定科目", "期首残高", "借方合計", "貸方合計", "期末残高"], rows));
     }
     showAccount();
-    showWorkpaper(ledger.rows, lesson, names, journal);
+    showWorkpaper(ledger.rows, accounts, names, journal);
     const carry = byId("carry-balances");
     carry.replaceChildren(ledger.carryForward.length
       ? bookTable(["勘定科目", "期末残高"], ledger.carryForward.map(row =>

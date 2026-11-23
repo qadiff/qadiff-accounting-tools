@@ -6,13 +6,15 @@ Web and command-line applications and a .NET SDK for the independently built **Q
 
 ## Run the bookkeeping Web app
 
-Build Accounting Core in its own repository. From this repository, point the Web app to the native executable with the statement and rate operations.
+Build Accounting Core in its own repository. From this repository, point the Web app to the native executable with the statement, rate and closing operations.
 
 ```sh
 ACCOUNTING_CORE_BIN=/absolute/path/to/accounting-core dotnet run --project apps/AccountingWeb
 ```
 
-Open [http://localhost:5080](http://localhost:5080). The Japanese worksheet uses 161 original exercises and 393 questions to cover the 2026 日商簿記 grade 3 and 2 syllabus. Search by topic or account, edit entries and view the trial balance, general ledger, profit and loss, balance sheet and net cash flows by activity. The app calls Lean Core through the SDK for each journal calculation.
+The Japanese worksheet uses 182 original exercises and 572 questions on the 2026 日商簿記 grade 3 and 2 syllabus. Start from a blank journal or edit the worked postings, then view the trial balance, general ledger and linked PL, BS and CS calculated by Lean Core. [Bookkeeping worksheet](http://localhost:5080)
+
+Mark adjusting entries, check the workpaper, run the close and open the next period with the remaining permanent balances. The allowance exercise calculates the adjustment from the edited book and a supplied percentage. The register page calculates receivables, payables, FIFO or moving-average inventory and fixed assets, and reconciles their balances against the general ledger. [Close and carry-forward exercise](http://localhost:5080/?lesson=g3-closing-and-carryforward#closing) · [Registers](http://localhost:5080/registers.html)
 
 The calculation settings page controls the Web service's percentage rounding. Choose 0 to 18 fractional digits, the rounding mode, and whether to round each line or the total. The initial setting retains 4 fractional digits. The rate page includes four additional practice problems and a downloadable JSON calculation record. [Calculation settings](http://localhost:5080/settings.html) · [Percentage calculation](http://localhost:5080/rates.html)
 
@@ -37,6 +39,9 @@ var verdict = await client.CheckAsync(input, myCSharpResult);
 var proposal = await client.CalculateDraftAsync(input, myPolicy);
 var statements = await client.CalculateStatementsAsync(input, reporting);
 var statementVerdict = await client.CheckStatementsAsync(input, reporting, statements);
+var closingRule = new ClosingRule(new[] { "revenue", "expense" }, "retained", "close-1");
+var closed = await client.CalculateClosingAsync(input, closingRule);
+var closingVerdict = await client.CheckClosingAsync(input, closingRule, closed);
 ```
 
 For a rate of 2.12345%, supply the exact fraction and the target rounding scale. In this example the result `Amount` is `"2616090"` at scale 4, which is 261.6090.
@@ -60,8 +65,8 @@ var rateVerdict = await client.CheckRateAsync(rateInput, rateResult);
 python3 scripts/accounting_cli.py --core-bin /absolute/path/to/accounting-core < request.json
 ```
 
-The CLI forwards JSON and preserves the Core response. Protocol version 1 includes `calculateStatements` and `checkStatements` with a top-level `reporting` object, and `calculateRate` and `checkRate` with explicit rounding in the input. Inspect `ok`/`valid` as well as process exit status.
+The CLI forwards JSON and preserves the Core response. Protocol version 1 includes statement, rate and closing operations and their corresponding checkers. Inspect `ok`/`valid` as well as process exit status.
 
 ## Development and distribution
 
-Target .NET 10. The Web app, SDK and examples build with no external NuGet packages or Core source reference. During development, supply a local Core executable explicitly. A distributed build must pin a Core artifact or digest. Journal drafts stay in browser memory and the Web service stores its rounding settings in a local settings file. Override its location with `ACCOUNTING_SETTINGS_PATH` or `Accounting:SettingsPath`.
+Target .NET 10. The Web app, SDK and examples build with no external NuGet packages or Core source reference. During development, supply a local Core executable with the statement, rate and closing operations. A distributed build must pin a Core artifact or digest. Drafts and close records stay in the browser tab, and closing and register records can be saved as JSON. The Web service stores its rounding settings in a local settings file. Override its location with `ACCOUNTING_SETTINGS_PATH` or `Accounting:SettingsPath`.

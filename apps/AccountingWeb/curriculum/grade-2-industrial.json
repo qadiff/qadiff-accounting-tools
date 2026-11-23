@@ -816,6 +816,16 @@
       "id": "material-freight",
       "name": "材料購入副費",
       "kind": "asset"
+    },
+    {
+      "id": "purchase-variance",
+      "name": "材料購入副費差異",
+      "kind": "expense"
+    },
+    {
+      "id": "factory",
+      "name": "工場（内部連絡勘定）",
+      "kind": "asset"
     }
   ],
   "lessons": [
@@ -5755,6 +5765,4046 @@
             "売上"
           ],
           "explanation": "本社側は借方に製品、貸方に工場を記録します。会社全体の集計では互いの内部連絡勘定を相殺します。"
+        }
+      ]
+    },
+    {
+      "id": "g2i-purchase-freight-close",
+      "title": "材料の購入副費差異と当月の売上原価",
+      "description": "樹脂加工所の4月の資料。購入副費は材料代価に対する予定率で取得原価に含める。差異は少額のため、月末に全額を売上原価へ振り替える。期首現金100,000円、期首棚卸なし。出庫した材料だけを使って完成し、他の製造費はこの演習では考えない。",
+      "topicIds": [
+        "g2i-material-documents",
+        "g2i-material-acquisition",
+        "g2i-actual-planned-costing",
+        "g2i-ledger",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "receive",
+          "memo": "材料を予定購入副費込みで受け入れた",
+          "lines": [
+            {
+              "account": "materials",
+              "side": "debit",
+              "amount": "56700"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "54000"
+            },
+            {
+              "account": "material-freight",
+              "side": "credit",
+              "amount": "2700"
+            }
+          ]
+        },
+        {
+          "id": "freight",
+          "memo": "実際購入副費を支払った",
+          "lines": [
+            {
+              "account": "material-freight",
+              "side": "debit",
+              "amount": "3300"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "3300",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "issue",
+          "memo": "製造用の材料を払い出した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "37800"
+            },
+            {
+              "account": "materials",
+              "side": "credit",
+              "amount": "37800"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "今月投入した全原価を製品に振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "37800"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "37800"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "製品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "54000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "54000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売した製品の原価を振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "32400"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "32400"
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "memo": "実際購入副費が予定額を上回った差額を認識した",
+          "lines": [
+            {
+              "account": "purchase-variance",
+              "side": "debit",
+              "amount": "600"
+            },
+            {
+              "account": "material-freight",
+              "side": "credit",
+              "amount": "600"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "memo": "購入副費差異を売上原価に加えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "600"
+            },
+            {
+              "account": "purchase-variance",
+              "side": "credit",
+              "amount": "600"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "購入・製造・販売の証憑",
+          "headers": [
+            "証憑",
+            "数量・条件",
+            "単価・金額"
+          ],
+          "rows": [
+            [
+              "仕入請求書",
+              "120 kg、掛け",
+              "450 円/kg"
+            ],
+            [
+              "購入副費の予定表",
+              "材料代価を基準",
+              "5％"
+            ],
+            [
+              "運送会社の領収書",
+              "現金払い",
+              "3,300 円"
+            ],
+            [
+              "材料出庫票",
+              "80 kg",
+              "—"
+            ],
+            [
+              "完成報告書",
+              "42 個",
+              "—"
+            ],
+            [
+              "販売伝票",
+              "36 個、現金売り",
+              "1,500 円/個"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上高54,000円から、購入副費差異600円を含む売上原価33,000円を引き、利益は21,000円です。",
+        "balanceSheet": "予定額で評価した材料は18,900円、製品は5,400円です。外部への買掛金54,000円が残ります。",
+        "cashFlow": "現金による売上54,000円から運送の現金払い3,300円を引き、営業活動の現金増加は50,700円です。",
+        "tryIt": "請求書と副費予定表で受入額を、出庫票と完成報告書で原価を計算してから、仕訳を入力しましょう。"
+      },
+      "questions": [
+        {
+          "id": "planned-freight",
+          "prompt": "予定購入副費はいくらですか。",
+          "formula": [
+            "120",
+            "450",
+            "*",
+            "5",
+            "*",
+            "100",
+            "/"
+          ],
+          "explanation": "材料代価54,000円に予定購入副費率5％を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "planned-receipt",
+          "prompt": "予定購入副費込みの材料受入額はいくらですか。",
+          "formula": [
+            "120",
+            "450",
+            "*",
+            "2700",
+            "+"
+          ],
+          "explanation": "材料代価に予定購入副費2,700円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "actual-acquisition",
+          "prompt": "実際購入副費を含む取得額はいくらですか。",
+          "formula": [
+            "120",
+            "450",
+            "*",
+            "3300",
+            "+"
+          ],
+          "explanation": "材料代価に実際の運搬費3,300円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "variance",
+          "prompt": "購入副費差異はいくらですか。実際額の超過は正で答えてください。",
+          "formula": [
+            "3300",
+            "2700",
+            "-"
+          ],
+          "explanation": "予定購入副費が600円少ないため、差額を借方に記録して売上原価に加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "issued",
+          "prompt": "材料出庫票から求めた予定消費額はいくらですか。",
+          "formula": [
+            "56700",
+            "80",
+            "*",
+            "120",
+            "/"
+          ],
+          "explanation": "予定受入額を出庫数量と受入数量の比で配分します。",
+          "unit": "円"
+        },
+        {
+          "id": "adjusted-cogs",
+          "prompt": "差異を振り替えた後の売上原価はいくらですか。",
+          "formula": [
+            "37800",
+            "36",
+            "*",
+            "42",
+            "/",
+            "600",
+            "+"
+          ],
+          "explanation": "完成品原価37,800円のうち販売した36個分と差異600円です。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "当月の利益はいくらですか。",
+          "formula": [
+            "36",
+            "1500",
+            "*",
+            "33000",
+            "-"
+          ],
+          "explanation": "売上高54,000円から差異を含む売上原価33,000円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "variance",
+        "close"
+      ]
+    },
+    {
+      "id": "g2i-payroll-job-close",
+      "title": "作業票と給与台帳から求める製造原価",
+      "description": "金属加工所の5月の資料。作業票の直接作業はすべて同一製品のために行い、工場清掃と材料待ちも支給対象とする。間接労務費はこの製品に全額配賦する。賃金がこの例の製造原価の全額で、製造を始めた全量が当月中に完成した。源泉計算は行わず、給与台帳の控除額をそのまま使う。期首現金100,000円、期首棚卸なし。",
+      "topicIds": [
+        "g2i-labor-documents",
+        "g2i-labor-time",
+        "g2i-labor-consumed",
+        "g2i-labor-paid",
+        "g2i-overhead-allocation",
+        "g2i-finished-sale",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "accrued",
+          "side": "credit",
+          "amount": "3600"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "96400"
+        }
+      ],
+      "entries": [
+        {
+          "id": "accrue",
+          "memo": "作業票から当月発生した賃金を計上した",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "56000"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "56000"
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "memo": "前月の未払分を含む総支給額を現金と預り金で精算した",
+          "lines": [
+            {
+              "account": "accrued",
+              "side": "debit",
+              "amount": "51400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "47000",
+              "activity": "operating"
+            },
+            {
+              "account": "tax-held",
+              "side": "credit",
+              "amount": "4400"
+            }
+          ]
+        },
+        {
+          "id": "classify",
+          "memo": "直接作業と間接作業の賃金を振り分けた",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "48000"
+            },
+            {
+              "account": "overhead",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "wages",
+              "side": "credit",
+              "amount": "56000"
+            }
+          ]
+        },
+        {
+          "id": "apply",
+          "memo": "間接労務費を当月の製造に配賦した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "overhead",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "当月の全生産を完成品に振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "56000"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "56000"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "完成品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "72000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "72000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売した分の原価を製品から振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "45000"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "45000"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "工員の作業票",
+          "headers": [
+            "工員",
+            "時給",
+            "直接作業",
+            "工場清掃",
+            "材料待ち"
+          ],
+          "rows": [
+            [
+              "甲",
+              "1,250 円/時",
+              "24 時間",
+              "2 時間",
+              "2 時間"
+            ],
+            [
+              "乙",
+              "1,500 円/時",
+              "12 時間",
+              "2 時間",
+              "0 時間"
+            ]
+          ]
+        },
+        {
+          "title": "給与台帳と生産・販売記録",
+          "headers": [
+            "資料",
+            "金額・数量"
+          ],
+          "rows": [
+            [
+              "前月末の未払賃金",
+              "3,600 円"
+            ],
+            [
+              "当月末の未払賃金",
+              "8,200 円"
+            ],
+            [
+              "支給時の控除額",
+              "4,400 円"
+            ],
+            [
+              "完成報告書",
+              "56 個"
+            ],
+            [
+              "現金売上伝票",
+              "45 個、1,600 円/個"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上72,000円、売上原価45,000円で、利益は27,000円です。",
+        "balanceSheet": "製品在庫11,000円、未払賃金8,200円、預り金4,400円です。",
+        "cashFlow": "営業活動の現金増加25,000円は、売上の受取額72,000円と差引支給額47,000円の差です。",
+        "tryIt": "給与の純支給額と、今月製造で消費した労務費をそれぞれ資料から求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "direct",
+          "prompt": "作業票による直接労務費はいくらですか。",
+          "formula": [
+            "24",
+            "1250",
+            "*",
+            "12",
+            "1500",
+            "*",
+            "+"
+          ],
+          "explanation": "工員ごとの直接時間に個別の時給を掛けて合計します。",
+          "unit": "円"
+        },
+        {
+          "id": "indirect",
+          "prompt": "清掃と材料待ちの賃金はいくらですか。",
+          "formula": [
+            "2",
+            "2",
+            "+",
+            "1250",
+            "*",
+            "2",
+            "1500",
+            "*",
+            "+"
+          ],
+          "explanation": "2人の清掃時間と甲の材料待ちを間接労務費として集計します。",
+          "unit": "円"
+        },
+        {
+          "id": "consumed",
+          "prompt": "当月消費した賃金の総額はいくらですか。",
+          "formula": [
+            "48000",
+            "8000",
+            "+"
+          ],
+          "explanation": "支払時期によらず、直接作業と間接作業の当月発生額を合計します。",
+          "unit": "円"
+        },
+        {
+          "id": "gross-pay",
+          "prompt": "当月の総支給額はいくらですか。",
+          "formula": [
+            "3600",
+            "56000",
+            "+",
+            "8200",
+            "-"
+          ],
+          "explanation": "期首未払賃金と当月発生額のうち、当月末に未払いで残る分を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "net-pay",
+          "prompt": "当月に現金で支給した金額はいくらですか。",
+          "formula": [
+            "51400",
+            "4400",
+            "-"
+          ],
+          "explanation": "総支給額から給与台帳に記載された控除額を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "cost-per-item",
+          "prompt": "完成品1個当たりの製造原価はいくらですか。",
+          "formula": [
+            "56000",
+            "56",
+            "/"
+          ],
+          "explanation": "直接労務費と配賦された間接労務費を完成数量で割ります。",
+          "unit": "円/個"
+        },
+        {
+          "id": "cogs",
+          "prompt": "当月の売上原価はいくらですか。",
+          "formula": [
+            "45",
+            "1000",
+            "*"
+          ],
+          "explanation": "販売された45個分を製品から振り替えます。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "当月の利益はいくらですか。",
+          "formula": [
+            "45",
+            "1600",
+            "*",
+            "45000",
+            "-"
+          ],
+          "explanation": "売上高から販売した分の製造原価を引きます。",
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g2i-departments-order-close",
+      "title": "部門費の二次配賦から注文別原価・月次損益まで",
+      "description": "注文製造工場の6月の資料。工場共通賃料は床面積、動力部門費は用役量で配分する。注文には部門別の予定配賦率を用いる。部門配賦差異は少額のため全額を月末の売上原価に振り替える。費用は全額未払い、材料は入荷当日に出庫し、期首残高はない。",
+      "topicIds": [
+        "g2i-department-primary",
+        "g2i-department-service",
+        "g2i-department-direct",
+        "g2i-department-actual-planned",
+        "g2i-job-order",
+        "g2i-job-entries",
+        "g2i-overhead-cogs",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "primary",
+          "memo": "専用費と共通賃料を部門ごとに集計した",
+          "lines": [
+            {
+              "account": "cut",
+              "side": "debit",
+              "amount": "13800"
+            },
+            {
+              "account": "assembly",
+              "side": "debit",
+              "amount": "14200"
+            },
+            {
+              "account": "power",
+              "side": "debit",
+              "amount": "7200"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "35200"
+            }
+          ]
+        },
+        {
+          "id": "secondary",
+          "memo": "動力部門費を用役の提供量で振り分けた",
+          "lines": [
+            {
+              "account": "cut",
+              "side": "debit",
+              "amount": "4800"
+            },
+            {
+              "account": "assembly",
+              "side": "debit",
+              "amount": "2400"
+            },
+            {
+              "account": "power",
+              "side": "credit",
+              "amount": "7200"
+            }
+          ]
+        },
+        {
+          "id": "purchase",
+          "memo": "当日使う材料を掛けで受け入れた",
+          "lines": [
+            {
+              "account": "materials",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "memo": "直接材料・直接労務費を各指図書へ集計した",
+          "lines": [
+            {
+              "account": "wip-a",
+              "side": "debit",
+              "amount": "39000"
+            },
+            {
+              "account": "wip-b",
+              "side": "debit",
+              "amount": "27000"
+            },
+            {
+              "account": "materials",
+              "side": "credit",
+              "amount": "30000"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "36000"
+            }
+          ]
+        },
+        {
+          "id": "apply",
+          "memo": "予定配賦率で部門費を指図書に配賦した",
+          "lines": [
+            {
+              "account": "wip-a",
+              "side": "debit",
+              "amount": "19800"
+            },
+            {
+              "account": "wip-b",
+              "side": "debit",
+              "amount": "18200"
+            },
+            {
+              "account": "cut",
+              "side": "credit",
+              "amount": "20000"
+            },
+            {
+              "account": "assembly",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "memo": "両部門の過大配賦差異を振り替えた",
+          "lines": [
+            {
+              "account": "cut",
+              "side": "debit",
+              "amount": "1400"
+            },
+            {
+              "account": "assembly",
+              "side": "debit",
+              "amount": "1400"
+            },
+            {
+              "account": "overhead-variance",
+              "side": "credit",
+              "amount": "2800"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "注文Aを完成品に振り替えた",
+          "lines": [
+            {
+              "account": "finished-a",
+              "side": "debit",
+              "amount": "58800"
+            },
+            {
+              "account": "wip-a",
+              "side": "credit",
+              "amount": "58800"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "注文Aの製品を掛けで販売した",
+          "lines": [
+            {
+              "account": "rec",
+              "side": "debit",
+              "amount": "84000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "84000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "50400"
+            },
+            {
+              "account": "finished-a",
+              "side": "credit",
+              "amount": "50400"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "memo": "過大配賦差異を売上原価から減額した",
+          "lines": [
+            {
+              "account": "overhead-variance",
+              "side": "debit",
+              "amount": "2800"
+            },
+            {
+              "account": "cogs",
+              "side": "credit",
+              "amount": "2800"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "部門費の集計表",
+          "headers": [
+            "部門",
+            "専用費",
+            "床面積",
+            "動力用役",
+            "予定部門費（予定操業度に対応）",
+            "予定操業度"
+          ],
+          "rows": [
+            [
+              "切断",
+              "10,800 円",
+              "50 m²",
+              "120 単位",
+              "48,000 円",
+              "240 機械時間"
+            ],
+            [
+              "組立",
+              "12,400 円",
+              "30 m²",
+              "60 単位",
+              "63,000 円",
+              "350 作業時間"
+            ],
+            [
+              "動力",
+              "6,000 円",
+              "20 m²",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "工場共通賃料",
+              "6,000 円",
+              "—",
+              "—",
+              "—",
+              "—"
+            ]
+          ]
+        },
+        {
+          "title": "製造指図書と販売資料",
+          "headers": [
+            "注文",
+            "材料（600 円/枚）",
+            "直接作業（1,500 円/時）",
+            "切断",
+            "組立",
+            "完成・販売"
+          ],
+          "rows": [
+            [
+              "A",
+              "30 枚",
+              "14 時間",
+              "45 機械時間",
+              "60 作業時間",
+              "28 個完成、うち24 個を3,500 円/個で掛け販売"
+            ],
+            [
+              "B",
+              "20 枚",
+              "10 時間",
+              "55 機械時間",
+              "40 作業時間",
+              "全量未完成"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "注文Aの売上84,000円に対し、過大配賦2,800円を減額した売上原価は47,600円で、利益は36,400円です。",
+        "balanceSheet": "注文Aの製品8,400円と注文Bの仕掛品45,200円が残ります。",
+        "cashFlow": "材料購入・原価発生・販売はすべて掛けまたは未払いであり、現金の受払いはありません。",
+        "tryIt": "部門費の実際額と注文への予定配賦額を、それぞれの資料から計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "power-primary",
+          "prompt": "一次集計後の動力部門費はいくらですか。",
+          "formula": [
+            "6000",
+            "6000",
+            "20",
+            "*",
+            "100",
+            "/",
+            "+"
+          ],
+          "explanation": "動力部門の専用費に、面積20％分の共通賃料を足します。",
+          "unit": "円"
+        },
+        {
+          "id": "cut-secondary",
+          "prompt": "動力部門費を二次配賦した後の切断部門の実際額はいくらですか。",
+          "formula": [
+            "10800",
+            "6000",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+",
+            "7200",
+            "120",
+            "*",
+            "180",
+            "/",
+            "+"
+          ],
+          "explanation": "切断専用費に賃料の50％と、動力部門費の3分の2を足します。",
+          "unit": "円"
+        },
+        {
+          "id": "assembly-secondary",
+          "prompt": "動力部門費を二次配賦した後の組立部門の実際額はいくらですか。",
+          "formula": [
+            "12400",
+            "6000",
+            "30",
+            "*",
+            "100",
+            "/",
+            "+",
+            "7200",
+            "60",
+            "*",
+            "180",
+            "/",
+            "+"
+          ],
+          "explanation": "組立専用費に賃料の30％と、動力部門費の3分の1を足します。",
+          "unit": "円"
+        },
+        {
+          "id": "cut-rate",
+          "prompt": "切断部門の予定配賦率はいくらですか。",
+          "formula": [
+            "48000",
+            "240",
+            "/"
+          ],
+          "explanation": "予定部門費を予定機械時間で割ります。",
+          "unit": "円/機械時間"
+        },
+        {
+          "id": "assembly-rate",
+          "prompt": "組立部門の予定配賦率はいくらですか。",
+          "formula": [
+            "63000",
+            "350",
+            "/"
+          ],
+          "explanation": "予定部門費を予定作業時間で割ります。",
+          "unit": "円/作業時間"
+        },
+        {
+          "id": "applied-a",
+          "prompt": "注文Aに配賦する部門費は合計いくらですか。",
+          "formula": [
+            "45",
+            "200",
+            "*",
+            "60",
+            "180",
+            "*",
+            "+"
+          ],
+          "explanation": "切断の機械時間と組立の作業時間に、それぞれの予定配賦率を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "order-a",
+          "prompt": "注文Aの完成品原価はいくらですか。",
+          "formula": [
+            "30",
+            "600",
+            "*",
+            "14",
+            "1500",
+            "*",
+            "+",
+            "19800",
+            "+"
+          ],
+          "explanation": "Aの直接材料費18,000円、直接労務費21,000円と予定配賦額19,800円を合計します。",
+          "unit": "円"
+        },
+        {
+          "id": "order-b",
+          "prompt": "注文Bの月末仕掛品原価はいくらですか。",
+          "formula": [
+            "20",
+            "600",
+            "*",
+            "10",
+            "1500",
+            "*",
+            "+",
+            "55",
+            "200",
+            "*",
+            "+",
+            "40",
+            "180",
+            "*",
+            "+"
+          ],
+          "explanation": "Bの材料費・労務費と予定配賦額を集計し、未完成のためすべて仕掛品に残します。",
+          "unit": "円"
+        },
+        {
+          "id": "overapplied",
+          "prompt": "製造部門全体の過大配賦額はいくらですか。",
+          "formula": [
+            "100",
+            "200",
+            "*",
+            "100",
+            "180",
+            "*",
+            "+",
+            "18600",
+            "16600",
+            "+",
+            "-"
+          ],
+          "explanation": "両部門の予定配賦額38,000円から二次配賦後の実際額35,200円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "adjusted-cogs",
+          "prompt": "配賦差異を反映した後の売上原価はいくらですか。",
+          "formula": [
+            "58800",
+            "24",
+            "*",
+            "28",
+            "/",
+            "2800",
+            "-"
+          ],
+          "explanation": "販売した24個分の予定原価から過大配賦額2,800円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "当月の利益はいくらですか。",
+          "formula": [
+            "24",
+            "3500",
+            "*",
+            "47600",
+            "-"
+          ],
+          "explanation": "掛売上84,000円から調整後の売上原価47,600円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "variance",
+        "close"
+      ]
+    },
+    {
+      "id": "g2i-shrinkage-average-close",
+      "title": "正常減損のある原価計算表と損益（平均法）",
+      "description": "液剤工場の7月の資料。原料は工程の始点で全投入し、水分の正常減損はその直後に発生する。月初仕掛品は前月にすでに減損後の工程まで進んでいる。減損は度外視法で取り扱う。製造は平均法で計算し、販売はその完成品平均単価を使う。期首に製品・現金はない。",
+      "topicIds": [
+        "g2i-process-normal-loss",
+        "g2i-process-split",
+        "g2i-process-average",
+        "g2i-finished-acceptance",
+        "g2i-finished-sale",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "wip",
+          "side": "debit",
+          "amount": "10600"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "10600"
+        }
+      ],
+      "entries": [
+        {
+          "id": "materials",
+          "memo": "当月投入した原料費を計上した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "19800"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "19800"
+            }
+          ]
+        },
+        {
+          "id": "conversion",
+          "memo": "当月の加工費を計上した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "完成品原価を振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "41400"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "41400"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "完成品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "55250",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "55250"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "39100"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "39100"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "工程の数量報告",
+          "headers": [
+            "区分",
+            "数量",
+            "加工進捗"
+          ],
+          "rows": [
+            [
+              "月初仕掛品",
+              "20 kg",
+              "50％"
+            ],
+            [
+              "当月投入",
+              "100 kg",
+              "始点で材料を全投入"
+            ],
+            [
+              "投入直後の正常減損",
+              "10 kg",
+              "加工前、処分価値なし"
+            ],
+            [
+              "当月完成",
+              "90 kg",
+              "100％"
+            ],
+            [
+              "月末仕掛品",
+              "20 kg",
+              "50％"
+            ]
+          ]
+        },
+        {
+          "title": "製造原価と販売の資料",
+          "headers": [
+            "資料",
+            "材料",
+            "加工"
+          ],
+          "rows": [
+            [
+              "月初仕掛品原価",
+              "6,600 円",
+              "4,000 円"
+            ],
+            [
+              "当月発生（全額未払い）",
+              "当月投入1 kg当たり198 円",
+              "機械180 時間 × 100 円/時"
+            ],
+            [
+              "現金販売",
+              "完成品85 kg",
+              "650 円/kg"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上高55,250円から売上原価39,100円を引き、利益は16,150円です。",
+        "balanceSheet": "仕掛品7,000円、製品2,300円が残ります。正常減損分は良品の原価に含まれます。",
+        "cashFlow": "材料費と加工費は全額未払いです。営業活動の現金増加額は売上の受取額と同じ55,250円です。",
+        "tryIt": "数量報告を照合し、完成振替、月末仕掛品、売上原価の順に計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "net-input",
+          "prompt": "減損を除いた当月投入数量は何kgですか。",
+          "formula": [
+            "100",
+            "10",
+            "-"
+          ],
+          "explanation": "投入直後の正常減損10 kgは度外視し、減損後の90 kgを当月の良品数量として使います。",
+          "unit": "kg"
+        },
+        {
+          "id": "materials-equivalent",
+          "prompt": "平均法の材料費の完成品換算量は何kgですか。",
+          "formula": [
+            "90",
+            "20",
+            "+"
+          ],
+          "explanation": "正常減損を除き、完成90 kgと月末仕掛品20 kgを合計します。",
+          "unit": "kg"
+        },
+        {
+          "id": "conversion-equivalent",
+          "prompt": "平均法の加工費の完成品換算量は何kgですか。",
+          "formula": [
+            "90",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+"
+          ],
+          "explanation": "完成90 kgと月末仕掛品の加工換算量10 kgを合計します。",
+          "unit": "kg"
+        },
+        {
+          "id": "materials-rate",
+          "prompt": "材料費の換算量1 kg当たりの原価はいくらですか。",
+          "formula": [
+            "6600",
+            "100",
+            "198",
+            "*",
+            "+",
+            "110",
+            "/"
+          ],
+          "explanation": "月初と当月の材料費を合算し、材料換算量110 kgで割ります。",
+          "unit": "円/kg"
+        },
+        {
+          "id": "conversion-rate",
+          "prompt": "加工費の換算量1 kg当たりの原価はいくらですか。",
+          "formula": [
+            "4000",
+            "180",
+            "100",
+            "*",
+            "+",
+            "100",
+            "/"
+          ],
+          "explanation": "月初と当月の加工費を合算し、加工換算量100 kgで割ります。",
+          "unit": "円/kg"
+        },
+        {
+          "id": "finished-cost",
+          "prompt": "原価計算表の完成品原価はいくらですか。",
+          "formula": [
+            "90",
+            "240",
+            "220",
+            "+",
+            "*"
+          ],
+          "explanation": "材料と加工を合わせた単位原価460円を完成90 kgに掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-wip",
+          "prompt": "原価計算表の月末仕掛品原価はいくらですか。",
+          "formula": [
+            "20",
+            "240",
+            "*",
+            "10",
+            "220",
+            "*",
+            "+"
+          ],
+          "explanation": "材料20 kg分と加工10 kg分をそれぞれ平均単価で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "cogs",
+          "prompt": "当月の販売分85 kgの売上原価はいくらですか。",
+          "formula": [
+            "85",
+            "240",
+            "220",
+            "+",
+            "*"
+          ],
+          "explanation": "販売数量85 kgに完成品平均単価460円を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-finished",
+          "prompt": "完成品の月末棚卸原価はいくらですか。",
+          "formula": [
+            "90",
+            "85",
+            "-",
+            "240",
+            "220",
+            "+",
+            "*"
+          ],
+          "explanation": "残り5 kgを完成品平均単価460円で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "当月の利益はいくらですか。",
+          "formula": [
+            "85",
+            "650",
+            "*",
+            "39100",
+            "-"
+          ],
+          "explanation": "現金売上高55,250円から販売分の売上原価を引きます。",
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g2i-shrinkage-fifo-close",
+      "title": "正常減損のある原価計算表と損益（先入先出法）",
+      "description": "液剤工場の7月の資料。原料は工程の始点で全投入し、水分の正常減損はその直後に発生する。月初仕掛品は前月にすでに減損後の工程まで進んでいる。減損は度外視法で取り扱う。製造は先入先出法で計算し、販売も古い原価の完成品から払い出す。期首に製品・現金はない。",
+      "topicIds": [
+        "g2i-process-normal-loss",
+        "g2i-process-split",
+        "g2i-process-fifo",
+        "g2i-finished-acceptance",
+        "g2i-finished-sale",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "wip",
+          "side": "debit",
+          "amount": "10600"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "10600"
+        }
+      ],
+      "entries": [
+        {
+          "id": "materials",
+          "memo": "当月投入した原料費を計上した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "19800"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "19800"
+            }
+          ]
+        },
+        {
+          "id": "conversion",
+          "memo": "当月の加工費を計上した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "完成品原価を振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "42000"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "42000"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "完成品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "55250",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "55250"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "39900"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "39900"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "工程の数量報告",
+          "headers": [
+            "区分",
+            "数量",
+            "加工進捗"
+          ],
+          "rows": [
+            [
+              "月初仕掛品",
+              "20 kg",
+              "50％"
+            ],
+            [
+              "当月投入",
+              "100 kg",
+              "始点で材料を全投入"
+            ],
+            [
+              "投入直後の正常減損",
+              "10 kg",
+              "加工前、処分価値なし"
+            ],
+            [
+              "当月完成",
+              "90 kg",
+              "100％"
+            ],
+            [
+              "月末仕掛品",
+              "20 kg",
+              "50％"
+            ]
+          ]
+        },
+        {
+          "title": "製造原価と販売の資料",
+          "headers": [
+            "資料",
+            "材料",
+            "加工"
+          ],
+          "rows": [
+            [
+              "月初仕掛品原価",
+              "6,600 円",
+              "4,000 円"
+            ],
+            [
+              "当月発生（全額未払い）",
+              "当月投入1 kg当たり198 円",
+              "機械180 時間 × 100 円/時"
+            ],
+            [
+              "現金販売",
+              "完成品85 kg",
+              "650 円/kg"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上高55,250円から売上原価39,900円を引き、利益は15,350円です。",
+        "balanceSheet": "仕掛品6,400円、製品2,100円が残ります。正常減損分は良品の原価に含まれます。",
+        "cashFlow": "材料費と加工費は全額未払いです。営業活動の現金増加額は売上の受取額と同じ55,250円です。",
+        "tryIt": "数量報告を照合し、完成振替、月末仕掛品、売上原価の順に計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "net-input",
+          "prompt": "減損を除いた当月投入数量は何kgですか。",
+          "formula": [
+            "100",
+            "10",
+            "-"
+          ],
+          "explanation": "投入直後の正常減損10 kgは度外視し、減損後の90 kgを当月の良品数量として使います。",
+          "unit": "kg"
+        },
+        {
+          "id": "materials-equivalent",
+          "prompt": "先入先出法の材料費の完成品換算量は何kgですか。",
+          "formula": [
+            "90",
+            "20",
+            "-",
+            "20",
+            "+"
+          ],
+          "explanation": "月初仕掛品の材料は前月に投入済みのため、当月完成のうち新規投入分70 kgと、月末仕掛品20 kgが対象です。",
+          "unit": "kg"
+        },
+        {
+          "id": "conversion-equivalent",
+          "prompt": "先入先出法の加工費の完成品換算量は何kgですか。",
+          "formula": [
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "90",
+            "20",
+            "-",
+            "+",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+"
+          ],
+          "explanation": "月初仕掛品の残り50％、当月投入して完成した70 kg、月末仕掛品の50％を合計します。",
+          "unit": "kg"
+        },
+        {
+          "id": "materials-rate",
+          "prompt": "材料費の換算量1 kg当たりの原価はいくらですか。",
+          "formula": [
+            "100",
+            "198",
+            "*",
+            "90",
+            "/"
+          ],
+          "explanation": "当月材料費19,800円を当月の材料換算量90 kgで割ります。",
+          "unit": "円/kg"
+        },
+        {
+          "id": "conversion-rate",
+          "prompt": "加工費の換算量1 kg当たりの原価はいくらですか。",
+          "formula": [
+            "180",
+            "100",
+            "*",
+            "90",
+            "/"
+          ],
+          "explanation": "当月加工費18,000円を当月加工換算量90 kgで割ります。",
+          "unit": "円/kg"
+        },
+        {
+          "id": "finish-opening",
+          "prompt": "月初仕掛品から完成した20 kgの完成原価はいくらですか。",
+          "formula": [
+            "6600",
+            "4000",
+            "+",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "200",
+            "*",
+            "+"
+          ],
+          "explanation": "月初仕掛品原価10,600円に、当月追加の加工費10 kg分を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "finished-cost",
+          "prompt": "原価計算表の完成品原価はいくらですか。",
+          "formula": [
+            "12600",
+            "70",
+            "220",
+            "200",
+            "+",
+            "*",
+            "+"
+          ],
+          "explanation": "月初分の完成原価12,600円に、当月投入・完成分70 kgの原価29,400円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-wip",
+          "prompt": "原価計算表の月末仕掛品原価はいくらですか。",
+          "formula": [
+            "20",
+            "220",
+            "*",
+            "10",
+            "200",
+            "*",
+            "+"
+          ],
+          "explanation": "月末仕掛品は、材料20 kg分と加工10 kg分の当月単価で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "cogs",
+          "prompt": "当月の販売分85 kgの売上原価はいくらですか。",
+          "formula": [
+            "12600",
+            "65",
+            "220",
+            "200",
+            "+",
+            "*",
+            "+"
+          ],
+          "explanation": "月初分から完成した20 kgの原価に、当月投入して完成した65 kg分の原価を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-finished",
+          "prompt": "完成品の月末棚卸原価はいくらですか。",
+          "formula": [
+            "90",
+            "85",
+            "-",
+            "220",
+            "200",
+            "+",
+            "*"
+          ],
+          "explanation": "残り5 kgは当月投入分なので、当月の単位原価420円で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "当月の利益はいくらですか。",
+          "formula": [
+            "85",
+            "650",
+            "*",
+            "39900",
+            "-"
+          ],
+          "explanation": "現金売上高55,250円から販売分の売上原価を引きます。",
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g2i-standard-single-wip-close",
+      "title": "標準原価・月末仕掛品と差異の締切（シングル・プラン）",
+      "description": "樹脂部品工場の8月をシングル・プランで記帳する。期首残高なし。材料は始点投入、労務費と製造間接費は加工進捗に比例する。製造費は全額未払いで、標準原価差異は少額のため売上原価に全額加減する。",
+      "topicIds": [
+        "g2i-standard-single",
+        "g2i-standard-entries",
+        "g2i-standard-causes",
+        "g2i-standard-disposition",
+        "g2i-standard-cogs",
+        "g2i-process-split",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "materials",
+          "memo": "仕掛品に標準材料費を記録し、差異を分けた",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "19200"
+            },
+            {
+              "account": "material-variance",
+              "side": "credit",
+              "amount": "340"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "18860"
+            }
+          ]
+        },
+        {
+          "id": "labor",
+          "memo": "仕掛品に標準労務費を記録し、差異を分けた",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "labor-variance",
+              "side": "debit",
+              "amount": "1680"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "22680"
+            }
+          ]
+        },
+        {
+          "id": "overhead",
+          "memo": "仕掛品に標準間接費を記録し、差異を分けた",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "10500"
+            },
+            {
+              "account": "overhead-variance",
+              "side": "debit",
+              "amount": "400"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "10900"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "完成品を標準原価で振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "41400"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "41400"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "製品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "52500",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "52500"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を標準額で振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "34500"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "34500"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "memo": "各差異を売上原価へ振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "1740"
+            },
+            {
+              "account": "material-variance",
+              "side": "debit",
+              "amount": "340"
+            },
+            {
+              "account": "labor-variance",
+              "side": "credit",
+              "amount": "1680"
+            },
+            {
+              "account": "overhead-variance",
+              "side": "credit",
+              "amount": "400"
+            }
+          ]
+        },
+        {
+          "id": "sales-expense",
+          "memo": "販売費を現金で支払った",
+          "lines": [
+            {
+              "account": "sales-exp",
+              "side": "debit",
+              "amount": "2000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "2000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "標準原価カード",
+          "headers": [
+            "費目",
+            "標準投入量",
+            "標準率"
+          ],
+          "rows": [
+            [
+              "直接材料",
+              "製品1個当たり2 kg",
+              "120 円/kg"
+            ],
+            [
+              "直接労務",
+              "製品1個当たり90 分",
+              "200 円/時"
+            ],
+            [
+              "製造間接費",
+              "直接労務の標準時間",
+              "100 円/時"
+            ]
+          ]
+        },
+        {
+          "title": "当月の実際資料",
+          "headers": [
+            "資料",
+            "実際の数量・単価"
+          ],
+          "rows": [
+            [
+              "材料出庫票",
+              "164 kg × 115 円/kg"
+            ],
+            [
+              "工員の作業票",
+              "108 時間 × 210 円/時"
+            ],
+            [
+              "製造間接費元帳",
+              "10,900 円"
+            ],
+            [
+              "製造日報",
+              "当月着手80 個、完成60 個、月末仕掛品20 個（加工進捗50％）"
+            ],
+            [
+              "現金売上伝票",
+              "50 個 × 1,050 円/個"
+            ],
+            [
+              "販売費の領収書",
+              "2,000 円"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "標準売上原価34,500円に不利差異の純額1,740円を加え、さらに販売費2,000円を売上高から引いた利益は14,260円です。",
+        "balanceSheet": "月末仕掛品9,300円と製品6,900円を標準原価で評価します。",
+        "cashFlow": "営業活動の現金増加は、現金売上52,500円から販売費の現金支払2,000円を引いた50,500円です。",
+        "tryIt": "投入時の仕掛品を標準額で記録し、実際額との差異を分けます。加工進捗を標準原価カードに当てはめてから製造・販売を記帳しましょう。"
+      },
+      "questions": [
+        {
+          "id": "wip-at-input",
+          "prompt": "シングル・プランで投入時に仕掛品に集計する当月発生額はいくらですか。",
+          "formula": [
+            "19200",
+            "21000",
+            "+",
+            "10500",
+            "+"
+          ],
+          "explanation": "投入時の仕掛品を標準額で記録し、実際額との差異を分けます。",
+          "unit": "円"
+        },
+        {
+          "id": "materials-equivalent",
+          "prompt": "当月の材料の完成品換算量は何個ですか。",
+          "formula": [
+            "60",
+            "20",
+            "+"
+          ],
+          "explanation": "始点投入のため、月末仕掛品も材料が100％入っています。",
+          "unit": "個"
+        },
+        {
+          "id": "conversion-equivalent",
+          "prompt": "当月の加工の完成品換算量は何個ですか。",
+          "formula": [
+            "60",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+"
+          ],
+          "explanation": "完成60個に月末仕掛品20個の50％を加えます。",
+          "unit": "個"
+        },
+        {
+          "id": "standard-hours",
+          "prompt": "当月の加工量に対して許容される標準作業時間は何時間ですか。",
+          "formula": [
+            "70",
+            "90",
+            "*",
+            "60",
+            "/"
+          ],
+          "explanation": "加工換算量70個に90分を掛け、時間に換算します。",
+          "unit": "時間"
+        },
+        {
+          "id": "price-variance",
+          "prompt": "材料価格差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "115",
+            "120",
+            "-",
+            "164",
+            "*"
+          ],
+          "explanation": "実際数量164 kgに、実際単価と標準単価の差を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "quantity-variance",
+          "prompt": "材料数量差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "164",
+            "80",
+            "2",
+            "*",
+            "-",
+            "120",
+            "*"
+          ],
+          "explanation": "実際数量164 kgと許容標準数量160 kgの差を標準単価で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "rate-variance",
+          "prompt": "労務賃率差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "210",
+            "200",
+            "-",
+            "108",
+            "*"
+          ],
+          "explanation": "実際時間108時間で実際賃率と標準賃率の差を評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "efficiency-variance",
+          "prompt": "労務作業時間差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "108",
+            "105",
+            "-",
+            "200",
+            "*"
+          ],
+          "explanation": "実際108時間と許容標準105時間の差を標準賃率で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "overhead-variance",
+          "prompt": "製造間接費の総差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "10900",
+            "105",
+            "100",
+            "*",
+            "-"
+          ],
+          "explanation": "実際間接費10,900円から許容標準時間で配賦した10,500円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "transferred-cost",
+          "prompt": "完成60個の標準原価はいくらですか。",
+          "formula": [
+            "2",
+            "120",
+            "*",
+            "90",
+            "200",
+            "100",
+            "+",
+            "*",
+            "60",
+            "/",
+            "+",
+            "60",
+            "*"
+          ],
+          "explanation": "1個当たり材料240円・労務300円・間接費150円を完成数量に掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-wip",
+          "prompt": "月末仕掛品の標準原価はいくらですか。",
+          "formula": [
+            "20",
+            "2",
+            "*",
+            "120",
+            "*",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "90",
+            "*",
+            "60",
+            "/",
+            "300",
+            "*",
+            "+"
+          ],
+          "explanation": "材料は20個、加工は10個分です。加工10個に15時間を見込み、労務と間接費の標準率合計を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "net-variance",
+          "prompt": "月末に売上原価へ振り替える総差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "-820",
+            "480",
+            "+",
+            "1080",
+            "+",
+            "600",
+            "+",
+            "400",
+            "+"
+          ],
+          "explanation": "材料340円の有利、労務1,680円と間接費400円の不利を差引計算します。",
+          "unit": "円"
+        },
+        {
+          "id": "adjusted-cogs",
+          "prompt": "差異振替後の売上原価はいくらですか。",
+          "formula": [
+            "50",
+            "690",
+            "*",
+            "1740",
+            "+"
+          ],
+          "explanation": "販売50個の標準原価に、不利差異の純額1,740円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "販売費も差し引いた当月の利益はいくらですか。",
+          "formula": [
+            "50",
+            "1050",
+            "*",
+            "36240",
+            "-",
+            "2000",
+            "-"
+          ],
+          "explanation": "売上高52,500円から調整後の売上原価36,240円と販売費2,000円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "close"
+      ]
+    },
+    {
+      "id": "g2i-standard-partial-wip-close",
+      "title": "標準原価・月末仕掛品と差異の締切（パーシャル・プラン）",
+      "description": "樹脂部品工場の8月をパーシャル・プランで記帳する。期首残高なし。材料は始点投入、労務費と製造間接費は加工進捗に比例する。製造費は全額未払いで、標準原価差異は少額のため売上原価に全額加減する。",
+      "topicIds": [
+        "g2i-standard-partial",
+        "g2i-standard-entries",
+        "g2i-standard-causes",
+        "g2i-standard-disposition",
+        "g2i-standard-cogs",
+        "g2i-process-split",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "materials",
+          "memo": "実際材料費を仕掛品に集計した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "18860"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "18860"
+            }
+          ]
+        },
+        {
+          "id": "labor",
+          "memo": "実際労務費を仕掛品に集計した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "22680"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "22680"
+            }
+          ]
+        },
+        {
+          "id": "overhead",
+          "memo": "実際間接費を仕掛品に集計した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "10900"
+            },
+            {
+              "account": "accrued",
+              "side": "credit",
+              "amount": "10900"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "完成品を標準原価で振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "41400"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "41400"
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "memo": "月末仕掛品を標準額にし、費目別差異を分けた",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "1740"
+            },
+            {
+              "account": "material-variance",
+              "side": "credit",
+              "amount": "340"
+            },
+            {
+              "account": "labor-variance",
+              "side": "debit",
+              "amount": "1680"
+            },
+            {
+              "account": "overhead-variance",
+              "side": "debit",
+              "amount": "400"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "製品を現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "52500",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "52500"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を標準額で振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "34500"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "34500"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "memo": "各差異を売上原価へ振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "1740"
+            },
+            {
+              "account": "material-variance",
+              "side": "debit",
+              "amount": "340"
+            },
+            {
+              "account": "labor-variance",
+              "side": "credit",
+              "amount": "1680"
+            },
+            {
+              "account": "overhead-variance",
+              "side": "credit",
+              "amount": "400"
+            }
+          ]
+        },
+        {
+          "id": "sales-expense",
+          "memo": "販売費を現金で支払った",
+          "lines": [
+            {
+              "account": "sales-exp",
+              "side": "debit",
+              "amount": "2000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "2000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "標準原価カード",
+          "headers": [
+            "費目",
+            "標準投入量",
+            "標準率"
+          ],
+          "rows": [
+            [
+              "直接材料",
+              "製品1個当たり2 kg",
+              "120 円/kg"
+            ],
+            [
+              "直接労務",
+              "製品1個当たり90 分",
+              "200 円/時"
+            ],
+            [
+              "製造間接費",
+              "直接労務の標準時間",
+              "100 円/時"
+            ]
+          ]
+        },
+        {
+          "title": "当月の実際資料",
+          "headers": [
+            "資料",
+            "実際の数量・単価"
+          ],
+          "rows": [
+            [
+              "材料出庫票",
+              "164 kg × 115 円/kg"
+            ],
+            [
+              "工員の作業票",
+              "108 時間 × 210 円/時"
+            ],
+            [
+              "製造間接費元帳",
+              "10,900 円"
+            ],
+            [
+              "製造日報",
+              "当月着手80 個、完成60 個、月末仕掛品20 個（加工進捗50％）"
+            ],
+            [
+              "現金売上伝票",
+              "50 個 × 1,050 円/個"
+            ],
+            [
+              "販売費の領収書",
+              "2,000 円"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "標準売上原価34,500円に不利差異の純額1,740円を加え、さらに販売費2,000円を売上高から引いた利益は14,260円です。",
+        "balanceSheet": "月末仕掛品9,300円と製品6,900円を標準原価で評価します。",
+        "cashFlow": "営業活動の現金増加は、現金売上52,500円から販売費の現金支払2,000円を引いた50,500円です。",
+        "tryIt": "投入時の仕掛品に実際額を記録し、月末に差異を分けます。加工進捗を標準原価カードに当てはめてから製造・販売を記帳しましょう。"
+      },
+      "questions": [
+        {
+          "id": "wip-at-input",
+          "prompt": "パーシャル・プランで投入時に仕掛品に集計する当月発生額はいくらですか。",
+          "formula": [
+            "18860",
+            "22680",
+            "+",
+            "10900",
+            "+"
+          ],
+          "explanation": "投入時の仕掛品に実際額を記録し、月末に差異を分けます。",
+          "unit": "円"
+        },
+        {
+          "id": "materials-equivalent",
+          "prompt": "当月の材料の完成品換算量は何個ですか。",
+          "formula": [
+            "60",
+            "20",
+            "+"
+          ],
+          "explanation": "始点投入のため、月末仕掛品も材料が100％入っています。",
+          "unit": "個"
+        },
+        {
+          "id": "conversion-equivalent",
+          "prompt": "当月の加工の完成品換算量は何個ですか。",
+          "formula": [
+            "60",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+"
+          ],
+          "explanation": "完成60個に月末仕掛品20個の50％を加えます。",
+          "unit": "個"
+        },
+        {
+          "id": "standard-hours",
+          "prompt": "当月の加工量に対して許容される標準作業時間は何時間ですか。",
+          "formula": [
+            "70",
+            "90",
+            "*",
+            "60",
+            "/"
+          ],
+          "explanation": "加工換算量70個に90分を掛け、時間に換算します。",
+          "unit": "時間"
+        },
+        {
+          "id": "price-variance",
+          "prompt": "材料価格差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "115",
+            "120",
+            "-",
+            "164",
+            "*"
+          ],
+          "explanation": "実際数量164 kgに、実際単価と標準単価の差を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "quantity-variance",
+          "prompt": "材料数量差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "164",
+            "80",
+            "2",
+            "*",
+            "-",
+            "120",
+            "*"
+          ],
+          "explanation": "実際数量164 kgと許容標準数量160 kgの差を標準単価で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "rate-variance",
+          "prompt": "労務賃率差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "210",
+            "200",
+            "-",
+            "108",
+            "*"
+          ],
+          "explanation": "実際時間108時間で実際賃率と標準賃率の差を評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "efficiency-variance",
+          "prompt": "労務作業時間差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "108",
+            "105",
+            "-",
+            "200",
+            "*"
+          ],
+          "explanation": "実際108時間と許容標準105時間の差を標準賃率で評価します。",
+          "unit": "円"
+        },
+        {
+          "id": "overhead-variance",
+          "prompt": "製造間接費の総差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "10900",
+            "105",
+            "100",
+            "*",
+            "-"
+          ],
+          "explanation": "実際間接費10,900円から許容標準時間で配賦した10,500円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "transferred-cost",
+          "prompt": "完成60個の標準原価はいくらですか。",
+          "formula": [
+            "2",
+            "120",
+            "*",
+            "90",
+            "200",
+            "100",
+            "+",
+            "*",
+            "60",
+            "/",
+            "+",
+            "60",
+            "*"
+          ],
+          "explanation": "1個当たり材料240円・労務300円・間接費150円を完成数量に掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-wip",
+          "prompt": "月末仕掛品の標準原価はいくらですか。",
+          "formula": [
+            "20",
+            "2",
+            "*",
+            "120",
+            "*",
+            "20",
+            "50",
+            "*",
+            "100",
+            "/",
+            "90",
+            "*",
+            "60",
+            "/",
+            "300",
+            "*",
+            "+"
+          ],
+          "explanation": "材料は20個、加工は10個分です。加工10個に15時間を見込み、労務と間接費の標準率合計を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "net-variance",
+          "prompt": "月末に売上原価へ振り替える総差異はいくらですか。不利を正、有利を負とします。",
+          "formula": [
+            "-820",
+            "480",
+            "+",
+            "1080",
+            "+",
+            "600",
+            "+",
+            "400",
+            "+"
+          ],
+          "explanation": "材料340円の有利、労務1,680円と間接費400円の不利を差引計算します。",
+          "unit": "円"
+        },
+        {
+          "id": "adjusted-cogs",
+          "prompt": "差異振替後の売上原価はいくらですか。",
+          "formula": [
+            "50",
+            "690",
+            "*",
+            "1740",
+            "+"
+          ],
+          "explanation": "販売50個の標準原価に、不利差異の純額1,740円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "販売費も差し引いた当月の利益はいくらですか。",
+          "formula": [
+            "50",
+            "1050",
+            "*",
+            "36240",
+            "-",
+            "2000",
+            "-"
+          ],
+          "explanation": "売上高52,500円から調整後の売上原価36,240円と販売費2,000円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "variance",
+        "close"
+      ]
+    },
+    {
+      "id": "g2i-cvp-absorption-forecast",
+      "title": "原価予測・CVP感応度と月次損益（全部原価計算）",
+      "description": "容器工場の9月の実績を全部原価計算で記帳する。当月の製造100個は全量完成し、期首棚卸はない。期首現金100,000円で、販売と費用はすべて現金受払い。翌月のCVP予測では、変更案の単位変動費を翌月販売分の全量に用いる。単独変更の設問では当月の販売数量と他の条件を据え置く。",
+      "topicIds": [
+        "g2i-cvp-math",
+        "g2i-forecast-high-low",
+        "g2i-cost-behavior",
+        "g2i-variable-purpose",
+        "g2i-variable-entries",
+        "g2i-variable-reconcile",
+        "g2i-absorption-variable-methods",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "production",
+          "memo": "当月の変動製造費と固定製造費を仕掛品へ集計した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "56000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "56000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "当月の完成品を振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "56000"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "56000"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "販売代金を現金で受け取った",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "80000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分を製品から売上原価へ振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "44800"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "44800"
+            }
+          ]
+        },
+        {
+          "id": "sales-expenses",
+          "memo": "変動販売費と固定販売費を現金で支払った",
+          "lines": [
+            {
+              "account": "sales-exp",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "操業度別の製造費記録（過去月）",
+          "headers": [
+            "製造数量",
+            "製造費総額"
+          ],
+          "rows": [
+            [
+              "80 個",
+              "48,000 円"
+            ],
+            [
+              "100 個",
+              "66,000 円"
+            ],
+            [
+              "120 個",
+              "64,000 円"
+            ]
+          ]
+        },
+        {
+          "title": "当月実績と翌月の変更案",
+          "headers": [
+            "項目",
+            "当月",
+            "翌月に検討する変更"
+          ],
+          "rows": [
+            [
+              "生産数量",
+              "100 個",
+              "110 個"
+            ],
+            [
+              "販売数量",
+              "80 個",
+              "90 個"
+            ],
+            [
+              "販売単価",
+              "1,000 円/個",
+              "1,090 円/個"
+            ],
+            [
+              "変動製造費",
+              "400 円/個",
+              "440 円/個"
+            ],
+            [
+              "固定製造費",
+              "16,000 円/月",
+              "変更なし"
+            ],
+            [
+              "変動販売費",
+              "50 円/個",
+              "変更なし"
+            ],
+            [
+              "固定販売費",
+              "6,000 円/月",
+              "5,000 円/月を追加"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "全部原価計算での利益は25,200円です。すべての変動費を集計した限界利益は44,000円で、製品棚卸の固定費3,200円が両方式の利益差になります。",
+        "balanceSheet": "全部原価計算での月末製品20個の原価は11,200円です。",
+        "cashFlow": "両方式で現金収支は同じです。売上の受取80,000円と製造・販売の支払66,000円から、営業活動の現金増加は14,000円です。",
+        "tryIt": "過去月の操業度で高低点を選びましょう。翌月の案は販売単価・単位変動費・固定費の効果を個別に調べてから組み合わせます。"
+      },
+      "questions": [
+        {
+          "id": "high-low-unit",
+          "prompt": "高低点法で過去月の製造数量1個当たりの変動製造費を推定してください。",
+          "formula": [
+            "64000",
+            "48000",
+            "-",
+            "120",
+            "80",
+            "-",
+            "/"
+          ],
+          "explanation": "最高・最低は製造数量の120個と80個です。その2点の原価差を数量差で割ります。",
+          "unit": "円/個"
+        },
+        {
+          "id": "high-low-fixed",
+          "prompt": "高低点法で月間の固定製造費を推定してください。",
+          "formula": [
+            "64000",
+            "120",
+            "400",
+            "*",
+            "-"
+          ],
+          "explanation": "高点の原価64,000円から高点の変動費48,000円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "high-low-forecast",
+          "prompt": "変動製造費が当月のままで翌月110個を生産した場合、製造費はいくらと予測しますか。",
+          "formula": [
+            "110",
+            "400",
+            "*",
+            "16000",
+            "+"
+          ],
+          "explanation": "推定単価400円に生産110個を掛け、固定製造費16,000円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "base-contribution",
+          "prompt": "当月の限界利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "400",
+            "-",
+            "50",
+            "-",
+            "*"
+          ],
+          "explanation": "製造と販売の両方の単位変動費を販売単価から引き、販売数量を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "base-break-even",
+          "prompt": "当月の条件での損益分岐点販売数量は何個ですか。",
+          "formula": [
+            "16000",
+            "6000",
+            "+",
+            "1000",
+            "400",
+            "-",
+            "50",
+            "-",
+            "/"
+          ],
+          "explanation": "固定製造費と固定販売費の合計22,000円を単位限界利益550円で割ります。",
+          "unit": "個"
+        },
+        {
+          "id": "direct-profit",
+          "prompt": "当月の直接原価計算による利益はいくらですか。",
+          "formula": [
+            "44000",
+            "16000",
+            "-",
+            "6000",
+            "-"
+          ],
+          "explanation": "限界利益から当月の固定製造費と固定販売費を全額差し引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "absorption-profit",
+          "prompt": "当月の全部原価計算による利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "*",
+            "80",
+            "400",
+            "16000",
+            "100",
+            "/",
+            "+",
+            "*",
+            "-",
+            "80",
+            "50",
+            "*",
+            "-",
+            "6000",
+            "-"
+          ],
+          "explanation": "製造1個当たり固定製造費160円を加え、販売80個の売上原価と販売費を売上高から差し引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "inventory-bridge",
+          "prompt": "月末製品に繰り延べる固定製造費はいくらですか。",
+          "formula": [
+            "100",
+            "80",
+            "-",
+            "16000",
+            "100",
+            "/",
+            "*"
+          ],
+          "explanation": "売れずに残った20個に、全部原価計算の固定製造費160円/個を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "price-only",
+          "prompt": "販売単価だけを1,090円に変更したときの利益はいくらですか。",
+          "formula": [
+            "80",
+            "1090",
+            "400",
+            "-",
+            "50",
+            "-",
+            "*",
+            "22000",
+            "-"
+          ],
+          "explanation": "新しい販売単価と当月の単位変動費・販売数量・固定費を使います。",
+          "unit": "円"
+        },
+        {
+          "id": "variable-only",
+          "prompt": "変動製造費だけを440円/個に変更したときの利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "440",
+            "-",
+            "50",
+            "-",
+            "*",
+            "22000",
+            "-"
+          ],
+          "explanation": "販売単価は1,000円のまま、変動製造費だけが40円/個増えます。",
+          "unit": "円"
+        },
+        {
+          "id": "fixed-only",
+          "prompt": "固定販売費だけを5,000円増やしたときの利益はいくらですか。",
+          "formula": [
+            "44000",
+            "22000",
+            "5000",
+            "+",
+            "-"
+          ],
+          "explanation": "限界利益は44,000円のままで、固定費の合計が27,000円になります。",
+          "unit": "円"
+        },
+        {
+          "id": "new-break-even",
+          "prompt": "変更案をすべて適用した翌月の損益分岐点販売数量は何個ですか。",
+          "formula": [
+            "22000",
+            "5000",
+            "+",
+            "1090",
+            "440",
+            "-",
+            "50",
+            "-",
+            "/"
+          ],
+          "explanation": "変更後の固定費27,000円を、単位限界利益600円で割ります。",
+          "unit": "個"
+        },
+        {
+          "id": "new-production-cost",
+          "prompt": "翌月に変更案どおり110個を生産した場合、製造費はいくらですか。",
+          "formula": [
+            "110",
+            "440",
+            "*",
+            "16000",
+            "+"
+          ],
+          "explanation": "変更後の変動製造費440円に生産数量を掛け、固定製造費16,000円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "new-profit",
+          "prompt": "変更案どおり翌月90個を販売したときの利益はいくらと予測しますか。",
+          "formula": [
+            "90",
+            "1090",
+            "440",
+            "-",
+            "50",
+            "-",
+            "*",
+            "27000",
+            "-"
+          ],
+          "explanation": "限界利益は生産数量ではなく販売数量90個を使います。変更後の固定費27,000円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "breakEven": {
+        "price": "1000",
+        "variableCost": "450",
+        "fixedCost": "22000",
+        "maxQuantity": 100
+      }
+    },
+    {
+      "id": "g2i-cvp-variable-forecast",
+      "title": "原価予測・CVP感応度と月次損益（直接原価計算）",
+      "description": "容器工場の9月の実績を直接原価計算で記帳する。当月の製造100個は全量完成し、期首棚卸はない。期首現金100,000円で、販売と費用はすべて現金受払い。翌月のCVP予測では、変更案の単位変動費を翌月販売分の全量に用いる。単独変更の設問では当月の販売数量と他の条件を据え置く。",
+      "topicIds": [
+        "g2i-cvp-math",
+        "g2i-forecast-high-low",
+        "g2i-cost-behavior",
+        "g2i-variable-purpose",
+        "g2i-variable-entries",
+        "g2i-variable-reconcile",
+        "g2i-absorption-variable-methods",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "variable-production",
+          "memo": "変動製造費を仕掛品へ集計した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "40000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "fixed-production",
+          "memo": "固定製造費を当月の費用にした",
+          "lines": [
+            {
+              "account": "fixed-production",
+              "side": "debit",
+              "amount": "16000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "16000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "当月の完成品を振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "販売代金を現金で受け取った",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "80000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分を製品から売上原価へ振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "32000"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "32000"
+            }
+          ]
+        },
+        {
+          "id": "sales-expenses",
+          "memo": "変動販売費と固定販売費を現金で支払った",
+          "lines": [
+            {
+              "account": "sales-exp",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "操業度別の製造費記録（過去月）",
+          "headers": [
+            "製造数量",
+            "製造費総額"
+          ],
+          "rows": [
+            [
+              "80 個",
+              "48,000 円"
+            ],
+            [
+              "100 個",
+              "66,000 円"
+            ],
+            [
+              "120 個",
+              "64,000 円"
+            ]
+          ]
+        },
+        {
+          "title": "当月実績と翌月の変更案",
+          "headers": [
+            "項目",
+            "当月",
+            "翌月に検討する変更"
+          ],
+          "rows": [
+            [
+              "生産数量",
+              "100 個",
+              "110 個"
+            ],
+            [
+              "販売数量",
+              "80 個",
+              "90 個"
+            ],
+            [
+              "販売単価",
+              "1,000 円/個",
+              "1,090 円/個"
+            ],
+            [
+              "変動製造費",
+              "400 円/個",
+              "440 円/個"
+            ],
+            [
+              "固定製造費",
+              "16,000 円/月",
+              "変更なし"
+            ],
+            [
+              "変動販売費",
+              "50 円/個",
+              "変更なし"
+            ],
+            [
+              "固定販売費",
+              "6,000 円/月",
+              "5,000 円/月を追加"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "直接原価計算での利益は22,000円です。すべての変動費を集計した限界利益は44,000円で、製品棚卸の固定費3,200円が両方式の利益差になります。",
+        "balanceSheet": "直接原価計算での月末製品20個の原価は8,000円です。",
+        "cashFlow": "両方式で現金収支は同じです。売上の受取80,000円と製造・販売の支払66,000円から、営業活動の現金増加は14,000円です。",
+        "tryIt": "過去月の操業度で高低点を選びましょう。翌月の案は販売単価・単位変動費・固定費の効果を個別に調べてから組み合わせます。"
+      },
+      "questions": [
+        {
+          "id": "high-low-unit",
+          "prompt": "高低点法で過去月の製造数量1個当たりの変動製造費を推定してください。",
+          "formula": [
+            "64000",
+            "48000",
+            "-",
+            "120",
+            "80",
+            "-",
+            "/"
+          ],
+          "explanation": "最高・最低は製造数量の120個と80個です。その2点の原価差を数量差で割ります。",
+          "unit": "円/個"
+        },
+        {
+          "id": "high-low-fixed",
+          "prompt": "高低点法で月間の固定製造費を推定してください。",
+          "formula": [
+            "64000",
+            "120",
+            "400",
+            "*",
+            "-"
+          ],
+          "explanation": "高点の原価64,000円から高点の変動費48,000円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "high-low-forecast",
+          "prompt": "変動製造費が当月のままで翌月110個を生産した場合、製造費はいくらと予測しますか。",
+          "formula": [
+            "110",
+            "400",
+            "*",
+            "16000",
+            "+"
+          ],
+          "explanation": "推定単価400円に生産110個を掛け、固定製造費16,000円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "base-contribution",
+          "prompt": "当月の限界利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "400",
+            "-",
+            "50",
+            "-",
+            "*"
+          ],
+          "explanation": "製造と販売の両方の単位変動費を販売単価から引き、販売数量を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "base-break-even",
+          "prompt": "当月の条件での損益分岐点販売数量は何個ですか。",
+          "formula": [
+            "16000",
+            "6000",
+            "+",
+            "1000",
+            "400",
+            "-",
+            "50",
+            "-",
+            "/"
+          ],
+          "explanation": "固定製造費と固定販売費の合計22,000円を単位限界利益550円で割ります。",
+          "unit": "個"
+        },
+        {
+          "id": "direct-profit",
+          "prompt": "当月の直接原価計算による利益はいくらですか。",
+          "formula": [
+            "44000",
+            "16000",
+            "-",
+            "6000",
+            "-"
+          ],
+          "explanation": "限界利益から当月の固定製造費と固定販売費を全額差し引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "absorption-profit",
+          "prompt": "当月の全部原価計算による利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "*",
+            "80",
+            "400",
+            "16000",
+            "100",
+            "/",
+            "+",
+            "*",
+            "-",
+            "80",
+            "50",
+            "*",
+            "-",
+            "6000",
+            "-"
+          ],
+          "explanation": "製造1個当たり固定製造費160円を加え、販売80個の売上原価と販売費を売上高から差し引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "inventory-bridge",
+          "prompt": "月末製品に繰り延べる固定製造費はいくらですか。",
+          "formula": [
+            "100",
+            "80",
+            "-",
+            "16000",
+            "100",
+            "/",
+            "*"
+          ],
+          "explanation": "売れずに残った20個に、全部原価計算の固定製造費160円/個を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "price-only",
+          "prompt": "販売単価だけを1,090円に変更したときの利益はいくらですか。",
+          "formula": [
+            "80",
+            "1090",
+            "400",
+            "-",
+            "50",
+            "-",
+            "*",
+            "22000",
+            "-"
+          ],
+          "explanation": "新しい販売単価と当月の単位変動費・販売数量・固定費を使います。",
+          "unit": "円"
+        },
+        {
+          "id": "variable-only",
+          "prompt": "変動製造費だけを440円/個に変更したときの利益はいくらですか。",
+          "formula": [
+            "80",
+            "1000",
+            "440",
+            "-",
+            "50",
+            "-",
+            "*",
+            "22000",
+            "-"
+          ],
+          "explanation": "販売単価は1,000円のまま、変動製造費だけが40円/個増えます。",
+          "unit": "円"
+        },
+        {
+          "id": "fixed-only",
+          "prompt": "固定販売費だけを5,000円増やしたときの利益はいくらですか。",
+          "formula": [
+            "44000",
+            "22000",
+            "5000",
+            "+",
+            "-"
+          ],
+          "explanation": "限界利益は44,000円のままで、固定費の合計が27,000円になります。",
+          "unit": "円"
+        },
+        {
+          "id": "new-break-even",
+          "prompt": "変更案をすべて適用した翌月の損益分岐点販売数量は何個ですか。",
+          "formula": [
+            "22000",
+            "5000",
+            "+",
+            "1090",
+            "440",
+            "-",
+            "50",
+            "-",
+            "/"
+          ],
+          "explanation": "変更後の固定費27,000円を、単位限界利益600円で割ります。",
+          "unit": "個"
+        },
+        {
+          "id": "new-production-cost",
+          "prompt": "翌月に変更案どおり110個を生産した場合、製造費はいくらですか。",
+          "formula": [
+            "110",
+            "440",
+            "*",
+            "16000",
+            "+"
+          ],
+          "explanation": "変更後の変動製造費440円に生産数量を掛け、固定製造費16,000円を加えます。",
+          "unit": "円"
+        },
+        {
+          "id": "new-profit",
+          "prompt": "変更案どおり翌月90個を販売したときの利益はいくらと予測しますか。",
+          "formula": [
+            "90",
+            "1090",
+            "440",
+            "-",
+            "50",
+            "-",
+            "*",
+            "27000",
+            "-"
+          ],
+          "explanation": "限界利益は生産数量ではなく販売数量90個を使います。変更後の固定費27,000円を引きます。",
+          "unit": "円"
+        }
+      ],
+      "breakEven": {
+        "price": "1000",
+        "variableCost": "450",
+        "fixedCost": "22000",
+        "maxQuantity": 100
+      }
+    },
+    {
+      "id": "g2i-factory-mirror-close",
+      "title": "工場元帳で照合する本社との内部取引",
+      "description": "本社と工場はそれぞれ独立した記帳をする。10月の工場側を記録する。月初残高はない。製品1個の材料使用量は1 kg、材料は工程の始点で全投入し、加工費は直接賃金のみとする。工場は本社に製品を原価で送り、外部販売は本社で記録する。",
+      "topicIds": [
+        "g2i-factory-separate",
+        "g2i-ledger",
+        "g2i-process-split",
+        "g2i-finished-acceptance"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "receipt",
+          "memo": "本社から直送された材料を受け入れた",
+          "lines": [
+            {
+              "account": "materials",
+              "side": "debit",
+              "amount": "37500"
+            },
+            {
+              "account": "head-office",
+              "side": "credit",
+              "amount": "37500"
+            }
+          ]
+        },
+        {
+          "id": "issue",
+          "memo": "報告された材料を製造に払い出した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "materials",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "labor",
+          "memo": "本社が立て替えた工場の直接賃金を計上した",
+          "lines": [
+            {
+              "account": "wip",
+              "side": "debit",
+              "amount": "32400"
+            },
+            {
+              "account": "head-office",
+              "side": "credit",
+              "amount": "32400"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "memo": "完成分の原価を製品に振り替えた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "52800"
+            },
+            {
+              "account": "wip",
+              "side": "credit",
+              "amount": "52800"
+            }
+          ]
+        },
+        {
+          "id": "transfer",
+          "memo": "本社に原価で製品を送付した",
+          "lines": [
+            {
+              "account": "head-office",
+              "side": "debit",
+              "amount": "46200"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "46200"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "本社と工場の共通資料",
+          "headers": [
+            "証憑",
+            "数量・取引条件"
+          ],
+          "rows": [
+            [
+              "本社の仕入領収書",
+              "材料75 kg、500 円/kg。本社が現金で購入して工場に直送"
+            ],
+            [
+              "工場の出庫票",
+              "材料60 kgを製造に使用"
+            ],
+            [
+              "工場作業票・本社給与台帳",
+              "直接作業27 時間、1,200 円/時。本社が現金払い"
+            ],
+            [
+              "工場の完成報告書",
+              "48 個完成、月末仕掛品12 個（加工進捗50％）"
+            ],
+            [
+              "工場の出荷伝票",
+              "完成品42 個を原価で本社へ送付"
+            ],
+            [
+              "本社の販売伝票",
+              "35 個を1,800 円/個で現金販売"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "工場の出荷は社内への原価振替のため、工場元帳の当月利益は0円です。",
+        "balanceSheet": "工場の棚卸資産は材料7,500円、仕掛品9,600円、製品6,600円です。本社勘定は貸方23,700円です。",
+        "cashFlow": "材料購入と賃金支払は本社側で記録するため、工場元帳での現金の受払いはありません。",
+        "tryIt": "材料と賃金の本社負担を貸方に記録し、完成品の送付に対応する原価を借方に記録しましょう。"
+      },
+      "questions": [
+        {
+          "id": "sent-material",
+          "prompt": "工場に渡した材料の取得額はいくらですか。",
+          "formula": [
+            "75",
+            "500",
+            "*"
+          ],
+          "explanation": "購入数量75 kgに購入単価500円/kgを掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "paid-labor",
+          "prompt": "本社が工場に代わり支払った賃金はいくらですか。",
+          "formula": [
+            "27",
+            "1200",
+            "*"
+          ],
+          "explanation": "直接作業27時間に1時間当たりの賃率を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "conversion-rate",
+          "prompt": "加工費の完成品換算1個当たり原価はいくらですか。",
+          "formula": [
+            "27",
+            "1200",
+            "*",
+            "48",
+            "12",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+",
+            "/"
+          ],
+          "explanation": "加工費32,400円を完成48個と月末仕掛品の加工換算量6個の合計で割ります。",
+          "unit": "円/個"
+        },
+        {
+          "id": "transfer-cost",
+          "prompt": "本社に送付した製品42個の原価はいくらですか。",
+          "formula": [
+            "42",
+            "60",
+            "500",
+            "*",
+            "48",
+            "12",
+            "+",
+            "/",
+            "600",
+            "+",
+            "*"
+          ],
+          "explanation": "材料原価500円/個と加工原価600円/個を合わせ、送付した42個分を計算します。",
+          "unit": "円"
+        },
+        {
+          "id": "ending-wip",
+          "prompt": "工場の月末仕掛品原価はいくらですか。",
+          "formula": [
+            "12",
+            "500",
+            "*",
+            "12",
+            "50",
+            "*",
+            "100",
+            "/",
+            "600",
+            "*",
+            "+"
+          ],
+          "explanation": "材料は12個分、加工費は換算量6個分です。",
+          "unit": "円"
+        },
+        {
+          "id": "head-office-balance",
+          "prompt": "工場の本社勘定の貸方残高はいくらですか。",
+          "formula": [
+            "37500",
+            "32400",
+            "+",
+            "46200",
+            "-"
+          ],
+          "explanation": "本社が立て替えた材料と賃金を加え、本社へ送付した製品原価を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "transfer-side",
+          "prompt": "製品送付時の工場側の借方科目はどれですか。",
+          "answer": "本社（内部連絡勘定）",
+          "options": [
+            "売掛金",
+            "製品",
+            "本社（内部連絡勘定）"
+          ],
+          "explanation": "工場の製品を減らし、本社勘定を借方へ記録します。"
+        }
+      ]
+    },
+    {
+      "id": "g2i-hq-mirror-close",
+      "title": "本社元帳で照合する工場との内部取引",
+      "description": "本社と工場はそれぞれ独立した記帳をする。10月の本社側を記録する。工場は原価で製品を本社へ送り、外部への販売を本社が行う。工場では製品1個当たりの材料1 kgを工程の始点で全投入し、加工費は直接賃金のみである。期首に本社現金100,000円があり、工場と本社の期首棚卸はない。",
+      "topicIds": [
+        "g2i-factory-separate",
+        "g2i-ledger",
+        "g2i-finished-sale",
+        "g2i-manufacturing-statements"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equity",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "materials",
+          "memo": "本社が材料を現金購入し、そのまま工場に送った",
+          "lines": [
+            {
+              "account": "factory",
+              "side": "debit",
+              "amount": "37500"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "37500",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "labor",
+          "memo": "本社が工場の賃金を立て替えた",
+          "lines": [
+            {
+              "account": "factory",
+              "side": "debit",
+              "amount": "32400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "32400",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "transfer",
+          "memo": "工場から製品を原価で受け入れた",
+          "lines": [
+            {
+              "account": "finished",
+              "side": "debit",
+              "amount": "46200"
+            },
+            {
+              "account": "factory",
+              "side": "credit",
+              "amount": "46200"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "外部の得意先へ現金で販売した",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "63000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "63000"
+            }
+          ]
+        },
+        {
+          "id": "cogs",
+          "memo": "販売分の原価を振り替えた",
+          "lines": [
+            {
+              "account": "cogs",
+              "side": "debit",
+              "amount": "38500"
+            },
+            {
+              "account": "finished",
+              "side": "credit",
+              "amount": "38500"
+            }
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "本社と工場の共通資料",
+          "headers": [
+            "証憑",
+            "数量・取引条件"
+          ],
+          "rows": [
+            [
+              "本社の仕入領収書",
+              "材料75 kg、500 円/kg。本社が現金で購入して工場に直送"
+            ],
+            [
+              "工場の出庫票",
+              "材料60 kgを製造に使用"
+            ],
+            [
+              "工場作業票・本社給与台帳",
+              "直接作業27 時間、1,200 円/時。本社が現金払い"
+            ],
+            [
+              "工場の完成報告書",
+              "48 個完成、月末仕掛品12 個（加工進捗50％）"
+            ],
+            [
+              "工場の出荷伝票",
+              "完成品42 個を原価で本社へ送付"
+            ],
+            [
+              "本社の販売伝票",
+              "35 個を1,800 円/個で現金販売"
+            ]
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "外部販売の売上63,000円と売上原価38,500円を本社元帳で集計すると、月次利益は24,500円です。",
+        "balanceSheet": "本社の工場勘定は借方23,700円です。全社集計で工場側の本社勘定と相殺します。",
+        "cashFlow": "売上の現金受取63,000円より、材料・賃金の支払69,900円が多いため、営業活動の現金は6,900円減少しました。",
+        "tryIt": "本社側の工場勘定の増減を工場側の本社勘定と照らし合わせ、外部販売を記録しましょう。"
+      },
+      "questions": [
+        {
+          "id": "sent-material",
+          "prompt": "工場に渡した材料の取得額はいくらですか。",
+          "formula": [
+            "75",
+            "500",
+            "*"
+          ],
+          "explanation": "購入数量75 kgに購入単価500円/kgを掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "paid-labor",
+          "prompt": "本社が工場に代わり支払った賃金はいくらですか。",
+          "formula": [
+            "27",
+            "1200",
+            "*"
+          ],
+          "explanation": "直接作業27時間に1時間当たりの賃率を掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "conversion-rate",
+          "prompt": "加工費の完成品換算1個当たり原価はいくらですか。",
+          "formula": [
+            "27",
+            "1200",
+            "*",
+            "48",
+            "12",
+            "50",
+            "*",
+            "100",
+            "/",
+            "+",
+            "/"
+          ],
+          "explanation": "加工費32,400円を完成48個と月末仕掛品の加工換算量6個の合計で割ります。",
+          "unit": "円/個"
+        },
+        {
+          "id": "transfer-cost",
+          "prompt": "本社に送付した製品42個の原価はいくらですか。",
+          "formula": [
+            "42",
+            "60",
+            "500",
+            "*",
+            "48",
+            "12",
+            "+",
+            "/",
+            "600",
+            "+",
+            "*"
+          ],
+          "explanation": "材料原価500円/個と加工原価600円/個を合わせ、送付した42個分を計算します。",
+          "unit": "円"
+        },
+        {
+          "id": "factory-balance",
+          "prompt": "本社の工場勘定の借方残高はいくらですか。",
+          "formula": [
+            "37500",
+            "32400",
+            "+",
+            "46200",
+            "-"
+          ],
+          "explanation": "材料と賃金を借方、工場から受け取った製品の原価を貸方に記録します。",
+          "unit": "円"
+        },
+        {
+          "id": "external-cogs",
+          "prompt": "外部販売分の売上原価はいくらですか。",
+          "formula": [
+            "35",
+            "46200",
+            "42",
+            "/",
+            "*"
+          ],
+          "explanation": "受け入れた製品の単位原価1,100円を外部販売の35個に掛けます。",
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "本社が記録する当月の利益はいくらですか。",
+          "formula": [
+            "35",
+            "1800",
+            "*",
+            "38500",
+            "-"
+          ],
+          "explanation": "外部への現金売上63,000円から売上原価38,500円を引きます。",
+          "unit": "円"
+        },
+        {
+          "id": "transfer-side",
+          "prompt": "製品受入れ時の本社側の貸方科目はどれですか。",
+          "answer": "工場（内部連絡勘定）",
+          "options": [
+            "売上",
+            "工場（内部連絡勘定）",
+            "買掛金"
+          ],
+          "explanation": "本社が製品を借方に計上し、工場勘定を貸方に計上します。"
         }
       ]
     }

@@ -1,5 +1,12 @@
 # Scope and decisions
 
+## 2026-11-23, period close, registers and source exercises
+
+- Calculate final PL, BS and CS from the adjusted journal. Close income and expense balances into an income summary and then into the selected equity account using the Lean closing operation. Open the next period from the resulting permanent balances. Keep browser-tab records and export JSON with the original inputs and both stages.
+- Use typed dated source rows for customer, supplier, item and asset detail. Derive exact proposed postings, validate the whole draft through Core, and compare its control balances with the independently maintained detail and optionally supplied general-ledger figures.
+- Apply a supplied allowance estimate to the live receivable balance using Core at the posting scale. A positive or negative difference produces a checked increase or release proposal that the user adds to the adjusting journal.
+- Add original exercises that show source data and support entry from an empty journal. Supply exchange, recognition, time, tax and cost inputs as exercise assumptions. The chart of accounts and measurement assumptions live in Tools.
+
 ## 2026-11-23, rate application and rounding settings
 
 - Route percentage rounding through the SDK to Core's exact rate operations, with the source and output scales exposed in the trace.

@@ -5,7 +5,8 @@ internal sealed record CurriculumLesson(
     string Id, string Title, string Description, IReadOnlyList<string> TopicIds,
     IReadOnlyList<OpeningLine> Opening, IReadOnlyList<DraftEntry> Entries,
     LessonGuide Guide, IReadOnlyList<LessonQuestion> Questions, IReadOnlyList<string>? ExtraAccounts = null,
-    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null);
+    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null,
+    IReadOnlyList<LessonSourceTable>? SourceTables = null, AllowanceProfile? Allowance = null);
 internal sealed record BreakEvenChart(string Price, string VariableCost, string FixedCost, int MaxQuantity);
 internal sealed record CurriculumPack(
     int Grade, string Category, LessonSource Source, IReadOnlyList<CurriculumTopic> Topics,
@@ -40,6 +41,9 @@ internal sealed record Curriculum(IReadOnlyList<Lesson> Lessons, IReadOnlyList<T
                     throw new InvalidDataException($"Lesson {lesson.Id} must have unique topics and at least one question.");
                 if (lesson.AdjustmentEntryIds?.Any(id => !lesson.Entries.Any(entry => entry.Id == id)) == true)
                     throw new InvalidDataException($"Lesson {lesson.Id} has an unknown adjusting entry.");
+                if (lesson.SourceTables?.Any(table => table.Headers.Count == 0 ||
+                    table.Rows.Any(row => row.Count != table.Headers.Count)) == true)
+                    throw new InvalidDataException($"Lesson {lesson.Id} has an invalid source table.");
                 foreach (var id in lesson.TopicIds)
                 {
                     if (!references.TryGetValue(id, out var owners))
@@ -53,12 +57,17 @@ internal sealed record Curriculum(IReadOnlyList<Lesson> Lessons, IReadOnlyList<T
                     .ToHashSet(StringComparer.Ordinal);
                 if (!used.IsSubsetOf(accountIds))
                     throw new InvalidDataException($"Lesson {lesson.Id} references unknown accounts.");
+                if (lesson.Allowance is { } allowance)
+                    AllowanceAdjustment.Validate(lesson.Id, allowance, pack.Accounts, used);
                 var firstTopic = packTopics[lesson.TopicIds[0]];
+                var entries = lesson.AdjustmentEntryIds is { } adjustments
+                    ? lesson.Entries.Select(entry => adjustments.Contains(entry.Id) ? entry with { IsAdjustment = true } : entry).ToArray()
+                    : lesson.Entries;
                 lessons.Add(new(
                     lesson.Id, pack.Grade, pack.Category, lesson.Title, lesson.Description,
                     pack.Accounts.Where(account => used.Contains(account.Id)).ToArray(),
-                    lesson.Opening, lesson.Entries, lesson.Guide, SourcePage(pack.Source, firstTopic),
-                    lesson.TopicIds, lesson.Questions, lesson.AdjustmentEntryIds, lesson.BreakEven));
+                    lesson.Opening, entries, lesson.Guide, SourcePage(pack.Source, firstTopic),
+                    lesson.TopicIds, lesson.Questions, lesson.AdjustmentEntryIds, lesson.BreakEven, lesson.SourceTables, lesson.Allowance));
             }
 
             foreach (var topic in pack.Topics)

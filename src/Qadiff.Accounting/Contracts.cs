@@ -14,6 +14,9 @@ public sealed record AccountingResult(
     IReadOnlyList<BalanceRow> Rows, IReadOnlyList<Posting> CarryForward);
 public sealed record CheckResult(bool Valid, IReadOnlyList<string> Errors);
 
+public sealed record ClosingRule(IReadOnlyList<string> TemporaryAccounts, string ClearingAccount, string EntryId);
+public sealed record ClosingResult(IReadOnlyList<JournalEntry> ClosingEntries, AccountingResult Ledger);
+
 public enum RoundingMode { Floor, Ceiling, TowardZero, AwayFromZero, HalfAwayFromZero }
 public sealed record RoundingRule(RoundingMode Mode, int Scale);
 /// <summary>An amount in minor units at the source scale, a signed rational rate, and the output rounding rule.</summary>

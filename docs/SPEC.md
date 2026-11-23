@@ -26,17 +26,45 @@ Supply the period ledger with its adjusting entries and before transfers that cl
 
 ## Bookkeeping Web worksheet
 
-The worksheet presents 161 original exercises on the 2026 日商簿記 grade 3 and 2 syllabus. Each ledger exercise supplies a JPY (scale 0) chart of accounts, balanced opening balances, an editable draft of one period, explanations and a source link. Analytical exercises include questions grounded in the stated facts.
+The worksheet presents 182 original exercises and 572 questions on the 2026 日商簿記 grade 3 and 2 syllabus. Each ledger exercise supplies a JPY (scale 0) chart of accounts, balanced opening balances, an editable current-period draft, explanations and a source link. The new commercial and industrial exercises supply tabular source facts, and the learner can clear the example journal and enter their own postings before checking the result.
 
-- `GET /api/lessons` returns the catalog and question prompts. `GET /api/coverage` maps each tracked topic to the official PDF page and its exercise IDs. `GET /health` indicates the ASP.NET host is running.
-- `POST /api/calculate` accepts `{lessonId, entries}`. Each entry contains `{id, memo, lines}` and each line contains `{account, side, amount, activity?}`. Side is `debit` or `credit`. Amount is a canonical positive integer string with at most 18 digits. Each cash line requires one activity. Divide a cash posting into separate lines if the transaction has multiple activities. The draft supports up to 100 entries with up to 20 lines each and a 256 KiB request body.
+- `GET /api/lessons` returns the catalog, source tables and question prompts. `GET /api/coverage` maps each tracked topic to the official PDF page and its exercise IDs. `GET /health` indicates the ASP.NET host is running.
+- `POST /api/calculate` accepts `{lessonId, entries, opening?}`. Each entry contains `{id, memo, lines, isAdjustment?}` and each line contains `{account, side, amount, activity?}`. Side is `debit` or `credit`. Amount is a canonical positive integer string with at most 18 digits. Each cash line requires one activity. Divide a cash posting into separate lines if the transaction has multiple activities. The draft supports up to 100 entries with up to 20 lines each and a 256 KiB request body.
 - The Web host resolves opening balances and classifications from the lesson, maps the draft to SDK inputs and calls `CalculateStatementsAsync` and `CalculateAsync`. The response includes the JPY `UnitStatements` fields, `ledger` with Core's rows and carry-forward, and `matchesExample`. A Core imbalance responds with HTTP 422 and identifies the entry. Transport failures and exhausted calculation capacity respond with HTTP 503.
 - Journal comparison matches the multiset of entries after aggregating amounts within each entry by account, side and cash activity. IDs, memos, and the order of entries and lines are presentation details for this comparison. Browser drafts are independent for each exercise and start from the lesson defaults after a reload.
 - `POST /api/lessons/{lessonId}/answers` accepts `{answers: {questionId: string}}` and returns the verdict, expected result and explanation for each submitted answer. Numeric answers use exact integers and accept digit separators and full-width digits. Trusted lesson data supplies integer expressions with integral intermediate divisions or the permitted choices.
-- The browser displays the trial balance, account ledger and linked PL, BS and CS. The selected closing worksheet calculates the eight-column workpaper from the designated adjusting entries, and the CVP exercise updates the chart from the selected sales volume.
+- The browser displays the trial balance, account ledger and linked PL, BS and CS. Marking any journal entry as an adjustment adds its movements to the eight-column workpaper. The CVP exercise updates the chart from the selected sales volume.
 - CS groups the period's net cash movements into operating, investing and financing activities. Cash transfers stay within cash and have zero net effect. The learner sets the activity; the lesson explains each suggested posting and classification. The app uses pre-closing journal snapshots.
 
 Set `ACCOUNTING_CORE_BIN` (or the ASP.NET setting `Accounting:CoreExecutable`) to the absolute Core executable path. The default listener is `http://localhost:5080`. Tools builds independently of Core and the browser tests. The separate `qadiff-accounting-tools-test` project exercises the app with the real Core binary.
+
+## Period close and next opening
+
+The SDK's `CalculateClosingAsync(input, closing)` returns the generated transfer and the expanded ledger. `CheckClosingAsync(input, closing, result)` compares a candidate. `ClosingRule` passes the temporary account ids, a caller-specified clearing target and a fresh entry id. CLI callers forward the same v1 JSON.
+
+The lesson's `POST /api/close-period` takes the same journal as `/api/calculate` plus `closingAccount`, an equity account from the lesson. Entries can carry `isAdjustment: true`. The operation calculates the original and adjusted balances and the adjusted PL, BS and CS. It then asks Core to clear revenue and expense balances into an income summary account and transfer the resulting net balance into the designated equity account. The returned ledger contains the two transfers when their amounts are nonzero. It supplies the next opening from the post-closing carry.
+
+The lesson preserves its adjusted period statements after close and locks its journal in that browser session. Start the next period to send that closing response's `nextOpening` as the `opening` override for a new journal. An opening override allows one nonzero balance per known permanent account and is checked for balance by Core. Close records stay available while working in the same browser tab and can be saved as JSON with the input, before/after rows, statements and transfers.
+
+```mermaid
+flowchart LR
+  D[Current journal] --> U[Unadjusted trial balance]
+  D --> A[Adjusted trial balance]
+  A --> S[Period PL, BS and CS]
+  A --> C[Core closing transfers]
+  C --> N[Post-closing carry]
+  N --> O[Next period opening]
+```
+
+## Allowance adjustment
+
+`POST /api/adjust-allowance` accepts a lesson's journal and `allowanceRate` as a percentage string from 0 to 100. The configured lesson specifies the receivable, contra-asset, charge and reversal accounts. Core calculates the receivable and existing allowance balances. Core applies the supplied percentage, using the current rounding mode and the ledger's posting scale 0. The Web adapter proposes the balanced increase or release and verifies the expanded draft through Core before returning it. A zero difference has no proposed entry. The learner can add the proposal as an adjustment. The response keeps the exact rate inputs, result and rounding revision.
+
+## Subsidiary ledgers and registers
+
+`/registers.html` submits dated source rows to `POST /api/registers/calculate`. Select receivables, payables, inventory or fixed assets and supply the unit and its posting scale. Customers and suppliers are tracked by party and document, with partial settlements and credit adjustments. Inventory tracks quantities and receipt/pick costs by item using FIFO or moving weighted average. Fixed assets track acquisition, accumulated depreciation, residual and disposal by asset, with supplied straight-line periods and proceeds. Inventory and fixed-asset allocations round cumulative minor-unit cost using half-away rounding and post the incremental amount.
+
+The adapter submits the proposed ledger to Core, compares the resulting control balances with the detail and optionally compares them with separately entered general-ledger balances. A report contains dated source rows, proposed postings, movements, balances and reconciliation. The browser can save the report as JSON. Journal proposals and the browser's close records are worksheets. Authoritative posting, durable period locks and external integrations belong to the consuming application.
 
 ## Web rounding settings and practice
 

@@ -10,14 +10,17 @@ internal sealed record Lesson(
     IReadOnlyList<LessonAccount> Accounts, IReadOnlyList<OpeningLine> Opening,
     IReadOnlyList<DraftEntry> Entries, LessonGuide Guide, LessonSource Source,
     IReadOnlyList<string>? TopicIds = null, IReadOnlyList<LessonQuestion>? Questions = null,
-    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null);
+    IReadOnlyList<string>? AdjustmentEntryIds = null, BreakEvenChart? BreakEven = null,
+    IReadOnlyList<LessonSourceTable>? SourceTables = null, AllowanceProfile? Allowance = null);
 internal sealed record LessonAccount(string Id, string Name, AccountKind Kind);
 internal sealed record OpeningLine(string Account, PostingSide Side, string Amount);
 internal sealed record LessonGuide(string ProfitAndLoss, string BalanceSheet, string CashFlow, string TryIt);
 internal sealed record LessonSource(string Label, string Url);
+internal sealed record LessonSourceTable(string Title, IReadOnlyList<string> Headers, IReadOnlyList<IReadOnlyList<string>> Rows);
 
-internal sealed record CalculationRequest(string LessonId, IReadOnlyList<DraftEntry?> Entries);
-internal sealed record DraftEntry(string Id, string Memo, IReadOnlyList<DraftLine?> Lines);
+internal sealed record CalculationRequest(string LessonId, IReadOnlyList<DraftEntry?> Entries,
+    IReadOnlyList<OpeningLine?>? Opening = null, string? ClosingAccount = null, string? AllowanceRate = null);
+internal sealed record DraftEntry(string Id, string Memo, IReadOnlyList<DraftLine?> Lines, bool IsAdjustment = false);
 internal sealed record DraftLine(string Account, PostingSide Side, string Amount, CashActivity? Activity = null);
 
 internal sealed class LessonLedger(Lesson lesson)
@@ -32,10 +35,13 @@ internal sealed class LessonLedger(Lesson lesson)
         .Select(line => ToPosting(line.Account, line.Side, line.Amount)).ToArray();
     private readonly string[] example = Signatures(lesson.Entries);
 
+    public AllowanceProfile? Allowance => lesson.Allowance;
+
     public bool MatchesExample(IReadOnlyList<DraftEntry?> drafts) =>
         example.SequenceEqual(Signatures(drafts), StringComparer.Ordinal);
 
-    public (AccountingInput Input, StatementReporting Reporting) Prepare(IReadOnlyList<DraftEntry?> drafts)
+    public (AccountingInput Input, StatementReporting Reporting) Prepare(
+        IReadOnlyList<DraftEntry?> drafts, IReadOnlyList<OpeningLine?>? nextOpening = null)
     {
         if (drafts.Count > 100)
             throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
@@ -73,7 +79,21 @@ internal sealed class LessonLedger(Lesson lesson)
             entries.Add(new(draft.Id, postings));
         }
 
-        return (new(Units, opening, entries), new(accounts, allocations));
+        return (new(Units, nextOpening is null ? opening : PrepareOpening(nextOpening), entries), new(accounts, allocations));
+    }
+
+    private Posting[] PrepareOpening(IReadOnlyList<OpeningLine?> lines)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        return lines.Select(line =>
+        {
+            if (line is null || !accountKinds.TryGetValue(line.Account, out var kind) || PeriodClosing.IsTemporary(kind) ||
+                !seen.Add(line.Account) || line.Amount.Length == 0 ||
+                line.Amount.Length > (line.Side == PostingSide.Credit ? 1023 : 1024) || line.Amount[0] == '0' ||
+                !line.Amount.All(char.IsAsciiDigit))
+                throw new DraftInputException("INVALID_PERIOD_OPENING", "繰越できる科目の残高を1科目に1行ずつ入力してください。");
+            return ToPosting(line.Account, line.Side, line.Amount);
+        }).ToArray();
     }
 
     private static Posting ToPosting(string account, PostingSide side, string amount) =>

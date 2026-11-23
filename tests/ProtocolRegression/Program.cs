@@ -188,6 +188,32 @@ foreach (var response in malformedRateResults)
 RespondWith("""{"protocolVersion":1,"ok":true,"valid":false}""");
 await ExpectException<InvalidDataException>(() => core.CheckRateAsync(rateInput, rateResult), "check rate missing errors");
 
+var closingRule = new ClosingRule(["sales"], "retained", "close-1");
+const string closingRequest = """
+    {"protocolVersion":1,"operation":"calculateClosing","input":{"units":[{"id":"JPY","scale":0}],"opening":[],"entries":[]},
+     "closing":{"temporaryAccounts":["sales"],"clearingAccount":"retained","entryId":"close-1"}}
+    """;
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"closingEntries":[],"ledger":{"rows":[],"carryForward":[]}}}""",
+    request: closingRequest);
+var closing = await core.CalculateClosingAsync(input, closingRule);
+if (closing.ClosingEntries.Count != 0 || closing.Ledger.CarryForward.Count != 0)
+    throw new Exception("Expected no transfers for an empty period.");
+
+const string closingCheckRequest = """
+    {"protocolVersion":1,"operation":"checkClosing","input":{"units":[{"id":"JPY","scale":0}],"opening":[],"entries":[]},
+     "closing":{"temporaryAccounts":["sales"],"clearingAccount":"retained","entryId":"close-1"},
+     "result":{"closingEntries":[],"ledger":{"rows":[],"carryForward":[]}}}
+    """;
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":false,"errors":["CLOSING_MISMATCH"]}""", request: closingCheckRequest);
+var closingVerdict = await core.CheckClosingAsync(input, closingRule, closing);
+if (closingVerdict.Valid || !closingVerdict.Errors.SequenceEqual(["CLOSING_MISMATCH"]))
+    throw new Exception("Expected the closing mismatch diagnostic.");
+
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"closingEntries":[null],"ledger":{"rows":[],"carryForward":[]}}}""");
+await ExpectException<InvalidDataException>(() => core.CalculateClosingAsync(input, closingRule), "null closing entry");
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"closingEntries":[],"ledger":{"rows":[],"carryForward":[null]}}}""");
+await ExpectException<InvalidDataException>(() => core.CalculateClosingAsync(input, closingRule), "null post-closing carry");
+
 RespondWith(emptyResult, error: "stub failure");
 await ExpectException<InvalidOperationException>(() => core.CalculateAsync(input), "nonzero process exit",
     $"Core exited with code {stubFailureExitCode}: stub failure");
