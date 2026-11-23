@@ -12,7 +12,7 @@ Build Accounting Core in its own repository. From this repository, point the Web
 ACCOUNTING_CORE_BIN=/absolute/path/to/accounting-core dotnet run --project apps/AccountingWeb
 ```
 
-The Japanese worksheet uses 182 original exercises and 572 questions on the 2026 日商簿記 grade 3 and 2 syllabus. Start from a blank journal or edit the worked postings, then view the trial balance, general ledger and linked PL, BS and CS calculated by Lean Core. [Bookkeeping worksheet](http://localhost:5080)
+The Japanese worksheet uses 271 original exercises and 933 questions across the 2026 日商簿記 grade 3 and 2 syllabus and portable Grade 1 topics. Start from a blank journal or edit the worked postings, then view the trial balance, general ledger and linked PL, BS and CS calculated by Lean Core. [Bookkeeping worksheet](http://localhost:5080) · [Grade 1 scope](docs/grade-one-scope.ja.md)
 
 Mark adjusting entries, check the workpaper, run the close and open the next period with the remaining permanent balances. The allowance exercise calculates the adjustment from the edited book and a supplied percentage. The register page calculates receivables, payables, FIFO or moving-average inventory and fixed assets, and reconciles their balances against the general ledger. [Close and carry-forward exercise](http://localhost:5080/?lesson=g3-closing-and-carryforward#closing) · [Registers](http://localhost:5080/registers.html)
 

@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-23, portable Grade 1 exercises and application workflow
+
+- Add the portable parts of the 2026 Grade 1 syllabus as original exercises with source records and independent expectations. Contract terms, rates and accounting choices are provided by the exercise. National rules and mandated presentation are represented in the scope notes. [Grade 1 scope](grade-one-scope.ja.md)
+- Keep period selection, approval, final posting, locking and reopening with the application that owns the ledger. The app retains the snapshot it approved and uses the calculation and checker on that snapshot. Tools presents the arithmetic and the next opening in a worksheet.
+
 ## 2026-11-23, period close, registers and source exercises
 
 - Calculate final PL, BS and CS from the adjusted journal. Close income and expense balances into an income summary and then into the selected equity account using the Lean closing operation. Open the next period from the resulting permanent balances. Keep browser-tab records and export JSON with the original inputs and both stages.

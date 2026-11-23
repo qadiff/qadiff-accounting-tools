@@ -1,0 +1,2492 @@
+{
+  "grade": 1,
+  "category": "工業簿記・原価計算",
+  "source": {
+    "label": "日本商工会議所 簿記検定試験出題区分表（2026年度適用）",
+    "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen.pdf"
+  },
+  "topics": [
+    {
+      "id": "g1m-cvp-sensitivity",
+      "title": "価格・変動費・数量が変わるときのCVP感度分析",
+      "section": "第十三 3",
+      "page": 2
+    },
+    {
+      "id": "g1m-multi-product",
+      "title": "多品種の販売構成を使うCVP分析",
+      "section": "第十三 4",
+      "page": 2
+    },
+    {
+      "id": "g1m-absorption-cvp",
+      "title": "全部原価計算の損益分岐",
+      "section": "第十三 5",
+      "page": 2
+    },
+    {
+      "id": "g1m-scatter",
+      "title": "散布図による原価の傾向と残差",
+      "section": "第十四 3",
+      "page": 2
+    },
+    {
+      "id": "g1m-regression",
+      "title": "最小二乗による変動費と固定費の推定",
+      "section": "第十四 4",
+      "page": 2
+    },
+    {
+      "id": "g1m-direct-standard",
+      "title": "直接標準原価計算の記帳と製品残高",
+      "section": "第十五 4",
+      "page": 2
+    },
+    {
+      "id": "g1m-price",
+      "title": "限界利益と機会原価を使う価格決定",
+      "section": "第十五 5",
+      "page": 2
+    },
+    {
+      "id": "g1m-operating-decisions",
+      "title": "特別注文・内製外注の業務的意思決定",
+      "section": "第十九 1",
+      "page": 2
+    },
+    {
+      "id": "g1m-linear-programming",
+      "title": "複数の制約とリニアー・プログラミング",
+      "section": "第十五 6",
+      "page": 2
+    },
+    {
+      "id": "g1m-responsibility",
+      "title": "事業部のROIと残余利益",
+      "section": "第十五 7",
+      "page": 2
+    },
+    {
+      "id": "g1m-selling-cost",
+      "title": "営業費の経路別分析",
+      "section": "第十七 3",
+      "page": 2
+    },
+    {
+      "id": "g1m-capital-budget",
+      "title": "資本予算で区別する設備投資と日常費用",
+      "section": "第十九 2 ア",
+      "page": 2
+    },
+    {
+      "id": "g1m-project-cash-flows",
+      "title": "設備投資の増分CFと運転資本の回収",
+      "section": "第十九 2 ウ",
+      "page": 2
+    },
+    {
+      "id": "g1m-valuation",
+      "title": "設備投資評価のNPV・IRR・回収期間",
+      "section": "第十九 2 イ",
+      "page": 2
+    },
+    {
+      "id": "g1m-cost-of-capital",
+      "title": "加重平均資本コストと制限のある資本配分",
+      "section": "第十九 2 エ",
+      "page": 2
+    },
+    {
+      "id": "g1m-life-cycle",
+      "title": "製品のライフサイクル原価",
+      "section": "第二十 1",
+      "page": 2
+    },
+    {
+      "id": "g1m-kaizen",
+      "title": "原価企画・維持・改善と目標原価",
+      "section": "第二十 3",
+      "page": 2
+    },
+    {
+      "id": "g1m-quality",
+      "title": "品質原価の予防・評価・内部失敗・外部失敗",
+      "section": "第二十 2",
+      "page": 2
+    },
+    {
+      "id": "g1m-abc",
+      "title": "活動基準原価計算（ABC）と製品別配賦",
+      "section": "第二十 4",
+      "page": 2
+    }
+  ],
+  "accounts": [
+    {
+      "id": "cash",
+      "name": "現金",
+      "kind": "cash"
+    },
+    {
+      "id": "capital",
+      "name": "資本金",
+      "kind": "equity"
+    },
+    {
+      "id": "inventory",
+      "name": "製品",
+      "kind": "asset"
+    },
+    {
+      "id": "sales",
+      "name": "売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "cost-of-sales",
+      "name": "売上原価",
+      "kind": "expense"
+    },
+    {
+      "id": "selling-expense",
+      "name": "販売費",
+      "kind": "expense"
+    },
+    {
+      "id": "work-in-process",
+      "name": "仕掛品",
+      "kind": "asset"
+    },
+    {
+      "id": "variable-cost-variance",
+      "name": "変動製造原価差異",
+      "kind": "expense"
+    },
+    {
+      "id": "fixed-factory-expense",
+      "name": "固定製造費",
+      "kind": "expense"
+    },
+    {
+      "id": "equipment",
+      "name": "設備",
+      "kind": "asset"
+    },
+    {
+      "id": "depreciation-expense",
+      "name": "減価償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "accumulated-depreciation",
+      "name": "減価償却累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "operating-expense",
+      "name": "営業費用",
+      "kind": "expense"
+    },
+    {
+      "id": "buffer-inventory",
+      "name": "予備材料",
+      "kind": "asset"
+    },
+    {
+      "id": "product-a",
+      "name": "製品A",
+      "kind": "asset"
+    },
+    {
+      "id": "product-b",
+      "name": "製品B",
+      "kind": "asset"
+    },
+    {
+      "id": "overhead",
+      "name": "製造間接費",
+      "kind": "asset"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "g1m-cvp-sensitivity",
+      "title": "単価と変動費が同時に変わるときの損益分岐",
+      "description": "新条件の利益を計算し、従来の利益を保つには固定費をいくら下げる必要があるか求めます。費用構造は各計画の数量範囲で一定とします。",
+      "topicIds": [
+        "g1m-cvp-sensitivity"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "限界利益の増加と販売数量の減少を分けて把握します。",
+        "balanceSheet": "価格と数量の計画です。",
+        "cashFlow": "実際に売上や支払が生じた日に記帳します。",
+        "tryIt": "利益差を単価だけで説明できるか確認します。"
+      },
+      "questions": [
+        {
+          "id": "old-income",
+          "prompt": "従来の利益はいくらですか。",
+          "explanation": "従来の1個当たり限界利益を800個に掛け、固定費を引きます。",
+          "formula": [
+            "5000",
+            "3000",
+            "-",
+            "800",
+            "*",
+            "1260000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "new-income",
+          "prompt": "新計画の利益はいくらですか。",
+          "explanation": "新しい限界利益は2,100円です。",
+          "formula": [
+            "5300",
+            "3200",
+            "-",
+            "750",
+            "*",
+            "1260000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "fixed-saving",
+          "prompt": "従来と同じ利益を得るための固定費削減額はいくらですか。",
+          "explanation": "利益差25,000円が必要な固定費削減額です。",
+          "formula": [
+            "340000",
+            "315000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "new-break-even",
+          "prompt": "削減前の新条件で損益分岐点は何個ですか。",
+          "explanation": "固定費を新しい限界利益で割ります。",
+          "formula": [
+            "1260000",
+            "5300",
+            "3200",
+            "-",
+            "/"
+          ],
+          "unit": "個"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "月間の販売計画（円と個）",
+          "headers": [
+            "条件",
+            "販売単価",
+            "単位変動費",
+            "販売数量",
+            "固定費"
+          ],
+          "rows": [
+            [
+              "従来",
+              "5000",
+              "3000",
+              "800",
+              "1260000"
+            ],
+            [
+              "新計画",
+              "5300",
+              "3200",
+              "750",
+              "1260000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-multi-product",
+      "title": "販売構成で変わる複数製品の損益分岐",
+      "description": "製品AとBを指定した販売構成のまま販売します。構成をひとまとまりとして限界利益と損益分岐を求めます。",
+      "topicIds": [
+        "g1m-multi-product"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "構成ごとの限界利益合計から、固定費を回収する販売数量を求めます。",
+        "balanceSheet": "販売構成は計画上の前提です。",
+        "cashFlow": "販売計画から現金収支を見積もるには決済条件も必要です。",
+        "tryIt": "Aの数量だけを増やした場合に構成が一定か確認します。"
+      },
+      "questions": [
+        {
+          "id": "mix-margin",
+          "prompt": "基準構成5個あたりの限界利益はいくらですか。",
+          "explanation": "A3個とB2個の限界利益を合計します。",
+          "formula": [
+            "500",
+            "300",
+            "-",
+            "3",
+            "*",
+            "800",
+            "500",
+            "-",
+            "2",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "break-even-a",
+          "prompt": "基準構成で損益分岐点のAは何個ですか。",
+          "explanation": "132,000円を1組1,200円で割り、Aの構成比を掛けます。",
+          "formula": [
+            "132000",
+            "1200",
+            "/",
+            "3",
+            "*"
+          ],
+          "unit": "個"
+        },
+        {
+          "id": "break-even-sales",
+          "prompt": "基準構成の損益分岐点売上高はいくらですか。",
+          "explanation": "1組の売上は3,100円で、損益分岐は110組です。",
+          "formula": [
+            "500",
+            "3",
+            "*",
+            "800",
+            "2",
+            "*",
+            "+",
+            "132000",
+            "1200",
+            "/",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "new-count",
+          "prompt": "変更後は損益分岐に何組必要ですか。",
+          "explanation": "A4個とB1個の限界利益は1,100円です。",
+          "formula": [
+            "132000",
+            "500",
+            "300",
+            "-",
+            "4",
+            "*",
+            "800",
+            "500",
+            "-",
+            "+",
+            "/"
+          ],
+          "unit": "組"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "製品条件と固定費",
+          "headers": [
+            "項目",
+            "製品A",
+            "製品B"
+          ],
+          "rows": [
+            [
+              "販売単価",
+              "500",
+              "800"
+            ],
+            [
+              "単位変動費",
+              "300",
+              "500"
+            ],
+            [
+              "基準の構成",
+              "3",
+              "2"
+            ],
+            [
+              "変更後の構成",
+              "4",
+              "1"
+            ]
+          ]
+        },
+        {
+          "title": "共通の固定費",
+          "headers": [
+            "項目",
+            "金額（円）"
+          ],
+          "rows": [
+            [
+              "固定費",
+              "132000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-absorption-cvp",
+      "title": "生産一定の全部原価と直接原価の損益分岐",
+      "description": "同じ生産・販売資料で全部原価と直接原価の損益を比較します。実際の仕訳には全部原価を使い、比較では生産数量を100個に固定します。",
+      "topicIds": [
+        "g1m-absorption-cvp"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "8000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "8000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "manufacture",
+          "memo": "100個の製品を全部原価で計上",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "5000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "70個を現金販売",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "5600",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "5600"
+            }
+          ]
+        },
+        {
+          "id": "recognize-cost",
+          "memo": "販売した70個の払出原価",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "3500"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "3500"
+            }
+          ]
+        },
+        {
+          "id": "selling",
+          "memo": "変動と固定の販売費を支払",
+          "lines": [
+            {
+              "account": "selling-expense",
+              "side": "debit",
+              "amount": "850"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "850",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "利益1,250円。固定製造費のうち450円は棚卸資産に含まれます。",
+        "balanceSheet": "売れ残った30個が単価50円で残ります。",
+        "cashFlow": "製造は5,000円、販売費は850円を支払い、売上5,600円を受け取ります。",
+        "tryIt": "販売数量が生産数量と同じときの両方式の利益差を考えます。"
+      },
+      "questions": [
+        {
+          "id": "unit-absorption",
+          "prompt": "全部原価の製品単価はいくらですか。",
+          "explanation": "固定製造費を100個に配賦して変動製造原価に加えます。",
+          "formula": [
+            "1500",
+            "100",
+            "/",
+            "35",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "absorbed-profit",
+          "prompt": "販売70個の全部原価での利益はいくらですか。",
+          "explanation": "売価から製品単価と変動販売単価を引き、70個に掛けて固定販売費を差し引きます。",
+          "formula": [
+            "80",
+            "50",
+            "-",
+            "5",
+            "-",
+            "70",
+            "*",
+            "500",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "break-even-absorption",
+          "prompt": "全部原価の損益分岐は何個ですか。",
+          "explanation": "固定製造費は製品単価に含まれます。固定販売費を1個当たり25円で割ります。",
+          "formula": [
+            "500",
+            "80",
+            "50",
+            "-",
+            "5",
+            "-",
+            "/"
+          ],
+          "unit": "個"
+        },
+        {
+          "id": "break-even-direct",
+          "prompt": "直接原価の損益分岐は何個ですか。",
+          "explanation": "直接原価では固定製造費も期間の固定費に加えます。",
+          "formula": [
+            "1500",
+            "500",
+            "+",
+            "80",
+            "35",
+            "-",
+            "5",
+            "-",
+            "/"
+          ],
+          "unit": "個"
+        },
+        {
+          "id": "profit-delta",
+          "prompt": "全部原価の利益が直接原価より多い額はいくらですか。",
+          "explanation": "売れ残った30個に固定製造費15円ずつが含まれます。",
+          "formula": [
+            "100",
+            "70",
+            "-",
+            "1500",
+            "100",
+            "/",
+            "*"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "当月の製造・販売資料",
+          "headers": [
+            "項目",
+            "数量・金額"
+          ],
+          "rows": [
+            [
+              "生産数量",
+              "100"
+            ],
+            [
+              "販売数量",
+              "70"
+            ],
+            [
+              "売価",
+              "80"
+            ],
+            [
+              "単位変動製造原価",
+              "35"
+            ],
+            [
+              "固定製造費",
+              "1500"
+            ],
+            [
+              "単位変動販売費",
+              "5"
+            ],
+            [
+              "固定販売費",
+              "500"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-scatter-regression",
+      "title": "散布図のデータと最小二乗による原価予測",
+      "description": "作業時間を説明変数、保全費を目的変数として、同じ観測値の点の並びと最小二乗の直線を確認します。金額は千円単位です。",
+      "topicIds": [
+        "g1m-scatter",
+        "g1m-regression"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "切片20と傾き8を予算の見積もりに使います。",
+        "balanceSheet": "観測値と予測を区別します。",
+        "cashFlow": "実際の支出額は引き続き取引明細から集計します。",
+        "tryIt": "隣の2点だけの傾きと、全5点を使う傾きを比較します。"
+      },
+      "questions": [
+        {
+          "id": "scatter-trend",
+          "prompt": "点の並びから読み取れる傾向はどれですか。",
+          "explanation": "全体として右上がりです。同じ増え方で並ぶ点列ではありません。",
+          "answer": "時間が多いほど費用は高い傾向",
+          "options": [
+            "時間が多いほど費用は高い傾向",
+            "時間が多いほど費用は低い傾向",
+            "全点が原点を通る直線上にある"
+          ]
+        },
+        {
+          "id": "slope",
+          "prompt": "作業時間100時間あたりの回帰直線の傾きはいくらですか。",
+          "explanation": "xの平均は3、yの平均は44です。偏差積和80をxの偏差平方和10で割ります。",
+          "formula": [
+            "-2",
+            "-14",
+            "*",
+            "-1",
+            "-12",
+            "*",
+            "+",
+            "1",
+            "8",
+            "*",
+            "+",
+            "2",
+            "16",
+            "*",
+            "+",
+            "10",
+            "/"
+          ],
+          "unit": "千円"
+        },
+        {
+          "id": "intercept",
+          "prompt": "回帰直線の切片はいくらですか。",
+          "explanation": "yの平均から傾き×xの平均を引きます。",
+          "formula": [
+            "44",
+            "8",
+            "3",
+            "*",
+            "-"
+          ],
+          "unit": "千円"
+        },
+        {
+          "id": "residual",
+          "prompt": "観測Bの残差（実績−推定）はいくらですか。",
+          "explanation": "推定値は20＋8×2＝36です。",
+          "formula": [
+            "32",
+            "20",
+            "8",
+            "2",
+            "*",
+            "+",
+            "-"
+          ],
+          "unit": "千円"
+        },
+        {
+          "id": "forecast",
+          "prompt": "作業600時間での費用推定額はいくらですか。",
+          "explanation": "切片に係数8と百時間単位の値6の積を加えます。",
+          "formula": [
+            "20",
+            "8",
+            "6",
+            "*",
+            "+"
+          ],
+          "unit": "千円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "観測値",
+          "headers": [
+            "観測",
+            "作業時間（百時間）",
+            "保全費（千円）"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "30"
+            ],
+            [
+              "B",
+              "2",
+              "32"
+            ],
+            [
+              "C",
+              "3",
+              "46"
+            ],
+            [
+              "D",
+              "4",
+              "52"
+            ],
+            [
+              "E",
+              "5",
+              "60"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-direct-standard",
+      "title": "直接標準原価で差異と固定費を処理",
+      "description": "完成品の変動製造費を標準原価で計上し、実際との差額を当月費用にします。固定製造費も当月の費用とします。",
+      "topicIds": [
+        "g1m-direct-standard"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "10000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "10000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "incur",
+          "memo": "変動製造費を標準と当月の差異に分ける",
+          "lines": [
+            {
+              "account": "work-in-process",
+              "side": "debit",
+              "amount": "3600"
+            },
+            {
+              "account": "variable-cost-variance",
+              "side": "debit",
+              "amount": "240"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "3840",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "finish",
+          "memo": "標準原価で製品へ振替",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "3600"
+            },
+            {
+              "account": "work-in-process",
+              "side": "credit",
+              "amount": "3600"
+            }
+          ]
+        },
+        {
+          "id": "fixed",
+          "memo": "固定製造費を支払",
+          "lines": [
+            {
+              "account": "fixed-factory-expense",
+              "side": "debit",
+              "amount": "1000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "1000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "memo": "100個を販売",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "6500",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "6500"
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "memo": "100個の標準変動製造費を売上原価へ",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "sell-cost",
+          "memo": "販売費を支払",
+          "lines": [
+            {
+              "account": "selling-expense",
+              "side": "debit",
+              "amount": "400"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "400",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "差異と固定費を売上原価の外側で区分した教材です。",
+        "balanceSheet": "製品には標準の変動製造費が残ります。",
+        "cashFlow": "当月の現金は1,260円増えます。",
+        "tryIt": "標準30円と実際原価を同じ基準で比較します。"
+      },
+      "questions": [
+        {
+          "id": "completed",
+          "prompt": "完成製品の標準変動製造費はいくらですか。",
+          "explanation": "120個に標準30円を掛けます。",
+          "formula": [
+            "120",
+            "30",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "variance",
+          "prompt": "実際変動製造費が標準を超えた額はいくらですか。",
+          "explanation": "実際の3,840円から完成品標準原価を引きます。",
+          "formula": [
+            "3840",
+            "120",
+            "30",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ending",
+          "prompt": "期末製品の金額はいくらですか。",
+          "explanation": "売れ残った20個を変動標準原価30円で評価します。",
+          "formula": [
+            "120",
+            "100",
+            "-",
+            "30",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "income",
+          "prompt": "固定製造費と差異を含めた当期利益はいくらですか。",
+          "explanation": "6,500円から売上原価3,000円、差異240円、固定費1,000円と販売費400円を引きます。",
+          "formula": [
+            "65",
+            "100",
+            "*",
+            "30",
+            "100",
+            "*",
+            "-",
+            "240",
+            "-",
+            "1000",
+            "-",
+            "400",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "生産・販売実績",
+          "headers": [
+            "項目",
+            "数量・金額"
+          ],
+          "rows": [
+            [
+              "完成数量",
+              "120"
+            ],
+            [
+              "販売数量",
+              "100"
+            ],
+            [
+              "単位標準変動製造費",
+              "30"
+            ],
+            [
+              "実際変動製造費",
+              "3840"
+            ],
+            [
+              "固定製造費",
+              "1000"
+            ],
+            [
+              "販売単価",
+              "65"
+            ],
+            [
+              "変動販売費",
+              "400"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-incremental-decisions",
+      "title": "特別注文・内製外注の差額と機会原価",
+      "description": "将来の差額だけで意思決定を比較します。共通固定費は選択を変えても発生し、特別注文を受けるときだけ準備費がかかります。",
+      "topicIds": [
+        "g1m-price",
+        "g1m-operating-decisions"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "資源の遊休と制約で特別注文の価値が変わります。",
+        "balanceSheet": "既に保有する資産や共通費は設例の比較を変えません。",
+        "cashFlow": "差額計算は事前の計画です。",
+        "tryIt": "共通固定費を誤って差額に入れたときの結論を比較します。"
+      },
+      "questions": [
+        {
+          "id": "idle-increase",
+          "prompt": "余剰能力がある場合の特別注文で利益はいくら増えますか。",
+          "explanation": "50個の限界利益から追加準備費を引きます。",
+          "formula": [
+            "39",
+            "28",
+            "-",
+            "50",
+            "*",
+            "120",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "limited-increase",
+          "prompt": "通常注文を40個断る場合、特別注文で利益はいくら増減しますか。",
+          "explanation": "失う通常注文の限界利益480円を差し引きます。",
+          "formula": [
+            "430",
+            "40",
+            "12",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "minimum",
+          "prompt": "能力不足の場合に利益が減らない最低提示単価はいくらですか。",
+          "explanation": "変動費に、追加準備費と失う限界利益の1個分を加えます。",
+          "formula": [
+            "28",
+            "120",
+            "40",
+            "12",
+            "*",
+            "+",
+            "50",
+            "/",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "outsourcing-delta",
+          "prompt": "内製から外注へ切り替えると100個の関連原価はいくら増えますか。",
+          "explanation": "比較対象は内製53円と外注55円です。共通固定費は両方で発生します。",
+          "formula": [
+            "55",
+            "50",
+            "3",
+            "+",
+            "-",
+            "100",
+            "*"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "特別注文",
+          "headers": [
+            "項目",
+            "数量・金額"
+          ],
+          "rows": [
+            [
+              "発注数量",
+              "50"
+            ],
+            [
+              "提示単価",
+              "39"
+            ],
+            [
+              "単位変動費",
+              "28"
+            ],
+            [
+              "特別準備費",
+              "120"
+            ],
+            [
+              "能力不足のときに断る通常注文",
+              "40"
+            ],
+            [
+              "通常注文の単位限界利益",
+              "12"
+            ]
+          ]
+        },
+        {
+          "title": "別部品100個の内製・外注",
+          "headers": [
+            "項目",
+            "円／個"
+          ],
+          "rows": [
+            [
+              "内製の変動費",
+              "50"
+            ],
+            [
+              "内製をやめればなくなる固定費",
+              "3"
+            ],
+            [
+              "どちらでも発生する固定費",
+              "8"
+            ],
+            [
+              "外注価格",
+              "55"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-linear-programming",
+      "title": "機械と作業時間の二つの制約から生産構成を選ぶ",
+      "description": "製品AとBを整数個つくります。二つの設備制約を満たし、合計の限界利益を最大化します。固定費は案によらず一定です。",
+      "topicIds": [
+        "g1m-linear-programming"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "制約の交点と座標軸の境界で限界利益を比較します。",
+        "balanceSheet": "生産を確定すると材料や費用を記帳します。",
+        "cashFlow": "ここでは設備の利用可能時間を基準に比較します。",
+        "tryIt": "AだけとBだけの案を制約の両方で確認します。"
+      },
+      "questions": [
+        {
+          "id": "quantity-a",
+          "prompt": "最大点における製品Aは何個ですか。",
+          "explanation": "機械100×2−作業80はAの3倍になります。",
+          "formula": [
+            "100",
+            "2",
+            "*",
+            "80",
+            "-",
+            "3",
+            "/"
+          ],
+          "unit": "個"
+        },
+        {
+          "id": "quantity-b",
+          "prompt": "最大点における製品Bは何個ですか。",
+          "explanation": "機械の予算から製品A40個の使用分を差し引きます。",
+          "formula": [
+            "100",
+            "40",
+            "2",
+            "*",
+            "-"
+          ],
+          "unit": "個"
+        },
+        {
+          "id": "contribution",
+          "prompt": "合計限界利益の最大はいくらですか。",
+          "explanation": "交点40・20で3,400円です。Aのみは2,500円、Bのみは2,800円で、どちらも下回ります。",
+          "formula": [
+            "50",
+            "40",
+            "*",
+            "70",
+            "20",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "slack",
+          "prompt": "Aだけを最大数作ったとき、余る作業時間は何時間ですか。",
+          "explanation": "機械時間からA50個が上限です。作業は50時間だけ使用します。",
+          "formula": [
+            "80",
+            "100",
+            "2",
+            "/",
+            "-"
+          ],
+          "unit": "時間"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "利用可能な資源と単位使用量",
+          "headers": [
+            "項目",
+            "製品A",
+            "製品B",
+            "利用可能量"
+          ],
+          "rows": [
+            [
+              "機械時間",
+              "2",
+              "1",
+              "100"
+            ],
+            [
+              "作業時間",
+              "1",
+              "2",
+              "80"
+            ],
+            [
+              "単位限界利益",
+              "50",
+              "70",
+              "—"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-divisional-performance",
+      "title": "事業部のROIと残余利益",
+      "description": "責任を負う事業部の営業利益と使用資本を評価します。使用資本は期間平均で、要求収益率は問題で指定します。",
+      "topicIds": [
+        "g1m-responsibility"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "評価指標によって同じ提案の見え方が変わります。",
+        "balanceSheet": "使用資本の測定方法は設例で指定しています。",
+        "cashFlow": "ROIと残余利益は現金残高と別の指標です。",
+        "tryIt": "追加資本の要求収益率が15％なら増分はいくらか考えます。"
+      },
+      "questions": [
+        {
+          "id": "roi-current",
+          "prompt": "稼働中の事業部のROIは何％ですか。",
+          "explanation": "40,000円を使用資本200,000円で割ります。",
+          "formula": [
+            "40000",
+            "100",
+            "*",
+            "200000",
+            "/"
+          ],
+          "unit": "％"
+        },
+        {
+          "id": "roi-combined",
+          "prompt": "追加後のROIは何％ですか。",
+          "explanation": "合計利益47,500円を合計資本250,000円で割ります。",
+          "formula": [
+            "40000",
+            "7500",
+            "+",
+            "100",
+            "*",
+            "200000",
+            "50000",
+            "+",
+            "/"
+          ],
+          "unit": "％"
+        },
+        {
+          "id": "residual-added",
+          "prompt": "追加投資に伴う残余利益の増分はいくらですか。",
+          "explanation": "追加の利益7,500円から資本負担5,000円を引きます。",
+          "formula": [
+            "7500",
+            "50000",
+            "10",
+            "*",
+            "100",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "opportunity",
+          "prompt": "追加案が事業部にもたらす影響はどれですか。",
+          "explanation": "追加案のROI15％は従来20％を下回りますが、要求収益率10％を上回ります。",
+          "answer": "ROIは下がるが残余利益は増える",
+          "options": [
+            "ROIは下がるが残余利益は増える",
+            "両方が下がる",
+            "両方が増える"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "事業部と追加投資の見込み",
+          "headers": [
+            "項目",
+            "稼働中",
+            "追加案"
+          ],
+          "rows": [
+            [
+              "利益",
+              "40000",
+              "7500"
+            ],
+            [
+              "使用資本",
+              "200000",
+              "50000"
+            ],
+            [
+              "要求収益率（％）",
+              "10",
+              "10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-selling-cost",
+      "title": "販売経路別に営業費と貢献利益を集計",
+      "description": "経路別の販売手数料と物流費を集計します。共通管理費は経路を廃止しても減らない条件です。",
+      "topicIds": [
+        "g1m-selling-cost"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "回避可能な費用と共通管理費を分けて判断します。",
+        "balanceSheet": "経路廃止の比較で区分されるのは運営上の帰属です。",
+        "cashFlow": "売上に付随する出荷件数と支出を結び付けます。",
+        "tryIt": "共通費を均等配賦した場合に経路の貢献が変わるか確認します。"
+      },
+      "questions": [
+        {
+          "id": "selling-b",
+          "prompt": "代理店Bに直接帰属する販売・物流費はいくらですか。",
+          "explanation": "手数料1,800円と出荷10件の費用を加えます。",
+          "formula": [
+            "1800",
+            "10",
+            "150",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "margin-a",
+          "prompt": "直販Aの共通費控除前の貢献利益はいくらですか。",
+          "explanation": "売上8,000円から売上原価、手数料と物流費を引きます。",
+          "formula": [
+            "8000",
+            "4400",
+            "-",
+            "200",
+            "-",
+            "6",
+            "150",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "margin-b",
+          "prompt": "代理店Bを廃止したとき、失う貢献利益はいくらですか。",
+          "explanation": "Bの売上12,000円から帰属原価・営業費を引きます。",
+          "formula": [
+            "12000",
+            "6600",
+            "-",
+            "1800",
+            "-",
+            "10",
+            "150",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "profit-total",
+          "prompt": "共通管理費差引後の合計利益はいくらですか。",
+          "explanation": "両方の貢献利益から共通管理費を一度だけ引きます。",
+          "formula": [
+            "2500",
+            "2100",
+            "+",
+            "800",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "経路ごとの売上と費用",
+          "headers": [
+            "項目",
+            "直販A",
+            "代理店B"
+          ],
+          "rows": [
+            [
+              "売上高",
+              "8000",
+              "12000"
+            ],
+            [
+              "売上原価",
+              "4400",
+              "6600"
+            ],
+            [
+              "販売手数料",
+              "200",
+              "1800"
+            ],
+            [
+              "出荷件数",
+              "6",
+              "10"
+            ]
+          ]
+        },
+        {
+          "title": "出荷費と共通管理費",
+          "headers": [
+            "項目",
+            "円"
+          ],
+          "rows": [
+            [
+              "出荷1件の変動物流費",
+              "150"
+            ],
+            [
+              "共通管理費",
+              "800"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-capital-cash-flow",
+      "title": "投資・運転資本と回収を分けてキャッシュフローを予測",
+      "description": "新規設備の導入を検討します。税金や借入を含まない条件で、自社資金から設備と予備材料を取得します。保有していた予備材料は最終年末に原価で換金し、設備は残存価額で売却します。当年の帳簿と2年の資本予算を別々に確認します。",
+      "topicIds": [
+        "g1m-capital-budget",
+        "g1m-project-cash-flows"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "50000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "purchase-equipment",
+          "memo": "設備購入",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "36000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "36000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "working-capital",
+          "memo": "予備材料を取得",
+          "lines": [
+            {
+              "account": "buffer-inventory",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "8000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "receive",
+          "memo": "当年の売上入金",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "36000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "36000"
+            }
+          ]
+        },
+        {
+          "id": "operation",
+          "memo": "営業費用を支払",
+          "lines": [
+            {
+              "account": "operating-expense",
+              "side": "debit",
+              "amount": "14000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "14000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "depreciate",
+          "memo": "1年分を償却",
+          "lines": [
+            {
+              "account": "depreciation-expense",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "accumulated-depreciation",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "当年の純利益は7,000円です。減価償却は非資金費用です。",
+        "balanceSheet": "期末に設備の簿価21,000円と予備材料8,000円が残ります。",
+        "cashFlow": "当年のCSは開始時の予備材料仕入も営業支払に含めます。投資額の時点を分けた資本予算と照合できます。",
+        "tryIt": "予備材料の回収額が半分になった場合のNPVを考えます。"
+      },
+      "questions": [
+        {
+          "id": "capital-classification",
+          "prompt": "設備の支出36,000円を資本予算でどう扱いますか。",
+          "explanation": "設備は2年の使用計画で、開始時に36,000円を支出します。",
+          "answer": "開始時の設備投資",
+          "options": [
+            "開始時の設備投資",
+            "当年の営業支払",
+            "第2年の運転資本回収"
+          ]
+        },
+        {
+          "id": "initial-outflow",
+          "prompt": "開始時に必要な資金の合計はいくらですか。",
+          "explanation": "設備と開始時の予備材料の金額を加えます。",
+          "formula": [
+            "36000",
+            "8000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "depreciation",
+          "prompt": "当年の減価償却費はいくらですか。",
+          "explanation": "取得原価から残存価額を引き、2年で配分します。",
+          "formula": [
+            "36000",
+            "6000",
+            "-",
+            "2",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "operating-increment",
+          "prompt": "年ごとの営業収支の増分はいくらですか。",
+          "explanation": "売上入金から営業支払を引きます。予備材料は開始時・最終時の資金として別に集計します。",
+          "formula": [
+            "36000",
+            "14000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "terminal-inflow",
+          "prompt": "営業収支と資産の売却・回収を合わせた最終年の正味キャッシュフローはいくらですか。",
+          "explanation": "通常時の営業収支に、予備材料と残存価額の回収を加えます。",
+          "formula": [
+            "22000",
+            "8000",
+            "+",
+            "6000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "npv",
+          "prompt": "指定の現在価値係数でNPVはいくらですか。",
+          "explanation": "2期の正味入金を割り引いた合計から開始時支出を引きます。",
+          "formula": [
+            "22000",
+            "95",
+            "*",
+            "100",
+            "/",
+            "36000",
+            "90",
+            "*",
+            "100",
+            "/",
+            "+",
+            "44000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "追加投資の資料",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "設備取得",
+              "36000"
+            ],
+            [
+              "残存価額",
+              "6000"
+            ],
+            [
+              "耐用年数",
+              "2"
+            ],
+            [
+              "当初の予備材料",
+              "8000"
+            ],
+            [
+              "年ごとの売上入金",
+              "36000"
+            ],
+            [
+              "年ごとの営業支払",
+              "14000"
+            ],
+            [
+              "第1年末の現在価値係数（％）",
+              "95"
+            ],
+            [
+              "第2年末の現在価値係数（％）",
+              "90"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "depreciate"
+      ]
+    },
+    {
+      "id": "g1m-investment-appraisal",
+      "title": "投資案をNPV・回収期間・IRRで比較",
+      "description": "いずれも単独で投資でき、費用と入金のタイミングは資料のとおりです。回収期間では年内の入金を均等と仮定します。NPVには設問で指定された現在価値係数を使います。",
+      "topicIds": [
+        "g1m-valuation"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "予測の入金と認識する収益は、それぞれの目的で区分します。",
+        "balanceSheet": "回収期間は資産を計上する基準とは別です。",
+        "cashFlow": "同じ入金合計でも時点が違うと現在価値が変わります。",
+        "tryIt": "第1年末か第2年末の係数を変えて、順位がどこで変わるか考えます。"
+      },
+      "questions": [
+        {
+          "id": "npv-a",
+          "prompt": "与件の係数を使ったAのNPVはいくらですか。",
+          "explanation": "第2年末の入金に0.90を掛けて開始時の支出を引きます。",
+          "formula": [
+            "121000",
+            "90",
+            "*",
+            "100",
+            "/",
+            "100000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "npv-b",
+          "prompt": "同じ係数を使ったBのNPVはいくらですか。",
+          "explanation": "第1年末と第2年末の入金を現在価値に換算して合計します。",
+          "formula": [
+            "80000",
+            "95",
+            "*",
+            "100",
+            "/",
+            "40000",
+            "90",
+            "*",
+            "100",
+            "/",
+            "+",
+            "100000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "payback-b",
+          "prompt": "Bは何か月で当初投資を回収しますか。",
+          "explanation": "1年後の未回収20,000円は、第2年の入金40,000円の半年分です。",
+          "formula": [
+            "12",
+            "100000",
+            "80000",
+            "-",
+            "12",
+            "*",
+            "40000",
+            "/",
+            "+"
+          ],
+          "unit": "か月"
+        },
+        {
+          "id": "irr-a",
+          "prompt": "NPVをゼロにするAのIRRはどれですか。",
+          "explanation": "第2年末の121,000円は100,000円を1.10倍ずつ2回複利運用した金額です。",
+          "answer": "10％",
+          "options": [
+            "5％",
+            "10％",
+            "21％"
+          ]
+        },
+        {
+          "id": "irr-proof",
+          "prompt": "Aの第2年末入金を年10％で2年割り引いた現在価値はいくらですか。",
+          "explanation": "1.10の2乗で割ると、投資額と一致してNPVがゼロになります。",
+          "formula": [
+            "121000",
+            "10000",
+            "*",
+            "110",
+            "110",
+            "*",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "comparison",
+          "prompt": "このNPV条件でどちらの案の正味現在価値が大きいですか。",
+          "explanation": "Aは8,900円、Bは12,000円です。",
+          "answer": "投資案B",
+          "options": [
+            "投資案A",
+            "投資案B",
+            "同額"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "独立した投資案",
+          "headers": [
+            "年月",
+            "投資案AのCF",
+            "投資案BのCF",
+            "NPVに用いる係数"
+          ],
+          "rows": [
+            [
+              "開始時",
+              "-100000",
+              "-100000",
+              "1.00"
+            ],
+            [
+              "第1年末",
+              "0",
+              "80000",
+              "0.95"
+            ],
+            [
+              "第2年末",
+              "121000",
+              "40000",
+              "0.90"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-capital-allocation",
+      "title": "資本コストと予算制約下の投資配分",
+      "description": "資本コストの種類別構成比から調達の平均費用を求めます。個々の投資価値は別途計算済みで、資本予算の上限は100千円です。各案は分割できません。",
+      "topicIds": [
+        "g1m-cost-of-capital"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "計算に使う負債コストは見積もりの前提です。",
+        "balanceSheet": "資金上限と資金構成比は別の入力です。",
+        "cashFlow": "予算制約を満たす投資の組み合わせを比較します。",
+        "tryIt": "予算が90千円の場合に選択がどう変わるか確認します。"
+      },
+      "questions": [
+        {
+          "id": "capital-cost",
+          "prompt": "加重平均資本コストはいくつですか。1％を100とするベーシスポイントで答えてください。",
+          "explanation": "持分の寄与は720、負債の寄与は200です。",
+          "formula": [
+            "60",
+            "12",
+            "*",
+            "40",
+            "5",
+            "*",
+            "+"
+          ],
+          "unit": "bp"
+        },
+        {
+          "id": "max-value",
+          "prompt": "予算100千円で得られる最大NPVはいくらですか。",
+          "explanation": "AとCは必要額100、価値27です。BとCの価値25を上回ります。",
+          "formula": [
+            "18",
+            "9",
+            "+"
+          ],
+          "unit": "千円"
+        },
+        {
+          "id": "select",
+          "prompt": "選ぶ投資案はどれですか。",
+          "explanation": "AとBは資金の上限を超え、BとCの正味現在価値はAとCより小さくなります。",
+          "answer": "AとC",
+          "options": [
+            "AとB",
+            "AとC",
+            "BとC"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "調達内訳",
+          "headers": [
+            "資本の種類",
+            "構成比（％）",
+            "個別の資本コスト（％）"
+          ],
+          "rows": [
+            [
+              "持分",
+              "60",
+              "12"
+            ],
+            [
+              "負債（問題指定の税引後）",
+              "40",
+              "5"
+            ]
+          ]
+        },
+        {
+          "title": "資本配分の候補（千円）",
+          "headers": [
+            "案",
+            "必要資金",
+            "正味現在価値"
+          ],
+          "rows": [
+            [
+              "A",
+              "60",
+              "18"
+            ],
+            [
+              "B",
+              "50",
+              "16"
+            ],
+            [
+              "C",
+              "40",
+              "9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-target-life-cycle",
+      "title": "ライフサイクル原価と原価企画・維持・改善",
+      "description": "企画から製造、販売後のサポートまでを含む見積原価を比較します。利益率は売価に対する目標値です。",
+      "topicIds": [
+        "g1m-life-cycle",
+        "g1m-kaizen"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "原価の目標と将来の見積もりを比較します。",
+        "balanceSheet": "生涯費用を比較するための見積もりです。",
+        "cashFlow": "実際の支出の時点とは区別して考えます。",
+        "tryIt": "保守・回収費を落とすと、企画の判断がどう変わるか確かめます。"
+      },
+      "questions": [
+        {
+          "id": "target",
+          "prompt": "目標原価はいくらですか。",
+          "explanation": "売価から売価の25％の目標利益を控除します。",
+          "formula": [
+            "1000",
+            "1000",
+            "25",
+            "*",
+            "100",
+            "/",
+            "-"
+          ],
+          "unit": "円／個"
+        },
+        {
+          "id": "life-cost",
+          "prompt": "改善前のライフサイクル原価はいくらですか。",
+          "explanation": "設計費、製造費、保守と回収費を合計し、販売数量で割ります。",
+          "formula": [
+            "120000",
+            "900000",
+            "+",
+            "120000",
+            "+",
+            "1500",
+            "/"
+          ],
+          "unit": "円／個"
+        },
+        {
+          "id": "life-improved",
+          "prompt": "工程改善後のライフサイクル原価はいくらですか。",
+          "explanation": "見積総額から改善による30,000円を引き、1個当たりに直します。",
+          "formula": [
+            "120000",
+            "900000",
+            "+",
+            "120000",
+            "+",
+            "30000",
+            "-",
+            "1500",
+            "/"
+          ],
+          "unit": "円／個"
+        },
+        {
+          "id": "maintain",
+          "prompt": "決めた作業条件を守り、現行の標準原価を維持する活動はどれですか。",
+          "explanation": "原価企画は設計・開発段階、原価改善は原価の引下げ、原価維持は設定した条件の維持です。",
+          "answer": "原価維持",
+          "options": [
+            "原価企画",
+            "原価維持",
+            "原価改善"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "販売計画と生涯の費用",
+          "headers": [
+            "項目",
+            "見積もり"
+          ],
+          "rows": [
+            [
+              "売価（円／個）",
+              "1000"
+            ],
+            [
+              "販売数量（個）",
+              "1500"
+            ],
+            [
+              "目標利益率（％）",
+              "25"
+            ],
+            [
+              "設計費",
+              "120000"
+            ],
+            [
+              "製造費",
+              "900000"
+            ],
+            [
+              "販売後の保守・回収",
+              "120000"
+            ],
+            [
+              "工程改善案で減る製造費",
+              "30000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-quality-cost",
+      "title": "予防・評価・失敗の品質原価を分類して比較",
+      "description": "品質施策を変えると検査と不良対応の支出も変わります。売上や品質費用以外の費用は同額と仮定し、合計の増減を比較します。",
+      "topicIds": [
+        "g1m-quality"
+      ],
+      "opening": [],
+      "entries": [],
+      "guide": {
+        "profitAndLoss": "費用の性質別に増減を検討します。",
+        "balanceSheet": "返品の前提と在庫への影響はこの問題と別に判断します。",
+        "cashFlow": "費用の計上日と支払日は取引条件によります。",
+        "tryIt": "失敗費用の減少が半分なら、全体の品質原価はいくら増減するか考えます。"
+      },
+      "questions": [
+        {
+          "id": "appraisal",
+          "prompt": "出荷検査の費用はどの区分ですか。",
+          "explanation": "検査は基準を満たしたかを評価する費用です。",
+          "answer": "評価原価",
+          "options": [
+            "予防原価",
+            "評価原価",
+            "内部失敗原価",
+            "外部失敗原価"
+          ]
+        },
+        {
+          "id": "external",
+          "prompt": "顧客返品への対応費はどの区分ですか。",
+          "explanation": "顧客への出荷後に生じた失敗への対応費です。",
+          "answer": "外部失敗原価",
+          "options": [
+            "予防原価",
+            "評価原価",
+            "内部失敗原価",
+            "外部失敗原価"
+          ]
+        },
+        {
+          "id": "failure-change",
+          "prompt": "内部と外部の失敗費用は合計いくら減りますか。",
+          "explanation": "修理費が400円、返品対応費が1,100円減ります。",
+          "formula": [
+            "1900",
+            "1500",
+            "-",
+            "2200",
+            "1100",
+            "-",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "quality-change",
+          "prompt": "品質原価全体は改善案でいくら減りますか。",
+          "explanation": "失敗費用の減少から、予防・評価費用の増加800円を差し引きます。",
+          "formula": [
+            "1500",
+            "1700",
+            "1000",
+            "-",
+            "900",
+            "800",
+            "-",
+            "+",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "月ごとの品質活動費",
+          "headers": [
+            "項目",
+            "現行",
+            "改善案"
+          ],
+          "rows": [
+            [
+              "作業者の事前訓練",
+              "1000",
+              "1700"
+            ],
+            [
+              "出荷検査",
+              "800",
+              "900"
+            ],
+            [
+              "出荷前の修理",
+              "1900",
+              "1500"
+            ],
+            [
+              "顧客返品への対応",
+              "2200",
+              "1100"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1m-activity-based-costing",
+      "title": "活動別配賦から製品別原価と売上原価へ",
+      "description": "段取り費を段取り回数、検査費を検査件数で配賦します。両製品とも当月完成で期首製品と仕掛品はありません。直接費と活動費は現金で支払い、売上は全額を回収します。",
+      "topicIds": [
+        "g1m-abc"
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "60000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "direct",
+          "memo": "製品別の直接費を支出",
+          "lines": [
+            {
+              "account": "product-a",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "product-b",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "32000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "indirect",
+          "memo": "間接費を支出",
+          "lines": [
+            {
+              "account": "overhead",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "21000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "allocate",
+          "memo": "活動別の間接費を製品に配賦",
+          "lines": [
+            {
+              "account": "product-a",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "product-b",
+              "side": "debit",
+              "amount": "11000"
+            },
+            {
+              "account": "overhead",
+              "side": "credit",
+              "amount": "21000"
+            }
+          ]
+        },
+        {
+          "id": "sales",
+          "memo": "AとBの売上を現金回収",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "54000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "54000"
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "memo": "販売分を売上原価へ振り替え",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "37800"
+            },
+            {
+              "account": "product-a",
+              "side": "credit",
+              "amount": "24000"
+            },
+            {
+              "account": "product-b",
+              "side": "credit",
+              "amount": "13800"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "製品別の売上高を合計し、ABCで求めた原価を差し引くと利益16,200円です。",
+        "balanceSheet": "未販売の製品15,200円は資産に残ります。",
+        "cashFlow": "販売54,000円から製造53,000円を差し引いた1,000円が営業上の純増です。",
+        "tryIt": "数量比率のみで配賦したとき、Bの原価がどう変わるか計算します。"
+      },
+      "questions": [
+        {
+          "id": "setup-rate",
+          "prompt": "段取り1回の配賦率はいくらですか。",
+          "explanation": "費用12,000円を総段取り回数6回で割ります。",
+          "formula": [
+            "12000",
+            "2",
+            "4",
+            "+",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "abc-overhead-b",
+          "prompt": "製品Bの間接費はいくらですか。",
+          "explanation": "段取り8,000円と検査3,000円を足します。",
+          "formula": [
+            "12000",
+            "6",
+            "/",
+            "4",
+            "*",
+            "9000",
+            "45",
+            "/",
+            "15",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "unit-a",
+          "prompt": "ABCによるAの製品単価はいくらですか。",
+          "explanation": "Aの直接費20,000円、段取り費4,000円、検査費6,000円の合計を100個で割ります。",
+          "formula": [
+            "20000",
+            "4000",
+            "+",
+            "6000",
+            "+",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "unit-b",
+          "prompt": "ABCによるBの製品単価はいくらですか。",
+          "explanation": "Bの直接費と間接費を合計して50個で割ります。",
+          "formula": [
+            "12000",
+            "11000",
+            "+",
+            "50",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "traditional-rate",
+          "prompt": "1個を同額で配賦する方法での製造間接費単価はいくらですか。",
+          "explanation": "間接費の合計21,000円を完成数量合計150個で割ります。",
+          "formula": [
+            "12000",
+            "9000",
+            "+",
+            "100",
+            "50",
+            "+",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "ending-stock",
+          "prompt": "ABCによる期末製品の合計はいくらですか。",
+          "explanation": "製品A・Bは各20個残り、別々の単価を掛けます。",
+          "formula": [
+            "100",
+            "80",
+            "-",
+            "300",
+            "*",
+            "50",
+            "30",
+            "-",
+            "460",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "cogs",
+          "prompt": "ABCによる当月売上原価はいくらですか。",
+          "explanation": "A80個とB30個をそれぞれABCで求めた単価で払い出します。",
+          "formula": [
+            "80",
+            "300",
+            "*",
+            "30",
+            "460",
+            "*",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "活動費と活動量",
+          "headers": [
+            "活動",
+            "間接費",
+            "Aの活動量",
+            "Bの活動量"
+          ],
+          "rows": [
+            [
+              "段取り",
+              "12000",
+              "2",
+              "4"
+            ],
+            [
+              "検査",
+              "9000",
+              "30",
+              "15"
+            ]
+          ]
+        },
+        {
+          "title": "製品別資料",
+          "headers": [
+            "項目",
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "当月完成数",
+              "100",
+              "50"
+            ],
+            [
+              "直接費",
+              "20000",
+              "12000"
+            ],
+            [
+              "当月販売数",
+              "80",
+              "30"
+            ],
+            [
+              "売価",
+              "450",
+              "600"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

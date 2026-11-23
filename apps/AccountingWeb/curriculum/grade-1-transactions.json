@@ -1,0 +1,6725 @@
+{
+  "grade": 1,
+  "category": "商業簿記・会計学",
+  "source": {
+    "label": "日本商工会議所 簿記検定試験出題区分表（2026年度適用）",
+    "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2024/12/shogyouboki_kubun.pdf"
+  },
+  "topics": [
+    {
+      "id": "g1t-topic-trade-date",
+      "title": "売買目的有価証券の約定日基準と修正受渡基準",
+      "section": "第二 2 イ",
+      "page": 1
+    },
+    {
+      "id": "g1t-topic-security-custody",
+      "title": "有価証券の貸付・借入と担保・保管",
+      "section": "第二 2 エ",
+      "page": 1
+    },
+    {
+      "id": "g1t-topic-security-gross",
+      "title": "売買目的有価証券の総記法",
+      "section": "第二 2 オ",
+      "page": 1
+    },
+    {
+      "id": "g1t-topic-gift-card",
+      "title": "発行商品券の受領・引換え",
+      "section": "第二 4 キ",
+      "page": 1
+    },
+    {
+      "id": "g1t-topic-overdue-note",
+      "title": "不渡手形から振り替えた債権の回収期限別表示",
+      "section": "第二 5 ウ",
+      "page": 1
+    },
+    {
+      "id": "g1t-topic-recourse",
+      "title": "債権譲渡に伴う買戻・遡及義務の計上と取崩し",
+      "section": "第二 6 エ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-credit-loss",
+      "title": "債権区分と回収見込額・割引キャッシュフロー",
+      "section": "第二 7 ア",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-retirement",
+      "title": "退職給付債務と年金資産の計算",
+      "section": "第二 7 ウ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-provisions",
+      "title": "複数の支払見込みを用いた引当金",
+      "section": "第二 7 カ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-merchandise-gross",
+      "title": "商品売買の総記法",
+      "section": "第二 9 ウ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-discounts",
+      "title": "仕入割引と売上割引",
+      "section": "第二 9 オ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-retail",
+      "title": "売価還元原価法",
+      "section": "第二 9 コ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-installment-sale",
+      "title": "割賦販売の回収と取戻品",
+      "section": "第二 10 エ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-construction",
+      "title": "工事契約の進捗度と契約資産",
+      "section": "第二 10 オ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-financing",
+      "title": "顧客契約の重要な金融要素",
+      "section": "第二 10 ク",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-modification",
+      "title": "契約変更の区分と取引価格の見直し",
+      "section": "第二 10 ケ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-agency",
+      "title": "本人と代理人の区分と収益の総額・純額",
+      "section": "第二 10 コ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-return-consignment",
+      "title": "返品権付き販売・委託販売・請求済未出荷取引",
+      "section": "第二 10 サ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-derivatives",
+      "title": "デリバティブの評価とキャッシュフロー・ヘッジ",
+      "section": "第二 11",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-installment-purchase",
+      "title": "有形固定資産の割賦購入と利息法",
+      "section": "第二 12 ア (a)",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-retirement-cost",
+      "title": "資産除去費用の取得原価への加算",
+      "section": "第二 12 ア (c)",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-sum-years",
+      "title": "級数法による減価償却",
+      "section": "第二 12 オ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-group",
+      "title": "総合償却率とグループ内の除却",
+      "section": "第二 12 カ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-replacement",
+      "title": "取替法による更新と能力増設の区別",
+      "section": "第二 12 キ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-software",
+      "title": "受注制作・市場販売目的のソフトウェア",
+      "section": "第二 13 イ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-impairment",
+      "title": "固定資産グループの減損と配分",
+      "section": "第二 14",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-amortized-bond",
+      "title": "満期保有債券の利息法",
+      "section": "第二 15 ア",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-reclassify",
+      "title": "有価証券の保有目的変更",
+      "section": "第二 15 ウ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-investment-property",
+      "title": "投資不動産の運用と価額測定",
+      "section": "第二 15 エ",
+      "page": 2
+    },
+    {
+      "id": "g1t-topic-lease-lessee",
+      "title": "ファイナンス・リース借手の利息法・級数法",
+      "section": "第二 17 ア",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-lease-lessor",
+      "title": "ファイナンス・リース貸手の純投資",
+      "section": "第二 17 イ",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-sale-leaseback",
+      "title": "セール・アンド・リースバック取引",
+      "section": "第二 17 ウ",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-operating-lease",
+      "title": "オペレーティング・リース貸手の賃料配分",
+      "section": "第二 17 エ",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-fx-trade",
+      "title": "営業債権・為替予約の独立処理と荷為替",
+      "section": "第二 18 ア",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-fx-finance",
+      "title": "外貨借入と外貨運用の期末換算",
+      "section": "第二 18 イ",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-asset-retirement",
+      "title": "資産除去債務の割引の戻し・決済",
+      "section": "第二 19",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-deferred-tax-recoverability",
+      "title": "所与の利益予測で繰延税金資産の回収可能額を測る",
+      "section": "第二 22",
+      "page": 3
+    },
+    {
+      "id": "g1t-topic-changes",
+      "title": "会計方針・見積りの変更と誤謬の訂正",
+      "section": "第二 24",
+      "page": 3
+    }
+  ],
+  "accounts": [
+    {
+      "id": "bank",
+      "name": "預金",
+      "kind": "cash"
+    },
+    {
+      "id": "trading-security",
+      "name": "売買目的有価証券",
+      "kind": "asset"
+    },
+    {
+      "id": "lent-security",
+      "name": "貸付有価証券",
+      "kind": "asset"
+    },
+    {
+      "id": "pledged-security",
+      "name": "差入有価証券",
+      "kind": "asset"
+    },
+    {
+      "id": "security-cash-collateral",
+      "name": "差入現金担保",
+      "kind": "asset"
+    },
+    {
+      "id": "inventory",
+      "name": "商品",
+      "kind": "asset"
+    },
+    {
+      "id": "trade-note",
+      "name": "受取手形",
+      "kind": "asset"
+    },
+    {
+      "id": "short-overdue",
+      "name": "延滞債権（短期）",
+      "kind": "asset"
+    },
+    {
+      "id": "long-overdue",
+      "name": "延滞債権（長期）",
+      "kind": "asset"
+    },
+    {
+      "id": "trade-receivable",
+      "name": "売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "trade-allowance",
+      "name": "貸倒引当金",
+      "kind": "asset"
+    },
+    {
+      "id": "installment-receivable",
+      "name": "割賦売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "contract-asset",
+      "name": "契約資産",
+      "kind": "asset"
+    },
+    {
+      "id": "financed-receivable",
+      "name": "金融要素付売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "return-recovery",
+      "name": "返品商品回収権",
+      "kind": "asset"
+    },
+    {
+      "id": "derivative-asset",
+      "name": "デリバティブ資産",
+      "kind": "asset"
+    },
+    {
+      "id": "hedge-asset",
+      "name": "ヘッジ指定デリバティブ資産",
+      "kind": "asset"
+    },
+    {
+      "id": "equipment",
+      "name": "設備",
+      "kind": "asset"
+    },
+    {
+      "id": "accum-depreciation",
+      "name": "減価償却累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "market-software",
+      "name": "市場販売目的ソフトウェア",
+      "kind": "asset"
+    },
+    {
+      "id": "machine-a",
+      "name": "設備A",
+      "kind": "asset"
+    },
+    {
+      "id": "machine-b",
+      "name": "設備B",
+      "kind": "asset"
+    },
+    {
+      "id": "impairment-a",
+      "name": "設備A減損累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "impairment-b",
+      "name": "設備B減損累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "maturity-bond",
+      "name": "満期保有目的債券",
+      "kind": "asset"
+    },
+    {
+      "id": "other-security",
+      "name": "その他有価証券",
+      "kind": "asset"
+    },
+    {
+      "id": "investment-property",
+      "name": "投資不動産",
+      "kind": "asset"
+    },
+    {
+      "id": "right-of-use",
+      "name": "使用権資産",
+      "kind": "asset"
+    },
+    {
+      "id": "lease-receivable",
+      "name": "リース純投資",
+      "kind": "asset"
+    },
+    {
+      "id": "rent-receivable",
+      "name": "未収賃料",
+      "kind": "asset"
+    },
+    {
+      "id": "export-receivable",
+      "name": "輸出売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "fx-investment",
+      "name": "外貨建債券",
+      "kind": "asset"
+    },
+    {
+      "id": "interest-receivable",
+      "name": "未収利息",
+      "kind": "asset"
+    },
+    {
+      "id": "security-payable",
+      "name": "受渡未払金",
+      "kind": "liability"
+    },
+    {
+      "id": "security-collateral-payable",
+      "name": "受入現金担保返還債務",
+      "kind": "liability"
+    },
+    {
+      "id": "gift-card",
+      "name": "商品券契約負債",
+      "kind": "liability"
+    },
+    {
+      "id": "recourse-guarantee",
+      "name": "遡及義務",
+      "kind": "liability"
+    },
+    {
+      "id": "retirement-liability",
+      "name": "退職給付に係る負債",
+      "kind": "liability"
+    },
+    {
+      "id": "compensation-provision",
+      "name": "顧客補償引当金",
+      "kind": "liability"
+    },
+    {
+      "id": "trade-payable",
+      "name": "買掛金",
+      "kind": "liability"
+    },
+    {
+      "id": "agent-payable",
+      "name": "委託元への支払債務",
+      "kind": "liability"
+    },
+    {
+      "id": "refund-liability",
+      "name": "返金負債",
+      "kind": "liability"
+    },
+    {
+      "id": "installment-payable",
+      "name": "割賦未払金",
+      "kind": "liability"
+    },
+    {
+      "id": "asset-retirement-liability",
+      "name": "資産除去債務",
+      "kind": "liability"
+    },
+    {
+      "id": "lease-liability",
+      "name": "リース負債",
+      "kind": "liability"
+    },
+    {
+      "id": "forward-liability",
+      "name": "為替予約負債",
+      "kind": "liability"
+    },
+    {
+      "id": "bank-advance",
+      "name": "荷為替借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "fx-borrowing",
+      "name": "外貨借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "interest-payable",
+      "name": "未払利息",
+      "kind": "liability"
+    },
+    {
+      "id": "capital",
+      "name": "資本",
+      "kind": "equity"
+    },
+    {
+      "id": "prior-earnings",
+      "name": "期首利益剰余金",
+      "kind": "equity"
+    },
+    {
+      "id": "hedge-reserve",
+      "name": "ヘッジ剰余金",
+      "kind": "equity"
+    },
+    {
+      "id": "security-reserve",
+      "name": "有価証券評価差額",
+      "kind": "equity"
+    },
+    {
+      "id": "sales",
+      "name": "売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "service-sales",
+      "name": "役務収益",
+      "kind": "revenue"
+    },
+    {
+      "id": "security-gain",
+      "name": "有価証券損益",
+      "kind": "revenue"
+    },
+    {
+      "id": "security-fee",
+      "name": "有価証券貸付料",
+      "kind": "revenue"
+    },
+    {
+      "id": "recourse-release",
+      "name": "遡及義務戻入益",
+      "kind": "revenue"
+    },
+    {
+      "id": "merchandise-margin",
+      "name": "商品売買益",
+      "kind": "revenue"
+    },
+    {
+      "id": "sales-discount",
+      "name": "売上割引（売上控除）",
+      "kind": "revenue"
+    },
+    {
+      "id": "construction-revenue",
+      "name": "工事収益",
+      "kind": "revenue"
+    },
+    {
+      "id": "interest-income",
+      "name": "受取利息",
+      "kind": "revenue"
+    },
+    {
+      "id": "commission",
+      "name": "代理手数料収益",
+      "kind": "revenue"
+    },
+    {
+      "id": "derivative-gain",
+      "name": "デリバティブ評価益",
+      "kind": "revenue"
+    },
+    {
+      "id": "reclass-gain",
+      "name": "保有目的変更の振替益",
+      "kind": "revenue"
+    },
+    {
+      "id": "property-gain",
+      "name": "投資不動産評価益",
+      "kind": "revenue"
+    },
+    {
+      "id": "rent",
+      "name": "賃貸収益",
+      "kind": "revenue"
+    },
+    {
+      "id": "leaseback-gain",
+      "name": "セール・アンド・リースバック売却益",
+      "kind": "revenue"
+    },
+    {
+      "id": "fx-gain",
+      "name": "為替差益",
+      "kind": "revenue"
+    },
+    {
+      "id": "sale-loss",
+      "name": "債権譲渡損",
+      "kind": "expense"
+    },
+    {
+      "id": "credit-loss",
+      "name": "貸倒損失",
+      "kind": "expense"
+    },
+    {
+      "id": "retirement-expense",
+      "name": "退職給付費用",
+      "kind": "expense"
+    },
+    {
+      "id": "compensation-expense",
+      "name": "顧客補償費用",
+      "kind": "expense"
+    },
+    {
+      "id": "cost-of-sales",
+      "name": "売上原価",
+      "kind": "expense"
+    },
+    {
+      "id": "construction-cost",
+      "name": "工事原価",
+      "kind": "expense"
+    },
+    {
+      "id": "interest-expense",
+      "name": "支払利息",
+      "kind": "expense"
+    },
+    {
+      "id": "depreciation",
+      "name": "減価償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "replacement-expense",
+      "name": "取替費",
+      "kind": "expense"
+    },
+    {
+      "id": "software-amortization",
+      "name": "ソフトウェア償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "impairment-loss",
+      "name": "減損損失",
+      "kind": "expense"
+    },
+    {
+      "id": "property-maintenance",
+      "name": "修繕費",
+      "kind": "expense"
+    },
+    {
+      "id": "forward-loss",
+      "name": "為替予約評価損",
+      "kind": "expense"
+    },
+    {
+      "id": "fx-loss",
+      "name": "為替差損",
+      "kind": "expense"
+    },
+    {
+      "id": "retirement-settlement-loss",
+      "name": "資産除去債務決済損",
+      "kind": "expense"
+    },
+    {
+      "id": "deferred-tax-asset",
+      "name": "繰延税金資産",
+      "kind": "asset"
+    },
+    {
+      "id": "deductible-provision",
+      "name": "引当金",
+      "kind": "liability"
+    },
+    {
+      "id": "tax-adjustment",
+      "name": "税金費用（繰延分）",
+      "kind": "expense"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "g1t-security-trade-date",
+      "title": "年をまたぐ株式買付をどの日に記録するか",
+      "description": "12月末を決算日とします。帳簿例は約定日基準で記録します。比較対象の修正受渡基準では受渡前の時価変動だけを認識し、株式本体と買付代金の債務は受渡日に認識します。",
+      "topicIds": [
+        "g1t-topic-trade-date"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "purchase",
+          "memo": "約定日に株式と受渡未払金を計上",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "72000"
+            },
+            {
+              "account": "security-payable",
+              "side": "credit",
+              "amount": "72000"
+            }
+          ]
+        },
+        {
+          "id": "revalue",
+          "memo": "期末の時価評価",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "4500"
+            },
+            {
+              "account": "security-gain",
+              "side": "credit",
+              "amount": "4500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "約定日基準と修正受渡基準のどちらでも、評価益は約定から期末までの時価の増加分です。",
+        "balanceSheet": "約定日基準では株式本体と受渡未払金を期末に表示します。修正受渡基準の期末資産は時価変動分です。",
+        "cashFlow": "決算日まで買付代金の支払はありません。",
+        "tryIt": "約定日基準の帳簿に翌年1月4日の受渡しを追加して、未払金が消えることを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "trade-date-asset",
+          "prompt": "約定日基準での期末有価証券残高はいくらですか。",
+          "explanation": "期末の時価を帳簿価額とします。",
+          "unit": "円",
+          "formula": [
+            "76500"
+          ]
+        },
+        {
+          "id": "settlement-date-asset",
+          "prompt": "修正受渡基準で期末に認識する資産はいくらですか。",
+          "explanation": "株式の時価と約定代金の差額を求めます。",
+          "unit": "円",
+          "formula": [
+            "76500",
+            "72000",
+            "-"
+          ]
+        },
+        {
+          "id": "settlement-date-debt",
+          "prompt": "修正受渡基準で期末に認識する受渡未払金はいくらですか。",
+          "explanation": "受渡日まで買付代金の債務は認識しません。",
+          "unit": "円",
+          "formula": [
+            "0"
+          ]
+        },
+        {
+          "id": "valuation-profit",
+          "prompt": "両基準に共通する期末までの評価益はいくらですか。",
+          "explanation": "約定代金より期末時価が高い分が評価益です。",
+          "unit": "円",
+          "formula": [
+            "76500",
+            "72000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "株式買付の約定票と時価（円）",
+          "headers": [
+            "日付",
+            "事実",
+            "金額"
+          ],
+          "rows": [
+            [
+              "12月29日",
+              "売買目的株式の約定代金",
+              "72,000"
+            ],
+            [
+              "12月31日",
+              "同株式の時価",
+              "76,500"
+            ],
+            [
+              "翌1月4日",
+              "受渡予定額",
+              "72,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "revalue"
+      ]
+    },
+    {
+      "id": "g1t-securities-on-loan",
+      "title": "貸した証券と借りた証券を照合する",
+      "description": "証券の貸借・担保差入れで保有リスクと経済的便益は移転しません。本問は自己保有分を用途別に振り替え、返還義務のある証券は保管台帳に数量・参考価額を記録します。現金担保は返還請求権と返還義務を別々に計上し、資金貸借として財務活動に分類します。",
+      "topicIds": [
+        "g1t-topic-security-custody"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "trading-security",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "140000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "lend",
+          "memo": "貸し付けた自己保有分を振替",
+          "lines": [
+            {
+              "account": "lent-security",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "trading-security",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "pledge",
+          "memo": "差し入れた自己保有分を振替",
+          "lines": [
+            {
+              "account": "pledged-security",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "trading-security",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "receive-collateral",
+          "memo": "現金担保の受入",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "45000",
+              "activity": "financing"
+            },
+            {
+              "account": "security-collateral-payable",
+              "side": "credit",
+              "amount": "45000"
+            }
+          ]
+        },
+        {
+          "id": "post-collateral",
+          "memo": "現金担保の差入れ",
+          "lines": [
+            {
+              "account": "security-cash-collateral",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "fee",
+          "memo": "貸付料の入金",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "1000",
+              "activity": "operating"
+            },
+            {
+              "account": "security-fee",
+              "side": "credit",
+              "amount": "1000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "当期に稼得した貸付料1,000円が収益です。",
+        "balanceSheet": "自己保有証券の合計100,000円を通常保有・貸付・差入に分けます。未返還の現金担保は資産と負債を別に表示します。",
+        "cashFlow": "現金担保の受入・差入を財務活動、貸付料を営業活動に分類します。",
+        "tryIt": "保管台帳の証券額と元帳の自己保有額を別々に合計しましょう。"
+      },
+      "questions": [
+        {
+          "id": "own-available",
+          "prompt": "自己保有証券のうち、貸付・差入をしていない通常保有分の期末帳簿額はいくらですか。",
+          "explanation": "自己保有額から用途を振り替えた二種類を引きます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "40000",
+            "-",
+            "20000",
+            "-"
+          ]
+        },
+        {
+          "id": "custody-total",
+          "prompt": "借入証券と顧客からの預り証券の保管台帳上の参考額合計はいくらですか。",
+          "explanation": "返還義務のある二種類を保管台帳で合計します。",
+          "unit": "円",
+          "formula": [
+            "15000",
+            "9000",
+            "+"
+          ]
+        },
+        {
+          "id": "collateral-liability",
+          "prompt": "現金担保返還債務はいくらですか。",
+          "explanation": "受入額が返還債務です。",
+          "unit": "円",
+          "formula": [
+            "45000"
+          ]
+        },
+        {
+          "id": "financing-flow",
+          "prompt": "本問の財務活動の純増額はいくらですか。",
+          "explanation": "現金担保の受入から差入を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "45000",
+            "18000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "証券と担保の明細（円）",
+          "headers": [
+            "取引",
+            "証券の帳簿額または参考額",
+            "現金担保"
+          ],
+          "rows": [
+            [
+              "自己保有証券を貸付",
+              "40,000",
+              "45,000を受入"
+            ],
+            [
+              "他社から証券を借入",
+              "15,000",
+              "18,000を差入"
+            ],
+            [
+              "自己保有証券を担保に差入",
+              "20,000",
+              "なし"
+            ],
+            [
+              "顧客の証券を受託保管",
+              "9,000",
+              "なし"
+            ]
+          ]
+        },
+        {
+          "title": "期首残高と当期手数料（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "預金",
+              "40,000"
+            ],
+            [
+              "自己保有有価証券",
+              "100,000"
+            ],
+            [
+              "証券貸付料の入金",
+              "1,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-gross-securities",
+      "title": "総記法の有価証券勘定を時価まで調整する",
+      "description": "売買目的有価証券に総記法を用い、購入額を有価証券勘定の借方、売却代金を同勘定の貸方に記入します。期末に残存銘柄の時価を有価証券残高とし、差額は有価証券損益にまとめます。",
+      "topicIds": [
+        "g1t-topic-security-gross"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "trading-security",
+          "side": "debit",
+          "amount": "26000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "86000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "buy",
+          "memo": "総記法の購入処理",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "14000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "14000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "memo": "総記法の売却処理",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "39000",
+              "activity": "operating"
+            },
+            {
+              "account": "trading-security",
+              "side": "credit",
+              "amount": "39000"
+            }
+          ]
+        },
+        {
+          "id": "close-gross",
+          "memo": "時価との差を有価証券損益に振替",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "17000"
+            },
+            {
+              "account": "security-gain",
+              "side": "credit",
+              "amount": "17000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "当期の売却益と期末保有分の評価益を合わせて有価証券損益に計上します。",
+        "balanceSheet": "残存証券は期末時価18,000円で表示します。",
+        "cashFlow": "短期売買目的の購入・売却を営業活動に分類します。",
+        "tryIt": "売却益と期末の評価益を独立に計算し、決算整理の借方金額と照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "before-close",
+          "prompt": "決算整理前の有価証券勘定の借方残高はいくらですか。",
+          "explanation": "総記法の元帳から、取得額の合計と売却代金の差を求めます。",
+          "unit": "円",
+          "formula": [
+            "26000",
+            "14000",
+            "+",
+            "39000",
+            "-"
+          ]
+        },
+        {
+          "id": "realized",
+          "prompt": "所与の期末保有分の原価から、売却益を逆算するといくらですか。",
+          "explanation": "取得額の合計から期末に残った原価を引くと売却原価です。",
+          "unit": "円",
+          "formula": [
+            "39000",
+            "26000",
+            "14000",
+            "+",
+            "16500",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "id": "adjustment",
+          "prompt": "時価に合わせる有価証券勘定の借方増額はいくらですか。",
+          "explanation": "期末時価から決算整理前の借方残高を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "18000",
+            "26000",
+            "14000",
+            "+",
+            "39000",
+            "-",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "有価証券の期中記録と期末明細（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "60,000"
+            ],
+            [
+              "期首帳簿価額",
+              "26,000"
+            ],
+            [
+              "当期購入代金",
+              "14,000"
+            ],
+            [
+              "当期売却代金",
+              "39,000"
+            ],
+            [
+              "期末保有分の割当原価",
+              "16,500"
+            ],
+            [
+              "期末保有分の時価",
+              "18,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "close-gross"
+      ]
+    },
+    {
+      "id": "g1t-store-gift-cards",
+      "title": "発行した商品券で商品を引き渡す",
+      "description": "当店でのみ引換えできる商品券を販売します。商品を引き渡す時点で収益を認識します。未使用分は全額が有効で、失効見込額の認識はありません。",
+      "topicIds": [
+        "g1t-topic-gift-card"
+      ],
+      "opening": [
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "50000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "issue",
+          "memo": "商品券の販売",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "60000",
+              "activity": "operating"
+            },
+            {
+              "account": "gift-card",
+              "side": "credit",
+              "amount": "60000"
+            }
+          ]
+        },
+        {
+          "id": "redeem",
+          "memo": "引換えで契約負債を売上に振替",
+          "lines": [
+            {
+              "account": "gift-card",
+              "side": "debit",
+              "amount": "35000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "35000"
+            },
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "21000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "引換額35,000円を売上、その引換品の原価21,000円を売上原価とします。",
+        "balanceSheet": "全額が有効な未使用商品券を契約負債に残します。",
+        "cashFlow": "商品券を販売したときの入金だけが当期の営業キャッシュフローです。",
+        "tryIt": "引換額を40,000円、渡した商品の原価を24,000円に変えたときの契約負債と利益を比較しましょう。"
+      },
+      "questions": [
+        {
+          "id": "unredeemed",
+          "prompt": "期末の商品券契約負債はいくらですか。",
+          "explanation": "発行額から利用済額を引きます。",
+          "unit": "円",
+          "formula": [
+            "60000",
+            "35000",
+            "-"
+          ]
+        },
+        {
+          "id": "gross-profit",
+          "prompt": "引換えによって生じた粗利益はいくらですか。",
+          "explanation": "引換時に認識した売上から引き渡した商品の原価を引きます。",
+          "unit": "円",
+          "formula": [
+            "35000",
+            "21000",
+            "-"
+          ]
+        },
+        {
+          "id": "issue-account",
+          "prompt": "商品券販売時の貸方科目はどれですか。",
+          "explanation": "将来商品を引き渡す義務を計上します。",
+          "answer": "商品券契約負債",
+          "options": [
+            "売上",
+            "商品券契約負債",
+            "売掛金"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "商品券販売と引換え記録（円）",
+          "headers": [
+            "記録",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首の商品",
+              "50,000"
+            ],
+            [
+              "商品券の販売代金",
+              "60,000"
+            ],
+            [
+              "使用された商品券",
+              "35,000"
+            ],
+            [
+              "商品券と引き換えた商品の帳簿価額",
+              "21,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-overdue-note-maturity",
+      "title": "不渡り後の回収合意に沿って短期・長期を分ける",
+      "description": "12月31日に二社の手形が不渡りになりました。債権額は変わらず、履行が見込まれる回収合意が決算日までに成立しています。本問の分類条件は決算日から12か月以内の回収分が短期、超えるものが長期です。評価損は資料の範囲外です。",
+      "topicIds": [
+        "g1t-topic-overdue-note"
+      ],
+      "opening": [
+        {
+          "account": "trade-note",
+          "side": "debit",
+          "amount": "70000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "70000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "reclassify-a",
+          "memo": "A社不渡り分を短期延滞債権へ",
+          "lines": [
+            {
+              "account": "short-overdue",
+              "side": "debit",
+              "amount": "28000"
+            },
+            {
+              "account": "trade-note",
+              "side": "credit",
+              "amount": "28000"
+            }
+          ]
+        },
+        {
+          "id": "reclassify-b",
+          "memo": "B社不渡り分を長期延滞債権へ",
+          "lines": [
+            {
+              "account": "long-overdue",
+              "side": "debit",
+              "amount": "42000"
+            },
+            {
+              "account": "trade-note",
+              "side": "credit",
+              "amount": "42000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "回収期日による表示の振替で損益は発生しません。",
+        "balanceSheet": "A社分は短期、B社分は長期の債権として表示します。",
+        "cashFlow": "回収合意を結んだ日に入金はありません。",
+        "tryIt": "B社の回収期限が翌年11月に早まった場合の短期と長期の内訳を考えましょう。"
+      },
+      "questions": [
+        {
+          "id": "current",
+          "prompt": "短期として表示する不渡り後の債権はいくらですか。",
+          "explanation": "翌年5月の回収分が12か月以内です。",
+          "unit": "円",
+          "formula": [
+            "28000"
+          ]
+        },
+        {
+          "id": "noncurrent",
+          "prompt": "長期として表示する不渡り後の債権はいくらですか。",
+          "explanation": "翌々年6月の回収分は12か月を超えます。",
+          "unit": "円",
+          "formula": [
+            "42000"
+          ]
+        },
+        {
+          "id": "cash-flow",
+          "prompt": "回収合意を結んだ日、どのような資金移動を記録しますか。",
+          "explanation": "回収権の表示を振り替えるだけで、集金は後日です。",
+          "answer": "資金移動なし",
+          "options": [
+            "営業入金",
+            "財務入金",
+            "資金移動なし"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "不渡り後の回収合意（円）",
+          "headers": [
+            "債務者",
+            "旧手形額",
+            "合意した回収日"
+          ],
+          "rows": [
+            [
+              "A社",
+              "28,000",
+              "翌年5月31日"
+            ],
+            [
+              "B社",
+              "42,000",
+              "翌々年6月30日"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-receivables-with-recourse",
+      "title": "遡及義務付きの譲渡と義務の消滅",
+      "description": "A・Bはいずれも所与の条件で債権の認識中止を満たす譲渡です。譲渡時に受取代金と遡及義務の公正価値を区分します。Bの限定買戻義務が発動し、買い戻す債権の回収見込額はゼロです。現金の授受は営業活動とします。",
+      "topicIds": [
+        "g1t-topic-recourse"
+      ],
+      "opening": [
+        {
+          "account": "trade-receivable",
+          "side": "debit",
+          "amount": "180000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "180000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "transfer-a",
+          "memo": "Aの債権譲渡",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "96000",
+              "activity": "operating"
+            },
+            {
+              "account": "sale-loss",
+              "side": "debit",
+              "amount": "7000"
+            },
+            {
+              "account": "trade-receivable",
+              "side": "credit",
+              "amount": "100000"
+            },
+            {
+              "account": "recourse-guarantee",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "transfer-b",
+          "memo": "Bの債権譲渡",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "76000",
+              "activity": "operating"
+            },
+            {
+              "account": "sale-loss",
+              "side": "debit",
+              "amount": "6500"
+            },
+            {
+              "account": "trade-receivable",
+              "side": "credit",
+              "amount": "80000"
+            },
+            {
+              "account": "recourse-guarantee",
+              "side": "credit",
+              "amount": "2500"
+            }
+          ]
+        },
+        {
+          "id": "lapse",
+          "memo": "Aの遡及義務の失効",
+          "lines": [
+            {
+              "account": "recourse-guarantee",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "recourse-release",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "settle",
+          "memo": "Bの買戻義務を決済し残額を戻入",
+          "lines": [
+            {
+              "account": "recourse-guarantee",
+              "side": "debit",
+              "amount": "2500"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "2000",
+              "activity": "operating"
+            },
+            {
+              "account": "recourse-release",
+              "side": "credit",
+              "amount": "500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "譲渡時は債権の帳簿価額と受取代金の差に、負担した遡及義務の公正価値を加えた額が譲渡損です。",
+        "balanceSheet": "両債権とも譲渡時に消滅します。Aの遡及義務は失効時、Bの買戻義務は支払時に取り崩します。",
+        "cashFlow": "譲渡代金172,000円から実際に支払った2,000円を差し引きます。",
+        "tryIt": "Bの決済金が2,500円なら、Bの戻入益と期末預金がどう変わるか求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "initial-loss",
+          "prompt": "A・Bの譲渡時の損失合計はいくらですか。",
+          "explanation": "二件とも帳簿価額と受取代金の差に遡及義務の当初額を加えます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "96000",
+            "-",
+            "3000",
+            "+",
+            "80000",
+            "76000",
+            "-",
+            "2500",
+            "+",
+            "+"
+          ]
+        },
+        {
+          "id": "release",
+          "prompt": "Bの買戻時に計上する戻入益はいくらですか。",
+          "explanation": "Bの買戻義務の帳簿額と買戻代金の差を戻し入れます。",
+          "unit": "円",
+          "formula": [
+            "2500",
+            "2000",
+            "-"
+          ]
+        },
+        {
+          "id": "secured-borrowing",
+          "prompt": "別の取引Cで認識中止を満たさず、受取代金を担保付借入とする前提なら、譲渡された債権はどう記録しますか。",
+          "explanation": "担保付借入の前提では、債権と新たな借入金を並べて記録します。",
+          "answer": "債権を元帳に残す",
+          "options": [
+            "債権を元帳に残す",
+            "債権を全額消す",
+            "債権を費用に振り替える"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "譲渡および後日の記録（円）",
+          "headers": [
+            "債権",
+            "帳簿価額",
+            "譲渡代金",
+            "遡及義務の当初公正価値",
+            "当期中のその後"
+          ],
+          "rows": [
+            [
+              "A",
+              "100,000",
+              "96,000",
+              "3,000",
+              "行使されず失効"
+            ],
+            [
+              "B",
+              "80,000",
+              "76,000",
+              "2,500",
+              "回収見込なしとなり2,000で買い戻して義務消滅"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-receivable-credit-loss",
+      "title": "債権区分ごとに回収見込みを測る",
+      "description": "貸倒引当金の期首残高は12,000円です。当期に償却・取崩しはありません。債権の分類と各測定条件は資料のとおりとし、営業債権にまとめて差額補充を行います。",
+      "topicIds": [
+        "g1t-topic-credit-loss"
+      ],
+      "opening": [
+        {
+          "account": "trade-receivable",
+          "side": "debit",
+          "amount": "530000"
+        },
+        {
+          "account": "trade-allowance",
+          "side": "credit",
+          "amount": "12000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "518000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "adjust-credit",
+          "memo": "期末必要額まで差額補充",
+          "lines": [
+            {
+              "account": "credit-loss",
+              "side": "debit",
+              "amount": "132000"
+            },
+            {
+              "account": "trade-allowance",
+              "side": "credit",
+              "amount": "132000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "区分ごとの期末必要額を合計し、期首引当額との差を当期費用にします。",
+        "balanceSheet": "売掛金残高から必要額144,000円を控除すると純額386,000円です。",
+        "cashFlow": "回収見込みの見直しには当期の資金移動がありません。",
+        "tryIt": "Bの保証からの回収見込みがなくなった場合に、担保控除後の損失見込額がどれだけ増えるか求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "pooled",
+          "prompt": "一般債権の期末必要額はいくらですか。",
+          "explanation": "対象集団の債権額に所与の見積損失率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "200000",
+            "2",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "financial-condition",
+          "prompt": "Bの期末必要額はいくらですか。",
+          "explanation": "担保と保証からの回収を差し引いた残額の50%です。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "30000",
+            "-",
+            "10000",
+            "-",
+            "2",
+            "/"
+          ]
+        },
+        {
+          "id": "discounted-loss",
+          "prompt": "Cの期末必要額はいくらですか。",
+          "explanation": "二つの将来回収金をそれぞれ割り引いて、帳簿額から引きます。",
+          "unit": "円",
+          "formula": [
+            "140000",
+            "55000",
+            "10",
+            "*",
+            "11",
+            "/",
+            "60500",
+            "100",
+            "*",
+            "121",
+            "/",
+            "+",
+            "-"
+          ]
+        },
+        {
+          "id": "insolvency",
+          "prompt": "Dの期末必要額はいくらですか。",
+          "explanation": "帳簿額から唯一見込まれる担保回収額を引きます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "20000",
+            "-"
+          ]
+        },
+        {
+          "id": "increment",
+          "prompt": "当期の引当金繰入額はいくらですか。",
+          "explanation": "四つの必要額を合計し、期首引当額を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "4000",
+            "30000",
+            "+",
+            "40000",
+            "+",
+            "70000",
+            "+",
+            "12000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "債権の区分と回収資料（円）",
+          "headers": [
+            "区分",
+            "帳簿額",
+            "本問の測定条件"
+          ],
+          "rows": [
+            [
+              "一般債権の集団",
+              "200,000",
+              "集団に係る見積損失率2%"
+            ],
+            [
+              "貸倒懸念債権B（財務内容評価）",
+              "100,000",
+              "担保から30,000と保証から10,000を全額回収。残額の50%が回収不能"
+            ],
+            [
+              "貸倒懸念債権C（キャッシュ・フロー見積法）",
+              "140,000",
+              "1年後55,000と2年後60,500を回収。年10%で現在価値に換算"
+            ],
+            [
+              "経営破綻先の債権D",
+              "90,000",
+              "担保処分で20,000を回収。他の回収は見込まない"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "adjust-credit"
+      ]
+    },
+    {
+      "id": "g1t-defined-benefit-balance",
+      "title": "退職給付債務と年金資産を期末まで繰り越す",
+      "description": "積立型の確定給付制度です。年中の拠出・支払は年末に生じ、年金資産の運用収益は期首年金資産の5%です。再測定やその他の変動はありません。給付の支払元は年金基金です。",
+      "topicIds": [
+        "g1t-topic-retirement"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "160000"
+        },
+        {
+          "account": "retirement-liability",
+          "side": "credit",
+          "amount": "72000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "88000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "benefit-cost",
+          "memo": "勤務費用と純利息を計上",
+          "lines": [
+            {
+              "account": "retirement-expense",
+              "side": "debit",
+              "amount": "27600"
+            },
+            {
+              "account": "retirement-liability",
+              "side": "credit",
+              "amount": "27600"
+            }
+          ]
+        },
+        {
+          "id": "contribute",
+          "memo": "企業から基金への拠出",
+          "lines": [
+            {
+              "account": "retirement-liability",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "12000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "勤務費用24,000円に、債務利息12,600円と年金資産利息9,000円の差額を加えます。",
+        "balanceSheet": "期末債務と期末年金資産をそれぞれ集計し、差額87,600円を純負債とします。",
+        "cashFlow": "企業の預金を減らすのは基金への拠出です。基金からの給付は企業の預金に影響しません。",
+        "tryIt": "基金の給付額が同額だけ債務と年金資産を減らすことを、二つの増減明細で確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "obligation",
+          "prompt": "期末退職給付債務はいくらですか。",
+          "explanation": "期首債務に勤務費用と債務利息を加え、基金からの給付を引きます。",
+          "unit": "円",
+          "formula": [
+            "252000",
+            "24000",
+            "+",
+            "252000",
+            "5",
+            "*",
+            "100",
+            "/",
+            "+",
+            "18600",
+            "-"
+          ]
+        },
+        {
+          "id": "plan-assets",
+          "prompt": "期末年金資産はいくらですか。",
+          "explanation": "期首資産に運用収益と拠出を加え、基金からの給付を引きます。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "180000",
+            "5",
+            "*",
+            "100",
+            "/",
+            "+",
+            "12000",
+            "+",
+            "18600",
+            "-"
+          ]
+        },
+        {
+          "id": "net-liability",
+          "prompt": "当期末の退職給付に係る負債の純額はいくらですか。",
+          "explanation": "期末退職給付債務と期末年金資産の差額です。",
+          "unit": "円",
+          "formula": [
+            "270000",
+            "182400",
+            "-"
+          ]
+        },
+        {
+          "id": "period-cost",
+          "prompt": "当期企業の退職給付費用はいくらですか。",
+          "explanation": "勤務費用と、純負債に対する5%の純利息を足します。",
+          "unit": "円",
+          "formula": [
+            "24000",
+            "252000",
+            "180000",
+            "-",
+            "5",
+            "*",
+            "100",
+            "/",
+            "+"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "確定給付制度の変動資料（円）",
+          "headers": [
+            "項目",
+            "金額・利率"
+          ],
+          "rows": [
+            [
+              "期首退職給付債務",
+              "252,000"
+            ],
+            [
+              "期首年金資産",
+              "180,000"
+            ],
+            [
+              "勤務費用",
+              "24,000"
+            ],
+            [
+              "債務・年金資産に適用する年率",
+              "5%"
+            ],
+            [
+              "企業から基金への拠出",
+              "12,000"
+            ],
+            [
+              "基金から退職者への給付",
+              "18,600"
+            ],
+            [
+              "企業の期首預金",
+              "160,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "benefit-cost"
+      ]
+    },
+    {
+      "id": "g1t-compensation-provision",
+      "title": "顧客補償の見積りと前期引当金の精算",
+      "description": "旧案件は9,000円を払ってすべて精算しました。新案件は複数顧客を対象とし、補償引当金の認識要件を満たします。資料の発生確率で加重平均して期末必要額を測り、時の経過による割引は行いません。",
+      "topicIds": [
+        "g1t-topic-provisions"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "compensation-provision",
+          "side": "credit",
+          "amount": "11000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "49000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "settle-old",
+          "memo": "旧案件の支払と残額の戻入",
+          "lines": [
+            {
+              "account": "compensation-provision",
+              "side": "debit",
+              "amount": "11000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "9000",
+              "activity": "operating"
+            },
+            {
+              "account": "compensation-expense",
+              "side": "credit",
+              "amount": "2000"
+            }
+          ]
+        },
+        {
+          "id": "recognize-new",
+          "memo": "新案件の加重平均額を計上",
+          "lines": [
+            {
+              "account": "compensation-expense",
+              "side": "debit",
+              "amount": "25000"
+            },
+            {
+              "account": "compensation-provision",
+              "side": "credit",
+              "amount": "25000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "新案件の繰入額25,000円から旧案件の戻入額2,000円を引いた額が当期費用です。",
+        "balanceSheet": "旧案件の引当金をすべて消し、新案件の必要額を期末に残します。",
+        "cashFlow": "当期は旧案件の支払9,000円を営業活動に記録します。",
+        "tryIt": "結果2と結果3の確率が入れ替わった場合の引当額を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "old-release",
+          "prompt": "旧案件の引当金のうち戻し入れる金額はいくらですか。",
+          "explanation": "旧案件の引当額から支払額を引きます。",
+          "unit": "円",
+          "formula": [
+            "11000",
+            "9000",
+            "-"
+          ]
+        },
+        {
+          "id": "new-provision",
+          "prompt": "新案件の期末引当金はいくらですか。",
+          "explanation": "各支払額に確率を掛けて合計します。",
+          "unit": "円",
+          "formula": [
+            "20000",
+            "50",
+            "*",
+            "100",
+            "/",
+            "50000",
+            "30",
+            "*",
+            "100",
+            "/",
+            "+"
+          ]
+        },
+        {
+          "id": "period-cost",
+          "prompt": "当期の顧客補償費用の純額はいくらですか。",
+          "explanation": "当期繰入額から旧案件の戻入額を引きます。",
+          "unit": "円",
+          "formula": [
+            "25000",
+            "11000",
+            "9000",
+            "-",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "顧客補償の金額資料（円）",
+          "headers": [
+            "項目",
+            "金額",
+            "確率または状態"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "60,000",
+              "繰越"
+            ],
+            [
+              "旧案件の期首引当金",
+              "11,000",
+              "9,000で精算"
+            ],
+            [
+              "新案件の結果1",
+              "0",
+              "20%"
+            ],
+            [
+              "新案件の結果2",
+              "20,000",
+              "50%"
+            ],
+            [
+              "新案件の結果3",
+              "50,000",
+              "30%"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "recognize-new"
+      ]
+    },
+    {
+      "id": "g1t-gross-merchandise-discounts",
+      "title": "商品総記法で、仕入割引と売上割引を区別する",
+      "description": "商品勘定の借方に仕入額、貸方に売上代金を記録します。本問は早期決済の仕入割引を商品勘定から控除し、売上割引を売上の控除勘定に記録します。",
+      "topicIds": [
+        "g1t-topic-merchandise-gross",
+        "g1t-topic-discounts"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "15000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "75000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "purchase",
+          "memo": "総記法の掛仕入",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "45000"
+            },
+            {
+              "account": "trade-payable",
+              "side": "credit",
+              "amount": "45000"
+            }
+          ]
+        },
+        {
+          "id": "sale",
+          "memo": "総記法の掛売上",
+          "lines": [
+            {
+              "account": "trade-receivable",
+              "side": "debit",
+              "amount": "55000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "55000"
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "memo": "仕入割引を差し引いて支払",
+          "lines": [
+            {
+              "account": "trade-payable",
+              "side": "debit",
+              "amount": "45000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "43650",
+              "activity": "operating"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "1350"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "memo": "売上割引後の売掛金を回収",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "53900",
+              "activity": "operating"
+            },
+            {
+              "account": "sales-discount",
+              "side": "debit",
+              "amount": "1100"
+            },
+            {
+              "account": "trade-receivable",
+              "side": "credit",
+              "amount": "55000"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "memo": "商品勘定の差額を決算整理",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "14350"
+            },
+            {
+              "account": "merchandise-margin",
+              "side": "credit",
+              "amount": "14350"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "商品総記法から求めた商品売買益14,350円を売上割引1,100円で調整します。",
+        "balanceSheet": "商品勘定を実地棚卸の18,000円に合わせます。買掛金・売掛金は決済済みです。",
+        "cashFlow": "実際の入金と支払の差10,250円が営業活動による純増額です。",
+        "tryIt": "商品勘定を用いず売上と売上原価を別々に計算して、同じ利益になるか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "purchase-discount",
+          "prompt": "仕入割引はいくらですか。",
+          "explanation": "買掛金の額と実際の支払額との差です。",
+          "unit": "円",
+          "formula": [
+            "45000",
+            "43650",
+            "-"
+          ]
+        },
+        {
+          "id": "sale-discount",
+          "prompt": "売上割引はいくらですか。",
+          "explanation": "売掛金の額と実際の入金額との差です。",
+          "unit": "円",
+          "formula": [
+            "55000",
+            "53900",
+            "-"
+          ]
+        },
+        {
+          "id": "gross-book-balance",
+          "prompt": "決算整理前の商品勘定の借方残高はいくらですか。",
+          "explanation": "期首商品・仕入を加え、売上代金と仕入割引を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "15000",
+            "45000",
+            "+",
+            "55000",
+            "-",
+            "1350",
+            "-"
+          ]
+        },
+        {
+          "id": "net-margin",
+          "prompt": "割引を反映した最終的な売買利益はいくらですか。",
+          "explanation": "割引後売上から、期首商品と割引後仕入の合計から期末商品を引いた売上原価を控除します。",
+          "unit": "円",
+          "formula": [
+            "53900",
+            "15000",
+            "43650",
+            "+",
+            "18000",
+            "-",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "商品元帳と決済の資料（円）",
+          "headers": [
+            "事項",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "60,000"
+            ],
+            [
+              "期首商品",
+              "15,000"
+            ],
+            [
+              "掛仕入の請求額",
+              "45,000"
+            ],
+            [
+              "掛仕入の早期支払額",
+              "43,650"
+            ],
+            [
+              "掛売上の請求額",
+              "55,000"
+            ],
+            [
+              "得意先からの早期入金額",
+              "53,900"
+            ],
+            [
+              "実地棚卸に基づく期末商品原価",
+              "18,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "close"
+      ]
+    },
+    {
+      "id": "g1t-retail-inventory-cost",
+      "title": "売価還元原価法で期末商品の原価を見積もる",
+      "description": "同質の商品群を一括計算します。原価率の分母は、値上げ・値下げの純額を両方含めた販売可能商品の売価総額とします。棚卸減耗は生じていません。",
+      "topicIds": [
+        "g1t-topic-retail"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "210000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "260000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "purchase",
+          "memo": "仕入原価を商品に計上",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "190000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "190000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "memo": "店頭販売",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "270000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "270000"
+            }
+          ]
+        },
+        {
+          "id": "measure",
+          "memo": "売価還元後の期末原価を残して原価へ振替",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "180000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "180000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "販売可能商品の原価から、売価還元で求めた期末商品原価を引いて売上原価を計上します。",
+        "balanceSheet": "値下げを反映した売価総額360,000円に対する原価240,000円の割合を、期末実地棚卸の売価に掛けます。",
+        "cashFlow": "仕入代金の支払と店頭売上の入金が営業活動に含まれます。",
+        "tryIt": "期末実地棚卸の売価が72,000円で、差額が棚卸減耗だったときの期末原価を同じ原価率で求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "retail-denominator",
+          "prompt": "原価率の分母になる販売可能商品の売価総額はいくらですか。",
+          "explanation": "期首と仕入の売価に純値上げを足して、純値下げを引きます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "260000",
+            "+",
+            "20000",
+            "+",
+            "10000",
+            "-"
+          ]
+        },
+        {
+          "id": "closing",
+          "prompt": "期末商品の見積原価はいくらですか。",
+          "explanation": "期末商品の売価に、原価総額を売価総額で割った比率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "50000",
+            "190000",
+            "+",
+            "*",
+            "360000",
+            "/"
+          ]
+        },
+        {
+          "id": "gross-profit",
+          "prompt": "この商品群の売上総利益はいくらですか。",
+          "explanation": "売上から売上原価を引きます。",
+          "unit": "円",
+          "formula": [
+            "270000",
+            "50000",
+            "190000",
+            "+",
+            "60000",
+            "-",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "商品群の原価と売価（円）",
+          "headers": [
+            "項目",
+            "原価",
+            "売価"
+          ],
+          "rows": [
+            [
+              "期首商品",
+              "50,000",
+              "90,000"
+            ],
+            [
+              "当期仕入・現金支払",
+              "190,000",
+              "260,000"
+            ],
+            [
+              "純値上げ",
+              "―",
+              "20,000"
+            ],
+            [
+              "純値下げ",
+              "―",
+              "10,000"
+            ],
+            [
+              "当期売上・現金受取",
+              "―",
+              "270,000"
+            ],
+            [
+              "期末実地棚卸",
+              "計算する",
+              "90,000"
+            ]
+          ]
+        },
+        {
+          "title": "期首の資金（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "預金",
+              "210,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "measure"
+      ]
+    },
+    {
+      "id": "g1t-repossessed-goods",
+      "title": "割賦売上と、債権回収のための取戻しを記録する",
+      "description": "商品の引渡し時に支配が移転して売上を認識します。支払期間は4か月で、本問では金融要素を区分する必要はありません。取戻した商品は所与の48,000円で在庫に戻し、債権残額は取戻時に全額消滅します。",
+      "topicIds": [
+        "g1t-topic-installment-sale"
+      ],
+      "opening": [
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "72000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "72000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "transfer",
+          "memo": "引渡時に販売と原価を計上",
+          "lines": [
+            {
+              "account": "installment-receivable",
+              "side": "debit",
+              "amount": "120000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "120000"
+            },
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "72000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "72000"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "memo": "割賦代金の一部を回収",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "45000",
+              "activity": "operating"
+            },
+            {
+              "account": "installment-receivable",
+              "side": "credit",
+              "amount": "45000"
+            }
+          ]
+        },
+        {
+          "id": "repossess",
+          "memo": "取戻品を計上し残った割賦売掛金を消去",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "48000"
+            },
+            {
+              "account": "credit-loss",
+              "side": "debit",
+              "amount": "27000"
+            },
+            {
+              "account": "installment-receivable",
+              "side": "credit",
+              "amount": "75000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "引渡時の粗利益は48,000円です。債権のうち取戻品で回収できない27,000円を貸倒損失とします。",
+        "balanceSheet": "取戻しによって割賦売掛金は消滅し、評価した取戻品が商品勘定に入ります。",
+        "cashFlow": "当期の入金は45,000円で、取戻品の受領は非資金取引です。",
+        "tryIt": "取戻品の資料上の評価額が55,000円になった場合の回収損と期末商品を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "receivable-before-repossession",
+          "prompt": "取戻直前の割賦売掛金はいくらですか。",
+          "explanation": "引渡時の債権額から現金回収を引きます。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "45000",
+            "-"
+          ]
+        },
+        {
+          "id": "loss",
+          "prompt": "取戻時に計上する貸倒損失はいくらですか。",
+          "explanation": "取戻時の債権額のうち、取戻品の評価額で回収できない部分です。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "45000",
+            "-",
+            "48000",
+            "-"
+          ]
+        },
+        {
+          "id": "result",
+          "prompt": "貸倒損失を含めたこの取引の当期損益はいくらですか。",
+          "explanation": "売上から最初の売上原価と取戻時の貸倒損失を引きます。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "72000",
+            "-",
+            "27000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "割賦販売の取引記録（円）",
+          "headers": [
+            "取引",
+            "金額"
+          ],
+          "rows": [
+            [
+              "商品原価（期首から保有）",
+              "72,000"
+            ],
+            [
+              "引渡時の約定売価",
+              "120,000"
+            ],
+            [
+              "取戻前の実際の回収額",
+              "45,000"
+            ],
+            [
+              "回収不能に伴って取戻した商品の評価額",
+              "48,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-construction-cost-progress",
+      "title": "工事原価見積りを更新し当期収益を差額で求める",
+      "description": "一定期間にわたって履行義務を充足する契約です。累計発生原価を最新の見積総原価で割って進捗度を測ります。請求済みの請求権に履行条件は残らず、当期原価はすべて現金で支払いました。",
+      "topicIds": [
+        "g1t-topic-construction"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "250000"
+        },
+        {
+          "account": "contract-asset",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "290000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "cost",
+          "memo": "当期の工事原価を支払",
+          "lines": [
+            {
+              "account": "construction-cost",
+              "side": "debit",
+              "amount": "140000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "140000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "recognize",
+          "memo": "進捗度に基づく当期工事収益の認識",
+          "lines": [
+            {
+              "account": "contract-asset",
+              "side": "debit",
+              "amount": "135000"
+            },
+            {
+              "account": "construction-revenue",
+              "side": "credit",
+              "amount": "135000"
+            }
+          ]
+        },
+        {
+          "id": "bill",
+          "memo": "請求権が無条件になった部分を売掛金へ振替",
+          "lines": [
+            {
+              "account": "trade-receivable",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "contract-asset",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "memo": "請求額の一部を回収",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "80000",
+              "activity": "operating"
+            },
+            {
+              "account": "trade-receivable",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "工事収益の累計額を最新資料で再計算し、前期認識額を差し引いて当期収益を135,000円とします。",
+        "balanceSheet": "累計認識収益375,000円と累計請求額300,000円の差が契約資産です。請求済未回収の20,000円は売掛金です。",
+        "cashFlow": "当期の回収額80,000円と工事原価の支払140,000円を営業活動に分類します。",
+        "tryIt": "総原価の見積りが前期から変わらなかった場合の当期収益を再計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "progress",
+          "prompt": "当期末の進捗度は何%ですか。",
+          "explanation": "当期末までに実際に発生した原価を最新の見積総原価で割ります。",
+          "unit": "%",
+          "formula": [
+            "160000",
+            "140000",
+            "+",
+            "100",
+            "*",
+            "600000",
+            "/"
+          ]
+        },
+        {
+          "id": "current-revenue",
+          "prompt": "当期に認識する工事収益はいくらですか。",
+          "explanation": "新しい進捗度による累計収益から、前期末までの認識済収益を引きます。",
+          "unit": "円",
+          "formula": [
+            "750000",
+            "300000",
+            "*",
+            "600000",
+            "/",
+            "750000",
+            "160000",
+            "*",
+            "500000",
+            "/",
+            "-"
+          ]
+        },
+        {
+          "id": "contract-asset",
+          "prompt": "当期末の契約資産はいくらですか。",
+          "explanation": "累計で認識した収益から、請求済みの分を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "375000",
+            "200000",
+            "-",
+            "100000",
+            "-"
+          ]
+        },
+        {
+          "id": "trade-receivable",
+          "prompt": "当期末の売掛金はいくらですか。",
+          "explanation": "当期請求額のうち回収が済んでいない部分です。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "80000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "工事の累計と当期資料（円）",
+          "headers": [
+            "項目",
+            "前期末まで",
+            "当期または当期末"
+          ],
+          "rows": [
+            [
+              "契約総額",
+              "750,000",
+              "750,000"
+            ],
+            [
+              "見積総原価",
+              "500,000",
+              "600,000"
+            ],
+            [
+              "発生工事原価",
+              "160,000",
+              "140,000（当期分）"
+            ],
+            [
+              "請求額",
+              "200,000",
+              "100,000（当期分）"
+            ],
+            [
+              "回収額",
+              "200,000",
+              "80,000（当期分）"
+            ],
+            [
+              "預金",
+              "250,000（期首）",
+              "計算する"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "recognize"
+      ]
+    },
+    {
+      "id": "g1t-contract-significant-financing",
+      "title": "掛売上の対価から2年分の利息を分ける",
+      "description": "第1年度の期首に機器を引き渡し、顧客は第2年度末に一括で支払います。重要な金融要素があり、引渡時の価格と受取対価の差は信用供与によるものとします。貸倒れは見込まず、販売機器の原価は当期首在庫の120,000円です。",
+      "topicIds": [
+        "g1t-topic-financing"
+      ],
+      "opening": [
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "120000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "transfer",
+          "memo": "引渡時に現金価格相当で認識",
+          "lines": [
+            {
+              "account": "financed-receivable",
+              "side": "debit",
+              "amount": "200000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "200000"
+            },
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "120000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "120000"
+            }
+          ]
+        },
+        {
+          "id": "accrete",
+          "memo": "第1年度末に実効利息を加算",
+          "lines": [
+            {
+              "account": "financed-receivable",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "interest-income",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "引渡時の売上と、信用供与期間に応じた利息収益を分けます。",
+        "balanceSheet": "引渡時に認識した債権200,000円に当期の利息20,000円を加えます。",
+        "cashFlow": "第1年度中はまだ支払期日が来ないため、入金はありません。",
+        "tryIt": "第2年度末の利息と回収の仕訳を追加し、期日直前の債権額が242,000円になることを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "current-price",
+          "prompt": "引渡時の売上を受取総額から現在価値に換算するといくらですか。",
+          "explanation": "支払総額を2年間の複利係数1.21で割ります。",
+          "unit": "円",
+          "formula": [
+            "242000",
+            "100",
+            "*",
+            "121",
+            "/"
+          ]
+        },
+        {
+          "id": "first-year-interest",
+          "prompt": "第1年度の利息収益はいくらですか。",
+          "explanation": "期首の認識額に実効年利率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "200000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "second-year-interest",
+          "prompt": "第2年度の利息はいくらですか。",
+          "explanation": "第1年度末の債権残高を第2年度の利息計算に使用します。",
+          "unit": "円",
+          "formula": [
+            "220000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "販売契約の条件（円）",
+          "headers": [
+            "項目",
+            "条件"
+          ],
+          "rows": [
+            [
+              "通常の現金販売価格",
+              "200,000"
+            ],
+            [
+              "第2年度末の支払総額",
+              "242,000"
+            ],
+            [
+              "割引・実効年利率",
+              "10%"
+            ],
+            [
+              "第1年度中の入金",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "accrete"
+      ]
+    },
+    {
+      "id": "g1t-reprice-modified-contract",
+      "title": "契約変更後の単価と累積差額を使い分ける",
+      "description": "帳簿例は製品契約Aです。残りの商品は区別でき、変更で追加した商品の価格は独立販売価格を反映しません。残存分に旧契約の未認識額と追加対価を配分します。別契約Bは確認問題だけに使用し、追加作業と既存作業は区別できません。",
+      "topicIds": [
+        "g1t-topic-modification"
+      ],
+      "opening": [
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "52000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "52000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "deliver",
+          "memo": "Aの変更後に引き渡した商品を請求",
+          "lines": [
+            {
+              "account": "trade-receivable",
+              "side": "debit",
+              "amount": "25200"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "25200"
+            },
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "15600"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "15600"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "Aの変更は残りの商品だけに反映します。すでに引き渡した4個の売上額は据え置き、当期分3個に新しい単価を使用します。",
+        "balanceSheet": "25,200円の無条件の請求権を売掛金に計上し、引き渡した商品の在庫を減らします。",
+        "cashFlow": "当期の引渡しによる入金はありません。",
+        "tryIt": "Aの追加対価を40,000円に変え、独立販売価格と一致する場合の区分を判断しましょう。"
+      },
+      "questions": [
+        {
+          "id": "remaining-price",
+          "prompt": "Aの変更後、残りの商品1個に配分する価格はいくらですか。",
+          "explanation": "旧契約6個分の60,000円と追加対価24,000円を残り10個に配分します。",
+          "unit": "円",
+          "formula": [
+            "10",
+            "4",
+            "-",
+            "10000",
+            "*",
+            "24000",
+            "+",
+            "10",
+            "/"
+          ]
+        },
+        {
+          "id": "current-sales",
+          "prompt": "Aの当期売上はいくらですか。",
+          "explanation": "変更後の新しい単価を当期引渡数量に掛けます。",
+          "unit": "円",
+          "formula": [
+            "8400",
+            "3",
+            "*"
+          ]
+        },
+        {
+          "id": "separate",
+          "prompt": "Aで追加4個の価格が独立販売価格を反映する場合、追加分をどのように記録しますか。",
+          "explanation": "区別できる追加商品で価格が独立販売価格を反映する場合、別個の契約として記録します。",
+          "answer": "別個の契約",
+          "options": [
+            "別個の契約",
+            "旧契約の累計収益を修正",
+            "元の契約の未認識額と常に混合"
+          ]
+        },
+        {
+          "id": "catch-up",
+          "prompt": "Bの変更時に追加認識する累積差額はいくらですか。",
+          "explanation": "区別できない変更では、変更後の条件で求めた累積収益から認識済みの累積収益を引きます。",
+          "unit": "円",
+          "formula": [
+            "360000",
+            "50",
+            "*",
+            "100",
+            "/",
+            "300000",
+            "40",
+            "*",
+            "100",
+            "/",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "契約Aの変更時と変更後の販売明細（円）",
+          "headers": [
+            "項目",
+            "数量または金額"
+          ],
+          "rows": [
+            [
+              "元の契約数量・単価",
+              "10個・1個10,000"
+            ],
+            [
+              "変更前の前期までの引渡し",
+              "4個"
+            ],
+            [
+              "変更で追加した数量・対価",
+              "4個・合計24,000"
+            ],
+            [
+              "追加商品の独立販売価格",
+              "1個10,000"
+            ],
+            [
+              "変更後の当期の引渡し",
+              "3個（請求は無条件）"
+            ],
+            [
+              "期首在庫と単位原価",
+              "10個・1個5,200"
+            ]
+          ]
+        },
+        {
+          "title": "契約Bの累積差額計算資料（円）",
+          "headers": [
+            "項目",
+            "変更直前",
+            "変更直後"
+          ],
+          "rows": [
+            [
+              "工事契約額",
+              "300,000",
+              "360,000"
+            ],
+            [
+              "進捗度",
+              "40%",
+              "50%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-principal-agent-net-sales",
+      "title": "販売の責任と支配をもとに売上の総額・純額を分ける",
+      "description": "Aでは当社が商品の支配を引渡前に持ち、顧客履行に主たる責任を負います。Bでは提供者がサービスを支配し、当社は予約手配だけを約束します。入金・支払はすべて当期です。",
+      "topicIds": [
+        "g1t-topic-agency"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "sell-a",
+          "memo": "Aの商品を顧客に販売",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "80000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        },
+        {
+          "id": "pay-a",
+          "memo": "Aの販売原価を支払",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "65000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "65000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "collect-b",
+          "memo": "Bの代金から当社手数料と提供者分を区分",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "120000",
+              "activity": "operating"
+            },
+            {
+              "account": "commission",
+              "side": "credit",
+              "amount": "18000"
+            },
+            {
+              "account": "agent-payable",
+              "side": "credit",
+              "amount": "102000"
+            }
+          ]
+        },
+        {
+          "id": "pay-b",
+          "memo": "Bの提供者分を送金",
+          "lines": [
+            {
+              "account": "agent-payable",
+              "side": "debit",
+              "amount": "102000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "102000",
+              "activity": "operating"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "本人として提供する取引Aは顧客対価を収益とし、代理人として手配するBでは手数料だけを収益にします。",
+        "balanceSheet": "Bで提供者に払うべき集金額は送金まで債務です。送金後の残高はゼロです。",
+        "cashFlow": "入金合計200,000円から支払合計167,000円を引くと、営業活動の純額は33,000円です。",
+        "tryIt": "Bの提供者への102,000円の送金を翌期に変更した場合の当期預金と期末債務を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "a-role",
+          "prompt": "Aの取引で当社の役割はどちらですか。",
+          "explanation": "引渡前の商品の支配と顧客履行の責任を持っているためです。",
+          "answer": "本人",
+          "options": [
+            "本人",
+            "代理人"
+          ]
+        },
+        {
+          "id": "b-net-revenue",
+          "prompt": "Bの代理手数料収益はいくらですか。",
+          "explanation": "提供者に渡す分を控除した、当社が得る手数料です。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "102000",
+            "-"
+          ]
+        },
+        {
+          "id": "total-revenue",
+          "prompt": "AとBの収益合計はいくらですか。",
+          "explanation": "Aの売上総額とBの手数料を合計します。",
+          "unit": "円",
+          "formula": [
+            "80000",
+            "120000",
+            "+",
+            "102000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "二つの顧客取引（円）",
+          "headers": [
+            "取引",
+            "顧客からの受取額",
+            "仕入先・提供者への支払額"
+          ],
+          "rows": [
+            [
+              "A・自社が提供する商品",
+              "80,000",
+              "65,000"
+            ],
+            [
+              "B・他社のサービス予約を手配",
+              "120,000",
+              "102,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-transfers-and-sales-returns",
+      "title": "返品権・委託・請求済未出荷を見分ける",
+      "description": "帳簿例の取引Aでは荷物を顧客に渡し支配が移転しました。返品見込みを信頼性をもって測定でき、返品商品の回収コストや価値低下はありません。B・Cは支配が移る条件を比べる別件で、確認問題だけに使用します。",
+      "topicIds": [
+        "g1t-topic-return-consignment"
+      ],
+      "opening": [
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "110000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "110000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "sell-with-returns",
+          "memo": "返品見込分を返金負債に区分",
+          "lines": [
+            {
+              "account": "trade-receivable",
+              "side": "debit",
+              "amount": "200000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "180000"
+            },
+            {
+              "account": "refund-liability",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "record-recovery-asset",
+          "memo": "返品で回収予定の商品原価を資産に区分",
+          "lines": [
+            {
+              "account": "cost-of-sales",
+              "side": "debit",
+              "amount": "99000"
+            },
+            {
+              "account": "return-recovery",
+              "side": "debit",
+              "amount": "11000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "110000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "返品を見込む部分を売上・売上原価から除き、返品されない部分から売上総利益を求めます。",
+        "balanceSheet": "顧客への請求権は全額、返品時の返金負債と返品商品回収権は別々に表示します。",
+        "cashFlow": "取引Aは掛売上のため当期の入金はありません。",
+        "tryIt": "返品見込割合を15%に変更したときの売上と返品商品回収権を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "net-revenue",
+          "prompt": "Aの返品見込みを反映した収益はいくらですか。",
+          "explanation": "返品見込み10%を売上から控除します。",
+          "unit": "円",
+          "formula": [
+            "200000",
+            "90",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "recovery-asset",
+          "prompt": "Aの返品商品回収権はいくらですか。",
+          "explanation": "返品で回収すると見込まれる商品の原価です。",
+          "unit": "円",
+          "formula": [
+            "110000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "consignment",
+          "prompt": "Bの小売店へ配送した時点では、何を記録しますか。",
+          "explanation": "返品させる権利などの資料から、小売店は支配を獲得していません。",
+          "answer": "委託中の商品を棚卸資産に残す",
+          "options": [
+            "売上と売上原価を計上する",
+            "委託中の商品を棚卸資産に残す",
+            "受取手数料を計上する"
+          ]
+        },
+        {
+          "id": "bill-and-hold",
+          "prompt": "Cで資料の条件が揃った時点の収益認識はどうなりますか。",
+          "explanation": "顧客の実質的な依頼で保管し、製品は識別済み・移送可能・転用不能で他の条件も満たしています。",
+          "answer": "保管中でも製品の収益を認識する",
+          "options": [
+            "保管中でも製品の収益を認識する",
+            "必ず倉庫から出た日に認識する",
+            "製品原価を永久に繰り延べる"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "取引Aの返品権付き掛売上（円）",
+          "headers": [
+            "項目",
+            "金額または条件"
+          ],
+          "rows": [
+            [
+              "請求・引渡済みの販売価格",
+              "200,000"
+            ],
+            [
+              "引渡商品の原価",
+              "110,000（期首在庫）"
+            ],
+            [
+              "販売額・原価に対する返品見込割合",
+              "10%"
+            ]
+          ]
+        },
+        {
+          "title": "引渡しに見える二つの取引",
+          "headers": [
+            "取引",
+            "資料"
+          ],
+          "rows": [
+            [
+              "B・小売店へ配送",
+              "最終顧客への売却まで当社が支配を保有・回収でき、小売店には無条件の支払義務がない"
+            ],
+            [
+              "C・顧客が保管を依頼",
+              "指定済の完成品を別置保管し直ちに出荷可。当社は転用不可で、他の支配移転条件はすべて充足"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-derivative-cash-flow-hedge",
+      "title": "デリバティブ評価とヘッジの有効部分を分ける",
+      "description": "二つの契約は締結時の公正価値がゼロです。契約Bは変動金利の将来利払に対するキャッシュフロー・ヘッジとして期首から指定され、所与の要件を満たします。期末変動の有効部分は純資産、非有効部分は当期損益に記録します。",
+      "topicIds": [
+        "g1t-topic-derivatives"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "mark-forward",
+          "memo": "Aの期末時価評価",
+          "lines": [
+            {
+              "account": "derivative-asset",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "derivative-gain",
+              "side": "credit",
+              "amount": "9000"
+            }
+          ]
+        },
+        {
+          "id": "mark-hedge",
+          "memo": "Bの期末評価差額を有効・非有効に区分",
+          "lines": [
+            {
+              "account": "hedge-asset",
+              "side": "debit",
+              "amount": "13000"
+            },
+            {
+              "account": "hedge-reserve",
+              "side": "credit",
+              "amount": "12000"
+            },
+            {
+              "account": "derivative-gain",
+              "side": "credit",
+              "amount": "1000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "Aの評価益とBの非有効部分を当期損益に計上します。",
+        "balanceSheet": "デリバティブ資産は各契約の公正価値で表示し、Bの有効部分は純資産に累積します。",
+        "cashFlow": "決算日まで両契約とも決済していません。",
+        "tryIt": "Bの有効部分が10,500円と判明した場合の損益と純資産の配分を求め直しましょう。"
+      },
+      "questions": [
+        {
+          "id": "unhedged-pl",
+          "prompt": "Aの評価額から当期損益に入る金額はいくらですか。",
+          "explanation": "ヘッジ指定なしのAは評価差額を当期損益に振り替えます。",
+          "unit": "円",
+          "formula": [
+            "9000"
+          ]
+        },
+        {
+          "id": "combined-pl",
+          "prompt": "AとBの評価益のうち当期損益に入る合計はいくらですか。",
+          "explanation": "Aの全額とBの非有効部分を合算します。",
+          "unit": "円",
+          "formula": [
+            "9000",
+            "13000",
+            "12000",
+            "-",
+            "+"
+          ]
+        },
+        {
+          "id": "equity",
+          "prompt": "Bのうちヘッジ剰余金への増加額はいくらですか。",
+          "explanation": "ヘッジの有効部分が純資産に入ります。",
+          "unit": "円",
+          "formula": [
+            "12000"
+          ]
+        },
+        {
+          "id": "later-reclassification",
+          "prompt": "Bでヘッジ対象の将来利払が損益に影響する期間に、この例の累積額はどこへ振り替えますか。",
+          "explanation": "ヘッジ対象の利払が当期損益に影響する期間に合わせて振り替えます。",
+          "answer": "対象利払に対応する損益",
+          "options": [
+            "対象利払に対応する損益",
+            "元本の借入金",
+            "当期の売上高"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "期末のデリバティブ評価資料（円）",
+          "headers": [
+            "契約",
+            "登録区分",
+            "期末の公正価値",
+            "有効部分"
+          ],
+          "rows": [
+            [
+              "A・先渡取引",
+              "ヘッジ指定なし",
+              "9,000（資産）",
+              "―"
+            ],
+            [
+              "B・金利スワップ",
+              "キャッシュフロー・ヘッジ",
+              "13,000（資産）",
+              "12,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "mark-forward",
+        "mark-hedge"
+      ]
+    },
+    {
+      "id": "g1t-equipment-installment-interest",
+      "title": "割賦購入した設備の利息を元本と分ける",
+      "description": "期首に設備を購入し、頭金なしで代金を2回の年末払いとしました。現金購入価格が当初元本です。利息は期首の未払元本に年10%を掛け、設備は残存価額ゼロ・5年の定額法で1年分償却します。",
+      "topicIds": [
+        "g1t-topic-installment-purchase"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "80000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "purchase",
+          "memo": "現金購入価格で設備を計上",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "installment-payable",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        },
+        {
+          "id": "first-payment",
+          "memo": "第1年度末の利息と元本返済",
+          "lines": [
+            {
+              "account": "installment-payable",
+              "side": "debit",
+              "amount": "50000"
+            },
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "50000",
+              "activity": "financing"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "depreciate",
+          "memo": "設備を1年分償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "第1年度の支払利息10,000円を元本と分け、設備の減価償却費20,000円を加えます。",
+        "balanceSheet": "設備の純額は80,000円となり、未返済元本50,000円が残ります。",
+        "cashFlow": "第1年度末の支払60,000円を、元本返済の財務活動と利払の営業活動に分けます。",
+        "tryIt": "第2年度の利息を求めて、支払55,000円で元本がなくなるか確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "initial-cost",
+          "prompt": "設備の取得原価はいくらですか。",
+          "explanation": "設備の現金購入価格を取得原価にします。",
+          "unit": "円",
+          "formula": [
+            "100000"
+          ]
+        },
+        {
+          "id": "first-interest",
+          "prompt": "第1年度の支払額のうち利息はいくらですか。",
+          "explanation": "期首の未払元本に10%を掛けます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "closing-debt",
+          "prompt": "第1年度末の割賦未払金はいくらですか。",
+          "explanation": "元本と当年度の利息の合計から支払総額を引きます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "10000",
+            "+",
+            "60000",
+            "-"
+          ]
+        },
+        {
+          "id": "second-interest",
+          "prompt": "第2年度の支払額のうち利息はいくらですか。",
+          "explanation": "第1年度の元本返済後の残高に10%を掛けます。",
+          "unit": "円",
+          "formula": [
+            "50000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "割賦購入契約・設備台帳（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "現金購入価格",
+              "100,000"
+            ],
+            [
+              "第1年度末の支払",
+              "60,000"
+            ],
+            [
+              "第2年度末の最終支払",
+              "55,000"
+            ],
+            [
+              "実効年利率",
+              "10%"
+            ],
+            [
+              "期首預金",
+              "80,000"
+            ],
+            [
+              "現金支払の区分",
+              "元本は財務活動、利息は営業活動"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "depreciate"
+      ]
+    },
+    {
+      "id": "g1t-asset-retirement-initial",
+      "title": "除去費用の現在価値を設備原価に組み入れる",
+      "description": "設備購入と同時に原状回復義務が発生します。2年後の見積支出を年10%で割り引き、開始時に資産と債務を計上します。設備を残存価額ゼロ、2年の定額法で償却します。設備購入の支払は投資活動です。",
+      "topicIds": [
+        "g1t-topic-retirement-cost",
+        "g1t-topic-asset-retirement"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "110000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "110000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "buy",
+          "memo": "設備の購入額を計上",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "90000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "90000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "recognize-obligation",
+          "memo": "除去費用の現在価値を原価に加算",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "asset-retirement-liability",
+              "side": "credit",
+              "amount": "10000"
+            }
+          ]
+        },
+        {
+          "id": "depreciate",
+          "memo": "除去費用を含む取得原価を償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "50000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "unwind",
+          "memo": "1年目の割引の戻し",
+          "lines": [
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "1000"
+            },
+            {
+              "account": "asset-retirement-liability",
+              "side": "credit",
+              "amount": "1000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "除去費用を含む取得原価100,000円を2年で償却し、除去債務の割引を時の経過分だけ戻します。",
+        "balanceSheet": "設備純額50,000円と除去債務11,000円を表示します。",
+        "cashFlow": "除去費用の当初認識と割引の戻しには資金移動がありません。購入代金90,000円を投資支出に記録します。",
+        "tryIt": "第2年度末の決済直前まで除去債務を繰り越し、見積支出と一致することを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "present-value",
+          "prompt": "当初認識する資産除去債務の現在価値はいくらですか。",
+          "explanation": "2年後の支出を年10%で2年間割り引きます。",
+          "unit": "円",
+          "formula": [
+            "12100",
+            "100",
+            "*",
+            "121",
+            "/"
+          ]
+        },
+        {
+          "id": "depreciable-basis",
+          "prompt": "除去費用を加えた設備取得原価はいくらですか。",
+          "explanation": "支払額に当初認識した除去債務と同額を加えます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "10000",
+            "+"
+          ]
+        },
+        {
+          "id": "year-one-obligation",
+          "prompt": "1年目の期末除去債務はいくらですか。",
+          "explanation": "期首の除去債務に1年分の割引の戻しを加えます。",
+          "unit": "円",
+          "formula": [
+            "10000",
+            "10000",
+            "10",
+            "*",
+            "100",
+            "/",
+            "+"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "設備購入と原状回復の条件（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "110,000"
+            ],
+            [
+              "設備現金購入額",
+              "90,000"
+            ],
+            [
+              "2年後の見積除去支出",
+              "12,100"
+            ],
+            [
+              "割引年率",
+              "10%"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "depreciate",
+        "unwind"
+      ]
+    },
+    {
+      "id": "g1t-asset-retirement-settlement",
+      "title": "割引を戻してから原状回復債務を決済する",
+      "description": "前年度に取得した設備が第2年度末に役目を終え、原状回復義務を決済します。割引の戻しと第2年度の減価償却後に決済し、償却済みの設備を除却します。現金支払は本問の分類上、投資活動です。",
+      "topicIds": [
+        "g1t-topic-asset-retirement"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "asset-retirement-liability",
+          "side": "credit",
+          "amount": "11000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "59000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "unwind",
+          "memo": "2年目の割引の戻し",
+          "lines": [
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "1100"
+            },
+            {
+              "account": "asset-retirement-liability",
+              "side": "credit",
+              "amount": "1100"
+            }
+          ]
+        },
+        {
+          "id": "depreciation",
+          "memo": "使用最終年度の減価償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "50000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "settle",
+          "memo": "実際の除去支出で債務を決済",
+          "lines": [
+            {
+              "account": "asset-retirement-liability",
+              "side": "debit",
+              "amount": "12100"
+            },
+            {
+              "account": "retirement-settlement-loss",
+              "side": "debit",
+              "amount": "300"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "12400",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "remove",
+          "memo": "償却済み設備を帳簿から除外",
+          "lines": [
+            {
+              "account": "accum-depreciation",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "減価償却費と割引の戻しに加え、決済額が決済直前の債務を上回った300円を決済損にします。",
+        "balanceSheet": "除去債務は決済され、設備原価と累計額も相殺して消えます。",
+        "cashFlow": "実際に支払った12,400円を投資活動に記録します。",
+        "tryIt": "実際の支払が12,100円なら、決済損と期末預金を求め直しましょう。"
+      },
+      "questions": [
+        {
+          "id": "unwind",
+          "prompt": "第2年度の割引の戻しはいくらですか。",
+          "explanation": "期首の除去債務11,000円に割引年率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "11000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "before-settlement",
+          "prompt": "支払直前の資産除去債務はいくらですか。",
+          "explanation": "割引の戻しを加えてから決済します。",
+          "unit": "円",
+          "formula": [
+            "11000",
+            "1100",
+            "+"
+          ]
+        },
+        {
+          "id": "settlement-loss",
+          "prompt": "決済損はいくらですか。",
+          "explanation": "実際の支払と決済直前の債務との差です。",
+          "unit": "円",
+          "formula": [
+            "12400",
+            "12100",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "期首の設備台帳と決済明細（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "20,000"
+            ],
+            [
+              "設備取得原価",
+              "100,000"
+            ],
+            [
+              "期首減価償却累計額",
+              "50,000"
+            ],
+            [
+              "期首の資産除去債務",
+              "11,000"
+            ],
+            [
+              "割引年率",
+              "10%"
+            ],
+            [
+              "第2年度の償却費",
+              "50,000"
+            ],
+            [
+              "期末の原状回復支払",
+              "12,400"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "unwind",
+        "depreciation"
+      ]
+    },
+    {
+      "id": "g1t-sum-of-years-depreciation",
+      "title": "級数法で第2年度の減価償却費を求める",
+      "description": "機器を耐用5年の級数法で償却します。取得年度にすでに1年分償却しており、帳簿例は第2年度です。間接法で記録します。",
+      "topicIds": [
+        "g1t-topic-sum-years"
+      ],
+      "opening": [
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "180000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "130000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "year-two",
+          "memo": "第2年度の級数法償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "償却対象額150,000円に第2年度の配分比率4/15を掛けて当期費用を求めます。",
+        "balanceSheet": "期首累計額50,000円に当期40,000円を足し、設備の純額は90,000円です。",
+        "cashFlow": "当期の減価償却に資金移動はありません。",
+        "tryIt": "第3年度の係数と償却後の帳簿価額を計算し、残存価額への到達を確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "first-year",
+          "prompt": "第1年度の償却費はいくらでしたか。",
+          "explanation": "取得原価から残存価額を差し引き、第1年度の比率5/15を掛けます。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "30000",
+            "-",
+            "5",
+            "*",
+            "15",
+            "/"
+          ]
+        },
+        {
+          "id": "second-year",
+          "prompt": "第2年度の償却費はいくらですか。",
+          "explanation": "耐用5年の第2年度の比率は4/15です。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "30000",
+            "-",
+            "4",
+            "*",
+            "15",
+            "/"
+          ]
+        },
+        {
+          "id": "carrying-amount",
+          "prompt": "第2年度末の純額はいくらですか。",
+          "explanation": "両年度の減価償却費を設備原価から引きます。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "50000",
+            "-",
+            "40000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "前年度に購入した設備の台帳（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "取得原価",
+              "180,000"
+            ],
+            [
+              "残存価額",
+              "30,000"
+            ],
+            [
+              "耐用年数",
+              "5年"
+            ],
+            [
+              "期首の経過年数",
+              "1年"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "year-two"
+      ]
+    },
+    {
+      "id": "g1t-composite-depreciation",
+      "title": "総合償却率を求めグループ内の設備を除却する",
+      "description": "設備をグループで償却します。当期償却は期首の取得原価と総合償却率で計算します。Aを当期末に売却し、当グループの取り決めどおり、取得原価と売却代金の差は当該グループの累計額で処理します。",
+      "topicIds": [
+        "g1t-topic-group"
+      ],
+      "opening": [
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "200000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "90000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "110000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "group-charge",
+          "memo": "グループ全体を償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "retire-member",
+          "memo": "グループからAの取得原価を除く",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "10000",
+              "activity": "investing"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "debit",
+              "amount": "70000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "両資産の個別年額を合計した30,000円を総合償却費とします。Aの売却差額はグループ全体の累計額で処理します。",
+        "balanceSheet": "Aの取得原価を設備から除き、売却代金との差70,000円をグループの減価償却累計額から取り崩します。",
+        "cashFlow": "売却代金10,000円を投資活動での入金とします。",
+        "tryIt": "Aの売却代金が15,000円なら、累計額から取り崩す金額を求め直しましょう。"
+      },
+      "questions": [
+        {
+          "id": "composite-rate",
+          "prompt": "期首グループに適用する総合償却率は何%ですか。",
+          "explanation": "各設備の年間償却額の合計をグループ取得原価で割ります。",
+          "unit": "%",
+          "formula": [
+            "80000",
+            "8",
+            "/",
+            "120000",
+            "6",
+            "/",
+            "+",
+            "100",
+            "*",
+            "200000",
+            "/"
+          ]
+        },
+        {
+          "id": "group-charge",
+          "prompt": "当期グループ償却額はいくらですか。",
+          "explanation": "期首のグループ取得原価に総合償却率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "200000",
+            "15",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "accumulated-depreciation",
+          "prompt": "A売却後のグループの減価償却累計額はいくらですか。",
+          "explanation": "当期償却を足し、除却する取得原価から売却代金を引いた金額を取り崩します。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "30000",
+            "+",
+            "80000",
+            "10000",
+            "-",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "設備グループの台帳（円）",
+          "headers": [
+            "設備",
+            "取得原価",
+            "残存価額",
+            "個別耐用年数"
+          ],
+          "rows": [
+            [
+              "A",
+              "80,000",
+              "0",
+              "8年"
+            ],
+            [
+              "B",
+              "120,000",
+              "0",
+              "6年"
+            ]
+          ]
+        },
+        {
+          "title": "グループの残高と売却記録（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首減価償却累計額",
+              "90,000"
+            ],
+            [
+              "Aの期末売却代金（受取済）",
+              "10,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "group-charge"
+      ]
+    },
+    {
+      "id": "g1t-railway-replacement-method",
+      "title": "取替法の更新費用と輸送能力の増設を分ける",
+      "description": "同種の部材からなる設備に取替法を用います。最初の一式は資産、既存機能を維持する部分取替は費用、能力純増となる増設は資産とします。既存部材の売却代金は取替費から控除します。設備の最初の一式は期首から保有しています。",
+      "topicIds": [
+        "g1t-topic-replacement"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "160000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "260000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "replace",
+          "memo": "既存能力を維持する取替工事",
+          "lines": [
+            {
+              "account": "replacement-expense",
+              "side": "debit",
+              "amount": "36000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "36000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "salvage",
+          "memo": "旧部材の売却代金を取替費から控除",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "5000",
+              "activity": "operating"
+            },
+            {
+              "account": "replacement-expense",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "expand",
+          "memo": "新設区間を設備に追加",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "27000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "27000",
+              "activity": "investing"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "取替工事費用36,000円から旧部材の回収5,000円を控除して取替費を計上します。",
+        "balanceSheet": "設備の原価には、新たな輸送能力を加える増設だけを足します。",
+        "cashFlow": "取替関連の純支出を営業活動、増設工事を投資活動に分類します。",
+        "tryIt": "工事請求額に取替と増設が混在するときに、見積明細のどの項目が資産加算の根拠になるか確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "expense",
+          "prompt": "当期の取替費の純額はいくらですか。",
+          "explanation": "取替工事から旧部材の売却代金を控除します。",
+          "unit": "円",
+          "formula": [
+            "36000",
+            "5000",
+            "-"
+          ]
+        },
+        {
+          "id": "equipment",
+          "prompt": "当期末設備の残高はいくらですか。",
+          "explanation": "期首設備に追加区間の工事原価を加えます。",
+          "unit": "円",
+          "formula": [
+            "160000",
+            "27000",
+            "+"
+          ]
+        },
+        {
+          "id": "expansion-class",
+          "prompt": "増設工事に係る支払の区分は何ですか。",
+          "explanation": "新たな輸送能力を形成する設備への支出です。",
+          "answer": "投資活動",
+          "options": [
+            "営業活動",
+            "投資活動",
+            "財務活動"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "当期のレール工事と回収の記録（円）",
+          "headers": [
+            "工事・回収",
+            "内容",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首レール設備",
+              "設置済みの一式",
+              "160,000"
+            ],
+            [
+              "期首預金",
+              "繰越",
+              "100,000"
+            ],
+            [
+              "取替工事",
+              "摩耗区間の同等品への取替",
+              "36,000"
+            ],
+            [
+              "旧部材の売却",
+              "取替工事で生じた回収",
+              "5,000"
+            ],
+            [
+              "増設工事",
+              "新しい区間を追加",
+              "27,000"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-software-production-and-amortization",
+      "title": "受注制作と市場販売用ソフトの制作後の測定を分ける",
+      "description": "帳簿例には、Aの受注制作とBの市場販売製品が入ります。Aは当期首に開始し、顧客が制作中の資産を支配するため、原価割合で進捗を測ります。当期末の請求は未到来です。Bは販売開始済みで、期首の未償却残高を基礎に改定した販売数量割合の額と残存期間均等額の大きい方を償却します。売上高で配分する別製品Cは確認問題だけに使用します。",
+      "topicIds": [
+        "g1t-topic-software"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "market-software",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "190000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "development-cost",
+          "memo": "Aの当期制作原価を支払",
+          "lines": [
+            {
+              "account": "construction-cost",
+              "side": "debit",
+              "amount": "60000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "60000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "recognize-production",
+          "memo": "Aの進捗度に応じて役務収益を認識",
+          "lines": [
+            {
+              "account": "contract-asset",
+              "side": "debit",
+              "amount": "96000"
+            },
+            {
+              "account": "service-sales",
+              "side": "credit",
+              "amount": "96000"
+            }
+          ]
+        },
+        {
+          "id": "amortize-market",
+          "memo": "Bの改定数量割合に基づいて償却",
+          "lines": [
+            {
+              "account": "software-amortization",
+              "side": "debit",
+              "amount": "36000"
+            },
+            {
+              "account": "market-software",
+              "side": "credit",
+              "amount": "36000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "Aの当期収益96,000円と制作原価60,000円を計上します。Bの償却費は改定後の販売見込みに基づいて決めます。",
+        "balanceSheet": "Aには契約資産96,000円が残り、Bのソフトウェア残高は54,000円です。",
+        "cashFlow": "Aの制作原価60,000円の支払が営業キャッシュフローです。",
+        "tryIt": "Bの販売見込数量を改定しなかった場合に、どちらの計算額を使うか求めて比べましょう。"
+      },
+      "questions": [
+        {
+          "id": "custom-revenue",
+          "prompt": "Aの当期収益はいくらですか。",
+          "explanation": "契約額に累計原価の見積総原価に対する割合を掛けます。",
+          "unit": "円",
+          "formula": [
+            "240000",
+            "60000",
+            "*",
+            "150000",
+            "/"
+          ]
+        },
+        {
+          "id": "quantity-revised",
+          "prompt": "Bで改定後の販売数量割合を使う償却額はいくらですか。",
+          "explanation": "期首未償却残高に、当期販売数量を改定後の当期以降の販売見込数量で割った割合を掛けます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "400",
+            "*",
+            "1000",
+            "/"
+          ]
+        },
+        {
+          "id": "minimum-amortization",
+          "prompt": "Bで数量見込みを当初のままにした場合、均等額との比較後に計上する償却費はいくらですか。",
+          "explanation": "当初数量による24,000円より、残存3年の均等額30,000円の方が大きくなります。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "3",
+            "/"
+          ]
+        },
+        {
+          "id": "sales-revised",
+          "prompt": "Cでは改定した販売収益見込みに基づいていくら償却しますか。",
+          "explanation": "改定後の収益割合による額と残存4年の均等額を比べ、大きい方を選びます。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "60000",
+            "*",
+            "150000",
+            "/"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "受注制作Aの進捗（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "契約額",
+              "240,000"
+            ],
+            [
+              "当期発生原価（支払済）",
+              "60,000"
+            ],
+            [
+              "見積総原価",
+              "150,000"
+            ],
+            [
+              "企業の期首預金",
+              "100,000"
+            ]
+          ]
+        },
+        {
+          "title": "市場販売B・Cの償却資料",
+          "headers": [
+            "製品",
+            "期首未償却残高",
+            "残存期間",
+            "当期・将来の販売資料"
+          ],
+          "rows": [
+            [
+              "B",
+              "90,000円",
+              "3年",
+              "当期400本、期首見込みは当期以降1,500本、改定後は当期以降1,000本"
+            ],
+            [
+              "C",
+              "120,000円",
+              "4年",
+              "当期売上60,000円、当期以降の売上見込みを200,000円から150,000円に変更"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "recognize-production",
+        "amortize-market"
+      ]
+    },
+    {
+      "id": "g1t-impairment-group-allocation",
+      "title": "回収可能額で設備グループの減損を測る",
+      "description": "設備A・Bを一つの資産グループとして評価します。本問は、使用価値と処分費用控除後の公正価値の大きい方を回収可能額とします。帳簿価額がこれを上回る額を減損とし、資産の帳簿価額比で配分します。個別資産の配分下限に抵触しません。",
+      "topicIds": [
+        "g1t-topic-impairment"
+      ],
+      "opening": [
+        {
+          "account": "machine-a",
+          "side": "debit",
+          "amount": "180000"
+        },
+        {
+          "account": "machine-b",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "300000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "impair",
+          "memo": "設備の帳簿価額比によりグループの減損を配分",
+          "lines": [
+            {
+              "account": "impairment-loss",
+              "side": "debit",
+              "amount": "75000"
+            },
+            {
+              "account": "impairment-a",
+              "side": "credit",
+              "amount": "45000"
+            },
+            {
+              "account": "impairment-b",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "グループ帳簿額300,000円から回収可能額225,000円を引いた差額を減損損失に計上します。",
+        "balanceSheet": "減損後の帳簿価額はAが135,000円、Bが90,000円で、合計は回収可能額に一致します。",
+        "cashFlow": "当期に資産を処分していないため資金移動はありません。",
+        "tryIt": "処分費用控除後の公正価値が210,000円に下がった場合の回収可能額と新しい減損額を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "recoverable-amount",
+          "prompt": "グループの回収可能額はいくらですか。",
+          "explanation": "所与の二つの評価額の大きい方を選びます。",
+          "unit": "円",
+          "formula": [
+            "225000"
+          ]
+        },
+        {
+          "id": "group-loss",
+          "prompt": "グループの減損損失はいくらですか。",
+          "explanation": "設備グループの帳簿価額から回収可能額を控除します。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "120000",
+            "+",
+            "225000",
+            "-"
+          ]
+        },
+        {
+          "id": "allocated-to-b",
+          "prompt": "設備Bへの減損配分はいくらですか。",
+          "explanation": "Bの帳簿価額に比例してグループ全体の減損を配分します。",
+          "unit": "円",
+          "formula": [
+            "75000",
+            "120000",
+            "*",
+            "300000",
+            "/"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "決算日の設備帳簿価額と価値の資料（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "設備Aの帳簿価額",
+              "180,000"
+            ],
+            [
+              "設備Bの帳簿価額",
+              "120,000"
+            ],
+            [
+              "グループの使用価値",
+              "216,000"
+            ],
+            [
+              "グループの処分費用控除後の公正価値",
+              "225,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "impair"
+      ]
+    },
+    {
+      "id": "g1t-bond-effective-interest",
+      "title": "満期まで持つ割引債の利息収益を利息法で測る",
+      "description": "満期保有区分の債券を年初の利払直後に取得し、実効利息法で測定します。年末にクーポンを受け取ります。債券の購入は投資活動、受取利息は営業活動とします。",
+      "topicIds": [
+        "g1t-topic-amortized-bond"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "210000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "210000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "buy",
+          "memo": "債券を現金で取得",
+          "lines": [
+            {
+              "account": "maturity-bond",
+              "side": "debit",
+              "amount": "180000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "180000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "coupon",
+          "memo": "第1年の利息収益と現金受取の差を債券に加算",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "9000",
+              "activity": "operating"
+            },
+            {
+              "account": "maturity-bond",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "interest-income",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "利息収益は期首債券残高に実効金利を掛けます。クーポンとの差を購入差額の償却として扱います。",
+        "balanceSheet": "期末の償却原価は初年度の利息収益18,000円からクーポン9,000円を引いた額だけ増えます。",
+        "cashFlow": "債券の購入額180,000円と実際に受け取った利息9,000円を別の活動に分類します。",
+        "tryIt": "第2年度のクーポン受取後、満期直前の債券残高が償還額に一致することを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "effective-interest",
+          "prompt": "第1年度の利息収益はいくらですか。",
+          "explanation": "割引後の購入金額に実効年利率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "closing",
+          "prompt": "第1年度末の債券の償却原価はいくらですか。",
+          "explanation": "利息収益を加えて、実際に受け取ったクーポンを差し引きます。",
+          "unit": "円",
+          "formula": [
+            "180000",
+            "18000",
+            "+",
+            "9000",
+            "-"
+          ]
+        },
+        {
+          "id": "next-period",
+          "prompt": "第2年度のクーポン受取後、償還直前の債券残高はいくらですか。",
+          "explanation": "第2年度についても実効利息とクーポンの差額を債券残高に加えます。",
+          "unit": "円",
+          "formula": [
+            "189000",
+            "189000",
+            "10",
+            "*",
+            "100",
+            "/",
+            "+",
+            "9000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "債券条件と資金（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "購入代金",
+              "180,000"
+            ],
+            [
+              "満期・償還額",
+              "2年後に198,900"
+            ],
+            [
+              "年末の固定クーポン",
+              "毎年9,000"
+            ],
+            [
+              "実効年利率",
+              "10%"
+            ],
+            [
+              "期首預金",
+              "210,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "coupon"
+      ]
+    },
+    {
+      "id": "g1t-security-purpose-change",
+      "title": "振替日に累積評価差額を処理して売買目的に移す",
+      "description": "事業方針の変更による保有目的の振替が認められる設定です。本問は振替日の公正価値で売買目的区分へ振り替え、振替日までの評価差額累計を損益に振り替えます。以降の公正価値変動も当期損益に記録します。",
+      "topicIds": [
+        "g1t-topic-reclassify"
+      ],
+      "opening": [
+        {
+          "account": "other-security",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "security-reserve",
+          "side": "credit",
+          "amount": "12000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "78000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "reclassify",
+          "memo": "振替日の公正価値で科目を変更",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "90000"
+            },
+            {
+              "account": "other-security",
+              "side": "credit",
+              "amount": "90000"
+            }
+          ]
+        },
+        {
+          "id": "recycle",
+          "memo": "所与の規則に従い累積評価差額を振替益へ",
+          "lines": [
+            {
+              "account": "security-reserve",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "reclass-gain",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "year-end",
+          "memo": "売買目的区分で期末時価に評価",
+          "lines": [
+            {
+              "account": "trading-security",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "security-gain",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "本問の条件に従い、振替日までの累積評価差額12,000円と、振替日以降の評価益6,000円を区分します。",
+        "balanceSheet": "有価証券は新しい区分に96,000円で表示し、純資産の累積評価差額はゼロになります。",
+        "cashFlow": "持ち続けている証券の分類・評価の変更なので、当期に資金移動はありません。",
+        "tryIt": "振替日以降の時価が84,000円に下がった場合、振替益とその後の評価損を別々に求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "transfer-value",
+          "prompt": "売買目的区分への振替日に計上する有価証券の金額はいくらですか。",
+          "explanation": "本問では振替日の公正価値を使います。",
+          "unit": "円",
+          "formula": [
+            "90000"
+          ]
+        },
+        {
+          "id": "reclass-profit",
+          "prompt": "本問で振替日に純資産から損益へ移す金額はいくらですか。",
+          "explanation": "取得原価から振替日の公正価値への累積増額です。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "78000",
+            "-"
+          ]
+        },
+        {
+          "id": "later-profit",
+          "prompt": "振替後、期末までの評価益はいくらですか。",
+          "explanation": "期末公正価値と振替日公正価値との差です。",
+          "unit": "円",
+          "formula": [
+            "96000",
+            "90000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "有価証券の保有目的と時価（円）",
+          "headers": [
+            "項目",
+            "金額・状態"
+          ],
+          "rows": [
+            [
+              "取得原価",
+              "78,000"
+            ],
+            [
+              "期首帳簿価額・振替日の公正価値",
+              "90,000"
+            ],
+            [
+              "期首の有価証券評価差額（貸方）",
+              "12,000"
+            ],
+            [
+              "振替前の保有区分",
+              "その他有価証券"
+            ],
+            [
+              "振替後の保有区分",
+              "売買目的有価証券"
+            ],
+            [
+              "振替後の期末公正価値",
+              "96,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "year-end"
+      ]
+    },
+    {
+      "id": "g1t-investment-property-measurement",
+      "title": "賃貸不動産の運用収益と評価損益を分ける",
+      "description": "賃料の獲得目的で保有する建物を投資不動産とします。帳簿例は公正価値モデルで、当期末の評価差額は損益に計上し償却は行いません。原価モデルを適用した場合の金額は比較用の確認問題に使います。",
+      "topicIds": [
+        "g1t-topic-investment-property"
+      ],
+      "opening": [
+        {
+          "account": "investment-property",
+          "side": "debit",
+          "amount": "300000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "300000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "rent",
+          "memo": "賃料の受取",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "9600",
+              "activity": "operating"
+            },
+            {
+              "account": "rent",
+              "side": "credit",
+              "amount": "9600"
+            }
+          ]
+        },
+        {
+          "id": "maintenance",
+          "memo": "通常の維持費を支払",
+          "lines": [
+            {
+              "account": "property-maintenance",
+              "side": "debit",
+              "amount": "2400"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "2400",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "fair-value",
+          "memo": "期末公正価値に引き上げる",
+          "lines": [
+            {
+              "account": "investment-property",
+              "side": "debit",
+              "amount": "24000"
+            },
+            {
+              "account": "property-gain",
+              "side": "credit",
+              "amount": "24000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "運用による純収益7,200円と公正価値の評価益24,000円を別の科目に記録します。",
+        "balanceSheet": "本問の測定ルールに従い建物を期末公正価値324,000円で計上します。",
+        "cashFlow": "賃料の入金と通常の維持費の支払が営業活動の純額7,200円を構成します。",
+        "tryIt": "期末公正価値が288,000円だった場合の評価差額を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "cash-margin",
+          "prompt": "賃貸運用からの現金純増額はいくらですか。",
+          "explanation": "賃料の実収入から維持費支出を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "9600",
+            "2400",
+            "-"
+          ]
+        },
+        {
+          "id": "fair-value-gain",
+          "prompt": "公正価値モデルの期末評価益はいくらですか。",
+          "explanation": "期末公正価値の期首帳簿価額に対する増加額です。",
+          "unit": "円",
+          "formula": [
+            "324000",
+            "300000",
+            "-"
+          ]
+        },
+        {
+          "id": "cost-model",
+          "prompt": "原価モデルを適用した場合の期末帳簿価額はいくらですか。",
+          "explanation": "期首帳簿価額から原価モデルの当期償却額を控除します。",
+          "unit": "円",
+          "formula": [
+            "300000",
+            "12000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "投資不動産の運用・評価資料（円）",
+          "headers": [
+            "項目",
+            "金額"
+          ],
+          "rows": [
+            [
+              "期首帳簿価額",
+              "300,000"
+            ],
+            [
+              "当期末公正価値",
+              "324,000"
+            ],
+            [
+              "当期に稼得し受け取った賃料",
+              "9,600"
+            ],
+            [
+              "通常の維持費として支払った額",
+              "2,400"
+            ],
+            [
+              "原価モデル適用時の当期減価償却額",
+              "12,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "fair-value"
+      ]
+    },
+    {
+      "id": "g1t-finance-lease-lessee-interest",
+      "title": "借手の利息法と級数法で第2年度の負担を比べる",
+      "description": "3年のリースを契約し、期首に使用権資産・リース負債を計上済みです。帳簿例は利息法による第2年度です。使用権資産は残存価額ゼロ、3年の定額法で償却します。第2年度の元本返済は財務活動、利払は営業活動とします。級数法は別の比較用計算です。",
+      "topicIds": [
+        "g1t-topic-lease-lessee"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "right-of-use",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "40000"
+        },
+        {
+          "account": "lease-liability",
+          "side": "credit",
+          "amount": "90000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "90000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "lease-payment",
+          "memo": "第2年度支払を利息法で配分",
+          "lines": [
+            {
+              "account": "lease-liability",
+              "side": "debit",
+              "amount": "60000"
+            },
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "9000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "60000",
+              "activity": "financing"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "9000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "lease-amortization",
+          "memo": "第2年度使用権資産の償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "利息法で第2年度の利息は9,000円、使用権資産の当期減価償却費は40,000円です。",
+        "balanceSheet": "期末のリース負債は30,000円、使用権資産の帳簿価額は40,000円です。",
+        "cashFlow": "第2年度支払69,000円を財務活動の元本60,000円と営業活動の利息9,000円に分けます。",
+        "tryIt": "利息法で第3年度の利息と元本を計算し、最終支払後の負債残高を確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "opening-liability",
+          "prompt": "利息法による第2年度の期首リース負債はいくらですか。",
+          "explanation": "第1年度末に利息を加え、支払額を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "120000",
+            "10",
+            "*",
+            "100",
+            "/",
+            "+",
+            "42000",
+            "-"
+          ]
+        },
+        {
+          "id": "effective-interest",
+          "prompt": "利息法による第2年度利息はいくらですか。",
+          "explanation": "第2年度の期首負債に実効利率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "sum-years-interest",
+          "prompt": "支払総額と開始時現在価値の差を級数法で配分した場合、第2年度の利息はいくらですか。",
+          "explanation": "総利息24,000円に第2年度の比率2/6を掛けます。",
+          "unit": "円",
+          "formula": [
+            "42000",
+            "69000",
+            "+",
+            "33000",
+            "+",
+            "120000",
+            "-",
+            "2",
+            "*",
+            "6",
+            "/"
+          ]
+        },
+        {
+          "id": "closing-liability",
+          "prompt": "利息法による第2年度の期末リース負債はいくらですか。",
+          "explanation": "期首負債に当期利息を足し、支払額を引きます。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "9000",
+            "+",
+            "69000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "リースの開始と支払予定（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "契約開始時の現在価値",
+              "120,000"
+            ],
+            [
+              "実効年利率",
+              "10%"
+            ],
+            [
+              "第1年度末支払",
+              "42,000"
+            ],
+            [
+              "第2年度末支払",
+              "69,000"
+            ],
+            [
+              "第3年度末支払",
+              "33,000"
+            ],
+            [
+              "第2年度期首預金",
+              "100,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "lease-amortization"
+      ]
+    },
+    {
+      "id": "g1t-finance-lease-lessor-investment",
+      "title": "貸手のリース純投資を実効利息で繰り越す",
+      "description": "機器をファイナンス・リースとして貸し付けます。貸手は製造業者・販売業者ではありません。開始時の未回収のリース料現在価値は機器の帳簿価額と等しく、無保証残存価値・当初直接コストはありません。受取利息を営業活動、純投資元本の回収を投資活動に分類します。",
+      "topicIds": [
+        "g1t-topic-lease-lessor"
+      ],
+      "opening": [
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "initial-investment",
+          "memo": "設備をリース純投資へ振替",
+          "lines": [
+            {
+              "account": "lease-receivable",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        },
+        {
+          "id": "receive-fee",
+          "memo": "受取リース料を元本回収・利息に区分",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "50000",
+              "activity": "investing"
+            },
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "10000",
+              "activity": "operating"
+            },
+            {
+              "account": "lease-receivable",
+              "side": "credit",
+              "amount": "50000"
+            },
+            {
+              "account": "interest-income",
+              "side": "credit",
+              "amount": "10000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "第1年度に期間の経過に対応する受取利息10,000円を計上します。",
+        "balanceSheet": "貸手の通常の固定資産からリース純投資に振り替え、回収した元本50,000円を控除します。",
+        "cashFlow": "入金60,000円のうち元本回収50,000円と利息10,000円を区分します。",
+        "tryIt": "第2年度の受取利息と元本を求め、2回の支払で純投資残高が消えることを確かめましょう。"
+      },
+      "questions": [
+        {
+          "id": "gross-investment",
+          "prompt": "残存価値を含まない未割引リース料の合計はいくらですか。",
+          "explanation": "契約上のリース料を合計します。",
+          "unit": "円",
+          "formula": [
+            "60000",
+            "55000",
+            "+"
+          ]
+        },
+        {
+          "id": "first-interest",
+          "prompt": "第1年度の利息収益はいくらですか。",
+          "explanation": "期首の純投資に計算利子率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "closing-investment",
+          "prompt": "第1年度末のリース純投資はいくらですか。",
+          "explanation": "当初の純投資に利息収益を足し、受領額を引きます。",
+          "unit": "円",
+          "formula": [
+            "100000",
+            "10000",
+            "+",
+            "60000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "貸手の契約条件（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "開始時の機器帳簿価額とリース料現在価値",
+              "100,000"
+            ],
+            [
+              "第1年度末のリース料",
+              "60,000（入金済）"
+            ],
+            [
+              "第2年度末のリース料",
+              "55,000"
+            ],
+            [
+              "計算利子率",
+              "年10%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-property-sale-leaseback",
+      "title": "売却と同時に残る使用権を分ける",
+      "description": "建物の移転は所与の売却要件を満たし、売却対価は公正価値と同じです。売手は残した使用権を、リース料現在価値の公正価値に対する割合で測ります。売却益は買手に移転した権利の分だけ認識します。帳簿例は移転日の仕訳までです。",
+      "topicIds": [
+        "g1t-topic-sale-leaseback"
+      ],
+      "opening": [
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "120000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "sell-and-lease",
+          "memo": "売却した建物と引き続き使う使用権を区分",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "200000",
+              "activity": "investing"
+            },
+            {
+              "account": "right-of-use",
+              "side": "debit",
+              "amount": "48000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "120000"
+            },
+            {
+              "account": "lease-liability",
+              "side": "credit",
+              "amount": "80000"
+            },
+            {
+              "account": "leaseback-gain",
+              "side": "credit",
+              "amount": "48000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "建物全体の価値増加80,000円のうち、相手に移転した60%について売却益を計上します。",
+        "balanceSheet": "元の建物を消して、引き続き使う使用権48,000円とリース負債80,000円を計上します。",
+        "cashFlow": "移転日に受領した建物売却代金のみが当日の投資キャッシュフローです。",
+        "tryIt": "リース料現在価値が40,000円の場合、移転した権利の割合と売却益を求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "retained-percentage",
+          "prompt": "本問で引き続き使う権利の割合は何%ですか。",
+          "explanation": "リース料現在価値を建物全体の公正価値で割ります。",
+          "unit": "%",
+          "formula": [
+            "80000",
+            "100",
+            "*",
+            "200000",
+            "/"
+          ]
+        },
+        {
+          "id": "retained-asset",
+          "prompt": "売手の使用権資産はいくらですか。",
+          "explanation": "移転前の帳簿価額に残した権利の割合を掛けます。",
+          "unit": "円",
+          "formula": [
+            "120000",
+            "40",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "transfer-gain",
+          "prompt": "買手に移った権利を対象にする売却益はいくらですか。",
+          "explanation": "建物全体の値上がり益に買手が得た権利の割合を掛けます。",
+          "unit": "円",
+          "formula": [
+            "200000",
+            "120000",
+            "-",
+            "60",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "failed-sale",
+          "prompt": "別の取引で売却要件を満たさず、受取対価の全額が資金調達に当たる場合、売手はどのように記録しますか。",
+          "explanation": "資金調達として、元の建物と受取額に対応する負債を記録します。",
+          "answer": "建物を残し受取対価を金融負債に計上",
+          "options": [
+            "建物を消去して売却益を全額計上",
+            "建物を残し受取対価を金融負債に計上",
+            "建物を消去して受取対価も帳簿に入れない"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "建物売却とリースバックの条件（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "売却直前の建物帳簿価額",
+              "120,000"
+            ],
+            [
+              "公正価値と現金受取額",
+              "200,000"
+            ],
+            [
+              "リースバックする固定リース料の現在価値",
+              "80,000"
+            ],
+            [
+              "売却入金の区分",
+              "投資活動"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1t-operating-lease-lessor-income",
+      "title": "フリーレント付き賃料を貸手側で均等配分する",
+      "description": "オペレーティング・リースの貸手側です。契約の賃貸収益は6か月間へ均等配分します。第2月末を集計日とし、元の設備を帳簿に残して一定額を償却します。",
+      "topicIds": [
+        "g1t-topic-operating-lease"
+      ],
+      "opening": [
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "90000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "rent-recognize",
+          "memo": "第2月末までの賃貸収益を均等配分で認識",
+          "lines": [
+            {
+              "account": "rent-receivable",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "rent",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "cash-rent",
+          "memo": "実際の賃料を回収",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "12000",
+              "activity": "operating"
+            },
+            {
+              "account": "rent-receivable",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "asset-depreciation",
+          "memo": "貸手設備の減価償却を継続",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "均等配分した2か月の賃貸収益20,000円から減価償却費6,000円を引きます。",
+        "balanceSheet": "設置設備を貸手の資産として残します。認識した賃貸収益と入金額との差額8,000円は未収賃料です。",
+        "cashFlow": "賃料を実際に受け取った12,000円が営業活動の入金です。",
+        "tryIt": "同じ入金条件で、第3月末には未収賃料がいくらになるか計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "monthly-income",
+          "prompt": "均等配分による1か月分の賃貸収益はいくらですか。",
+          "explanation": "契約賃料の全額を無料月を含めた6か月に配分します。",
+          "unit": "円",
+          "formula": [
+            "12000",
+            "5",
+            "*",
+            "6",
+            "/"
+          ]
+        },
+        {
+          "id": "accrued-rent",
+          "prompt": "第2月末までの未収賃料はいくらですか。",
+          "explanation": "発生ベースの賃貸収益2か月分と実際の入金の差です。",
+          "unit": "円",
+          "formula": [
+            "10000",
+            "2",
+            "*",
+            "12000",
+            "-"
+          ]
+        },
+        {
+          "id": "period-income",
+          "prompt": "第2月末までの賃貸取引の利益はいくらですか。",
+          "explanation": "発生ベースの賃貸収益から設備の2か月分の償却額を引きます。",
+          "unit": "円",
+          "formula": [
+            "10000",
+            "2",
+            "*",
+            "3000",
+            "2",
+            "*",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "賃貸契約と当期の資金記録（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "賃貸期間",
+              "6か月"
+            ],
+            [
+              "第1月の契約賃料",
+              "0"
+            ],
+            [
+              "第2月から第6月までの契約賃料",
+              "各月12,000"
+            ],
+            [
+              "第2月末までの賃料収入",
+              "12,000"
+            ],
+            [
+              "設備の期首帳簿価額",
+              "90,000"
+            ],
+            [
+              "設備の月当たり償却額",
+              "3,000"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "rent-recognize",
+        "asset-depreciation"
+      ]
+    },
+    {
+      "id": "g1t-trade-fx-and-documentary-advance",
+      "title": "輸出売掛金と為替予約を分け、荷為替の借入も記録する",
+      "description": "事例Aの為替予約は独立処理し、評価に割引は不要とします。事例Bでは輸出書類を付けて銀行から遡及権付きで資金を受け取ります。事例Bの売掛金は認識中止要件を満たさず、受取額を借入元本として財務活動に分類します。商品原価と事例Bの利息は本問の計算対象外です。",
+      "topicIds": [
+        "g1t-topic-fx-trade"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "a-sale",
+          "memo": "Aの掛売上を取引時の直物で計上",
+          "lines": [
+            {
+              "account": "export-receivable",
+              "side": "debit",
+              "amount": "140000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "140000"
+            }
+          ]
+        },
+        {
+          "id": "b-sale",
+          "memo": "Bの掛売上を取引時の直物で計上",
+          "lines": [
+            {
+              "account": "export-receivable",
+              "side": "debit",
+              "amount": "150000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "150000"
+            }
+          ]
+        },
+        {
+          "id": "advance",
+          "memo": "Bの輸出書類を伴う借入",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "139000",
+              "activity": "financing"
+            },
+            {
+              "account": "bank-advance",
+              "side": "credit",
+              "amount": "139000"
+            }
+          ]
+        },
+        {
+          "id": "a-translate",
+          "memo": "Aの未回収売掛金を期末直物で換算",
+          "lines": [
+            {
+              "account": "export-receivable",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "fx-gain",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        },
+        {
+          "id": "a-forward",
+          "memo": "Aの為替予約を独立に評価",
+          "lines": [
+            {
+              "account": "forward-loss",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "forward-liability",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "Aの売掛金の為替差益6,000円と、ドル売予約の評価損4,000円を区分します。Bの前渡しは売上に含めません。",
+        "balanceSheet": "輸出売掛金はAが146,000円、Bが150,000円です。売予約とBの銀行借入は別々の負債です。",
+        "cashFlow": "当期中の入金139,000円はBの借入です。輸出先からの入金はありません。",
+        "tryIt": "Aの期末先物レートが1ドル145円だった場合、売予約負債を求め直しましょう。"
+      },
+      "questions": [
+        {
+          "id": "receivable-gain",
+          "prompt": "Aの輸出売掛金に係る為替差益はいくらですか。",
+          "explanation": "掛売上時から期末までの直物レートの差を債権額に掛けます。",
+          "unit": "円",
+          "formula": [
+            "146",
+            "140",
+            "-",
+            "1000",
+            "*"
+          ]
+        },
+        {
+          "id": "forward-loss",
+          "prompt": "Aの為替予約に係る評価損はいくらですか。",
+          "explanation": "同じ期日の期末先物より低いレートで売る契約なので、差額が負債です。",
+          "unit": "円",
+          "formula": [
+            "147",
+            "143",
+            "-",
+            "1000",
+            "*"
+          ]
+        },
+        {
+          "id": "receivable-unchanged",
+          "prompt": "Bの輸出売掛金は銀行からの入金後いくら残りますか。",
+          "explanation": "銀行入金を借入として記録する前提では、Bの輸出売掛金は元帳に残ります。",
+          "unit": "円",
+          "formula": [
+            "1000",
+            "150",
+            "*"
+          ]
+        },
+        {
+          "id": "bank-advance",
+          "prompt": "Bの銀行からの前渡しにはどの区分を選びますか。",
+          "explanation": "本問では銀行に対する債務が生じる借入金の入金です。",
+          "answer": "財務活動",
+          "options": [
+            "営業活動",
+            "投資活動",
+            "財務活動"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "輸出と期末レートの資料",
+          "headers": [
+            "事例",
+            "契約・取引時点",
+            "期末または資金受取の条件"
+          ],
+          "rows": [
+            [
+              "A・米ドル建の掛売上",
+              "1,000ドル、直物1ドル140円",
+              "未回収、直物1ドル146円"
+            ],
+            [
+              "A・同時に締結したドル売り予約",
+              "1,000ドル、予約レート1ドル143円、締結時時価ゼロ",
+              "同じ満期の期末先物1ドル147円"
+            ],
+            [
+              "B・ユーロ建の掛売上",
+              "1,000ユーロ、直物1ユーロ150円",
+              "未回収、直物変動なし"
+            ],
+            [
+              "B・荷為替で受けた銀行の前渡し",
+              "139,000円",
+              "返済までは借入"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "a-translate",
+        "a-forward"
+      ]
+    },
+    {
+      "id": "g1t-foreign-currency-financing",
+      "title": "外貨建の借入・運用・未収未払利息を換算する",
+      "description": "期首にドルを借りて、その日の直物で円に換金します。同日に円預金から代金を払いドル建債券を取得し、債券は償却原価の貨幣性資産として扱います。期末には両元本を期末直物で換算し、所与の期末直物で未収・未払利息を認識します。",
+      "topicIds": [
+        "g1t-topic-fx-finance"
+      ],
+      "opening": [],
+      "entries": [
+        {
+          "id": "funding",
+          "memo": "借入を円に換金し預金へ",
+          "lines": [
+            {
+              "account": "bank",
+              "side": "debit",
+              "amount": "280000",
+              "activity": "financing"
+            },
+            {
+              "account": "fx-borrowing",
+              "side": "credit",
+              "amount": "280000"
+            }
+          ]
+        },
+        {
+          "id": "invest",
+          "memo": "円預金から外貨債券を取得",
+          "lines": [
+            {
+              "account": "fx-investment",
+              "side": "debit",
+              "amount": "140000"
+            },
+            {
+              "account": "bank",
+              "side": "credit",
+              "amount": "140000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "remeasure-loan",
+          "memo": "借入元本の期末換算",
+          "lines": [
+            {
+              "account": "fx-loss",
+              "side": "debit",
+              "amount": "14000"
+            },
+            {
+              "account": "fx-borrowing",
+              "side": "credit",
+              "amount": "14000"
+            }
+          ]
+        },
+        {
+          "id": "remeasure-investment",
+          "memo": "債券元本の期末換算",
+          "lines": [
+            {
+              "account": "fx-investment",
+              "side": "debit",
+              "amount": "7000"
+            },
+            {
+              "account": "fx-gain",
+              "side": "credit",
+              "amount": "7000"
+            }
+          ]
+        },
+        {
+          "id": "interest-loan",
+          "memo": "ドル建の未払利息を認識",
+          "lines": [
+            {
+              "account": "interest-expense",
+              "side": "debit",
+              "amount": "14700"
+            },
+            {
+              "account": "interest-payable",
+              "side": "credit",
+              "amount": "14700"
+            }
+          ]
+        },
+        {
+          "id": "interest-bond",
+          "memo": "ドル建の未収利息を認識",
+          "lines": [
+            {
+              "account": "interest-receivable",
+              "side": "debit",
+              "amount": "7350"
+            },
+            {
+              "account": "interest-income",
+              "side": "credit",
+              "amount": "7350"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "円安により借入元本には為替差損、債券元本には為替差益が出ます。所与の期末レートで未決済の受払利息を別に記録します。",
+        "balanceSheet": "借入元本294,000円、債券元本147,000円を表示し、未収・未払利息を別勘定に計上します。",
+        "cashFlow": "円への換金後の借入資金280,000円と債券購入代金140,000円に現金移動があります。",
+        "tryIt": "期末レートが135円に変わったら、元本だけに係る為替差損益を個別に求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "borrowing-loss",
+          "prompt": "借入元本に係る為替差損はいくらですか。",
+          "explanation": "借入元本の円換算額は円安によって増えます。",
+          "unit": "円",
+          "formula": [
+            "147",
+            "140",
+            "-",
+            "2000",
+            "*"
+          ]
+        },
+        {
+          "id": "investment-gain",
+          "prompt": "外貨建債券元本に係る為替差益はいくらですか。",
+          "explanation": "外貨建資産の円換算額は円安によって増えます。",
+          "unit": "円",
+          "formula": [
+            "147",
+            "140",
+            "-",
+            "1000",
+            "*"
+          ]
+        },
+        {
+          "id": "interest-receivable",
+          "prompt": "当期末の未収利息はいくらですか。",
+          "explanation": "受取予定の外貨額を期末レートで換算します。",
+          "unit": "円",
+          "formula": [
+            "50",
+            "147",
+            "*"
+          ]
+        },
+        {
+          "id": "profit-impact",
+          "prompt": "利息と為替差損益を合計した当期損益（損失は負の値）はいくらですか。",
+          "explanation": "債券の為替差益と受取利息から借入の為替差損と支払利息を差し引きます。",
+          "unit": "円",
+          "formula": [
+            "7000",
+            "7350",
+            "+",
+            "14000",
+            "-",
+            "14700",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "外貨残高と換算レート",
+          "headers": [
+            "項目",
+            "借入",
+            "債券運用"
+          ],
+          "rows": [
+            [
+              "元本",
+              "2,000ドル",
+              "1,000ドル"
+            ],
+            [
+              "期首の直物レート",
+              "1ドル140円",
+              "1ドル140円"
+            ],
+            [
+              "期末の直物レート",
+              "1ドル147円",
+              "1ドル147円"
+            ],
+            [
+              "当期末に一括認識する未決済利息",
+              "100ドルを支払予定",
+              "50ドルを受取予定"
+            ],
+            [
+              "円資金の区分",
+              "借入金受取は財務活動",
+              "債券購入は投資活動"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "remeasure-loan",
+        "remeasure-investment",
+        "interest-loan",
+        "interest-bond"
+      ]
+    },
+    {
+      "id": "g1t-deferred-tax-recoverability",
+      "title": "解消年度ごとの上限から繰延税金資産を測る",
+      "description": "将来控除が見込まれる引当金について、年度ごとの控除前課税所得の範囲内で回収可能とします。対象年度間で控除枠を繰り越さず、ほかの控除・加算項目はありません。所与の条件に従い、期首繰延税金資産と期末必要額の差は税金費用に計上します。",
+      "topicIds": [
+        "g1t-topic-deferred-tax-recoverability"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "150000"
+        },
+        {
+          "account": "deferred-tax-asset",
+          "side": "debit",
+          "amount": "25000"
+        },
+        {
+          "account": "deductible-provision",
+          "side": "credit",
+          "amount": "100000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "75000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "write-down",
+          "memo": "所与の回収可能額まで繰延税金資産を減額",
+          "lines": [
+            {
+              "account": "tax-adjustment",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "deferred-tax-asset",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "期首の税効果資産25,000円から、見込みの更新後の税効果資産19,000円まで減額し、差額を税金費用にします。",
+        "balanceSheet": "各年度で控除できる上限を求めてから合計します。使用できない控除額の分は繰延税金資産を認識しません。",
+        "cashFlow": "将来の税負担軽減額の見直しであり、当期中の資金移動はありません。",
+        "tryIt": "翌々年度の控除前課税所得が40,000円まで増える場合、利用可能な控除額と期末資産を求め直しましょう。"
+      },
+      "questions": [
+        {
+          "id": "usable-deductions",
+          "prompt": "所与の条件で使える控除の3年度合計はいくらですか。",
+          "explanation": "各年の一時差異解消額と控除前課税所得の小さい方を合計します。",
+          "unit": "円",
+          "formula": [
+            "36000",
+            "20000",
+            "+",
+            "20000",
+            "+"
+          ]
+        },
+        {
+          "id": "closing-asset",
+          "prompt": "当期末に認識する繰延税金資産はいくらですか。",
+          "explanation": "使用できる控除額に所与の適用税率を掛けます。",
+          "unit": "円",
+          "formula": [
+            "76000",
+            "25",
+            "*",
+            "100",
+            "/"
+          ]
+        },
+        {
+          "id": "write-down",
+          "prompt": "当期に計上する繰延分の税金費用はいくらですか。",
+          "explanation": "期首資産のうち、期末に回収可能と見込まれる資産を上回る金額を取り崩します。",
+          "unit": "円",
+          "formula": [
+            "25000",
+            "19000",
+            "-"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "当期末に見込まれる一時差異の解消と課税所得（円）",
+          "headers": [
+            "解消年度",
+            "控除対象となる一時差異",
+            "控除前課税所得"
+          ],
+          "rows": [
+            [
+              "翌年度",
+              "45,000",
+              "36,000"
+            ],
+            [
+              "翌々年度",
+              "35,000",
+              "20,000"
+            ],
+            [
+              "3年度後",
+              "20,000",
+              "32,000"
+            ]
+          ]
+        },
+        {
+          "title": "期首と適用税率（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "期首預金",
+              "150,000"
+            ],
+            [
+              "期首引当金（当期に使用・変更なし）",
+              "100,000"
+            ],
+            [
+              "期首繰延税金資産",
+              "25,000"
+            ],
+            [
+              "解消期に適用する税率",
+              "25%"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "write-down"
+      ]
+    },
+    {
+      "id": "g1t-policy-estimate-error",
+      "title": "方針・見積り・誤謬の修正を正しい期間に反映する",
+      "description": "当期首に在庫原価の測定方針を変更し、遡及適用可能とします。前期の請求書の計上漏れは遡及して訂正します。機器は新情報に基づき残存耐用年数だけを見直し、当期から定額法で反映します。帳簿例は修正前の繰越残高と期首修正を示し、税効果は考えません。",
+      "topicIds": [
+        "g1t-topic-changes"
+      ],
+      "opening": [
+        {
+          "account": "bank",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "30000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "150000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "policy",
+          "memo": "在庫の方針変更を期首残高へ反映",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "prior-earnings",
+              "side": "credit",
+              "amount": "5000"
+            }
+          ]
+        },
+        {
+          "id": "prior-error",
+          "memo": "過年度の請求書計上漏れを期首に訂正",
+          "lines": [
+            {
+              "account": "prior-earnings",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "trade-payable",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "new-estimate",
+          "memo": "残存耐用年数の見積り変更後の当期償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "当期損益には、新しい見積りを用いた当期償却20,000円を入れます。過年度に属する差額は期首利益剰余金へ反映します。",
+        "balanceSheet": "方針変更で期首在庫を5,000円増やし、誤謬訂正で期首債務12,000円を追加します。",
+        "cashFlow": "在庫・償却の変更と未払債務の認識に、当期の資金移動はありません。",
+        "tryIt": "新しい残存耐用年数を2年に変えた場合の当期償却を求め、期首修正額と区別しましょう。"
+      },
+      "questions": [
+        {
+          "id": "policy-treatment",
+          "prompt": "遡及適用可能な在庫測定方針変更の前期以前の影響を本問でどこに反映しますか。",
+          "explanation": "比較期間以前の累積影響を当期ワークシートの期首残高に反映します。",
+          "answer": "期首利益剰余金",
+          "options": [
+            "当期売上",
+            "当期の仕入割引",
+            "期首利益剰余金"
+          ]
+        },
+        {
+          "id": "estimate-treatment",
+          "prompt": "新しい情報による残存耐用年数の変更はいつから反映しますか。",
+          "explanation": "見積り変更時点で残った帳簿価額を今後の使用期間に配分します。",
+          "answer": "当期と将来",
+          "options": [
+            "前期以前の累計額のみ",
+            "当期と将来",
+            "売却した期間だけ"
+          ]
+        },
+        {
+          "id": "past-adjustment",
+          "prompt": "方針変更と誤謬訂正による期首利益剰余金の増減の純額（減少は負の値）はいくらですか。",
+          "explanation": "在庫原価の引上げを足し、過年度の費用計上漏れを控除します。",
+          "unit": "円",
+          "formula": [
+            "45000",
+            "40000",
+            "-",
+            "12000",
+            "-"
+          ]
+        },
+        {
+          "id": "current-charge",
+          "prompt": "当期の減価償却費はいくらですか。",
+          "explanation": "期首の機器帳簿価額を見直し後の残存年数で割ります。",
+          "unit": "円",
+          "formula": [
+            "90000",
+            "30000",
+            "-",
+            "3",
+            "/"
+          ]
+        }
+      ],
+      "sourceTables": [
+        {
+          "title": "当期首の見直し資料（円）",
+          "headers": [
+            "項目",
+            "旧方針・修正前",
+            "新方針・修正後"
+          ],
+          "rows": [
+            [
+              "期首在庫の原価",
+              "40,000",
+              "45,000"
+            ],
+            [
+              "前期に提供を受けた未払費用",
+              "未記帳",
+              "12,000（当期末も未払）"
+            ],
+            [
+              "機器の残存耐用年数",
+              "4年",
+              "3年（新情報による変更）"
+            ],
+            [
+              "機器の取得原価／前期までの累計額",
+              "90,000／30,000",
+              "訂正なし"
+            ],
+            [
+              "期首預金",
+              "50,000",
+              "訂正なし"
+            ]
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "new-estimate"
+      ]
+    }
+  ]
+}

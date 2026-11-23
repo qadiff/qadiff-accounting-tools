@@ -1,0 +1,4775 @@
+{
+  "grade": 1,
+  "category": "商業簿記・会計学",
+  "source": {
+    "label": "日本商工会議所 簿記検定試験出題区分表（2026年度適用）",
+    "url": "https://www.kentei.ne.jp/wp/wp-content/uploads/2024/12/shogyouboki_kubun.pdf"
+  },
+  "topics": [
+    {
+      "id": "g1r-close-aro",
+      "title": "資産除去債務の期末調整",
+      "section": "第三 3",
+      "page": 3
+    },
+    {
+      "id": "g1r-close-deferred",
+      "title": "計上済みの繰延支出の定期償却",
+      "section": "第三 3 繰延支出",
+      "page": 3
+    },
+    {
+      "id": "g1r-close-fx",
+      "title": "外貨建の金銭債権債務・有価証券の決算換算",
+      "section": "第三 3 外貨換算",
+      "page": 3
+    },
+    {
+      "id": "g1r-close-valuations",
+      "title": "有価証券の評価損と評価差額の振分け",
+      "section": "第三 7",
+      "page": 3
+    },
+    {
+      "id": "g1r-close-significant-decline",
+      "title": "著しい時価下落が認識済みの銘柄の決算整理",
+      "section": "第三 3 時価下落",
+      "page": 3
+    },
+    {
+      "id": "g1r-equity-other-movements",
+      "title": "評価差額・オプションを含む純資産の増減",
+      "section": "第三 11",
+      "page": 3
+    },
+    {
+      "id": "g1r-notes",
+      "title": "借入期間・非資金取引の注記資料",
+      "section": "第三 12",
+      "page": 3
+    },
+    {
+      "id": "g1r-asset-schedule",
+      "title": "固定資産と償却累計額の明細",
+      "section": "第三 13",
+      "page": 3
+    },
+    {
+      "id": "g1r-cash-flow",
+      "title": "直接法と間接法による営業キャッシュ・フローの照合",
+      "section": "第三 14",
+      "page": 3
+    },
+    {
+      "id": "g1r-interim",
+      "title": "半期と臨時決算の期間帰属",
+      "section": "第三 15",
+      "page": 3
+    },
+    {
+      "id": "g1r-capital-reduction",
+      "title": "承認済みの減資による資本の振替",
+      "section": "第四 1 ウ",
+      "page": 3
+    },
+    {
+      "id": "g1r-capital-in-kind",
+      "title": "現物出資を受けた会社の記帳",
+      "section": "第四 1 エ",
+      "page": 3
+    },
+    {
+      "id": "g1r-stock-conversion",
+      "title": "株式転換前後の資本内訳",
+      "section": "第四 1 オ",
+      "page": 3
+    },
+    {
+      "id": "g1r-stock-redemption",
+      "title": "資本分類の株式を現金で償還",
+      "section": "第四 1 カ",
+      "page": 3
+    },
+    {
+      "id": "g1r-stock-split",
+      "title": "株式分割の持株数と資本総額",
+      "section": "第四 1 キ",
+      "page": 3
+    },
+    {
+      "id": "g1r-treasury",
+      "title": "自己株式・自己新株予約権の取得と消却",
+      "section": "第四 5",
+      "page": 4
+    },
+    {
+      "id": "g1r-options",
+      "title": "ストック・オプションの報酬配分と権利行使",
+      "section": "第四 10",
+      "page": 4
+    },
+    {
+      "id": "g1r-bond-issue",
+      "title": "割引発行した社債の発行額",
+      "section": "第四 9 ア",
+      "page": 4
+    },
+    {
+      "id": "g1r-bond-coupon",
+      "title": "現金利払と期間の支払利息",
+      "section": "第四 9 イ",
+      "page": 4
+    },
+    {
+      "id": "g1r-bond-measure",
+      "title": "社債の利息法・定額法を使った期末評価",
+      "section": "第四 9 ウ",
+      "page": 4
+    },
+    {
+      "id": "g1r-close-bond",
+      "title": "償却原価法による社債の決算整理",
+      "section": "第三 3 社債の償却原価",
+      "page": 3
+    },
+    {
+      "id": "g1r-bond-redemption",
+      "title": "満期・買入・分割・繰上償還と借換",
+      "section": "第四 9 エ",
+      "page": 4
+    },
+    {
+      "id": "g1r-bond-split",
+      "title": "新株予約権付社債の負債・資本への配分",
+      "section": "第四 9 新株予約権付社債",
+      "page": 4
+    },
+    {
+      "id": "g1r-merger",
+      "title": "取得と指定された事業結合の対価配分",
+      "section": "第四 6",
+      "page": 4
+    },
+    {
+      "id": "g1r-share-exchange",
+      "title": "株式交換・株式移転の対価と発行株数",
+      "section": "第四 7",
+      "page": 4
+    },
+    {
+      "id": "g1r-spin-off",
+      "title": "事業分離の帳簿価額と残余財産の支払",
+      "section": "第四 8",
+      "page": 4
+    },
+    {
+      "id": "g1r-foreign-branch",
+      "title": "在外支店の科目別の換算",
+      "section": "第五 3",
+      "page": 4
+    },
+    {
+      "id": "g1r-branch-profit",
+      "title": "本支店間の取引と棚卸資産の内部利益の消去",
+      "section": "第五 4",
+      "page": 4
+    },
+    {
+      "id": "g1r-acquisition",
+      "title": "時価評価と段階取得による資本連結",
+      "section": "第六 1",
+      "page": 4
+    },
+    {
+      "id": "g1r-ownership",
+      "title": "子会社株式の追加取得・一部売却と支配判定後の処理",
+      "section": "第六 1 支配の継続・喪失",
+      "page": 4
+    },
+    {
+      "id": "g1r-nci",
+      "title": "取得・持分変動に伴う非支配株主持分",
+      "section": "第六 2",
+      "page": 4
+    },
+    {
+      "id": "g1r-goodwill",
+      "title": "取得時の識別可能純資産と対価の差額",
+      "section": "第六 3",
+      "page": 4
+    },
+    {
+      "id": "g1r-internal-transactions",
+      "title": "連結会社間の貸借・資金移動の相殺",
+      "section": "第六 4",
+      "page": 4
+    },
+    {
+      "id": "g1r-downstream-equipment",
+      "title": "ダウンストリームの設備売買と償却修正",
+      "section": "第六 5 ア",
+      "page": 4
+    },
+    {
+      "id": "g1r-upstream-equipment",
+      "title": "アップストリームの設備売買と持分への配分",
+      "section": "第六 5 イ",
+      "page": 4
+    },
+    {
+      "id": "g1r-equity-method",
+      "title": "取得差額・配当・その他の包括利益を含む持分法",
+      "section": "第六 6",
+      "page": 4
+    },
+    {
+      "id": "g1r-group-tax",
+      "title": "連結修正で生じる税効果",
+      "section": "第六 7",
+      "page": 4
+    },
+    {
+      "id": "g1r-foreign-subsidiary",
+      "title": "在外子会社の換算と換算差額",
+      "section": "第六 8",
+      "page": 4
+    },
+    {
+      "id": "g1r-group-retirement",
+      "title": "退職給付の個別計上額を連結で修正",
+      "section": "第六 9",
+      "page": 4
+    },
+    {
+      "id": "g1r-oci",
+      "title": "純利益・その他の包括利益と包括利益",
+      "section": "第六 10",
+      "page": 4
+    },
+    {
+      "id": "g1r-group-cash",
+      "title": "グループ内資金移動と連結キャッシュ・フロー",
+      "section": "第六 11",
+      "page": 4
+    },
+    {
+      "id": "g1r-group-interim",
+      "title": "中間連結の範囲と営業CFへの橋渡し",
+      "section": "第六 11 中間連結",
+      "page": 4
+    },
+    {
+      "id": "g1r-segments",
+      "title": "セグメントの外部売上・内部売上と全社調整",
+      "section": "第六 12",
+      "page": 4
+    },
+    {
+      "id": "g1r-conceptual-framework",
+      "title": "財務報告の目的・期間帰属・資産負債と測定の概念",
+      "section": "第七 3",
+      "page": 4
+    }
+  ],
+  "accounts": [
+    {
+      "id": "cash",
+      "name": "現預金",
+      "kind": "cash"
+    },
+    {
+      "id": "equipment",
+      "name": "設備",
+      "kind": "asset"
+    },
+    {
+      "id": "accum-depreciation",
+      "name": "設備減価償却累計額",
+      "kind": "asset"
+    },
+    {
+      "id": "deferred-cost",
+      "name": "繰延支出",
+      "kind": "asset"
+    },
+    {
+      "id": "fx-deposit",
+      "name": "外貨建定期預金",
+      "kind": "asset"
+    },
+    {
+      "id": "security-a",
+      "name": "有価証券A",
+      "kind": "asset"
+    },
+    {
+      "id": "security-b",
+      "name": "有価証券B",
+      "kind": "asset"
+    },
+    {
+      "id": "security-c",
+      "name": "有価証券C",
+      "kind": "asset"
+    },
+    {
+      "id": "receivable",
+      "name": "売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "inventory",
+      "name": "棚卸資産",
+      "kind": "asset"
+    },
+    {
+      "id": "patent",
+      "name": "特許権",
+      "kind": "asset"
+    },
+    {
+      "id": "treasury-stock",
+      "name": "自己株式",
+      "kind": "equity"
+    },
+    {
+      "id": "treasury-options",
+      "name": "自己新株予約権",
+      "kind": "equity"
+    },
+    {
+      "id": "investment",
+      "name": "子会社投資",
+      "kind": "asset"
+    },
+    {
+      "id": "associate-investment",
+      "name": "関連会社投資",
+      "kind": "asset"
+    },
+    {
+      "id": "acquired-equipment",
+      "name": "取得した設備",
+      "kind": "asset"
+    },
+    {
+      "id": "goodwill",
+      "name": "のれん",
+      "kind": "asset"
+    },
+    {
+      "id": "deferred-tax-asset",
+      "name": "繰延税金資産",
+      "kind": "asset"
+    },
+    {
+      "id": "head-branch",
+      "name": "支店勘定（本店）",
+      "kind": "asset"
+    },
+    {
+      "id": "retained-investment",
+      "name": "残存投資",
+      "kind": "asset"
+    },
+    {
+      "id": "retirement",
+      "name": "資産除去債務",
+      "kind": "liability"
+    },
+    {
+      "id": "fx-loan",
+      "name": "外貨建借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "payable",
+      "name": "買掛金",
+      "kind": "liability"
+    },
+    {
+      "id": "bond",
+      "name": "社債",
+      "kind": "liability"
+    },
+    {
+      "id": "new-bond",
+      "name": "借換社債",
+      "kind": "liability"
+    },
+    {
+      "id": "loan",
+      "name": "借入金",
+      "kind": "liability"
+    },
+    {
+      "id": "branch-head",
+      "name": "本店勘定（支店）",
+      "kind": "liability"
+    },
+    {
+      "id": "pension",
+      "name": "保険数理上の純債務",
+      "kind": "liability"
+    },
+    {
+      "id": "capital",
+      "name": "資本金",
+      "kind": "equity"
+    },
+    {
+      "id": "reserve",
+      "name": "払込剰余金",
+      "kind": "equity"
+    },
+    {
+      "id": "earnings",
+      "name": "利益剰余金",
+      "kind": "equity"
+    },
+    {
+      "id": "options",
+      "name": "新株予約権",
+      "kind": "equity"
+    },
+    {
+      "id": "valuation-reserve",
+      "name": "有価証券評価差額",
+      "kind": "equity"
+    },
+    {
+      "id": "nci",
+      "name": "非支配株主持分",
+      "kind": "equity"
+    },
+    {
+      "id": "translation-reserve",
+      "name": "外貨換算差額",
+      "kind": "equity"
+    },
+    {
+      "id": "retirement-oci",
+      "name": "退職給付再測定差額",
+      "kind": "equity"
+    },
+    {
+      "id": "preferred-equity",
+      "name": "償還対象の株式資本",
+      "kind": "equity"
+    },
+    {
+      "id": "sales",
+      "name": "売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "fx-gain",
+      "name": "為替差益",
+      "kind": "revenue"
+    },
+    {
+      "id": "gain",
+      "name": "売却益",
+      "kind": "revenue"
+    },
+    {
+      "id": "early-gain",
+      "name": "早期償還益",
+      "kind": "revenue"
+    },
+    {
+      "id": "stake-gain",
+      "name": "段階取得差益",
+      "kind": "revenue"
+    },
+    {
+      "id": "affiliate-profit",
+      "name": "持分法投資利益",
+      "kind": "revenue"
+    },
+    {
+      "id": "tax-benefit",
+      "name": "繰延税金利益",
+      "kind": "revenue"
+    },
+    {
+      "id": "branch-sales",
+      "name": "支店売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "accretion",
+      "name": "資産除去債務の時の経過による費用",
+      "kind": "expense"
+    },
+    {
+      "id": "depreciation",
+      "name": "減価償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "amortization",
+      "name": "繰延支出償却費",
+      "kind": "expense"
+    },
+    {
+      "id": "security-loss",
+      "name": "有価証券評価損",
+      "kind": "expense"
+    },
+    {
+      "id": "fx-loss",
+      "name": "為替差損",
+      "kind": "expense"
+    },
+    {
+      "id": "cost",
+      "name": "売上原価",
+      "kind": "expense"
+    },
+    {
+      "id": "wages",
+      "name": "人件費",
+      "kind": "expense"
+    },
+    {
+      "id": "interest",
+      "name": "支払利息",
+      "kind": "expense"
+    },
+    {
+      "id": "share-comp",
+      "name": "報酬費用",
+      "kind": "expense"
+    },
+    {
+      "id": "redeem-loss",
+      "name": "償還損",
+      "kind": "expense"
+    },
+    {
+      "id": "pension-cost",
+      "name": "退職給付費用",
+      "kind": "expense"
+    },
+    {
+      "id": "internal-sales",
+      "name": "本支店間売上",
+      "kind": "revenue"
+    },
+    {
+      "id": "group-receivable",
+      "name": "グループ内売掛金",
+      "kind": "asset"
+    },
+    {
+      "id": "group-payable",
+      "name": "グループ内買掛金",
+      "kind": "liability"
+    },
+    {
+      "id": "parent-cash",
+      "name": "親会社の現預金",
+      "kind": "cash"
+    },
+    {
+      "id": "sub-cash",
+      "name": "子会社の現預金",
+      "kind": "cash"
+    },
+    {
+      "id": "contract-liability",
+      "name": "前受対価に対応する契約負債",
+      "kind": "liability"
+    },
+    {
+      "id": "provision",
+      "name": "保証対応の負債",
+      "kind": "liability"
+    },
+    {
+      "id": "warranty",
+      "name": "保証費用",
+      "kind": "expense"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "g1r-closing-asset-retirement",
+      "title": "撤去債務の増額と繰延支出の償却を決算整理する",
+      "description": "期首に撤去費を含む設備と資産除去債務が計上済みです。時の経過分を先に費用計上し、期末の見積変更増加分は設備に加えます。完全稼働していた当期の償却には期首の設備原価を使います。この事例では繰延支出の計上は済んでおり、対象の判定と償却期間は与件です。",
+      "topicIds": [
+        "g1r-close-aro",
+        "g1r-close-deferred"
+      ],
+      "sourceTables": [
+        {
+          "title": "決算調整の資料（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "撤去債務の期首残高／時の経過による増額率",
+              "20,000／5%"
+            ],
+            [
+              "見積変更による債務の現在価値の増加額",
+              "3,000（期末）"
+            ],
+            [
+              "設備の期首取得原価／残存価額／定額償却期間",
+              "120,000／0／6年"
+            ],
+            [
+              "繰延支出の期首残高・残りの償却期間",
+              "12,000・3年の均等償却"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "deferred-cost",
+          "side": "debit",
+          "amount": "12000"
+        },
+        {
+          "account": "retirement",
+          "side": "credit",
+          "amount": "20000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "212000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "accretion",
+          "memo": "時の経過による増額",
+          "lines": [
+            {
+              "account": "accretion",
+              "side": "debit",
+              "amount": "1000"
+            },
+            {
+              "account": "retirement",
+              "side": "credit",
+              "amount": "1000"
+            }
+          ]
+        },
+        {
+          "id": "revision",
+          "memo": "見積変更による増額",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "retirement",
+              "side": "credit",
+              "amount": "3000"
+            }
+          ]
+        },
+        {
+          "id": "depreciation",
+          "memo": "期首原価を使った当期の償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "amortization",
+          "memo": "繰延支出の定額償却",
+          "lines": [
+            {
+              "account": "amortization",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "deferred-cost",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "時の経過分1,000円、設備償却20,000円、繰延支出償却4,000円を費用にします。",
+        "balanceSheet": "設備の純額は103,000円、資産除去債務は24,000円、繰延支出の残額は8,000円です。",
+        "cashFlow": "当期の調整では現預金の支払がありません。",
+        "tryIt": "見積変更を年末から翌期の設備償却に反映する場合と、当期の時の経過に伴う債務増額を区別しましょう。"
+      },
+      "questions": [
+        {
+          "id": "accretion",
+          "prompt": "債務の時の経過による費用はいくらですか。",
+          "explanation": "期首の債務に5%を掛けます。",
+          "formula": [
+            "20000",
+            "5",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "liability",
+          "prompt": "決算整理後の資産除去債務はいくらですか。",
+          "explanation": "期首残高に時の経過分と期末の見積変更を加えます。",
+          "formula": [
+            "20000",
+            "1000",
+            "+",
+            "3000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "equipment",
+          "prompt": "設備の決算整理後の純額はいくらですか。",
+          "explanation": "取得原価に3,000円を加え、当期に20,000円を償却します。",
+          "formula": [
+            "120000",
+            "3000",
+            "+",
+            "120000",
+            "6",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "deferred",
+          "prompt": "繰延支出の期末残高はいくらですか。",
+          "explanation": "12,000円の3分の1を取り崩します。",
+          "formula": [
+            "12000",
+            "12000",
+            "3",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "accretion",
+        "revision",
+        "depreciation",
+        "amortization"
+      ]
+    },
+    {
+      "id": "g1r-closing-foreign-valuation",
+      "title": "外貨建預金・借入金と有価証券を決算日に測り直す",
+      "description": "円を記帳単位とします。外貨建定期預金はこの事例では現金同等物の範囲外です。定期預金・借入金の差額は損益に、銘柄Aの上昇差額は純資産に直接記入します。銘柄Bの下落差額は損益、銘柄Cは既に著しい下落の認定を受けたため全額を当期損益とする指定です。部分純資産直入法の論点に対応する教材上の配分条件です。認定基準、税効果および採用可否は与件外です。",
+      "topicIds": [
+        "g1r-close-fx",
+        "g1r-close-valuations",
+        "g1r-close-significant-decline"
+      ],
+      "sourceTables": [
+        {
+          "title": "決算日の外貨残高・価格（円／外貨単位）",
+          "headers": [
+            "対象",
+            "円の期首帳簿価額",
+            "決算日の数量・価格",
+            "記入先"
+          ],
+          "rows": [
+            [
+              "定期預金",
+              "70,000",
+              "500ドル×148円",
+              "為替差損益"
+            ],
+            [
+              "借入金",
+              "35,000",
+              "250ドル×148円",
+              "為替差損益"
+            ],
+            [
+              "有価証券A",
+              "40,000",
+              "10口×30ドル×148円",
+              "純資産の評価差額"
+            ],
+            [
+              "有価証券B",
+              "20,000",
+              "1口×120ドル×148円",
+              "評価損"
+            ],
+            [
+              "有価証券C",
+              "18,000",
+              "決算日相場8,000円",
+              "認定済みの評価損"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "fx-deposit",
+          "side": "debit",
+          "amount": "70000"
+        },
+        {
+          "account": "security-a",
+          "side": "debit",
+          "amount": "40000"
+        },
+        {
+          "account": "security-b",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "security-c",
+          "side": "debit",
+          "amount": "18000"
+        },
+        {
+          "account": "fx-loan",
+          "side": "credit",
+          "amount": "35000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "163000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "fx-deposit-adjust",
+          "memo": "外貨建定期預金の換算",
+          "lines": [
+            {
+              "account": "fx-deposit",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "fx-gain",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        },
+        {
+          "id": "fx-loan-adjust",
+          "memo": "外貨建借入金の換算",
+          "lines": [
+            {
+              "account": "fx-loss",
+              "side": "debit",
+              "amount": "2000"
+            },
+            {
+              "account": "fx-loan",
+              "side": "credit",
+              "amount": "2000"
+            }
+          ]
+        },
+        {
+          "id": "value-a",
+          "memo": "銘柄Aの差額を純資産に振り分ける",
+          "lines": [
+            {
+              "account": "security-a",
+              "side": "debit",
+              "amount": "4400"
+            },
+            {
+              "account": "valuation-reserve",
+              "side": "credit",
+              "amount": "4400"
+            }
+          ]
+        },
+        {
+          "id": "value-b",
+          "memo": "銘柄Bの下落を損益に振り分ける",
+          "lines": [
+            {
+              "account": "security-loss",
+              "side": "debit",
+              "amount": "2240"
+            },
+            {
+              "account": "security-b",
+              "side": "credit",
+              "amount": "2240"
+            }
+          ]
+        },
+        {
+          "id": "value-c",
+          "memo": "銘柄Cを認定済みの決算日相場に修正",
+          "lines": [
+            {
+              "account": "security-loss",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "security-c",
+              "side": "credit",
+              "amount": "10000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "為替差益4,000円、為替差損2,000円と評価損12,240円を反映すると、純損失は10,240円です。",
+        "balanceSheet": "有価証券の残高は合計70,160円です。純資産に銘柄Aの評価差額4,400円が加わります。",
+        "cashFlow": "評価替えのみです。現預金の収入と支出はありません。",
+        "tryIt": "外貨価格と円換算の両方を確認し、差額の記入先へ振り分けましょう。"
+      },
+      "questions": [
+        {
+          "id": "deposit",
+          "prompt": "外貨建定期預金の期末円換算額はいくらですか。",
+          "explanation": "500ドルを決算日レートで換算します。",
+          "formula": [
+            "500",
+            "148",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "exchange",
+          "prompt": "為替差損益の純額はいくらですか。差損なら負数で答えてください。",
+          "explanation": "預金の換算差益から借入金の換算差損を引きます。",
+          "formula": [
+            "500",
+            "148",
+            "*",
+            "70000",
+            "-",
+            "250",
+            "148",
+            "*",
+            "35000",
+            "-",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "valuation-reserve",
+          "prompt": "純資産直入額はいくらですか。",
+          "explanation": "銘柄Aの期末円換算額から帳簿価額を引きます。",
+          "formula": [
+            "10",
+            "30",
+            "*",
+            "148",
+            "*",
+            "40000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "security-loss",
+          "prompt": "有価証券評価損の合計はいくらですか。",
+          "explanation": "銘柄BとCの下落額を合計します。",
+          "formula": [
+            "20000",
+            "120",
+            "148",
+            "*",
+            "-",
+            "18000",
+            "8000",
+            "-",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "fx-deposit-adjust",
+        "fx-loan-adjust",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "id": "g1r-interim-reporting",
+      "title": "半期の営業CFを直接法と間接法で照合する",
+      "description": "1月1日開始の事業年度です。6月末の臨時集計から半期財務諸表を作ります。営業活動の収入は販売代金、支出は当期に費用となる人件費です。設備売却代金は投資活動、借入金は財務活動とします。注記と附属明細表の論点は指定された残高の内訳と変動の照合を扱います。",
+      "topicIds": [
+        "g1r-cash-flow",
+        "g1r-notes",
+        "g1r-asset-schedule",
+        "g1r-interim"
+      ],
+      "sourceTables": [
+        {
+          "title": "6月末の半期決算資料（円）",
+          "headers": [
+            "項目",
+            "資料"
+          ],
+          "rows": [
+            [
+              "半期の売上・入金",
+              "78,000のうち63,000を6月末までに回収。残りは7月入金"
+            ],
+            [
+              "半期の人件費",
+              "34,000を半期内に支払。7月勤務分3,000は翌半期の費用"
+            ],
+            [
+              "設備の期首原価と累計額",
+              "原価60,000、累計額16,000"
+            ],
+            [
+              "設備売却",
+              "原価20,000、累計額7,000の設備を6月末に15,000で現金売却"
+            ],
+            [
+              "残存設備の半期の償却",
+              "6,000"
+            ],
+            [
+              "6月の資金調達",
+              "現金借入40,000。翌12か月以内に返済12,000、その後28,000"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "accum-depreciation",
+          "side": "credit",
+          "amount": "16000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "144000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "sale",
+          "memo": "半期の売上を計上",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "63000",
+              "activity": "operating"
+            },
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "78000"
+            }
+          ]
+        },
+        {
+          "id": "wages",
+          "memo": "半期の人件費を支払",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "34000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "34000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "dispose",
+          "memo": "設備の現金売却",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "15000",
+              "activity": "investing"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "debit",
+              "amount": "7000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "20000"
+            },
+            {
+              "account": "gain",
+              "side": "credit",
+              "amount": "2000"
+            }
+          ]
+        },
+        {
+          "id": "funding",
+          "memo": "借入金の受入",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "40000",
+              "activity": "financing"
+            },
+            {
+              "account": "loan",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "depreciation",
+          "memo": "残存設備の半期償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "半期純利益は40,000円です。設備売却益にも2,000円が含まれます。",
+        "balanceSheet": "期末設備の原価は40,000円、累計額15,000円、帳簿価額25,000円です。借入金40,000円は返済期ごとに内訳を照合できます。",
+        "cashFlow": "営業29,000円、投資15,000円、財務40,000円の収入超過です。",
+        "tryIt": "利益と現金の差を、未収売上、償却、設備売却益に分けて確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "direct",
+          "prompt": "直接法の営業CFはいくらですか。",
+          "explanation": "売上入金から人件費支払を引きます。",
+          "formula": [
+            "63000",
+            "34000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "indirect",
+          "prompt": "半期純利益から間接法で求めた営業CFはいくらですか。",
+          "explanation": "減価償却費を戻し、設備売却益と売掛金増加額を控除します。",
+          "formula": [
+            "40000",
+            "6000",
+            "+",
+            "2000",
+            "-",
+            "15000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-equipment",
+          "prompt": "附属明細で照合できる期末設備の純額はいくらですか。",
+          "explanation": "期首原価から売却分原価を引き、差し引く累計額は売却除去と当期償却を反映します。",
+          "formula": [
+            "60000",
+            "20000",
+            "-",
+            "16000",
+            "7000",
+            "-",
+            "6000",
+            "+",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "long-debt",
+          "prompt": "返済予定の注記で翌12か月を超える部分はいくらですか。",
+          "explanation": "総借入額と翌12か月内返済額の差です。",
+          "formula": [
+            "40000",
+            "12000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "cutoff",
+          "prompt": "6月末の半期決算に含める売上と人件費の組合せはどれですか。",
+          "explanation": "当期に帰属する売上は未収分も含めます。7月の勤務分は翌半期です。",
+          "answer": "売上78,000円と人件費34,000円",
+          "options": [
+            "売上63,000円と人件費37,000円",
+            "売上78,000円と人件費34,000円",
+            "売上63,000円と人件費34,000円"
+          ]
+        }
+      ],
+      "adjustmentEntryIds": [
+        "depreciation"
+      ]
+    },
+    {
+      "id": "g1r-capital-movements",
+      "title": "承認済みの資本振替・現物出資・転換・償還・分割を整理する",
+      "description": "すべての取引の成立と分類は確定済みです。優先株式は全て資本に分類する契約です。非資金減資は指定額を資本金から払込剰余金へ、現物出資は評価済みの特許権と交換、株式転換は指定額を普通株式の資本金へ振り替えます。現金償還の価格は対象株式の帳簿額と同額とします。法定の配分、登記、手続や分配可能額は扱いません。",
+      "topicIds": [
+        "g1r-capital-reduction",
+        "g1r-capital-in-kind",
+        "g1r-stock-conversion",
+        "g1r-stock-redemption",
+        "g1r-stock-split",
+        "g1r-notes"
+      ],
+      "sourceTables": [
+        {
+          "title": "資本取引の条件",
+          "headers": [
+            "順番",
+            "取引の条件"
+          ],
+          "rows": [
+            [
+              "1",
+              "現金の授受を伴わない減資で30,000円を振替"
+            ],
+            [
+              "2",
+              "特許権45,000円を受け取り普通株式300株を発行。資本金30,000円、払込剰余金15,000円"
+            ],
+            [
+              "3",
+              "優先株式の帳簿価額18,000円を普通株式180株に転換"
+            ],
+            [
+              "4",
+              "優先株式の帳簿価額22,000円を同額の現金で償還"
+            ],
+            [
+              "5",
+              "期首の普通株式1,020株に当期発行分と転換分を加え、その後1株を3株に分割"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "140000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "100000"
+        },
+        {
+          "account": "preferred-equity",
+          "side": "credit",
+          "amount": "40000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "reduction",
+          "memo": "承認済みの非資金減資",
+          "lines": [
+            {
+              "account": "capital",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "reserve",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "patent-contribution",
+          "memo": "特許権の現物出資",
+          "lines": [
+            {
+              "account": "patent",
+              "side": "debit",
+              "amount": "45000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "30000"
+            },
+            {
+              "account": "reserve",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "convert-shares",
+          "memo": "株式転換による資本科目の組替",
+          "lines": [
+            {
+              "account": "preferred-equity",
+              "side": "debit",
+              "amount": "18000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "18000"
+            }
+          ]
+        },
+        {
+          "id": "redeem-shares",
+          "memo": "優先株式の現金償還",
+          "lines": [
+            {
+              "account": "preferred-equity",
+              "side": "debit",
+              "amount": "22000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "22000",
+              "activity": "financing"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "すべて資本取引です。当期損益は0円です。",
+        "balanceSheet": "普通株式の資本金118,000円と払込剰余金45,000円が残ります。分割は株式数の明細に反映します。",
+        "cashFlow": "償還22,000円を財務活動の支出にします。現物出資は非資金取引です。",
+        "tryIt": "株数の増減と払込資本の金額の増減を別々に照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "capital",
+          "prompt": "取引後の普通株式の資本金はいくらですか。",
+          "explanation": "減資を控除し、現物出資の資本金割当分と転換額を加えます。",
+          "formula": [
+            "100000",
+            "30000",
+            "-",
+            "30000",
+            "+",
+            "18000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "reserve",
+          "prompt": "取引後の払込剰余金はいくらですか。",
+          "explanation": "減資の振替額と現物出資の払込剰余金割当分を足します。",
+          "formula": [
+            "30000",
+            "15000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "split",
+          "prompt": "分割後の普通株式数は何株ですか。",
+          "explanation": "期中発行・転換を反映してから3倍します。",
+          "formula": [
+            "1020",
+            "300",
+            "+",
+            "180",
+            "+",
+            "3",
+            "*"
+          ],
+          "unit": "株"
+        },
+        {
+          "id": "noncash",
+          "prompt": "現物出資により取得した資産の金額はいくらですか。",
+          "explanation": "資本金と払込剰余金への配分額の合計は、取得した特許権の評価額と一致します。",
+          "formula": [
+            "30000",
+            "15000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-treasury-and-options",
+      "title": "自己株式・自己新株予約権と従業員のオプションを追跡する",
+      "description": "自己株式・自己新株予約権を純資産の控除科目で記帳する条件です。個別の新株予約権を同じ帳簿価額で買い戻し、消却します。従業員向けの報酬総額を2年均等で認識し、別の付与分の権利行使時は対応する新株予約権を資本金へ振り替えます。資本金への割当と消却方法はこの事例で指定します。",
+      "topicIds": [
+        "g1r-treasury",
+        "g1r-options",
+        "g1r-equity-other-movements"
+      ],
+      "sourceTables": [
+        {
+          "title": "資本・オプションの資料（円）",
+          "headers": [
+            "項目",
+            "条件"
+          ],
+          "rows": [
+            [
+              "自己株式の取得",
+              "12,000を現金支払し当期末まで保有"
+            ],
+            [
+              "自己新株予約権の取得・消却",
+              "帳簿価額4,000の予約権を同額で買い戻し、消却"
+            ],
+            [
+              "当期に配分する従業員報酬",
+              "報酬総額30,000、2年均等、当期は1年目"
+            ],
+            [
+              "別の付与分の権利行使",
+              "現金受入20,000。予約権の帳簿価額6,000とともに全額を資本金へ"
+            ],
+            [
+              "保有証券の評価換え",
+              "差額2,500を純資産の評価差額に直接計上"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "security-a",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "110000"
+        },
+        {
+          "account": "options",
+          "side": "credit",
+          "amount": "10000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "stock-buyback",
+          "memo": "自己株式の取得",
+          "lines": [
+            {
+              "account": "treasury-stock",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "12000",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "option-buyback",
+          "memo": "自己新株予約権の取得",
+          "lines": [
+            {
+              "account": "treasury-options",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "4000",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "option-cancel",
+          "memo": "取得した自己新株予約権を消却",
+          "lines": [
+            {
+              "account": "options",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "treasury-options",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        },
+        {
+          "id": "compensation",
+          "memo": "当期分の報酬費用を配分",
+          "lines": [
+            {
+              "account": "share-comp",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "options",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "option-exercise",
+          "memo": "予約権行使の払込と振替",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "20000",
+              "activity": "financing"
+            },
+            {
+              "account": "options",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "26000"
+            }
+          ]
+        },
+        {
+          "id": "valuation",
+          "memo": "有価証券の評価差額を純資産に記入",
+          "lines": [
+            {
+              "account": "security-a",
+              "side": "debit",
+              "amount": "2500"
+            },
+            {
+              "account": "valuation-reserve",
+              "side": "credit",
+              "amount": "2500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "従業員への報酬費用15,000円が当期損益に入ります。",
+        "balanceSheet": "自己株式は12,000円の控除となります。新株予約権は期首10,000円から増減後の15,000円に変わります。",
+        "cashFlow": "買戻し16,000円と行使時の払込20,000円があり、財務活動の純収入は4,000円です。",
+        "tryIt": "当期純損益のほか、評価差額、新株予約権、自己株式、資本金の動きを合わせて純資産をつなぎましょう。"
+      },
+      "questions": [
+        {
+          "id": "compensation",
+          "prompt": "当期に帰属する報酬費用はいくらですか。",
+          "explanation": "30,000円を2年均等に配分します。",
+          "formula": [
+            "30000",
+            "2",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "closing-options",
+          "prompt": "期末の新株予約権はいくらですか。",
+          "explanation": "期首残高から消却と権利行使による減少を引き、報酬認識額を足します。",
+          "formula": [
+            "10000",
+            "4000",
+            "-",
+            "15000",
+            "+",
+            "6000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "total-equity-change",
+          "prompt": "期首から期末の純資産増加額はいくらですか。",
+          "explanation": "資本金増加と予約権増加、評価差額を足し、自己株式控除と当期純損失を引きます。",
+          "formula": [
+            "26000",
+            "15000",
+            "10000",
+            "-",
+            "+",
+            "2500",
+            "+",
+            "12000",
+            "-",
+            "15000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "financing",
+          "prompt": "財務CFの純額はいくらですか。",
+          "explanation": "予約権行使の払込20,000円から自己株式・自己新株予約権の買戻代金を引きます。",
+          "formula": [
+            "20000",
+            "12000",
+            "-",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-bond-effective-interest",
+      "title": "社債の割引発行から利払、期末評価、満期まで追う",
+      "description": "2年間の社債を割引発行します。帳簿には指定の利息法を使います。比較問題で定額法を使用するときは、額面と発行額の差を2回均等で配分する条件です。現金利払は、この事例では営業活動に分類します。仕訳欄には発行から第1年度末までを入力し、第2年度末の処理は確認問題で扱います。",
+      "topicIds": [
+        "g1r-close-bond",
+        "g1r-bond-issue",
+        "g1r-bond-coupon",
+        "g1r-bond-measure",
+        "g1r-bond-redemption"
+      ],
+      "sourceTables": [
+        {
+          "title": "2年満期の社債契約・支払予定（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "発行時の現金受取",
+              "80,000"
+            ],
+            [
+              "毎年の期間末に支払うクーポン",
+              "4,000"
+            ],
+            [
+              "実効利率",
+              "年10%"
+            ],
+            [
+              "第2年度末の満期額面",
+              "88,400（最後のクーポンと同時に支払）"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "50000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "50000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "bond-issue",
+          "memo": "発行代金の受入",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "80000",
+              "activity": "financing"
+            },
+            {
+              "account": "bond",
+              "side": "credit",
+              "amount": "80000"
+            }
+          ]
+        },
+        {
+          "id": "coupon",
+          "memo": "第1年度末の現金利払",
+          "lines": [
+            {
+              "account": "interest",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "4000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "amortize",
+          "memo": "利息法で発行差額を償却",
+          "lines": [
+            {
+              "account": "interest",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "bond",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "期首から1年間の利息費用は8,000円です。",
+        "balanceSheet": "第1年度末の社債の償却原価は84,000円です。",
+        "cashFlow": "発行代金80,000円を財務、現金利払4,000円を営業に分類します。",
+        "tryIt": "第2年度の期首帳簿価額に実効利率を掛けると、満期直前の償却原価が額面に一致することを確認できます。"
+      },
+      "questions": [
+        {
+          "id": "interest",
+          "prompt": "利息法による第1年度の支払利息費用はいくらですか。",
+          "explanation": "80,000円に実効利率10%を掛けます。",
+          "formula": [
+            "80000",
+            "10",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "carrying",
+          "prompt": "利息法による第1年度末の帳簿価額はいくらですか。",
+          "explanation": "発行額に利息費用を足しクーポン支払を引きます。",
+          "formula": [
+            "80000",
+            "8000",
+            "+",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "straight-line",
+          "prompt": "指定の定額法による第1年度末の帳簿価額はいくらですか。",
+          "explanation": "額面と発行額の差の半分を発行額に足します。",
+          "formula": [
+            "88400",
+            "80000",
+            "-",
+            "2",
+            "/",
+            "80000",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "maturity",
+          "prompt": "第2年度末の満期日の現金支払総額はいくらですか。",
+          "explanation": "帳簿価額84,000円に8,400円の利息を加えると、満期日の全支払92,400円に一致します。",
+          "formula": [
+            "88400",
+            "4000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "amortize"
+      ]
+    },
+    {
+      "id": "g1r-bond-redemption-and-refinancing",
+      "title": "社債の分割償還・買入償還と借換を並べる",
+      "description": "償還日の償却原価と額面は確定済みで、各口への配分は元の額面に対する比率とします。同日の償還を記帳し、償還額と消滅する債務の帳簿価額との差は損益とします。新社債の発行代金と旧社債の支払はそれぞれ財務活動です。償還条項の有効性と負債の消滅判定は事例で確定しています。",
+      "topicIds": [
+        "g1r-bond-redemption",
+        "g1r-bond-issue"
+      ],
+      "sourceTables": [
+        {
+          "title": "旧社債の償還指図と借換資金（円）",
+          "headers": [
+            "順序",
+            "条件"
+          ],
+          "rows": [
+            [
+              "償還直前",
+              "旧社債の当初額面100,000、償却原価96,000、未払利息なし"
+            ],
+            [
+              "1",
+              "額面の25%を契約の日程に従い25,000で分割償還"
+            ],
+            [
+              "2",
+              "当初額面の25%を発行体のコール条項により25,500で期日前に償還"
+            ],
+            [
+              "3",
+              "当初額面の残り50%を市場から47,000で買い入れ債務を消滅"
+            ],
+            [
+              "4",
+              "借換のために新社債を額面どおり70,000で発行"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "136000"
+        },
+        {
+          "account": "bond",
+          "side": "credit",
+          "amount": "96000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "40000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "scheduled",
+          "memo": "契約に基づく分割償還",
+          "lines": [
+            {
+              "account": "bond",
+              "side": "debit",
+              "amount": "24000"
+            },
+            {
+              "account": "redeem-loss",
+              "side": "debit",
+              "amount": "1000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "25000",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "memo": "コール条項による期日前償還",
+          "lines": [
+            {
+              "account": "bond",
+              "side": "debit",
+              "amount": "24000"
+            },
+            {
+              "account": "redeem-loss",
+              "side": "debit",
+              "amount": "1500"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "25500",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "repurchase",
+          "memo": "市場買入による残額の償還",
+          "lines": [
+            {
+              "account": "bond",
+              "side": "debit",
+              "amount": "48000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "47000",
+              "activity": "financing"
+            },
+            {
+              "account": "early-gain",
+              "side": "credit",
+              "amount": "1000"
+            }
+          ]
+        },
+        {
+          "id": "refinance",
+          "memo": "借換のための新社債発行",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "70000",
+              "activity": "financing"
+            },
+            {
+              "account": "new-bond",
+              "side": "credit",
+              "amount": "70000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "分割償還損1,000円とコール償還損1,500円に対し、買入償還益は1,000円です。",
+        "balanceSheet": "旧社債の残高は0円になり、新社債70,000円が残ります。",
+        "cashFlow": "旧社債支払97,500円と新社債収入70,000円により財務CFは27,500円の支出超過です。",
+        "tryIt": "元の額面を配分の分母として、各償還で消える帳簿価額と現金支払を比較しましょう。"
+      },
+      "questions": [
+        {
+          "id": "call-loss",
+          "prompt": "コール条項による償還損はいくらですか。",
+          "explanation": "コール対価から配分後の帳簿価額を控除します。",
+          "formula": [
+            "25500",
+            "96000",
+            "25",
+            "*",
+            "100",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "buyback-gain",
+          "prompt": "市場買入による償還益はいくらですか。",
+          "explanation": "帳簿価額48,000円を47,000円で消滅させます。",
+          "formula": [
+            "96000",
+            "2",
+            "/",
+            "47000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "financing",
+          "prompt": "借換を含む財務CFの純額はいくらですか。",
+          "explanation": "新社債発行代金から旧社債の3回の償還額を控除します。",
+          "formula": [
+            "70000",
+            "25000",
+            "-",
+            "25500",
+            "-",
+            "47000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-compound-funding",
+      "title": "新株予約権付社債を負債と資本に分け、転換する",
+      "description": "今回の契約は資本と負債に分けて記帳することが確定しています。発行時に同等の転換権なしの負債の評価額を用い、残額を資本に配分します。1年後の利払の直後に全額転換され、負債の帳簿価額と予約権の残高を資本金に組み替えます。利益は発生しないとの指定です。",
+      "topicIds": [
+        "g1r-bond-split",
+        "g1r-bond-measure",
+        "g1r-options"
+      ],
+      "sourceTables": [
+        {
+          "title": "転換権付資金調達の条件（円）",
+          "headers": [
+            "時点",
+            "条件"
+          ],
+          "rows": [
+            [
+              "発行",
+              "現金受入92,000、負債部分の評価80,000、差額は資本分類の新株予約権"
+            ],
+            [
+              "1年後の利払",
+              "現金4,000（営業区分）、負債部分の実効利率10%"
+            ],
+            [
+              "利払直後",
+              "全額が普通株式に転換。現金の授受なし"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "60000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "compound-issue",
+          "memo": "発行額を負債と資本に配分",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "92000",
+              "activity": "financing"
+            },
+            {
+              "account": "bond",
+              "side": "credit",
+              "amount": "80000"
+            },
+            {
+              "account": "options",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "compound-interest",
+          "memo": "現金利払と償却原価の増加",
+          "lines": [
+            {
+              "account": "interest",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "4000",
+              "activity": "operating"
+            },
+            {
+              "account": "bond",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        },
+        {
+          "id": "compound-convert",
+          "memo": "資本への転換",
+          "lines": [
+            {
+              "account": "bond",
+              "side": "debit",
+              "amount": "84000"
+            },
+            {
+              "account": "options",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "96000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "負債部分の利息費用は8,000円です。",
+        "balanceSheet": "転換で負債84,000円と新株予約権12,000円を資本金96,000円に移します。",
+        "cashFlow": "発行による財務収入92,000円と現金利払4,000円を表示します。転換には現金の動きがありません。",
+        "tryIt": "発行時の受取額、決算時の利息費用、転換時の帳簿価額という異なる金額を追いましょう。"
+      },
+      "questions": [
+        {
+          "id": "equity-piece",
+          "prompt": "発行時の資本部分はいくらですか。",
+          "explanation": "現金受入額と評価済みの負債額との差を求めます。",
+          "formula": [
+            "92000",
+            "80000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "debt-before-conversion",
+          "prompt": "利払直後の負債帳簿価額はいくらですか。",
+          "explanation": "期首負債に利息費用を足し現金利払を引きます。",
+          "formula": [
+            "80000",
+            "80000",
+            "10",
+            "*",
+            "100",
+            "/",
+            "+",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "new-capital",
+          "prompt": "転換時に資本金へ振り替える額はいくらですか。",
+          "explanation": "転換直前の負債帳簿価額と予約権残高を足します。",
+          "formula": [
+            "84000",
+            "12000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-business-reorganization",
+      "title": "結合・株式交換・事業分離を与件の当事者と対価から仕訳する",
+      "description": "最初は取得企業への事業移転が完了し、対価を株式で交付します。次に同社が株式交換で別会社の全株式を取得し、指定の個別帳簿で子会社投資を計上します。最後に別事業の一部を株主に現物で分配し、その財産と承継された債務の帳簿価額を取り崩します。いずれも取引の実質、計上額、株式の内訳および支配関係は確定済みです。会社法上の組織再編手続、共通支配等の判定や清算の法的手続は対象外です。",
+      "topicIds": [
+        "g1r-merger",
+        "g1r-share-exchange",
+        "g1r-spin-off"
+      ],
+      "sourceTables": [
+        {
+          "title": "結合と再編の記録（円）",
+          "headers": [
+            "取引",
+            "引き継いだ金額と承認済みの条件"
+          ],
+          "rows": [
+            [
+              "事業結合",
+              "設備60,000と債務15,000を取得。交付株式の評価50,000は資本金へ配分。差額はのれん"
+            ],
+            [
+              "株式交換",
+              "別会社の600株すべてに1株につき自社2株を交付。自社株1株の評価25。全額を資本金へ"
+            ],
+            [
+              "事業分離",
+              "以前から保有する設備24,000と債務4,000を株主へ移転。差額は利益剰余金を減額"
+            ],
+            [
+              "別問: 株式移転",
+              "B社株式650株に対して新設会社株式を1株につき3株交付する条件"
+            ],
+            [
+              "別問: 清算時の残余",
+              "資産の換金で20,000を回収し、債権者に7,000、費用に2,000を支払う条件"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "24000"
+        },
+        {
+          "account": "payable",
+          "side": "credit",
+          "amount": "4000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "75000"
+        },
+        {
+          "account": "earnings",
+          "side": "credit",
+          "amount": "25000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "merger",
+          "memo": "取得した事業の資産・負債と対価",
+          "lines": [
+            {
+              "account": "acquired-equipment",
+              "side": "debit",
+              "amount": "60000"
+            },
+            {
+              "account": "goodwill",
+              "side": "debit",
+              "amount": "5000"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "15000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "share-exchange",
+          "memo": "株式交換を取得側の個別帳簿に記録",
+          "lines": [
+            {
+              "account": "investment",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "capital",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "spin-off",
+          "memo": "所有者への事業の現物分配",
+          "lines": [
+            {
+              "account": "payable",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "earnings",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "24000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "指定された結合・株式交換・現物分配はいずれも当期損益を生じません。",
+        "balanceSheet": "取得設備60,000円、のれん5,000円と子会社投資30,000円が計上されます。分離された設備と債務を取り崩します。",
+        "cashFlow": "仕訳欄の3件は非資金取引です。",
+        "tryIt": "対価を受け取った相手、仕訳する会社、移転後に残る資産と負債を区別しましょう。"
+      },
+      "questions": [
+        {
+          "id": "merger-goodwill",
+          "prompt": "事業結合ののれんはいくらですか。",
+          "explanation": "交付株式の評価から取得した識別可能純資産を差し引きます。",
+          "formula": [
+            "50000",
+            "60000",
+            "15000",
+            "-",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "exchange-shares",
+          "prompt": "株式交換で取得側が実際に交付する株式は何株ですか。",
+          "explanation": "取得対象の株式数に交換比率を掛けます。",
+          "formula": [
+            "600",
+            "2",
+            "*"
+          ],
+          "unit": "株"
+        },
+        {
+          "id": "spin-net-assets",
+          "prompt": "分離した事業の純資産の帳簿価額はいくらですか。",
+          "explanation": "移転した設備の帳簿価額と、承継された債務との差額です。",
+          "formula": [
+            "24000",
+            "4000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "transfer-shares",
+          "prompt": "別問の株式移転で新設会社が交付する株式は何株ですか。",
+          "explanation": "B社の株数に交付比率を掛けます。",
+          "formula": [
+            "650",
+            "3",
+            "*"
+          ],
+          "unit": "株"
+        },
+        {
+          "id": "liquidation-residual",
+          "prompt": "別問の清算で株主への残余支払に回せる現金はいくらですか。",
+          "explanation": "換金額から債権者への支払と費用支払を引きます。",
+          "formula": [
+            "20000",
+            "7000",
+            "-",
+            "2000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-foreign-branch-and-profit",
+      "title": "在外支店の残高を換算して内部利益を消去する",
+      "description": "本支店の決算用合算帳簿です。本店が支店へ渡した商品の取引時レートで両側の金額を記入します。外貨建の売掛金は決算日レートで評価して差額を損益に、棚卸資産は仕入時の換算額を使う指定です。本支店勘定は円建てで記録します。支店は当期に受け取った商品の半分だけを外部に販売しました。",
+      "topicIds": [
+        "g1r-foreign-branch",
+        "g1r-branch-profit"
+      ],
+      "sourceTables": [
+        {
+          "title": "本支店の残高・取引明細",
+          "headers": [
+            "項目",
+            "外貨数量と円換算の条件"
+          ],
+          "rows": [
+            [
+              "支店の期首残高",
+              "売掛金200ドル、棚卸資産300ドル。両方とも1ドル140円で記帳済み"
+            ],
+            [
+              "本店から支店への振替",
+              "本店原価32,000円。振替価格250ドル、振替時1ドル160円"
+            ],
+            [
+              "支店の外部販売",
+              "当期受入の半分を200ドルで掛売り。販売時1ドル150円"
+            ],
+            [
+              "決算日",
+              "売掛金は期首分も未回収。決算日1ドル155円"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "head-branch",
+          "side": "debit",
+          "amount": "70000"
+        },
+        {
+          "account": "receivable",
+          "side": "debit",
+          "amount": "28000"
+        },
+        {
+          "account": "inventory",
+          "side": "debit",
+          "amount": "74000"
+        },
+        {
+          "account": "branch-head",
+          "side": "credit",
+          "amount": "70000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "102000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "head-delivery",
+          "memo": "本店の内部売上と原価",
+          "lines": [
+            {
+              "account": "head-branch",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "internal-sales",
+              "side": "credit",
+              "amount": "40000"
+            },
+            {
+              "account": "cost",
+              "side": "debit",
+              "amount": "32000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "32000"
+            }
+          ]
+        },
+        {
+          "id": "branch-receipt",
+          "memo": "支店の商品受入",
+          "lines": [
+            {
+              "account": "inventory",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "branch-head",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "third-party-sale",
+          "memo": "支店による売上と原価",
+          "lines": [
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "branch-sales",
+              "side": "credit",
+              "amount": "30000"
+            },
+            {
+              "account": "cost",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "retranslate",
+          "memo": "円換算で売掛金を決算日残高に修正",
+          "lines": [
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "fx-gain",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        },
+        {
+          "id": "offset-head-branch",
+          "memo": "本支店勘定の双方を相殺",
+          "lines": [
+            {
+              "account": "branch-head",
+              "side": "debit",
+              "amount": "110000"
+            },
+            {
+              "account": "head-branch",
+              "side": "credit",
+              "amount": "110000"
+            }
+          ]
+        },
+        {
+          "id": "offset-internal-sales",
+          "memo": "本支店間売上の相殺",
+          "lines": [
+            {
+              "account": "internal-sales",
+              "side": "debit",
+              "amount": "40000"
+            },
+            {
+              "account": "cost",
+              "side": "credit",
+              "amount": "40000"
+            }
+          ]
+        },
+        {
+          "id": "unrealized",
+          "memo": "残る商品の内部利益を控除",
+          "lines": [
+            {
+              "account": "cost",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "inventory",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "外部売上30,000円、外部売上の原価16,000円、為替差益4,000円です。",
+        "balanceSheet": "売掛金は62,000円、棚卸資産は58,000円です。本支店勘定を全額相殺しました。",
+        "cashFlow": "掛売りと相殺および換算の仕訳で、現預金の収支はありません。",
+        "tryIt": "本支店勘定の消去額、内部売上の取消額、期末在庫に残った内部利益の消去額を別々に求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "receivable",
+          "prompt": "支店の期末売掛金の円換算額はいくらですか。",
+          "explanation": "未回収の400ドルに決算日レートを掛けます。",
+          "formula": [
+            "200",
+            "200",
+            "+",
+            "155",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "fx-gain",
+          "prompt": "決算換算の為替差益はいくらですか。",
+          "explanation": "決算日の円換算額から期首計上額と当期売上計上額を引きます。",
+          "formula": [
+            "400",
+            "155",
+            "*",
+            "200",
+            "140",
+            "*",
+            "-",
+            "200",
+            "150",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "profit",
+          "prompt": "消去する期末棚卸資産の内部利益はいくらですか。",
+          "explanation": "振替単価の合計と本店原価の差の半分が在庫に残っています。",
+          "formula": [
+            "250",
+            "160",
+            "*",
+            "32000",
+            "-",
+            "2",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "inventory",
+          "prompt": "消去後の棚卸資産はいくらですか。",
+          "explanation": "期首支店在庫と、本店原価で測った当期受入分の半分を合計します。",
+          "formula": [
+            "300",
+            "140",
+            "*",
+            "32000",
+            "2",
+            "/",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "retranslate",
+        "offset-head-branch",
+        "offset-internal-sales",
+        "unrealized"
+      ]
+    },
+    {
+      "id": "g1r-step-acquisition",
+      "title": "少数持分の保有から支配を獲得し取得日の連結額へ展開する",
+      "description": "取得企業は投資先株式の20%を以前から保有し、現金でさらに60%を取得した日に支配を獲得しました。この教材では既保有持分を取得日の時価に修正し、非支配株主持分は識別可能純資産の比例額で測定します。取得側の期首から、取得日に買い入れた事業の残高を連結用帳簿へ展開します。取得会計の適用・測定方法・税効果の省略は与件です。",
+      "topicIds": [
+        "g1r-acquisition",
+        "g1r-nci",
+        "g1r-goodwill",
+        "g1r-group-tax"
+      ],
+      "sourceTables": [
+        {
+          "title": "段階取得日現在の資料（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "既保有の20%",
+              "帳簿価額20,000、取得日の時価26,000"
+            ],
+            [
+              "追加取得の60%",
+              "現金対価84,000"
+            ],
+            [
+              "被取得企業の現預金と外部負債",
+              "現預金30,000、負債30,000"
+            ],
+            [
+              "被取得企業の設備",
+              "帳簿価額80,000、取得日の時価100,000"
+            ],
+            [
+              "非支配株主持分",
+              "識別可能純資産の時価の20%"
+            ],
+            [
+              "別問の税効果",
+              "設備の税務基準額は80,000。差額に税率25%で繰延税金負債を取得日に計上"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "200000"
+        },
+        {
+          "account": "investment",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "220000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "remeasure-stake",
+          "memo": "既保有持分を取得日の時価に修正",
+          "lines": [
+            {
+              "account": "investment",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "stake-gain",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        },
+        {
+          "id": "purchase",
+          "memo": "60%の追加取得の対価を支払",
+          "lines": [
+            {
+              "account": "investment",
+              "side": "debit",
+              "amount": "84000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "84000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "allocation",
+          "memo": "投資の消去と取得日の連結残高の計上",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "30000",
+              "activity": "investing"
+            },
+            {
+              "account": "acquired-equipment",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "goodwill",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "30000"
+            },
+            {
+              "account": "investment",
+              "side": "credit",
+              "amount": "110000"
+            },
+            {
+              "account": "nci",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "旧持分の時価と帳簿価額の差6,000円が段階取得差益です。",
+        "balanceSheet": "取得した設備は時価の100,000円です。のれん30,000円、非支配株主持分20,000円を計上します。",
+        "cashFlow": "現金対価84,000円から取得先の現預金30,000円を差し引いた54,000円が投資活動の純支出です。",
+        "tryIt": "既保有持分の時価、追加対価、非支配株主持分を、取得先の識別可能純資産の時価と照合しましょう。"
+      },
+      "questions": [
+        {
+          "id": "old-holding",
+          "prompt": "既保有の持分を測り直した差益はいくらですか。",
+          "explanation": "取得日時価から既保有分の帳簿価額を引きます。",
+          "formula": [
+            "26000",
+            "20000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-assets",
+          "prompt": "識別可能純資産の時価はいくらですか。",
+          "explanation": "現預金と設備時価の合計から負債を差し引きます。",
+          "formula": [
+            "30000",
+            "100000",
+            "+",
+            "30000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "nci",
+          "prompt": "取得直後の非支配株主持分はいくらですか。",
+          "explanation": "識別可能純資産100,000円に20%を掛けます。",
+          "formula": [
+            "100000",
+            "20",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "goodwill",
+          "prompt": "この問題の条件で計上するのれんはいくらですか。",
+          "explanation": "既保有分の時価、追加対価、非支配株主持分の計から識別可能純資産を引きます。",
+          "formula": [
+            "26000",
+            "84000",
+            "+",
+            "20000",
+            "+",
+            "100000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "investing",
+          "prompt": "取得に伴う投資CFはいくらですか。支出を負数とします。",
+          "explanation": "被取得企業から引き継ぐ現預金を追加取得の現金対価から控除します。",
+          "formula": [
+            "30000",
+            "84000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "alternative-dtl",
+          "prompt": "税効果を含める別問では、取得時の繰延税金負債はいくらですか。",
+          "explanation": "取得日時価と税務基準額の差に25%を掛けます。",
+          "formula": [
+            "100000",
+            "80000",
+            "-",
+            "25",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "alternative-goodwill",
+          "prompt": "別問で税効果を含め、非支配株主持分も測り直したのれんはいくらですか。",
+          "explanation": "繰延税金負債5,000円を控除した識別可能純資産は95,000円です。その20%が非支配株主持分です。",
+          "formula": [
+            "26000",
+            "84000",
+            "+",
+            "95000",
+            "20",
+            "*",
+            "100",
+            "/",
+            "+",
+            "95000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "allocation"
+      ]
+    },
+    {
+      "id": "g1r-retain-control",
+      "title": "支配が続く持分の追加取得と一部売却を連結で記帳する",
+      "description": "現在の持分比率は親70%、非支配株主30%です。追加取得と一部売却後も支配が続きます。子会社の連結上の純資産は全取引を通じて150,000円とします。非支配株主持分への振替額と現金対価の差を親会社の資本に記入し、余剰・不足は指定の利益剰余金に反映します。支配、入出金区分および資本内の配分先は与件です。",
+      "topicIds": [
+        "g1r-ownership",
+        "g1r-nci"
+      ],
+      "sourceTables": [
+        {
+          "title": "支配継続時の取引（円）",
+          "headers": [
+            "順序",
+            "持分と対価"
+          ],
+          "rows": [
+            [
+              "期首",
+              "非支配株主持分45,000、親会社の持分比率70%"
+            ],
+            [
+              "1",
+              "親が子会社の発行済株式の10%を18,000で取得"
+            ],
+            [
+              "2",
+              "親が同じ会社の発行済株式の5%を10,000で売却。支配は継続"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "loan",
+          "side": "credit",
+          "amount": "50000"
+        },
+        {
+          "account": "nci",
+          "side": "credit",
+          "amount": "45000"
+        },
+        {
+          "account": "earnings",
+          "side": "credit",
+          "amount": "105000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "buy-minority",
+          "memo": "非支配株主持分の10ポイントを取得",
+          "lines": [
+            {
+              "account": "nci",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "earnings",
+              "side": "debit",
+              "amount": "3000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "18000",
+              "activity": "financing"
+            }
+          ]
+        },
+        {
+          "id": "sell-minority",
+          "memo": "支配を維持し5ポイントを売却",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "10000",
+              "activity": "financing"
+            },
+            {
+              "account": "nci",
+              "side": "credit",
+              "amount": "7500"
+            },
+            {
+              "account": "earnings",
+              "side": "credit",
+              "amount": "2500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "両取引の差額は指定の資本に記入するため、純利益は0円です。",
+        "balanceSheet": "親会社の持分は75%、非支配株主持分は37,500円となります。親会社の利益剰余金は500円減少します。",
+        "cashFlow": "指定の財務活動として現金支払18,000円と収入10,000円を計上します。",
+        "tryIt": "「発行済株式の5%」は親会社保有分の5%とは異なります。持分比率と帳簿額を順に更新しましょう。"
+      },
+      "questions": [
+        {
+          "id": "ownership",
+          "prompt": "一部売却後の親会社持分比率は何%ですか。",
+          "explanation": "70%に10ポイントを加え、5ポイントを減らします。",
+          "formula": [
+            "70",
+            "10",
+            "+",
+            "5",
+            "-"
+          ],
+          "unit": "%"
+        },
+        {
+          "id": "closing-nci",
+          "prompt": "両取引後の非支配株主持分はいくらですか。",
+          "explanation": "子会社の連結純資産の25%です。",
+          "formula": [
+            "150000",
+            "25",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "parent-change",
+          "prompt": "両取引による親会社の利益剰余金の増減はいくらですか。減少は負数とします。",
+          "explanation": "取得での3,000円減少と売却での2,500円増加の差です。",
+          "formula": [
+            "2500",
+            "3000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ]
+    },
+    {
+      "id": "g1r-lose-control",
+      "title": "支配喪失時に連結の子会社残高を除き残存投資を測る",
+      "description": "親会社は80%を持つ連結子会社について60ポイント分を売却し、支配喪失が確定しました。残る20%は支配喪失日の評価額で計上します。売却対価と残存投資、非支配株主持分、取り崩す純資産との差を処分損益とします。この事例では組み替える累積その他の包括利益はありません。",
+      "topicIds": [
+        "g1r-ownership",
+        "g1r-nci",
+        "g1r-goodwill"
+      ],
+      "sourceTables": [
+        {
+          "title": "支配喪失日の連結資料（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "売却対価と残存投資",
+              "現金対価70,000、残存持分の評価26,000"
+            ],
+            [
+              "連結に含まれていた子会社の資産",
+              "現預金20,000、設備90,000、のれん10,000"
+            ],
+            [
+              "連結に含まれていた子会社の負債と非支配株主持分",
+              "外部借入30,000、非支配株主持分16,000"
+            ],
+            [
+              "支配喪失前の合計現預金",
+              "親会社100,000＋子会社20,000"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "120000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "90000"
+        },
+        {
+          "account": "goodwill",
+          "side": "debit",
+          "amount": "10000"
+        },
+        {
+          "account": "loan",
+          "side": "credit",
+          "amount": "30000"
+        },
+        {
+          "account": "nci",
+          "side": "credit",
+          "amount": "16000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "174000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "loss-of-control",
+          "memo": "売却対価・残存持分と連結範囲から外れる残高",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "70000",
+              "activity": "investing"
+            },
+            {
+              "account": "retained-investment",
+              "side": "debit",
+              "amount": "26000"
+            },
+            {
+              "account": "loan",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "nci",
+              "side": "debit",
+              "amount": "16000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "20000",
+              "activity": "investing"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "90000"
+            },
+            {
+              "account": "goodwill",
+              "side": "credit",
+              "amount": "10000"
+            },
+            {
+              "account": "gain",
+              "side": "credit",
+              "amount": "22000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "連結上の処分益は22,000円です。",
+        "balanceSheet": "子会社の設備、のれん、負債、非支配株主持分が連結から外れます。残存持分は26,000円です。",
+        "cashFlow": "現金対価70,000円のうち、連結から外れる子会社現金20,000円を控除した50,000円が投資CFです。",
+        "tryIt": "現預金も連結範囲から外れる資産に入ります。連結CFとの両方で扱いを確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "disposed-net-assets",
+          "prompt": "のれんを含め、支配喪失により除く純資産はいくらですか。",
+          "explanation": "除く資産の合計から外部借入金を引きます。",
+          "formula": [
+            "20000",
+            "90000",
+            "+",
+            "10000",
+            "+",
+            "30000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "disposal-gain",
+          "prompt": "連結上の処分損益はいくらですか。利益を正数とします。",
+          "explanation": "現金対価、残存投資の評価、非支配株主持分から取り崩す純資産を引きます。",
+          "formula": [
+            "70000",
+            "26000",
+            "+",
+            "16000",
+            "+",
+            "90000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "investing",
+          "prompt": "連結投資CFの純額はいくらですか。",
+          "explanation": "現金対価から子会社の現金を控除します。",
+          "formula": [
+            "70000",
+            "20000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "loss-of-control"
+      ]
+    },
+    {
+      "id": "g1r-equity-method",
+      "title": "持分法投資の帳簿価額と利益・OCIの増減を追う",
+      "description": "投資先への持分は30%で、持分法を適用することが確定しています。設備の取得時評価差額を定額で償却して持分法投資利益を減額します。投資先のその他の包括利益は投資会社の純資産に直接記入し、受取配当は投資の回収として投資活動に分類する条件です。",
+      "topicIds": [
+        "g1r-equity-method",
+        "g1r-oci"
+      ],
+      "sourceTables": [
+        {
+          "title": "持分法のための投資先資料（円）",
+          "headers": [
+            "項目",
+            "資料"
+          ],
+          "rows": [
+            [
+              "期首の投資会社の投資簿価",
+              "60,000"
+            ],
+            [
+              "投資先の当期純利益とOCI",
+              "純利益50,000、その他の包括利益6,000"
+            ],
+            [
+              "投資先の取得時設備評価差額",
+              "10,000。取得時から残存5年、定額、残存価額0"
+            ],
+            [
+              "投資先全体の現金配当",
+              "9,000。投資会社の比率30%"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "80000"
+        },
+        {
+          "account": "associate-investment",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "140000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "recognize-profit",
+          "memo": "当期純利益に対する持分30%",
+          "lines": [
+            {
+              "account": "associate-investment",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "affiliate-profit",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "extra-depreciation",
+          "memo": "設備評価差額に係る償却の持分",
+          "lines": [
+            {
+              "account": "affiliate-profit",
+              "side": "debit",
+              "amount": "600"
+            },
+            {
+              "account": "associate-investment",
+              "side": "credit",
+              "amount": "600"
+            }
+          ]
+        },
+        {
+          "id": "recognize-oci",
+          "memo": "投資先のその他の包括利益の持分",
+          "lines": [
+            {
+              "account": "associate-investment",
+              "side": "debit",
+              "amount": "1800"
+            },
+            {
+              "account": "valuation-reserve",
+              "side": "credit",
+              "amount": "1800"
+            }
+          ]
+        },
+        {
+          "id": "dividend",
+          "memo": "受取配当による投資の回収",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "2700",
+              "activity": "investing"
+            },
+            {
+              "account": "associate-investment",
+              "side": "credit",
+              "amount": "2700"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "50,000円の30%から追加償却600円を控除すると、持分法投資利益は14,400円です。",
+        "balanceSheet": "期末投資残高は73,500円です。その他の包括利益に対応して純資産へ1,800円を加えます。",
+        "cashFlow": "配当を投資の回収とし、投資CFに2,700円を表示します。",
+        "tryIt": "投資簿価の増減のうち、損益・その他の包括利益・現金による回収に起因する動きを分けて計算しましょう。"
+      },
+      "questions": [
+        {
+          "id": "basis-depreciation",
+          "prompt": "設備評価差額による当期償却の投資会社持分はいくらですか。",
+          "explanation": "評価差額を5年で償却し、30%を求めます。",
+          "formula": [
+            "10000",
+            "5",
+            "/",
+            "30",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "affiliate-profit",
+          "prompt": "当期の持分法投資利益はいくらですか。",
+          "explanation": "当期純利益に30%を掛けてから追加償却を引きます。",
+          "formula": [
+            "50000",
+            "30",
+            "*",
+            "100",
+            "/",
+            "600",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "closing-investment",
+          "prompt": "期末の持分法投資の帳簿価額はいくらですか。",
+          "explanation": "期首残高に調整後の持分利益とOCI持分を足し、受取配当を控除します。",
+          "formula": [
+            "60000",
+            "14400",
+            "+",
+            "1800",
+            "+",
+            "2700",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "comprehensive-income",
+          "prompt": "投資先の当期業績が投資会社の包括利益に与える額はいくらですか。",
+          "explanation": "持分法投資利益とOCI持分を足します。",
+          "formula": [
+            "14400",
+            "1800",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "extra-depreciation",
+        "recognize-oci"
+      ]
+    },
+    {
+      "id": "g1r-intragroup-equipment-tax",
+      "title": "グループ内で移した設備の損益・償却・税効果を修正する",
+      "description": "親から子へのダウンストリーム取引です。両社の個別の処理をまとめた帳簿に連結修正を加えます。グループ全体で見る帳簿価額まで内部利益を減額し、償却を修正します。買い手の決算日の税務基準額は与件です。この事例では差に対して25%の税率で繰延税金資産を全額認識し、当期損益に入れます。税務基準額や回収可能性を判定する問題ではありません。",
+      "topicIds": [
+        "g1r-downstream-equipment",
+        "g1r-upstream-equipment",
+        "g1r-group-tax",
+        "g1r-internal-transactions"
+      ],
+      "sourceTables": [
+        {
+          "title": "設備のグループ内移転と期末資料（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "期首内部移転",
+              "親の設備帳簿価額70,000、子への掛売価額100,000、決算日まで未決済"
+            ],
+            [
+              "移転後の償却条件",
+              "残り5年、残存価額0、均等償却。買い手は1年分を当期に計上"
+            ],
+            [
+              "決算日の税務基準額",
+              "80,000、税率25%。当社の当期税金は問題外"
+            ],
+            [
+              "別問のアップストリームの場合",
+              "同条件で子が売り手。税効果後の純利益修正は子に帰属し、非支配株主の持分は25%"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "60000"
+        },
+        {
+          "account": "equipment",
+          "side": "debit",
+          "amount": "70000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "130000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "seller",
+          "memo": "売り手の内部売却",
+          "lines": [
+            {
+              "account": "group-receivable",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "70000"
+            },
+            {
+              "account": "gain",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "buyer",
+          "memo": "買い手の設備購入",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "group-payable",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        },
+        {
+          "id": "individual-depreciation",
+          "memo": "買い手の1年分の個別償却",
+          "lines": [
+            {
+              "account": "depreciation",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "accum-depreciation",
+              "side": "credit",
+              "amount": "20000"
+            }
+          ]
+        },
+        {
+          "id": "offset-payables",
+          "memo": "内部の債権債務を相殺",
+          "lines": [
+            {
+              "account": "group-payable",
+              "side": "debit",
+              "amount": "100000"
+            },
+            {
+              "account": "group-receivable",
+              "side": "credit",
+              "amount": "100000"
+            }
+          ]
+        },
+        {
+          "id": "eliminate-sale",
+          "memo": "売却損益と設備原価を修正",
+          "lines": [
+            {
+              "account": "gain",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "equipment",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "repair-depreciation",
+          "memo": "付け替えた設備の当期償却を修正",
+          "lines": [
+            {
+              "account": "accum-depreciation",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "depreciation",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        },
+        {
+          "id": "deferred-tax",
+          "memo": "連結修正による一時差異に税効果を計上",
+          "lines": [
+            {
+              "account": "deferred-tax-asset",
+              "side": "debit",
+              "amount": "6000"
+            },
+            {
+              "account": "tax-benefit",
+              "side": "credit",
+              "amount": "6000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "内部売却益を消去し、正味の減価償却費14,000円と繰延税金利益6,000円を残します。",
+        "balanceSheet": "設備の純額は56,000円です。税務基準額との差24,000円に税率25%を掛けた6,000円を繰延税金資産とします。",
+        "cashFlow": "設備移転は期末まで未決済です。連結修正を含め現預金の収支はありません。",
+        "tryIt": "規定の償却を両帳簿価額から計算し、一時差異は決算日の連結額を使って求めましょう。"
+      },
+      "questions": [
+        {
+          "id": "extra-depreciation",
+          "prompt": "連結で修正する買い手の過大な償却額はいくらですか。",
+          "explanation": "個別の移転価額とグループの元の帳簿価額との差を5年で償却します。",
+          "formula": [
+            "100000",
+            "70000",
+            "-",
+            "5",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "equipment",
+          "prompt": "連結上の期末設備の純額はいくらですか。",
+          "explanation": "元の設備帳簿価額からグループとしての当期償却額を引きます。",
+          "formula": [
+            "70000",
+            "70000",
+            "5",
+            "/",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "deferred-tax",
+          "prompt": "連結の繰延税金資産はいくらですか。",
+          "explanation": "期末の税務基準額と連結評価額の差に25%を掛けます。",
+          "formula": [
+            "80000",
+            "56000",
+            "-",
+            "25",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "upstream-nci",
+          "prompt": "別問のアップストリームのとき、非支配株主に帰属する純利益は何円減少しますか。減少額を正数とします。",
+          "explanation": "内部利益30,000円の取消から償却の修正6,000円と税効果6,000円を差し引き、その25%を求めます。",
+          "formula": [
+            "30000",
+            "6000",
+            "-",
+            "6000",
+            "-",
+            "25",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "offset-payables",
+        "eliminate-sale",
+        "repair-depreciation",
+        "deferred-tax"
+      ]
+    },
+    {
+      "id": "g1r-foreign-subsidiary",
+      "title": "在外子会社を連結用の円に換算し換算差額を照合する",
+      "description": "米ドルで記帳する100%子会社の元帳を円の連結資料へ換算します。資産と負債は決算日レート、当期収益・費用は指定の平均レート、期首資本は取得時レートを使う条件です。純資産の差額はその他の包括利益の外貨換算差額とします。親会社の残高は省略し、連結資料のうち子会社分だけを入力します。",
+      "topicIds": [
+        "g1r-foreign-subsidiary",
+        "g1r-oci"
+      ],
+      "sourceTables": [
+        {
+          "title": "在外子会社の残高とレート",
+          "headers": [
+            "項目",
+            "ドル建て金額・換算レート"
+          ],
+          "rows": [
+            [
+              "期首残高",
+              "売掛金800ドル、買掛金300ドル、取得時資本500ドル。全て当初1ドル140円で換算済み"
+            ],
+            [
+              "当期取引",
+              "掛売上200ドル、未払人件費100ドル。換算用平均レート1ドル150円"
+            ],
+            [
+              "決算日",
+              "売掛金1,000ドル、買掛金300ドル、未払人件費100ドル。決算日レート1ドル155円"
+            ],
+            [
+              "資本",
+              "当期出資も配当もなし。期首資本に取得時レートを維持"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "receivable",
+          "side": "debit",
+          "amount": "112000"
+        },
+        {
+          "account": "payable",
+          "side": "credit",
+          "amount": "42000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "70000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "sales",
+          "memo": "売上を指定の平均レートで換算",
+          "lines": [
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "30000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "30000"
+            }
+          ]
+        },
+        {
+          "id": "wages",
+          "memo": "未払人件費を指定の平均レートで換算",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "15000"
+            }
+          ]
+        },
+        {
+          "id": "translate",
+          "memo": "決算日の資産負債への修正と換算差額",
+          "lines": [
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "13000"
+            },
+            {
+              "account": "payable",
+              "side": "credit",
+              "amount": "5000"
+            },
+            {
+              "account": "translation-reserve",
+              "side": "credit",
+              "amount": "8000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "売上30,000円と費用15,000円を平均レートで換算した結果、純利益は15,000円です。",
+        "balanceSheet": "資産155,000円と負債62,000円の差は93,000円です。取得時資本70,000円、純利益15,000円、換算差額8,000円につながります。",
+        "cashFlow": "本問に現預金はありません。",
+        "tryIt": "在外子会社の換算差額の記入先は、この事例の条件に従います。損益に入る額と純資産への直接記入額を確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "assets",
+          "prompt": "資産の決算日円換算額はいくらですか。",
+          "explanation": "売掛金に決算日レートを掛けます。",
+          "formula": [
+            "1000",
+            "155",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-income",
+          "prompt": "円表示の当期純利益はいくらですか。",
+          "explanation": "ドル建て収益と費用の差に指定の平均レートを掛けます。",
+          "formula": [
+            "200",
+            "100",
+            "-",
+            "150",
+            "*"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "translation",
+          "prompt": "その他の包括利益に表示する外貨換算差額はいくらですか。",
+          "explanation": "決算日換算後の純資産から取得時換算の資本と当期純利益を引きます。",
+          "formula": [
+            "1000",
+            "400",
+            "-",
+            "155",
+            "*",
+            "500",
+            "140",
+            "*",
+            "-",
+            "100",
+            "150",
+            "*",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "comprehensive-income",
+          "prompt": "円表示の当期包括利益はいくらですか。",
+          "explanation": "所有者との取引に当たる出資・配当はなく、当期純利益と換算差額の合計です。",
+          "formula": [
+            "15000",
+            "8000",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "translate"
+      ]
+    },
+    {
+      "id": "g1r-consolidated-retirement",
+      "title": "個別処理した退職給付拠出を連結で修正し再測定差額を分ける",
+      "description": "子会社は当期の拠出を個別で全額費用にしています。連結の期首債務は債務と制度資産の差額です。連結では当期拠出を純債務の減少に振り替えます。当期勤務費用と期首純債務の5%の利息を費用にし、再測定額をその他の包括利益とします。適用する費用・OCIの配分方法と金額は与件です。",
+      "topicIds": [
+        "g1r-group-retirement",
+        "g1r-oci",
+        "g1r-equity-other-movements"
+      ],
+      "sourceTables": [
+        {
+          "title": "退職給付の個別・連結資料（円）",
+          "headers": [
+            "項目",
+            "資料"
+          ],
+          "rows": [
+            [
+              "期首",
+              "退職給付債務50,000、制度資産43,000"
+            ],
+            [
+              "当期勤務に対応する債務の増加",
+              "4,000"
+            ],
+            [
+              "期首の債務・制度資産に使う利率",
+              "いずれも5%"
+            ],
+            [
+              "期中の拠出",
+              "2,500を現金で支払い、個別で全額費用処理"
+            ],
+            [
+              "当期末の再測定",
+              "債務の増加1,800、制度資産の増加700。差額をOCIへ"
+            ],
+            [
+              "給付の支払い",
+              "なし"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "45000"
+        },
+        {
+          "account": "pension",
+          "side": "credit",
+          "amount": "7000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "38000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "individual-contribution",
+          "memo": "子会社の個別の拠出費用",
+          "lines": [
+            {
+              "account": "pension-cost",
+              "side": "debit",
+              "amount": "2500"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "2500",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "revise-contribution",
+          "memo": "個別の拠出費用を純債務の減少へ振替",
+          "lines": [
+            {
+              "account": "pension",
+              "side": "debit",
+              "amount": "2500"
+            },
+            {
+              "account": "pension-cost",
+              "side": "credit",
+              "amount": "2500"
+            }
+          ]
+        },
+        {
+          "id": "service-cost",
+          "memo": "当期勤務費用を計上",
+          "lines": [
+            {
+              "account": "pension-cost",
+              "side": "debit",
+              "amount": "4000"
+            },
+            {
+              "account": "pension",
+              "side": "credit",
+              "amount": "4000"
+            }
+          ]
+        },
+        {
+          "id": "net-interest",
+          "memo": "期首純債務に対する利息を計上",
+          "lines": [
+            {
+              "account": "pension-cost",
+              "side": "debit",
+              "amount": "350"
+            },
+            {
+              "account": "pension",
+              "side": "credit",
+              "amount": "350"
+            }
+          ]
+        },
+        {
+          "id": "remeasure",
+          "memo": "債務と制度資産の再測定差額を純資産に記入",
+          "lines": [
+            {
+              "account": "retirement-oci",
+              "side": "debit",
+              "amount": "1100"
+            },
+            {
+              "account": "pension",
+              "side": "credit",
+              "amount": "1100"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "勤務費用4,000円と純利息350円を連結上の費用とします。",
+        "balanceSheet": "連結上の期末純債務は9,950円です。再測定差額1,100円は純資産を減額します。",
+        "cashFlow": "拠出2,500円を営業活動の支出にします。",
+        "tryIt": "債務と制度資産を別々に増減させた結果の差が、帳簿の純債務と一致することを確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "net-interest",
+          "prompt": "当期の純利息費用はいくらですか。",
+          "explanation": "期首の債務と制度資産の差に5%を掛けます。",
+          "formula": [
+            "50000",
+            "43000",
+            "-",
+            "5",
+            "*",
+            "100",
+            "/"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "state-dbo",
+          "prompt": "期末の退職給付債務の総額はいくらですか。",
+          "explanation": "期首債務に利息、勤務増加および再測定額を足します。",
+          "formula": [
+            "50000",
+            "50000",
+            "5",
+            "*",
+            "100",
+            "/",
+            "+",
+            "4000",
+            "+",
+            "1800",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "plan-assets",
+          "prompt": "期末の制度資産の総額はいくらですか。",
+          "explanation": "期首の制度資産に利息、拠出、再測定額を足します。",
+          "formula": [
+            "43000",
+            "43000",
+            "5",
+            "*",
+            "100",
+            "/",
+            "+",
+            "2500",
+            "+",
+            "700",
+            "+"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "net-liability",
+          "prompt": "連結上の期末純債務はいくらですか。",
+          "explanation": "退職給付債務58,300円から制度資産48,350円を引きます。",
+          "formula": [
+            "58300",
+            "48350",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "comprehensive-income",
+          "prompt": "当期の包括利益に与える額はいくらですか。減少なら負数で答えてください。",
+          "explanation": "純利益の減少4,350円に、OCIの減少1,100円を合わせます。",
+          "formula": [
+            "0",
+            "4000",
+            "-",
+            "350",
+            "-",
+            "1800",
+            "-",
+            "700",
+            "+"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "revise-contribution",
+        "service-cost",
+        "net-interest",
+        "remeasure"
+      ]
+    },
+    {
+      "id": "g1r-consolidated-interim-cash",
+      "title": "中間連結で内部振込を相殺し、連結CFを作る",
+      "description": "1月開始、6月末で区切る中間連結の教材です。子会社は全期間連結します。親が子へ振り替えた資金は、親子の現預金が動いてもグループの現預金総額に変化がないため振替扱いとします。半期の外部取引だけで活動別の純収支を照合します。支配範囲と活動区分は与件です。",
+      "topicIds": [
+        "g1r-group-cash",
+        "g1r-group-interim",
+        "g1r-internal-transactions"
+      ],
+      "sourceTables": [
+        {
+          "title": "中間期の親子会社の取引（円）",
+          "headers": [
+            "取引先・項目",
+            "資料"
+          ],
+          "rows": [
+            [
+              "期首現預金",
+              "親100,000、子30,000"
+            ],
+            [
+              "親会社の外部営業取引",
+              "売上70,000を全額受取、人件費13,000を支払"
+            ],
+            [
+              "子会社の外部営業取引",
+              "売上52,000のうち32,000を6月末までに回収、残額は7月回収。半期の人件費21,000を支払"
+            ],
+            [
+              "子会社への内部資金振替",
+              "親から子へ9,000"
+            ],
+            [
+              "外部設備を購入",
+              "親が15,000を支払。半期内の償却なし"
+            ],
+            [
+              "外部借入金を返済",
+              "親が期首借入金15,000のうち8,000を返済"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "parent-cash",
+          "side": "debit",
+          "amount": "100000"
+        },
+        {
+          "account": "sub-cash",
+          "side": "debit",
+          "amount": "30000"
+        },
+        {
+          "account": "loan",
+          "side": "credit",
+          "amount": "15000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "115000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "parent-sale",
+          "memo": "親会社の外部売上",
+          "lines": [
+            {
+              "account": "parent-cash",
+              "side": "debit",
+              "amount": "70000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "70000"
+            }
+          ]
+        },
+        {
+          "id": "sub-sale",
+          "memo": "子会社の外部売上",
+          "lines": [
+            {
+              "account": "sub-cash",
+              "side": "debit",
+              "amount": "32000",
+              "activity": "operating"
+            },
+            {
+              "account": "receivable",
+              "side": "debit",
+              "amount": "20000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "52000"
+            }
+          ]
+        },
+        {
+          "id": "parent-wages",
+          "memo": "親会社の現金人件費",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "13000"
+            },
+            {
+              "account": "parent-cash",
+              "side": "credit",
+              "amount": "13000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "sub-wages",
+          "memo": "子会社の現金人件費",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "21000"
+            },
+            {
+              "account": "sub-cash",
+              "side": "credit",
+              "amount": "21000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "transfer",
+          "memo": "グループ資金の移動を連結CFから除く",
+          "lines": [
+            {
+              "account": "sub-cash",
+              "side": "debit",
+              "amount": "9000",
+              "activity": "transfer"
+            },
+            {
+              "account": "parent-cash",
+              "side": "credit",
+              "amount": "9000",
+              "activity": "transfer"
+            }
+          ]
+        },
+        {
+          "id": "capex",
+          "memo": "外部から設備を取得",
+          "lines": [
+            {
+              "account": "equipment",
+              "side": "debit",
+              "amount": "15000"
+            },
+            {
+              "account": "parent-cash",
+              "side": "credit",
+              "amount": "15000",
+              "activity": "investing"
+            }
+          ]
+        },
+        {
+          "id": "repay",
+          "memo": "外部借入金を返済",
+          "lines": [
+            {
+              "account": "loan",
+              "side": "debit",
+              "amount": "8000"
+            },
+            {
+              "account": "parent-cash",
+              "side": "credit",
+              "amount": "8000",
+              "activity": "financing"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "外部売上122,000円と人件費34,000円から、中間純利益は88,000円です。",
+        "balanceSheet": "連結現預金175,000円、売掛金20,000円、設備15,000円、残る借入金7,000円です。",
+        "cashFlow": "営業の純収入68,000円に対し、投資15,000円と財務8,000円は支出超過です。内部振替9,000円は相殺します。",
+        "tryIt": "当期の売上、当期の受取、連結内の現預金移動を区別しましょう。"
+      },
+      "questions": [
+        {
+          "id": "operating-direct",
+          "prompt": "連結営業CFはいくらですか。",
+          "explanation": "親と子の外部売上の入金を合わせ、外部人件費の支払を引きます。",
+          "formula": [
+            "70000",
+            "32000",
+            "+",
+            "13000",
+            "-",
+            "21000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "operating-indirect",
+          "prompt": "中間純利益から間接法で求めた連結営業CFはいくらですか。",
+          "explanation": "当期の連結純利益から売掛金の増加額を引きます。",
+          "formula": [
+            "88000",
+            "52000",
+            "32000",
+            "-",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "cash",
+          "prompt": "中間期末の連結現預金はいくらですか。",
+          "explanation": "合計期首残高に営業・投資・財務の収支を加減します。",
+          "formula": [
+            "100000",
+            "30000",
+            "+",
+            "68000",
+            "+",
+            "15000",
+            "-",
+            "8000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "transfer",
+          "prompt": "親から子への9,000円の振込は連結CFでどのように扱いますか。",
+          "explanation": "振込はグループ内で完結します。銀行預金は親で減り子で同額増えます。",
+          "answer": "グループ内振替として純額0円",
+          "options": [
+            "営業収入9,000円",
+            "グループ内振替として純額0円",
+            "財務支出9,000円"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1r-segment-reconciliation",
+      "title": "セグメントの外部売上と利益を全社数値に照合する",
+      "description": "管理資料の東部門と西部門を集計します。東から西への業務提供は西部門で当期にすべて消費済みです。連結用帳簿では内部売上と内部費用、内部債権債務を相殺します。共通の人件費を各部門に配賦せず、全社の調整として集計する指定です。報告対象の閾値や追加開示の要否は事例の範囲外です。",
+      "topicIds": [
+        "g1r-segments",
+        "g1r-internal-transactions"
+      ],
+      "sourceTables": [
+        {
+          "title": "社内セグメント資料（円）",
+          "headers": [
+            "区分",
+            "外部売上",
+            "内部売上",
+            "部門費用・共通費"
+          ],
+          "rows": [
+            [
+              "東部門",
+              "88,000",
+              "12,000",
+              "65,000（外部）"
+            ],
+            [
+              "西部門",
+              "72,000",
+              "0",
+              "56,000（東の業務提供12,000を含む）"
+            ],
+            [
+              "全社調整",
+              "0",
+              "0",
+              "共通人件費10,000"
+            ],
+            [
+              "現金の条件",
+              "外部売上は全て回収",
+              "内部取引は未決済",
+              "外部費用と共通費は全て支払"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "200000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "200000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "east",
+          "memo": "東部門の外部売上",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "88000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "88000"
+            }
+          ]
+        },
+        {
+          "id": "west",
+          "memo": "西部門の外部売上",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "72000",
+              "activity": "operating"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "72000"
+            }
+          ]
+        },
+        {
+          "id": "intersegment",
+          "memo": "部門間業務提供の売上と費用",
+          "lines": [
+            {
+              "account": "group-receivable",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "internal-sales",
+              "side": "credit",
+              "amount": "12000"
+            },
+            {
+              "account": "cost",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "group-payable",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        },
+        {
+          "id": "external-costs",
+          "memo": "東西部門の外部費用",
+          "lines": [
+            {
+              "account": "cost",
+              "side": "debit",
+              "amount": "109000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "109000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "head-office",
+          "memo": "全社共通人件費",
+          "lines": [
+            {
+              "account": "wages",
+              "side": "debit",
+              "amount": "10000"
+            },
+            {
+              "account": "cash",
+              "side": "credit",
+              "amount": "10000",
+              "activity": "operating"
+            }
+          ]
+        },
+        {
+          "id": "offset-intersegment",
+          "memo": "内部取引を全社集計から相殺",
+          "lines": [
+            {
+              "account": "internal-sales",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "cost",
+              "side": "credit",
+              "amount": "12000"
+            },
+            {
+              "account": "group-payable",
+              "side": "debit",
+              "amount": "12000"
+            },
+            {
+              "account": "group-receivable",
+              "side": "credit",
+              "amount": "12000"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "全社の外部売上160,000円から外部費用と全社人件費119,000円を引くと、利益は41,000円です。",
+        "balanceSheet": "内部債権債務を相殺すると、資産は現預金241,000円です。",
+        "cashFlow": "営業CFの純収入は41,000円です。",
+        "tryIt": "部門の利益は内部取引を含む金額で見た上で、全社では外部取引と共通費を合わせましょう。"
+      },
+      "questions": [
+        {
+          "id": "east-result",
+          "prompt": "東部門の資料上の利益はいくらですか。",
+          "explanation": "外部売上と内部売上を合算し、65,000円を引きます。",
+          "formula": [
+            "88000",
+            "12000",
+            "+",
+            "65000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "west-result",
+          "prompt": "西部門の資料上の利益はいくらですか。",
+          "explanation": "外部売上から部門費用を引きます。",
+          "formula": [
+            "72000",
+            "56000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "external-sales",
+          "prompt": "全社の外部売上はいくらですか。",
+          "explanation": "両部門の売上合計から内部売上を引きます。",
+          "formula": [
+            "88000",
+            "12000",
+            "+",
+            "72000",
+            "+",
+            "12000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "company-result",
+          "prompt": "両部門から照合した全社利益はいくらですか。",
+          "explanation": "部門利益を合計し、未配賦の共通人件費を引きます。部門間の売上と費用は同額です。",
+          "formula": [
+            "35000",
+            "16000",
+            "+",
+            "10000",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "offset-intersegment"
+      ]
+    },
+    {
+      "id": "g1r-reporting-framework",
+      "title": "前受対価を使って報告の目的・認識・測定を区別する",
+      "description": "事業者が顧客から対価を前受けし、期末までに契約の一部を提供しました。顧客への未提供の約束を負債とし、提供済み部分を収益に振り替える条件です。提供済み部分に対する保証の義務も負債として認識します。日本の概念フレームワーク本文や準拠判断は扱わず、財務報告で期間業績と期末残高を説明するための一般的な概念を用います。",
+      "topicIds": [
+        "g1r-conceptual-framework"
+      ],
+      "sourceTables": [
+        {
+          "title": "初年度の契約と保証資料（円）",
+          "headers": [
+            "項目",
+            "金額・条件"
+          ],
+          "rows": [
+            [
+              "顧客の前払額",
+              "50,000を契約開始時に入金"
+            ],
+            [
+              "当期末までの提供済部分に配分された額",
+              "32,000。残りは翌期提供"
+            ],
+            [
+              "提供済部分への保証の測定額",
+              "3,500を当期費用と保証負債に計上。保証対応の支払は翌期以降"
+            ]
+          ]
+        }
+      ],
+      "opening": [
+        {
+          "account": "cash",
+          "side": "debit",
+          "amount": "20000"
+        },
+        {
+          "account": "capital",
+          "side": "credit",
+          "amount": "20000"
+        }
+      ],
+      "entries": [
+        {
+          "id": "customer-advance",
+          "memo": "顧客の前払金を受け入れる",
+          "lines": [
+            {
+              "account": "cash",
+              "side": "debit",
+              "amount": "50000",
+              "activity": "operating"
+            },
+            {
+              "account": "contract-liability",
+              "side": "credit",
+              "amount": "50000"
+            }
+          ]
+        },
+        {
+          "id": "provide-service",
+          "memo": "提供した部分を収益に振り替える",
+          "lines": [
+            {
+              "account": "contract-liability",
+              "side": "debit",
+              "amount": "32000"
+            },
+            {
+              "account": "sales",
+              "side": "credit",
+              "amount": "32000"
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "memo": "認識済みの保証義務を見積額で計上",
+          "lines": [
+            {
+              "account": "warranty",
+              "side": "debit",
+              "amount": "3500"
+            },
+            {
+              "account": "provision",
+              "side": "credit",
+              "amount": "3500"
+            }
+          ]
+        }
+      ],
+      "guide": {
+        "profitAndLoss": "提供済み部分の収益32,000円から保証費用3,500円を引き、当期利益28,500円を報告します。",
+        "balanceSheet": "現金70,000円と負債21,500円の差48,500円が当期末の純資産です。",
+        "cashFlow": "契約時の前受け50,000円を営業収入とします。当期中に保証支出はありません。",
+        "tryIt": "同じ取引でも受取、提供、保証の見積りのそれぞれを財務諸表へどのように伝えるかを確認しましょう。"
+      },
+      "questions": [
+        {
+          "id": "purpose",
+          "prompt": "このケースのPLとBSを組み合わせると、利用者は何を把握できますか。",
+          "explanation": "PLは当期の収益と費用を、BSは期末の資産と残る義務を伝えます。",
+          "answer": "当期に提供したことによる業績と、期末に残る資源・義務",
+          "options": [
+            "現金収入だけ",
+            "当期に提供したことによる業績と、期末に残る資源・義務",
+            "次期利益の確定額"
+          ]
+        },
+        {
+          "id": "recognition",
+          "prompt": "この事例で認識の判断に当たるのはどれですか。",
+          "explanation": "認識では財務諸表に項目を含めるか判断します。認識した保証義務の金額を求める段階が測定です。",
+          "answer": "保証の義務を負債として財務諸表に記入する判断",
+          "options": [
+            "保証見積額の3,500円を算定する作業",
+            "保証の義務を負債として財務諸表に記入する判断",
+            "確定済みの入金の照合"
+          ]
+        },
+        {
+          "id": "remaining-obligation",
+          "prompt": "履行を終えていない部分の期末契約負債はいくらですか。",
+          "explanation": "前受対価から当期提供分を引きます。",
+          "formula": [
+            "50000",
+            "32000",
+            "-"
+          ],
+          "unit": "円"
+        },
+        {
+          "id": "equity",
+          "prompt": "期末資産から負債を控除して求める純資産はいくらですか。",
+          "explanation": "現金残高から残る契約負債と保証負債を引きます。",
+          "formula": [
+            "20000",
+            "50000",
+            "+",
+            "18000",
+            "-",
+            "3500",
+            "-"
+          ],
+          "unit": "円"
+        }
+      ],
+      "adjustmentEntryIds": [
+        "warranty"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="日商簿記3級・2級の題材を使い、仕訳から損益計算書・貸借対照表・キャッシュフローを確認できます。">
+  <meta name="description" content="日商簿記3級から1級の題材で、仕訳・財務3表・原価計算を確認できます。">
   <title>Qadiff Accounting | 仕訳と財務3表</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -33,7 +33,7 @@
   <main class="shell" id="main">
     <div class="page-intro">
       <h1>仕訳から財務3表へ</h1>
-      <p>日商簿記3級・2級の題材を選び、仕訳が利益・残高・現金にどう反映されるかを確かめます。</p>
+      <p>日商簿記3級・2級と、1級の国を問わず使える計算を、仕訳や資料から確かめます。</p>
     </div>
 
     <div class="workspace">
@@ -43,6 +43,7 @@
           <button type="button" data-grade="all" data-testid="grade-all" aria-pressed="true">すべて</button>
           <button type="button" data-grade="3" data-testid="grade-3" aria-pressed="false">3級</button>
           <button type="button" data-grade="2" data-testid="grade-2" aria-pressed="false">2級</button>
+          <button type="button" data-grade="1" data-testid="grade-1" aria-pressed="false">1級</button>
         </div>
         <label class="topic-search" for="lesson-search">
           <span>論点・勘定科目で検索</span>
@@ -52,8 +53,6 @@
           <span>科目</span>
           <select id="subject">
             <option value="">すべての科目</option>
-            <option>商業簿記</option>
-            <option>工業簿記</option>
           </select>
         </label>
         <nav id="lesson-list" aria-label="テーマを選ぶ"></nav>

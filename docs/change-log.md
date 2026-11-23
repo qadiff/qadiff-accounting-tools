@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.0 working tree — portable Grade 1 exercises — 2026-11-23
+
+- Add the 1級 grade filter and original commercial accounting, industrial costing and management accounting exercises with source tables.
+- Test Grade 1 rubric links and independent results in the companion project. Document how the application owns approval and period state.
+
 ## 0.1.0 working tree — close and subsidiary books — 2026-11-23
 
 - Add two-stage closing and carry-forward in the Web app and typed closing operations in the .NET SDK.

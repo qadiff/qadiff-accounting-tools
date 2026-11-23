@@ -1,5 +1,11 @@
 # Executed validation
 
+## 2026-11-23, portable Grade 1 exercises
+
+- The TypeScript typecheck and all 319 Playwright tests passed against the ASP.NET Core host and native Lean Core. The catalog and independent fixture checks cover 271 exercises, 933 answers and 343 syllabus positions. The 89 Grade 1 exercises cover 118 selected positions and 361 graded answers.
+- Grade 1 browser cases read source material, enter representative journals from a blank worksheet and check the actual Core reports. The cases include installment and construction transactions, consolidated adjustments, cash flow reconciliation, process costing and ABC.
+- A published Release build ran from outside the source tree. It returned the Grade 1 catalog with all source tables, computed the ABC example's statements, and graded the IRR comparison and its present-value check.
+
 ## 2026-11-23, period close, allowance and subsidiary books
 
 - The .NET Web build and the SDK protocol regression passed. The CLI forwarded a closing request with a profit in JPY and a loss in USD and returned both retained balances in their original units.

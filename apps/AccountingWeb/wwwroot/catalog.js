@@ -98,6 +98,11 @@ export function createCatalog(onSelect) {
 
   function updateFilters() {
     filters.forEach(button => button.setAttribute("aria-pressed", button.dataset.grade === grade));
+    const selected = subject.value;
+    const categories = [...new Set(indexed.filter(({ lesson }) => grade === "all" || grade === String(lesson.grade))
+      .map(({ lesson }) => lesson.category))].sort((a, b) => a.localeCompare(b, "ja"));
+    subject.replaceChildren(new Option("すべての科目", ""), ...categories.map(category => new Option(category)));
+    if (categories.includes(selected)) subject.value = selected;
   }
 
   for (const button of filters) {
@@ -151,7 +156,8 @@ export function createCatalog(onSelect) {
       groups.get(group).push(topic);
     }
     byId("coverage-summary").textContent =
-      coverage.edition + "の日商簿記。全" + coverage.topics.length + "論点から関連する例題を開けます。";
+      coverage.edition + "の対応" + coverage.topics.length + "論点から例題を開けます。" +
+      (coverage.topics.some(topic => topic.grade === 1) ? "1級の題材は各国で使える計算・分析です。" : "");
     byId("coverage-groups").replaceChildren(...[...groups].reverse().map(([group, topics]) => {
       const details = element("details", undefined, "coverage-group");
       const summary = element("summary", group + " · " + topics.length + "論点");
@@ -179,6 +185,7 @@ export function createCatalog(onSelect) {
       const initial = byLessonId.get(requested) ?? lessons[0];
       page = Math.floor(lessons.indexOf(initial) / pageSize);
       controls.forEach(control => { control.disabled = false; });
+      updateFilters();
       renderCoverage(coverage);
       render();
       select(initial, { updateUrl: false });
