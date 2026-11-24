@@ -374,6 +374,52 @@ foreach (var malformed in new[]
     await ExpectException<InvalidDataException>(() => core.CalculateRegisterAsync(inventoryRegister), "malformed register result");
 }
 
+// Exact expressions: the request omits the ledger when null and carries it verbatim otherwise.
+var expressions = new[] { new ExpressionRequest("a", ["1", "2", "+"]) };
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"values":[{"id":"a","numerator":"3","denominator":"1"}]}}""",
+    request: """{"protocolVersion":1,"operation":"calculateExpressions","expressions":[{"id":"a","tokens":["1","2","+"]}]}""");
+var plainValues = await core.CalculateExpressionsAsync(expressions);
+if (!plainValues.SequenceEqual([new ExpressionValue("a", "3", "1")]))
+    throw new Exception("Expected the decoded expression value.");
+
+var ledgerExpressions = new[]
+{
+    new ExpressionRequest("n", ["netIncome"], new RoundingRule(RoundingMode.HalfAwayFromZero, 1)),
+    new ExpressionRequest("c", ["closing:cash", "3", "/"])
+};
+RespondWith("""
+    {"protocolVersion":1,"ok":true,"result":{"values":[
+      {"id":"n","numerator":"-7","denominator":"2","amount":"-35","scale":1},
+      {"id":"c","numerator":"1000","denominator":"3"}]}}
+    """,
+    request: $$$"""
+    {"protocolVersion":1,"operation":"calculateExpressions",
+     "expressions":[{"id":"n","tokens":["netIncome"],"rounding":{"mode":"halfAwayFromZero","scale":1}},
+                    {"id":"c","tokens":["closing:cash","3","/"]}],
+     "ledger":{"input":{{{ledgerInputJson}}},"reporting":{"accounts":[{"account":"cash","kind":"cash"}],"cashAllocations":[]},"unit":"JPY"}}
+    """);
+var ledgerValues = await core.CalculateExpressionsAsync(ledgerExpressions,
+    new ExpressionLedger(ledgerInput, new StatementReporting([new("cash", AccountKind.Cash)], []), "JPY"));
+if (!ledgerValues.SequenceEqual([new ExpressionValue("n", "-7", "2", "-35", 1), new ExpressionValue("c", "1000", "3")]))
+    throw new Exception("Expected decoded fractions and the rounded amount.");
+
+RespondWith("""{"protocolVersion":1,"ok":false,"error":"UNKNOWN_VALUE:a:closing:x"}""");
+await ExpectException<CoreInputException>(() => core.CalculateExpressionsAsync(expressions),
+    "expression rejection", "UNKNOWN_VALUE:a:closing:x");
+var malformedExpressions = new[]
+{
+    """{"protocolVersion":1,"ok":true}""",
+    """{"protocolVersion":1,"ok":true,"result":{}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"values":[null]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"values":[{"id":"a","numerator":"3"}]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"values":[{"id":"a","numerator":3,"denominator":"1"}]}}"""
+};
+foreach (var response in malformedExpressions)
+{
+    RespondWith(response);
+    await ExpectException<InvalidDataException>(() => core.CalculateExpressionsAsync(expressions), response);
+}
+
 // Repeated names are rejected even when no mapped property is affected.
 foreach (var response in new[]
 {

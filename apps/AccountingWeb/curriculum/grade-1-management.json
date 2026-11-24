@@ -950,11 +950,7 @@
           "prompt": "期末製品の金額はいくらですか。",
           "explanation": "売れ残った20個を変動標準原価30円で評価します。",
           "formula": [
-            "120",
-            "100",
-            "-",
-            "30",
-            "*"
+            "closing:inventory"
           ],
           "unit": "円"
         },
@@ -1632,11 +1628,9 @@
           "prompt": "当年の減価償却費はいくらですか。",
           "explanation": "取得原価から残存価額を引き、2年で配分します。",
           "formula": [
-            "36000",
-            "6000",
-            "-",
-            "2",
-            "/"
+            "debit:depreciation-expense",
+            "credit:depreciation-expense",
+            "-"
           ],
           "unit": "円"
         },
@@ -2421,13 +2415,9 @@
           "prompt": "ABCによる当月売上原価はいくらですか。",
           "explanation": "A80個とB30個をそれぞれABCで求めた単価で払い出します。",
           "formula": [
-            "80",
-            "300",
-            "*",
-            "30",
-            "460",
-            "*",
-            "+"
+            "debit:cost-of-sales",
+            "credit:cost-of-sales",
+            "-"
           ],
           "unit": "円"
         }

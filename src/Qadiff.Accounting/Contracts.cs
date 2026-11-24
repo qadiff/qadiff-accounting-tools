@@ -44,6 +44,13 @@ public sealed record CashFlow(
 public sealed record UnitStatements(string Unit, ProfitAndLoss ProfitAndLoss, BalanceSheet BalanceSheet, CashFlow CashFlow);
 public sealed record StatementsResult(IReadOnlyList<UnitStatements> Statements);
 
+// Exact expressions (Core SPEC section 12). Tokens are postfix: operators, canonical integers or value names.
+public sealed record ExpressionRequest(string Id, IReadOnlyList<string> Tokens, RoundingRule? Rounding = null);
+/// <summary>The ledger whose trial balance and statements an expression can name.</summary>
+public sealed record ExpressionLedger(AccountingInput Input, StatementReporting Reporting, string Unit);
+/// <summary>An exact fraction in lowest terms; <c>Amount</c> and <c>Scale</c> are set when the request had a rounding rule.</summary>
+public sealed record ExpressionValue(string Id, string Numerator, string Denominator, string? Amount = null, int? Scale = null);
+
 /// <summary>A trusted, external transformation of draft entries. It has no authority to post.</summary>
 public interface IDraftJournalPolicy
 {

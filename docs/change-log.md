@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.0 working tree — worksheet answers graded with Core values — 2026-11-25
+
+- Add `ExpressionRequest`, `ExpressionLedger`, `ExpressionValue` and `CalculateExpressionsAsync` for Core's `calculateExpressions`. The request omits a null ledger and a null element in the result raises `InvalidDataException`.
+- Remove the C# formula evaluator from the Web worksheet. Startup checks only token syntax; one Core call per lesson, over the lesson's example ledger, supplies every numeric answer, cached after success and run under the Core concurrency limiter. A non-integer value, a Core rejection or a transport failure reports `CORE_UNAVAILABLE`. The answers response is unchanged.
+- Rewrite 205 formulas whose answer is a book value of the lesson's own example journal to name Core's trial-balance and statement values. The other formulas remain computations over the prompt's numbers.
+- Extend the SDK regression with literal expression requests with and without a ledger, a decoded response, malformed responses and a Core rejection.
+
 ## 0.1.0 working tree — registers calculated by Core — 2026-11-25
 
 - Add typed `calculateRegister` records and `CalculateRegisterAsync` to the SDK. Requests omit null properties because Core rejects properties that do not apply to an event kind.

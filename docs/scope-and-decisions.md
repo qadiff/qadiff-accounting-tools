@@ -1,5 +1,11 @@
 # Scope and decisions
 
+## 2026-11-25, worksheet answers are computed by Core
+
+- Numeric worksheet answers are computed by Core's `calculateExpressions`, not in C#. The Web host validates only the syntax of formula tokens and compares the learner's integer with Core's canonical value.
+- A formula whose answer is a book value of the lesson's example journal names the Core value instead of repeating the number: revenue and expense accounts use their period movement (`credit:` minus `debit:`), other accounts their `closing:` balance, and totals such as `netIncome`. Formulas that compute from numbers in the prompt stay as postfix expressions, which Core also evaluates.
+- A broken formula, an unknown value name or a non-integer result is not found at startup; it surfaces on the first graded answer of that lesson as `CORE_UNAVAILABLE`, and failures are never cached.
+
 ## 2026-11-25, register arithmetic belongs to Core
 
 - Every register calculation (balances, cost layers, depreciation, disposals, control totals and reconciliation) runs in Core's `calculateRegister`. C# may parse and validate request shape, convert decimal text to integer minor-unit strings, map accounts, sort, and attach dates. It does not add, subtract, multiply, divide, round or compare amounts. Validation of amount signs, stock sufficiency, settlement limits and period ranges is Core's, reported as `CODE:eventId`.

@@ -1263,8 +1263,8 @@
           "explanation": "発行額から利用済額を引きます。",
           "unit": "円",
           "formula": [
-            "60000",
-            "35000",
+            "0",
+            "closing:gift-card",
             "-"
           ]
         },
@@ -1896,8 +1896,8 @@
           "explanation": "期末退職給付債務と期末年金資産の差額です。",
           "unit": "円",
           "formula": [
-            "270000",
-            "182400",
+            "0",
+            "closing:retirement-liability",
             "-"
           ]
         },
@@ -1907,15 +1907,9 @@
           "explanation": "勤務費用と、純負債に対する5%の純利息を足します。",
           "unit": "円",
           "formula": [
-            "24000",
-            "252000",
-            "180000",
-            "-",
-            "5",
-            "*",
-            "100",
-            "/",
-            "+"
+            "debit:retirement-expense",
+            "credit:retirement-expense",
+            "-"
           ]
         }
       ],
@@ -2069,10 +2063,8 @@
           "explanation": "当期繰入額から旧案件の戻入額を引きます。",
           "unit": "円",
           "formula": [
-            "25000",
-            "11000",
-            "9000",
-            "-",
+            "debit:compensation-expense",
+            "credit:compensation-expense",
             "-"
           ]
         }
@@ -2444,13 +2436,7 @@
           "explanation": "期末商品の売価に、原価総額を売価総額で割った比率を掛けます。",
           "unit": "円",
           "formula": [
-            "90000",
-            "50000",
-            "190000",
-            "+",
-            "*",
-            "360000",
-            "/"
+            "closing:inventory"
           ]
         },
         {
@@ -2637,10 +2623,8 @@
           "explanation": "取戻時の債権額のうち、取戻品の評価額で回収できない部分です。",
           "unit": "円",
           "formula": [
-            "120000",
-            "45000",
-            "-",
-            "48000",
+            "debit:credit-loss",
+            "credit:credit-loss",
             "-"
           ]
         },
@@ -2806,16 +2790,8 @@
           "explanation": "新しい進捗度による累計収益から、前期末までの認識済収益を引きます。",
           "unit": "円",
           "formula": [
-            "750000",
-            "300000",
-            "*",
-            "600000",
-            "/",
-            "750000",
-            "160000",
-            "*",
-            "500000",
-            "/",
+            "credit:construction-revenue",
+            "debit:construction-revenue",
             "-"
           ]
         },
@@ -2825,11 +2801,7 @@
           "explanation": "累計で認識した収益から、請求済みの分を差し引きます。",
           "unit": "円",
           "formula": [
-            "375000",
-            "200000",
-            "-",
-            "100000",
-            "-"
+            "closing:contract-asset"
           ]
         },
         {
@@ -2838,9 +2810,7 @@
           "explanation": "当期請求額のうち回収が済んでいない部分です。",
           "unit": "円",
           "formula": [
-            "100000",
-            "80000",
-            "-"
+            "closing:trade-receivable"
           ]
         }
       ],
@@ -2966,11 +2936,9 @@
           "explanation": "支払総額を2年間の複利係数1.21で割ります。",
           "unit": "円",
           "formula": [
-            "242000",
-            "100",
-            "*",
-            "121",
-            "/"
+            "credit:sales",
+            "debit:sales",
+            "-"
           ]
         },
         {
@@ -3108,9 +3076,9 @@
           "explanation": "変更後の新しい単価を当期引渡数量に掛けます。",
           "unit": "円",
           "formula": [
-            "8400",
-            "3",
-            "*"
+            "credit:sales",
+            "debit:sales",
+            "-"
           ]
         },
         {
@@ -3306,8 +3274,8 @@
           "explanation": "提供者に渡す分を控除した、当社が得る手数料です。",
           "unit": "円",
           "formula": [
-            "120000",
-            "102000",
+            "credit:commission",
+            "debit:commission",
             "-"
           ]
         },
@@ -3317,11 +3285,7 @@
           "explanation": "Aの売上総額とBの手数料を合計します。",
           "unit": "円",
           "formula": [
-            "80000",
-            "120000",
-            "+",
-            "102000",
-            "-"
+            "revenue"
           ]
         }
       ],
@@ -3437,11 +3401,7 @@
           "explanation": "返品で回収すると見込まれる商品の原価です。",
           "unit": "円",
           "formula": [
-            "110000",
-            "10",
-            "*",
-            "100",
-            "/"
+            "closing:return-recovery"
           ]
         },
         {
@@ -3590,7 +3550,9 @@
           "explanation": "ヘッジの有効部分が純資産に入ります。",
           "unit": "円",
           "formula": [
-            "12000"
+            "0",
+            "closing:hedge-reserve",
+            "-"
           ]
         },
         {
@@ -3729,7 +3691,7 @@
           "explanation": "設備の現金購入価格を取得原価にします。",
           "unit": "円",
           "formula": [
-            "100000"
+            "closing:equipment"
           ]
         },
         {
@@ -3751,10 +3713,8 @@
           "explanation": "元本と当年度の利息の合計から支払総額を引きます。",
           "unit": "円",
           "formula": [
-            "100000",
-            "10000",
-            "+",
-            "60000",
+            "0",
+            "closing:installment-payable",
             "-"
           ]
         },
@@ -3924,9 +3884,7 @@
           "explanation": "支払額に当初認識した除去債務と同額を加えます。",
           "unit": "円",
           "formula": [
-            "90000",
-            "10000",
-            "+"
+            "closing:equipment"
           ]
         },
         {
@@ -4403,12 +4361,8 @@
           "explanation": "当期償却を足し、除却する取得原価から売却代金を引いた金額を取り崩します。",
           "unit": "円",
           "formula": [
-            "90000",
-            "30000",
-            "+",
-            "80000",
-            "10000",
-            "-",
+            "0",
+            "closing:accum-depreciation",
             "-"
           ]
         }
@@ -4549,8 +4503,8 @@
           "explanation": "取替工事から旧部材の売却代金を控除します。",
           "unit": "円",
           "formula": [
-            "36000",
-            "5000",
+            "debit:replacement-expense",
+            "credit:replacement-expense",
             "-"
           ]
         },
@@ -4560,9 +4514,7 @@
           "explanation": "期首設備に追加区間の工事原価を加えます。",
           "unit": "円",
           "formula": [
-            "160000",
-            "27000",
-            "+"
+            "closing:equipment"
           ]
         },
         {
@@ -4872,10 +4824,8 @@
           "explanation": "設備グループの帳簿価額から回収可能額を控除します。",
           "unit": "円",
           "formula": [
-            "180000",
-            "120000",
-            "+",
-            "225000",
+            "debit:impairment-loss",
+            "credit:impairment-loss",
             "-"
           ]
         },
@@ -5306,9 +5256,7 @@
           "explanation": "賃料の実収入から維持費支出を差し引きます。",
           "unit": "円",
           "formula": [
-            "9600",
-            "2400",
-            "-"
+            "netChange"
           ]
         },
         {
@@ -5511,10 +5459,8 @@
           "explanation": "期首負債に当期利息を足し、支払額を引きます。",
           "unit": "円",
           "formula": [
-            "90000",
-            "9000",
-            "+",
-            "69000",
+            "0",
+            "closing:lease-liability",
             "-"
           ]
         }
@@ -5660,11 +5606,7 @@
           "explanation": "当初の純投資に利息収益を足し、受領額を引きます。",
           "unit": "円",
           "formula": [
-            "100000",
-            "10000",
-            "+",
-            "60000",
-            "-"
+            "closing:lease-receivable"
           ]
         }
       ],
@@ -5775,11 +5717,7 @@
           "explanation": "移転前の帳簿価額に残した権利の割合を掛けます。",
           "unit": "円",
           "formula": [
-            "120000",
-            "40",
-            "*",
-            "100",
-            "/"
+            "closing:right-of-use"
           ]
         },
         {
@@ -5933,11 +5871,7 @@
           "explanation": "発生ベースの賃貸収益2か月分と実際の入金の差です。",
           "unit": "円",
           "formula": [
-            "10000",
-            "2",
-            "*",
-            "12000",
-            "-"
+            "closing:rent-receivable"
           ]
         },
         {
@@ -6100,11 +6034,9 @@
           "explanation": "掛売上時から期末までの直物レートの差を債権額に掛けます。",
           "unit": "円",
           "formula": [
-            "146",
-            "140",
-            "-",
-            "1000",
-            "*"
+            "credit:fx-gain",
+            "debit:fx-gain",
+            "-"
           ]
         },
         {
@@ -6301,11 +6233,9 @@
           "explanation": "借入元本の円換算額は円安によって増えます。",
           "unit": "円",
           "formula": [
-            "147",
-            "140",
-            "-",
-            "2000",
-            "*"
+            "debit:fx-loss",
+            "credit:fx-loss",
+            "-"
           ]
         },
         {
@@ -6314,11 +6244,9 @@
           "explanation": "外貨建資産の円換算額は円安によって増えます。",
           "unit": "円",
           "formula": [
-            "147",
-            "140",
-            "-",
-            "1000",
-            "*"
+            "credit:fx-gain",
+            "debit:fx-gain",
+            "-"
           ]
         },
         {
@@ -6327,9 +6255,7 @@
           "explanation": "受取予定の外貨額を期末レートで換算します。",
           "unit": "円",
           "formula": [
-            "50",
-            "147",
-            "*"
+            "closing:interest-receivable"
           ]
         },
         {
@@ -6465,11 +6391,7 @@
           "explanation": "使用できる控除額に所与の適用税率を掛けます。",
           "unit": "円",
           "formula": [
-            "76000",
-            "25",
-            "*",
-            "100",
-            "/"
+            "closing:deferred-tax-asset"
           ]
         },
         {
@@ -6659,10 +6581,8 @@
           "explanation": "在庫原価の引上げを足し、過年度の費用計上漏れを控除します。",
           "unit": "円",
           "formula": [
-            "45000",
-            "40000",
-            "-",
-            "12000",
+            "0",
+            "closing:prior-earnings",
             "-"
           ]
         },
@@ -6672,11 +6592,9 @@
           "explanation": "期首の機器帳簿価額を見直し後の残存年数で割ります。",
           "unit": "円",
           "formula": [
-            "90000",
-            "30000",
-            "-",
-            "3",
-            "/"
+            "debit:depreciation",
+            "credit:depreciation",
+            "-"
           ]
         }
       ],

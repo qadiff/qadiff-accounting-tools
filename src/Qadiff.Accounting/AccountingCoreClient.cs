@@ -118,6 +118,18 @@ public sealed class AccountingCoreClient
         return ReadVerdict(response);
     }
 
+    public async Task<IReadOnlyList<ExpressionValue>> CalculateExpressionsAsync(
+        IReadOnlyList<ExpressionRequest> expressions, ExpressionLedger? ledger = null, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(expressions);
+        var response = await SendAsync<ExpressionsResult>(
+            new { protocolVersion = 1, operation = "calculateExpressions", expressions, ledger }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        if (result.Values.Any(value => value is null))
+            throw new InvalidDataException("Core result contained a null expression value.");
+        return result.Values;
+    }
+
     public async Task<PolicyCalculation> CalculateDraftAsync(
         AccountingInput input, IDraftJournalPolicy policy, CancellationToken ct = default)
     {
@@ -244,6 +256,8 @@ public sealed class AccountingCoreClient
             throw new InvalidDataException("Core rejection omitted an error message.");
         throw new CoreInputException(response.Error);
     }
+
+    private sealed record ExpressionsResult(IReadOnlyList<ExpressionValue> Values);
 
     private sealed record Envelope<TResult>(
         int ProtocolVersion, bool Ok, TResult? Result = null, bool? Valid = null,

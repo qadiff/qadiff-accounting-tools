@@ -1,5 +1,14 @@
 # Executed validation
 
+## 2026-11-25, worksheet answers graded with Core values
+
+Local checks used macOS arm64 and .NET SDK 10, with the Core binary that implements `calculateExpressions`.
+
+- `dotnet build` of `examples/CSharpDemo` and `apps/AccountingWeb` finished with zero warnings and errors.
+- `dotnet run --project tests/ProtocolRegression` passed, including the expression request JSON with and without a ledger, a decoded response, malformed responses and a Core rejection.
+- `dotnet run --no-build --project examples/CSharpDemo -- <native Core> --statements` passed.
+- The full companion suite (321 Playwright tests, answering all 933 questions through the browser) passed against the Web host and the Core binary, unchanged.
+
 ## 2026-11-25, registers calculated by Core
 
 Local checks used macOS arm64 and .NET SDK 10, with a frozen Core binary that implements `calculateRegister`.

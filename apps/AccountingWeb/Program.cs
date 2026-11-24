@@ -54,14 +54,16 @@ var catalog = lessons.Select(lesson => new
     }).ToArray()
 }).ToArray();
 var ledgers = lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
-var worksheets = curriculum.Lessons.Where(lesson => lesson.Questions is { Count: > 0 })
-    .ToDictionary(lesson => lesson.Id, lesson => new Worksheet(lesson), StringComparer.Ordinal);
 using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
 {
     PermitLimit = 2,
     QueueLimit = 16,
     QueueProcessingOrder = QueueProcessingOrder.OldestFirst
 });
+
+var worksheets = lessons.Where(lesson => lesson.Questions is { Count: > 0 })
+    .ToDictionary(lesson => lesson.Id, lesson => new Worksheet(lesson, ledgers[lesson.Id], core, coreCapacity),
+        StringComparer.Ordinal);
 
 app.UseResponseCompression();
 app.UseDefaultFiles();
@@ -133,11 +135,21 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         return invalid;
     try
     {
-        return Results.Ok(new { Answers = sheet.Check(submission!.Answers) });
+        return Results.Ok(new { Answers = await sheet.CheckAsync(submission!.Answers, ct) });
     }
     catch (DraftInputException exception)
     {
         return Error(400, exception.Code, exception.Message);
+    }
+    catch (CoreBusyException)
+    {
+        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
+    }
+    catch (Exception exception) when (!ct.IsCancellationRequested &&
+        exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
+    {
+        return CoreUnavailable(app.Logger, exception);
     }
 });
 app.MapPost("/api/calculate", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Statements, ct));
