@@ -53,6 +53,17 @@ foreach (var response in malformedEnvelopes)
     await ExpectException<InvalidDataException>(() => core.CheckStatementsAsync(input, reporting, statements), response);
 }
 
+var duplicateNames = new[]
+{
+    """{"protocolVersion":1,"ok":true,"ok":true,"result":{"rows":[],"carryForward":[]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"rows":[],"carryForward":[]}}"""
+};
+foreach (var response in duplicateNames)
+{
+    RespondWith(response);
+    await ExpectException<InvalidDataException>(() => core.CalculateAsync(input), response);
+}
+
 RespondWith("""{"protocolVersion":1,"ok":false,"error":"invalid input"}""");
 await ExpectException<CoreInputException>(() => core.CalculateAsync(input), "calculate rejection", "invalid input");
 await ExpectException<CoreInputException>(() => core.CheckAsync(input, result), "check rejection", "invalid input");

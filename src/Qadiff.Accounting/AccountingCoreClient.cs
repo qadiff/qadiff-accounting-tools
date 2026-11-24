@@ -20,6 +20,7 @@ public sealed class AccountingCoreClient
     private static readonly JsonSerializerOptions ResponseJson = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        AllowDuplicateProperties = false,
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true
     };
