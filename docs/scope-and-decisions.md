@@ -1,5 +1,13 @@
 # Scope and decisions
 
+## 2026-11-25, worksheet views, entry totals and CVP belong to Core
+
+- Neither browser JavaScript nor the C# host computes an accounting value. Core's `calculateWorksheet`, `calculateEntryTotals` and `calculateCostVolumeProfit` supply the eight-column worksheet, account-ledger running balances, trial-balance totals, per-entry debit and credit totals and the break-even table. The browser may format amounts, compare strings, pick values by index and convert Core's values to canvas pixels.
+- The balance sheet's "liabilities and equity" total shows `assets.total`. Core proves the two equal for every balance sheet it returns (guarantee G12), so the page does not add them again.
+- The entry indicator checks only that each line has an account and a well-formed amount, which is validation. Totals and the balanced verdict come from Core after a 250 ms debounce; a newer edit cancels the older request.
+- Break-even values are rounded half away from zero at scale 4 and are converted to numbers only to place the chart's dot.
+- The existing response fields and the companion project's tests are unchanged, except that its report-sorting helper ignores the added response fields. A script check in the companion project fails on `BigInt`, `parseInt(` or `parseFloat(` anywhere and on `Number(` outside `cvp.js`.
+
 ## 2026-11-25, worksheet answers are computed by Core
 
 - Numeric worksheet answers are computed by Core's `calculateExpressions`, not in C#. The Web host validates only the syntax of formula tokens and compares the learner's integer with Core's canonical value.

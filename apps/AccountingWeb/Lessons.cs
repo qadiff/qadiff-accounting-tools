@@ -20,13 +20,15 @@ internal sealed record LessonSourceTable(string Title, IReadOnlyList<string> Hea
 
 internal sealed record CalculationRequest(string LessonId, IReadOnlyList<DraftEntry?> Entries,
     IReadOnlyList<OpeningLine?>? Opening = null, string? ClosingAccount = null, string? AllowanceRate = null);
+/// <summary>Draft entries whose running debit and credit totals Core calculates; they need not balance.</summary>
+internal sealed record JournalTotalsRequest(string LessonId, IReadOnlyList<DraftEntry?> Entries);
 internal sealed record DraftEntry(string Id, string Memo, IReadOnlyList<DraftLine?> Lines, bool IsAdjustment = false);
 internal sealed record DraftLine(string Account, PostingSide Side, string Amount, CashActivity? Activity = null);
 
 internal sealed class LessonLedger(Lesson lesson)
 {
     public const string Unit = "JPY";
-    private static readonly UnitDefinition[] Units = [new(Unit, 0)];
+    public static readonly UnitDefinition[] Units = [new(Unit, 0)];
     private readonly Dictionary<string, AccountKind> accountKinds =
         lesson.Accounts.ToDictionary(account => account.Id, account => account.Kind, StringComparer.Ordinal);
     private readonly ReportAccount[] accounts =
@@ -49,23 +51,16 @@ internal sealed class LessonLedger(Lesson lesson)
         var entryIds = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<JournalEntry>(drafts.Count);
         var allocations = new List<CashAllocation>();
-        foreach (var draft in drafts)
+        foreach (var candidate in drafts)
         {
-            if (draft is null || draft.Id.Length is 0 or > 128 || draft.Id != draft.Id.Trim() ||
-                draft.Id.Any(char.IsControl))
-                throw new DraftInputException("INVALID_DRAFT", "仕訳IDは前後に空白のない1〜128文字で入力してください。");
-            if (!entryIds.Add(draft.Id))
-                throw new DraftInputException("DUPLICATE_ENTRY_ID", "仕訳IDが重複しています。", draft.Id);
-            if (draft.Memo.Length > 500 || draft.Lines.Count is 0 or > 20)
-                throw new DraftInputException("INVALID_DRAFT", "摘要は500文字以内、明細は1〜20行で入力してください。", draft.Id);
+            var draft = CheckHeader(candidate, entryIds);
 
             var postings = new List<Posting>(draft.Lines.Count);
             foreach (var line in draft.Lines)
             {
                 if (line is null || !accountKinds.TryGetValue(line.Account, out var kind))
                     throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
-                if (line.Amount.Length is 0 or > 18 || line.Amount[0] == '0' ||
-                    !line.Amount.All(char.IsAsciiDigit))
+                if (!IsValidAmount(line.Amount))
                     throw new DraftInputException("INVALID_AMOUNT", "金額は1円以上の整数を18桁以内で入力してください。", draft.Id);
                 if ((kind == AccountKind.Cash) != line.Activity.HasValue)
                     throw new DraftInputException("INVALID_ACTIVITY", "現金・現金同等物の明細にだけキャッシュフロー区分を指定してください。", draft.Id);
@@ -81,6 +76,54 @@ internal sealed class LessonLedger(Lesson lesson)
 
         return (new(Units, nextOpening is null ? opening : PrepareOpening(nextOpening), entries), new(accounts, allocations));
     }
+
+    /// <summary>
+    /// Entries for an editor's running totals. Balance is not required, and a line without an account or with an
+    /// invalid amount is skipped. An unknown account is still rejected. Entries left with no line are dropped.
+    /// </summary>
+    public IReadOnlyList<JournalEntry> PrepareDraftTotals(IReadOnlyList<DraftEntry?> drafts)
+    {
+        if (drafts.Count > 100)
+            throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
+
+        var entryIds = new HashSet<string>(StringComparer.Ordinal);
+        var entries = new List<JournalEntry>(drafts.Count);
+        foreach (var candidate in drafts)
+        {
+            var draft = CheckHeader(candidate, entryIds);
+            var postings = new List<Posting>(draft.Lines.Count);
+            foreach (var line in draft.Lines)
+            {
+                if (line is null)
+                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
+                if (line.Account.Length == 0 || !IsValidAmount(line.Amount))
+                    continue;
+                if (!accountKinds.ContainsKey(line.Account))
+                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
+                postings.Add(ToPosting(line.Account, line.Side, line.Amount));
+            }
+
+            if (postings.Count > 0)
+                entries.Add(new(draft.Id, postings));
+        }
+
+        return entries;
+    }
+
+    private static DraftEntry CheckHeader(DraftEntry? draft, HashSet<string> entryIds)
+    {
+        if (draft is null || draft.Id.Length is 0 or > 128 || draft.Id != draft.Id.Trim() ||
+            draft.Id.Any(char.IsControl))
+            throw new DraftInputException("INVALID_DRAFT", "仕訳IDは前後に空白のない1〜128文字で入力してください。");
+        if (!entryIds.Add(draft.Id))
+            throw new DraftInputException("DUPLICATE_ENTRY_ID", "仕訳IDが重複しています。", draft.Id);
+        if (draft.Memo.Length > 500 || draft.Lines.Count is 0 or > 20)
+            throw new DraftInputException("INVALID_DRAFT", "摘要は500文字以内、明細は1〜20行で入力してください。", draft.Id);
+        return draft;
+    }
+
+    private static bool IsValidAmount(string amount) =>
+        amount.Length is > 0 and <= 18 && amount[0] != '0' && amount.All(char.IsAsciiDigit);
 
     private Posting[] PrepareOpening(IReadOnlyList<OpeningLine?> lines)
     {

@@ -12,7 +12,7 @@ function section(title, contents, testId) {
 }
 
 function renderClosing(record, names) {
-  const { unadjusted, adjusted, closed, closingEntries, summaryAccount, nextOpening } = record.result;
+  const { unadjusted, adjusted, closed, closingColumns, summaryAccount, nextOpening } = record.result;
   const label = account => account === summaryAccount ? "損益" : names.get(account) ?? account;
   const balances = ledger => new Map(ledger.rows.map(row => [row.account, row.closing]));
   const before = balances(unadjusted);
@@ -20,11 +20,8 @@ function renderClosing(record, names) {
   const rows = closed.rows.map(row => [label(row.account), before.get(row.account) ?? "0", after.get(row.account) ?? "0", row.closing]);
   const comparison = bookTable(["科目", "整理前の残高", "整理後の残高", "締切後の残高"], rows);
 
-  const entries = closingEntries.map((entry, index) => {
-    const rows = entry.postings.map(posting => {
-      const amount = BigInt(posting.amount);
-      return [label(posting.account), amount >= 0n ? amount : 0n, amount < 0n ? -amount : 0n];
-    });
+  const entries = closingColumns.map((columns, index) => {
+    const rows = columns.map(column => [label(column.account), column.debit, column.credit]);
     const title = index === 0 ? "収益と費用を損益へ振替" : "純損益を純資産へ振替";
     return section(title, bookTable(["科目", "借方", "貸方"], rows), "closing-entry-" + index);
   });
@@ -48,7 +45,7 @@ export function createClosing(onClose, onNextPeriod) {
   start.addEventListener("click", () => onClose(account.value));
   next.addEventListener("click", onNextPeriod);
   account.addEventListener("change", () => { current.closingAccount = account.value; });
-  const selectedRecord = () => current.history[Number(picker.value)];
+  const selectedRecord = () => current.history[picker.value];
   picker.addEventListener("change", () => renderClosing(selectedRecord(), names));
   byId("download-period").addEventListener("click", () => {
     const record = selectedRecord();

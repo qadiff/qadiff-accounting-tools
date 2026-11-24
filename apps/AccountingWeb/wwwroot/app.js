@@ -31,7 +31,7 @@ const journal = createJournal(() => {
   status.textContent = "";
   books.hideWorkpaper();
   reports.hide("仕訳を変更しました。財務3表を再計算してください。");
-});
+}, () => selected.id);
 let selected;
 let period;
 let names;
@@ -65,9 +65,9 @@ function cancelCalculation() {
   closing.setBusy(false);
 }
 
-function showReports(statement, ledger, entries) {
+function showReports(statement, ledger, entries, book) {
   reports.show(statement, names);
-  books.show(ledger, selected.accounts, names, entries);
+  books.show(ledger, names, entries, book);
   status.textContent = "3表を更新しました。";
 }
 
@@ -109,9 +109,9 @@ async function calculate(closingAccount) {
         period.closed = { period: period.number, input: { ...payload, opening: period.opening ?? selected.opening }, result };
         period.history.push(period.closed);
         closing.open(selected, period, names);
-        showReports(result.statements, result.adjusted, entries);
+        showReports(result.statements, result.adjusted, entries, result);
       } else {
-        showReports(result, result.ledger, entries);
+        showReports(result, result.ledger, entries, result);
         if (period.opening === null) setExampleMatch(result.matchesExample);
       }
     } else {
@@ -155,7 +155,7 @@ function showPeriod() {
 
   if (period.closed) {
     const { input, result } = period.closed;
-    showReports(result.statements, result.adjusted, input.entries);
+    showReports(result.statements, result.adjusted, input.entries, result);
     setExampleMatch(null);
     setError();
   } else {

@@ -152,6 +152,63 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         return CoreUnavailable(app.Logger, exception);
     }
 });
+app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken ct) =>
+{
+    var (totals, invalid) = await ReadJson<JournalTotalsRequest>(request, ct);
+    if (invalid is not null)
+        return invalid;
+    if (!ledgers.TryGetValue(totals!.LessonId, out var ledger))
+        return Error(404, "UNKNOWN_LESSON", "指定されたレッスンが見つかりません。");
+    IReadOnlyList<JournalEntry> entries;
+    try
+    {
+        entries = ledger.PrepareDraftTotals(totals.Entries);
+    }
+    catch (DraftInputException exception)
+    {
+        return Error(400, exception.Code, exception.Message, exception.EntryId);
+    }
+
+    if (entries.Count == 0)
+        return Results.Ok(new { Totals = Array.Empty<object>() });
+    using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
+    if (!lease.IsAcquired)
+        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
+    try
+    {
+        var all = await core.CalculateEntryTotalsAsync(LessonLedger.Units, entries, ct);
+        return Results.Ok(new
+        {
+            Totals = all.Where(total => total.Unit == LessonLedger.Unit)
+                .Select(total => new { total.Entry, total.Debit, total.Credit, total.Balanced }).ToArray()
+        });
+    }
+    catch (Exception exception) when (!ct.IsCancellationRequested &&
+        exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
+    {
+        return CoreUnavailable(app.Logger, exception);
+    }
+});
+app.MapGet("/api/lessons/{lessonId}/break-even", async (string lessonId, CancellationToken ct) =>
+{
+    if (lessons.FirstOrDefault(lesson => lesson.Id == lessonId)?.BreakEven is not { } chart)
+        return Error(404, "UNKNOWN_BREAK_EVEN", "この例題に損益分岐図はありません。");
+    using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
+    if (!lease.IsAcquired)
+        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
+    try
+    {
+        return Results.Ok(await core.CalculateCostVolumeProfitAsync(chart.Price, chart.VariableCost, chart.FixedCost,
+            chart.MaxQuantity, new RoundingRule(RoundingMode.HalfAwayFromZero, 4), ct));
+    }
+    catch (Exception exception) when (!ct.IsCancellationRequested &&
+        exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
+    {
+        return CoreUnavailable(app.Logger, exception);
+    }
+});
 app.MapPost("/api/calculate", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Statements, ct));
 app.MapPost("/api/close-period", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Closing, ct));
 app.MapPost("/api/adjust-allowance", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Allowance, ct));
@@ -192,20 +249,31 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
         return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
     try
     {
-        var result = await core.CalculateStatementsAsync(input, reporting, ct);
-        if (result.Statements is not [var statement] || statement.Unit != LessonLedger.Unit)
-            throw new InvalidDataException("Core returned an unexpected set of units.");
-        if (operation == BookOperation.Closing)
-            return Results.Ok(await PeriodClosing.CalculateAsync(core, calculation, input, reporting, statement, ct));
         if (operation == BookOperation.Allowance)
+        {
+            var result = await core.CalculateStatementsAsync(input, reporting, ct);
+            if (result.Statements is not [var allowanceStatement] || allowanceStatement.Unit != LessonLedger.Unit)
+                throw new InvalidDataException("Core returned an unexpected set of units.");
             return Results.Ok(await AllowanceAdjustment.CalculateAsync(core, ledger.Allowance!, input, reporting,
                 rate, roundingSettings.Current, ct));
-        var trialBalance = await core.CalculateAsync(input, ct);
+        }
+
+        // Core computes every amount of the books: statements, trial balance, worksheet, ledgers and entry totals.
+        var adjusting = calculation.Entries.Where(entry => entry!.IsAdjustment).Select(entry => entry!.Id).ToArray();
+        var book = await core.CalculateWorksheetAsync(input, reporting, adjusting, ct);
+        if (book.Statements is not [var statement] || statement.Unit != LessonLedger.Unit ||
+            book.Worksheets is not [var sheet] || sheet.Unit != LessonLedger.Unit)
+            throw new InvalidDataException("Core returned an unexpected set of units.");
+        if (operation == BookOperation.Closing)
+            return Results.Ok(await PeriodClosing.CalculateAsync(core, calculation, input, reporting, statement, book, sheet, ct));
         return Results.Ok(new
         {
             statement.Unit, statement.ProfitAndLoss, statement.BalanceSheet, statement.CashFlow,
-            Ledger = trialBalance,
-            MatchesExample = calculation.Opening is null && ledger.MatchesExample(calculation.Entries)
+            book.Ledger,
+            MatchesExample = calculation.Opening is null && ledger.MatchesExample(calculation.Entries),
+            Worksheet = sheet,
+            book.AccountLedgers,
+            book.EntryTotals
         });
     }
     catch (DraftInputException exception)

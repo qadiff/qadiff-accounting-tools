@@ -118,6 +118,57 @@ public sealed class AccountingCoreClient
         return ReadVerdict(response);
     }
 
+    public async Task<WorksheetResult> CalculateWorksheetAsync(
+        AccountingInput input, StatementReporting reporting, IReadOnlyList<string> adjustingEntryIds,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(adjustingEntryIds);
+        var response = await SendAsync<WorksheetResult>(
+            new { protocolVersion = 1, operation = "calculateWorksheet", input, reporting, adjustingEntries = adjustingEntryIds }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        if (result.Statements.Any(statement => statement is null))
+            throw new InvalidDataException("Core result contained a null unit statement.");
+        foreach (var statement in result.Statements)
+        {
+            CheckSectionLines(statement.ProfitAndLoss.Revenue);
+            CheckSectionLines(statement.ProfitAndLoss.Expenses);
+            CheckSectionLines(statement.BalanceSheet.Assets);
+            CheckSectionLines(statement.BalanceSheet.Liabilities);
+            CheckSectionLines(statement.BalanceSheet.Equity);
+        }
+        CheckLedger(result.Ledger);
+        if (result.Worksheets.Any(sheet => sheet is null || sheet.Rows.Any(row => row is null)) ||
+            result.AccountLedgers.Any(ledger => ledger is null || ledger.Lines.Any(line => line is null)) ||
+            result.EntryTotals.Any(total => total is null))
+            throw new InvalidDataException("Core worksheet result contained a null element.");
+        return result;
+    }
+
+    public async Task<IReadOnlyList<EntryTotal>> CalculateEntryTotalsAsync(
+        IReadOnlyList<UnitDefinition> units, IReadOnlyList<JournalEntry> entries, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(units);
+        ArgumentNullException.ThrowIfNull(entries);
+        var response = await SendAsync<EntryTotalsResult>(
+            new { protocolVersion = 1, operation = "calculateEntryTotals", units, entries }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        if (result.Totals.Any(total => total is null))
+            throw new InvalidDataException("Core result contained a null entry total.");
+        return result.Totals;
+    }
+
+    public async Task<CostVolumeProfitResult> CalculateCostVolumeProfitAsync(
+        string price, string variableCost, string fixedCost, int maxQuantity, RoundingRule rounding,
+        CancellationToken ct = default)
+    {
+        var response = await SendAsync<CostVolumeProfitResult>(
+            new { protocolVersion = 1, operation = "calculateCostVolumeProfit", price, variableCost, fixedCost, maxQuantity, rounding }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        if (result.Rows.Any(row => row is null))
+            throw new InvalidDataException("Core result contained a null cost-volume-profit row.");
+        return result;
+    }
+
     public async Task<IReadOnlyList<ExpressionValue>> CalculateExpressionsAsync(
         IReadOnlyList<ExpressionRequest> expressions, ExpressionLedger? ledger = null, CancellationToken ct = default)
     {
@@ -256,6 +307,8 @@ public sealed class AccountingCoreClient
             throw new InvalidDataException("Core rejection omitted an error message.");
         throw new CoreInputException(response.Error);
     }
+
+    private sealed record EntryTotalsResult(IReadOnlyList<EntryTotal> Totals);
 
     private sealed record ExpressionsResult(IReadOnlyList<ExpressionValue> Values);
 

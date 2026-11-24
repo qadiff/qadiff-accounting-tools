@@ -8,4 +8,5 @@ export function element(tag, text, className) {
 }
 
 const yen = new Intl.NumberFormat("ja-JP");
-export const formatAmount = amount => yen.format(BigInt(amount));
+// Intl.NumberFormat reads a canonical decimal string exactly, so no numeric conversion is needed.
+export const formatAmount = amount => yen.format(amount);

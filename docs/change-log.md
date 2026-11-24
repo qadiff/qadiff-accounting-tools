@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.0 working tree — worksheet views, entry totals and CVP from Core — 2026-11-25
+
+- Add typed records and `CalculateWorksheetAsync`, `CalculateEntryTotalsAsync` and `CalculateCostVolumeProfitAsync` for Core SPEC section 13. A null element in a result raises `InvalidDataException`.
+- `POST /api/calculate` makes one `CalculateWorksheetAsync` call in place of the statements and trial-balance pair. Existing response fields are unchanged; `worksheet`, `accountLedgers` and `entryTotals` are added. `POST /api/close-period` returns the same worksheet and ledgers and adds `closingColumns`. The allowance path keeps its Core calls.
+- Add `POST /api/journal/totals` and `GET /api/lessons/{lessonId}/break-even`.
+- Remove the arithmetic from browser scripts: the worksheet columns, running ledger balances and trial-balance totals (books.js), the entry totals (journal.js, debounced 250 ms with stale requests cancelled), the CVP values, break-even and axis amounts (cvp.js), the liabilities-plus-equity total (statements.js, now `assets.total`), the closing debit and credit split (closing.js) and BigInt formatting (dom.js).
+- Extend the SDK regression with exact request JSON, decoded responses, rejections and malformed responses for the three operations.
+
 ## 0.1.0 working tree — worksheet answers graded with Core values — 2026-11-25
 
 - Add `ExpressionRequest`, `ExpressionLedger`, `ExpressionValue` and `CalculateExpressionsAsync` for Core's `calculateExpressions`. The request omits a null ledger and a null element in the result raises `InvalidDataException`.

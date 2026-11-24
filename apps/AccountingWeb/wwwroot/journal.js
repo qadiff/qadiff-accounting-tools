@@ -11,27 +11,67 @@ function normalizeAmount(raw) {
     : value;
 }
 
-function showBalance(node, lines) {
-  let debit = 0n;
-  let credit = 0n;
-  let incomplete = false;
-  for (const line of lines) {
-    const amount = normalizeAmount(line.amount);
-    if (!line.account || !positiveAmount.test(amount)) {
-      incomplete = true;
-    } else if (line.side === "debit") {
-      debit += BigInt(amount);
-    } else {
-      credit += BigInt(amount);
-    }
-  }
-  node.textContent = incomplete
-    ? "科目と金額を確認してください"
-    : "借方 " + formatAmount(debit) + " ／ 貸方 " + formatAmount(credit);
-  node.dataset.state = incomplete ? "" : debit === credit ? "balanced" : "mismatch";
+// An entry's debit and credit totals come from Core (/api/journal/totals); the browser only checks that
+// every line has an account and a well-formed amount before asking.
+const totalsDelay = 250;
+
+function isComplete(lines) {
+  return lines.every(line => line.account && positiveAmount.test(normalizeAmount(line.amount)));
 }
 
-export function createJournal(onEdit) {
+function createBalance(node, entry, lessonId) {
+  let timer;
+  let request;
+
+  function cancel() {
+    clearTimeout(timer);
+    request?.abort();
+    request = undefined;
+  }
+
+  async function fetchTotals(current) {
+    try {
+      const response = await fetch("/api/journal/totals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lessonId: lessonId(),
+          entries: [{
+            id: entry.id, memo: "",
+            lines: entry.lines.map(line => ({ account: line.account, side: line.side, amount: normalizeAmount(line.amount) })),
+          }],
+        }),
+        signal: current.signal,
+      });
+      const result = await response.json();
+      if (request !== current) return;
+      const total = response.ok ? result.totals.find(item => item.entry === entry.id) : undefined;
+      if (!total) throw new Error("No totals");
+      node.textContent = "借方 " + formatAmount(total.debit) + " ／ 貸方 " + formatAmount(total.credit);
+      node.dataset.state = total.balanced ? "balanced" : "mismatch";
+    } catch {
+      if (request !== current) return;
+      node.textContent = "借方・貸方の合計を計算できませんでした";
+      node.dataset.state = "";
+    }
+  }
+
+  return () => {
+    cancel();
+    if (!isComplete(entry.lines)) {
+      node.textContent = "科目と金額を確認してください";
+      node.dataset.state = "";
+      return;
+    }
+    node.textContent = "借方・貸方の合計を計算しています";
+    node.dataset.state = "";
+    const current = new AbortController();
+    request = current;
+    timer = setTimeout(() => void fetchTotals(current), totalsDelay);
+  };
+}
+
+export function createJournal(onEdit, lessonId) {
   const container = byId("entries");
   const addEntry = byId("add-entry");
   const entryTemplate = byId("entry-template");
@@ -126,7 +166,7 @@ export function createJournal(onEdit) {
     const lines = card.querySelector(".posting-lines");
     const balance = card.querySelector(".entry-balance");
     const addLine = card.querySelector(".add-line");
-    const updateBalance = () => showBalance(balance, entry.lines);
+    const updateBalance = createBalance(balance, entry, lessonId);
     function refreshLines(focusIndex) {
       lines.replaceChildren(...entry.lines.map((line, lineIndex) =>
         makeLine(line, lineIndex, entry, refreshLines, updateBalance)));

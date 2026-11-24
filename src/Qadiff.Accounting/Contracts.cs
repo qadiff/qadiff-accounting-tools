@@ -51,6 +51,37 @@ public sealed record ExpressionLedger(AccountingInput Input, StatementReporting 
 /// <summary>An exact fraction in lowest terms; <c>Amount</c> and <c>Scale</c> are set when the request had a rounding rule.</summary>
 public sealed record ExpressionValue(string Id, string Numerator, string Denominator, string? Amount = null, int? Scale = null);
 
+// Worksheet views, entry totals and cost-volume-profit (Core SPEC section 13). Every amount comes from Core.
+/// <summary>One account's eight worksheet columns; the adjustment columns are gross turnover of the adjusting entries.</summary>
+public sealed record WorksheetRow(
+    string Account, string TrialDebit, string TrialCredit, string AdjustmentDebit, string AdjustmentCredit,
+    string IncomeDebit, string IncomeCredit, string PositionDebit, string PositionCredit);
+/// <summary>The profit (or loss) line: an income-statement debit and a balance-sheet credit, reversed for a loss.</summary>
+public sealed record WorksheetProfitLine(string IncomeDebit, string IncomeCredit, string PositionDebit, string PositionCredit);
+public sealed record WorksheetTotals(
+    string TrialDebit, string TrialCredit, string AdjustmentDebit, string AdjustmentCredit,
+    string IncomeDebit, string IncomeCredit, string PositionDebit, string PositionCredit);
+public sealed record TrialBalanceTotals(string Opening, string Debit, string Credit, string Closing);
+public sealed record UnitWorksheet(
+    string Unit, IReadOnlyList<WorksheetRow> Rows, string Profit, WorksheetProfitLine ProfitLine,
+    WorksheetTotals Totals, TrialBalanceTotals TrialBalance);
+public sealed record AccountLedgerLine(string Entry, string Debit, string Credit, string Balance);
+public sealed record AccountLedger(
+    string Account, string Unit, string Opening, IReadOnlyList<AccountLedgerLine> Lines, string Closing);
+public sealed record EntryTotal(string Entry, string Unit, string Debit, string Credit, bool Balanced);
+public sealed record WorksheetResult(
+    IReadOnlyList<UnitStatements> Statements, AccountingResult Ledger, IReadOnlyList<UnitWorksheet> Worksheets,
+    IReadOnlyList<AccountLedger> AccountLedgers, IReadOnlyList<EntryTotal> EntryTotals);
+
+/// <summary>One quantity of the cost-volume-profit table; <c>Quantity</c> is a JSON number in the protocol.</summary>
+public sealed record CostVolumeProfitRow(int Quantity, string Sales, string TotalCost, string Profit);
+/// <summary>An exact fraction in lowest terms and its rounded amount at <c>Scale</c>.</summary>
+public sealed record RoundedFraction(string Numerator, string Denominator, string Amount, int Scale);
+public sealed record BreakEvenPoint(RoundedFraction Quantity, RoundedFraction Sales);
+/// <summary><c>BreakEven</c> is null when the price does not exceed the variable cost.</summary>
+public sealed record CostVolumeProfitResult(
+    IReadOnlyList<CostVolumeProfitRow> Rows, string MaxAmount, BreakEvenPoint? BreakEven = null);
+
 /// <summary>A trusted, external transformation of draft entries. It has no authority to post.</summary>
 public interface IDraftJournalPolicy
 {

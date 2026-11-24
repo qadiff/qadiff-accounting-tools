@@ -108,7 +108,7 @@ export function createWorksheet() {
       status.textContent = "";
       byId("worksheet").hidden = fields.size === 0;
       byId("worksheet-nav").hidden = fields.size === 0;
-      showChart(lesson.breakEven);
+      void showChart(lesson.breakEven, lesson.id);
     },
   };
 }

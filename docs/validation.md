@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-25, worksheet views, entry totals and CVP from Core
+
+Local checks used macOS arm64 and .NET SDK 10, with the Core binary that implements `calculateWorksheet`, `calculateEntryTotals` and `calculateCostVolumeProfit`.
+
+- `dotnet build` of `examples/CSharpDemo` and `apps/AccountingWeb` finished with zero warnings and errors.
+- `dotnet run --project tests/ProtocolRegression` passed, including exact request JSON, decoded responses, rejections and malformed responses (null elements, missing and mistyped properties, a repeated property) for the three operations.
+- `dotnet run --no-build --project examples/CSharpDemo -- <native Core> --statements` passed.
+- The companion project's full Playwright suite (321 existing tests plus 4 new API tests for `/api/journal/totals` and `/api/lessons/g2i-cvp-chart/break-even`) passed twice in a row against the Web host and Core. Earlier full runs during development each had one timing-related failure that passed when rerun alone; its cause was not investigated. Its report-sorting helper now ignores the response fields added by this change; no spec was edited.
+- The companion project's `npm run test:unit` passed, including the script check that rejects `BigInt`, `parseInt(` and `parseFloat(` in `apps/AccountingWeb/wwwroot/*.js` and `Number(` outside `cvp.js`.
+
 ## 2026-11-25, worksheet answers graded with Core values
 
 Local checks used macOS arm64 and .NET SDK 10, with the Core binary that implements `calculateExpressions`.

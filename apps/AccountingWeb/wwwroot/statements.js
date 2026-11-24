@@ -2,7 +2,7 @@ import { byId, element, formatAmount } from "./dom.js";
 
 function value(node, amount) {
   node.textContent = formatAmount(amount);
-  node.classList.toggle("negative", BigInt(amount) < 0n);
+  node.classList.toggle("negative", amount.startsWith("-"));
   return node;
 }
 
@@ -90,7 +90,9 @@ export function createReports() {
       ...sectionRows("費用", pl.expenses, names, "費用合計", "pl-expenses"),
       amountRow("当期純利益", pl.netIncome, { className: "total", testId: "pl-net-income" }),
     ]));
-    const liabilitiesAndEquity = BigInt(bs.liabilities.total) + BigInt(bs.totalEquity);
+    // Core proves assets = liabilities + total equity for every balance sheet it returns (guarantee G12),
+    // so the total is shown from Core rather than added here.
+    const liabilitiesAndEquity = bs.assets.total;
     const unclosedIncome = bs.openingUnclosedIncome === "0" ? []
       : [amountRow("期首の未振替損益", bs.openingUnclosedIncome)];
     panels[1].replaceChildren(bookTable([

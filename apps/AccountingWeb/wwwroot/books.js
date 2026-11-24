@@ -19,37 +19,21 @@ export function bookTable(headers, rows) {
   return table;
 }
 
-const sides = amount => amount < 0n ? [0n, -amount] : [amount, 0n];
-
-function showWorkpaper(rows, accounts, names, journal) {
+// Every amount below comes from Core's worksheet response; this file only lays the values out.
+function showWorkpaper(worksheet, names, journal) {
   const paper = byId("workpaper");
-  const adjustingEntries = journal.filter(entry => entry.isAdjustment);
-  paper.hidden = adjustingEntries.length === 0;
+  paper.hidden = !journal.some(entry => entry.isAdjustment);
   byId("workpaper-link").hidden = paper.hidden;
   if (paper.hidden) return;
-  const totals = new Map();
-  for (const entry of adjustingEntries) {
-    for (const line of entry.lines) {
-      const pair = totals.get(line.account) ?? [0n, 0n];
-      pair[line.side === "debit" ? 0 : 1] += BigInt(line.amount);
-      totals.set(line.account, pair);
-    }
-  }
-  const income = new Set(accounts.filter(account =>
-    account.kind === "revenue" || account.kind === "expense").map(account => account.id));
-  let profit = 0n;
-  const display = rows.map(row => {
-    const [debit, credit] = totals.get(row.account) ?? [0n, 0n];
-    const closing = BigInt(row.closing);
-    const before = closing - debit + credit;
-    const goesToIncome = income.has(row.account);
-    if (goesToIncome) profit -= closing;
-    return [
-      names.get(row.account), ...sides(before), debit, credit,
-      ...sides(goesToIncome ? closing : 0n), ...sides(goesToIncome ? 0n : closing),
-    ];
-  });
-  display.push([profit < 0n ? "当期純損失" : "当期純利益", 0n, 0n, 0n, 0n, ...sides(profit), ...sides(-profit)]);
+  const display = worksheet.rows.map(row => [
+    names.get(row.account), row.trialDebit, row.trialCredit, row.adjustmentDebit, row.adjustmentCredit,
+    row.incomeDebit, row.incomeCredit, row.positionDebit, row.positionCredit,
+  ]);
+  const { profitLine } = worksheet;
+  display.push([
+    worksheet.profit.startsWith("-") ? "当期純損失" : "当期純利益", "0", "0", "0", "0",
+    profitLine.incomeDebit, profitLine.incomeCredit, profitLine.positionDebit, profitLine.positionCredit,
+  ]);
   const headers = ["勘定科目", ...["試算表", "修正記入", "PL", "BS"].flatMap(section =>
     [section + " 借方", section + " 貸方"])];
   byId("workpaper-table").replaceChildren(bookTable(headers, display));
@@ -63,34 +47,26 @@ export function createBooks() {
   byId("workpaper-link").addEventListener("click", () => { byId("workpaper").open = true; });
 
   function showAccount() {
-    const { ledger, journal } = current;
+    const { ledger, journal, accountLedgers } = current;
     const account = selector.value;
     const balance = ledger.rows.find(row => row.account === account);
-    if (!balance) {
+    const book = accountLedgers.find(item => item.account === account);
+    if (!balance || !book) {
       accountLedger.replaceChildren();
       return;
     }
 
-    let running = BigInt(balance.opening);
-    const movements = [["期首", 0n, 0n, running]];
-    for (const [index, entry] of journal.entries()) {
-      let debit = 0n;
-      let credit = 0n;
-      for (const line of entry.lines) {
-        if (line.account !== account) continue;
-        if (line.side === "debit") debit += BigInt(line.amount);
-        else credit += BigInt(line.amount);
-      }
-      if (debit === 0n && credit === 0n) continue;
-      running += debit - credit;
-      const label = "仕訳 " + (index + 1) + (entry.memo ? " " + entry.memo : "");
-      movements.push([label, debit, credit, running]);
+    const movements = [["期首", "0", "0", book.opening]];
+    for (const line of book.lines) {
+      const index = journal.findIndex(entry => entry.id === line.entry);
+      const label = "仕訳 " + (index + 1) + (journal[index].memo ? " " + journal[index].memo : "");
+      movements.push([label, line.debit, line.credit, line.balance]);
     }
     accountLedger.replaceChildren(bookTable(["摘要", "借方", "貸方", "残高"], movements));
   }
 
-  function show(ledger, accounts, names, journal) {
-    current = { ledger, journal };
+  function show(ledger, names, journal, { worksheet, accountLedgers }) {
+    current = { ledger, journal, accountLedgers };
     const trial = byId("trial-balance");
     const empty = ledger.rows.length === 0;
     const previous = selector.value;
@@ -103,13 +79,12 @@ export function createBooks() {
     } else {
       const rows = ledger.rows.map(row =>
         [names.get(row.account), row.opening, row.debit, row.credit, row.closing]);
-      const totals = ["opening", "debit", "credit", "closing"].map(
-        key => ledger.rows.reduce((sum, row) => sum + BigInt(row[key]), 0n));
-      rows.push(["合計", ...totals]);
+      const { opening, debit, credit, closing } = worksheet.trialBalance;
+      rows.push(["合計", opening, debit, credit, closing]);
       trial.replaceChildren(bookTable(["勘定科目", "期首残高", "借方合計", "貸方合計", "期末残高"], rows));
     }
     showAccount();
-    showWorkpaper(ledger.rows, accounts, names, journal);
+    showWorkpaper(worksheet, names, journal);
     const carry = byId("carry-balances");
     carry.replaceChildren(ledger.carryForward.length
       ? bookTable(["勘定科目", "期末残高"], ledger.carryForward.map(row =>

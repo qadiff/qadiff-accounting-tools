@@ -420,6 +420,126 @@ foreach (var response in malformedExpressions)
     await ExpectException<InvalidDataException>(() => core.CalculateExpressionsAsync(expressions), response);
 }
 
+// Worksheet views, entry totals and cost-volume-profit (Core SPEC section 13).
+var worksheetInput = new AccountingInput([new("JPY", 0)], [],
+    [new("e1", [new("cash", "JPY", "5"), new("sales", "JPY", "-5")]), new("e2", [new("cash", "JPY", "2"), new("sales", "JPY", "-2")])]);
+var worksheetReporting = new StatementReporting([new("cash", AccountKind.Cash), new("sales", AccountKind.Revenue)], []);
+const string worksheetResponse = """
+    {"protocolVersion":1,"ok":true,"result":{
+      "statements":[],
+      "ledger":{"rows":[],"carryForward":[]},
+      "worksheets":[{"unit":"JPY","profit":"7",
+        "rows":[{"account":"cash","trialDebit":"5","trialCredit":"0","adjustmentDebit":"2","adjustmentCredit":"0","incomeDebit":"0","incomeCredit":"0","positionDebit":"7","positionCredit":"0"}],
+        "profitLine":{"incomeDebit":"7","incomeCredit":"0","positionDebit":"0","positionCredit":"7"},
+        "totals":{"trialDebit":"5","trialCredit":"5","adjustmentDebit":"2","adjustmentCredit":"2","incomeDebit":"7","incomeCredit":"7","positionDebit":"7","positionCredit":"7"},
+        "trialBalance":{"opening":"0","debit":"7","credit":"7","closing":"0"}}],
+      "accountLedgers":[{"account":"cash","unit":"JPY","opening":"0","closing":"7",
+        "lines":[{"entry":"e1","debit":"5","credit":"0","balance":"5"},{"entry":"e2","debit":"2","credit":"0","balance":"7"}]}],
+      "entryTotals":[{"entry":"e1","unit":"JPY","debit":"5","credit":"5","balanced":true}]}}
+    """;
+RespondWith(worksheetResponse, request: $$$"""
+    {"protocolVersion":1,"operation":"calculateWorksheet",
+     "input":{"units":[{"id":"JPY","scale":0}],"opening":[],"entries":[
+       {"id":"e1","postings":[{"account":"cash","unit":"JPY","amount":"5"},{"account":"sales","unit":"JPY","amount":"-5"}]},
+       {"id":"e2","postings":[{"account":"cash","unit":"JPY","amount":"2"},{"account":"sales","unit":"JPY","amount":"-2"}]}]},
+     "reporting":{"accounts":[{"account":"cash","kind":"cash"},{"account":"sales","kind":"revenue"}],"cashAllocations":[]},
+     "adjustingEntries":["e2"]}
+    """);
+var worksheet = await core.CalculateWorksheetAsync(worksheetInput, worksheetReporting, ["e2"]);
+if (worksheet.Worksheets.Single() is not { Profit: "7", ProfitLine.PositionCredit: "7", TrialBalance.Debit: "7", Totals.PositionDebit: "7" } sheet ||
+    sheet.Rows.Single() is not { Account: "cash", TrialDebit: "5", AdjustmentDebit: "2", PositionDebit: "7" } ||
+    worksheet.AccountLedgers.Single() is not { Closing: "7", Lines: [{ Entry: "e1", Balance: "5" }, { Entry: "e2", Balance: "7" }] } ||
+    worksheet.EntryTotals.Single() is not { Entry: "e1", Balanced: true, Debit: "5", Credit: "5" })
+    throw new Exception("Expected the worksheet result to be decoded.");
+
+RespondWith("""{"protocolVersion":1,"ok":false,"error":"ADJUSTING_ENTRIES:x"}""");
+await ExpectException<CoreInputException>(() => core.CalculateWorksheetAsync(worksheetInput, worksheetReporting, ["x"]),
+    "worksheet rejection", "ADJUSTING_ENTRIES:x");
+foreach (var malformed in new[]
+{
+    """{"protocolVersion":1,"ok":true}""",
+    worksheetResponse.Replace("\"statements\":[]", "\"statements\":[null]"),
+    worksheetResponse.Replace("\"ledger\":{\"rows\":[]", "\"ledger\":{\"rows\":[null]"),
+    worksheetResponse.Replace("\"rows\":[{\"account\":\"cash\",\"trialDebit\"", "\"rows\":[null,{\"account\":\"cash\",\"trialDebit\""),
+    worksheetResponse.Replace("\"worksheets\":[{", "\"worksheets\":[null,{"),
+    worksheetResponse.Replace("\"lines\":[{", "\"lines\":[null,{"),
+    worksheetResponse.Replace("\"accountLedgers\":[{", "\"accountLedgers\":[null,{"),
+    worksheetResponse.Replace("\"entryTotals\":[{", "\"entryTotals\":[null,{"),
+    worksheetResponse.Replace("\"profitLine\"", "\"profitLinez\""),
+    worksheetResponse.Replace("\"profit\":\"7\"", "\"profit\":7"),
+    worksheetResponse.Replace("\"balanced\":true", "\"balanced\":\"true\""),
+    worksheetResponse.Replace("\"balanced\":true", "\"balanced\":true,\"balanced\":false")
+})
+{
+    RespondWith(malformed);
+    await ExpectException<InvalidDataException>(
+        () => core.CalculateWorksheetAsync(worksheetInput, worksheetReporting, []), "malformed worksheet result");
+}
+
+var totalsUnits = new UnitDefinition[] { new("JPY", 0) };
+var totalsEntries = new JournalEntry[] { new("draft", [new("cash", "JPY", "100"), new("sales", "JPY", "-40")]) };
+const string totalsResponse = """
+    {"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]}}
+    """;
+RespondWith(totalsResponse, request: """
+    {"protocolVersion":1,"operation":"calculateEntryTotals","units":[{"id":"JPY","scale":0}],
+     "entries":[{"id":"draft","postings":[{"account":"cash","unit":"JPY","amount":"100"},{"account":"sales","unit":"JPY","amount":"-40"}]}]}
+    """);
+var totals = await core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries);
+if (totals.Single() is not { Entry: "draft", Unit: "JPY", Debit: "100", Credit: "40", Balanced: false })
+    throw new Exception("Expected the entry totals to be decoded.");
+RespondWith("""{"protocolVersion":1,"ok":false,"error":"DUPLICATE_ENTRY_ID:draft"}""");
+await ExpectException<CoreInputException>(() => core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries),
+    "entry totals rejection", "DUPLICATE_ENTRY_ID:draft");
+foreach (var malformed in new[]
+{
+    """{"protocolVersion":1,"ok":true}""",
+    """{"protocolVersion":1,"ok":true,"result":{}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"totals":[null]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40"}]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":100,"credit":"40","balanced":false}]}}"""
+})
+{
+    RespondWith(malformed);
+    await ExpectException<InvalidDataException>(
+        () => core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries), "malformed entry totals");
+}
+
+var cvpRounding = new RoundingRule(RoundingMode.HalfAwayFromZero, 0);
+RespondWith("""
+    {"protocolVersion":1,"ok":true,"result":{
+      "rows":[{"quantity":0,"sales":"0","totalCost":"10","profit":"-10"},{"quantity":1,"sales":"30","totalCost":"15","profit":"15"}],
+      "maxAmount":"30",
+      "breakEven":{"quantity":{"numerator":"2","denominator":"3","amount":"1","scale":0},"sales":{"numerator":"20","denominator":"1","amount":"20","scale":0}}}}
+    """, request: """
+    {"protocolVersion":1,"operation":"calculateCostVolumeProfit","price":"30","variableCost":"5","fixedCost":"10","maxQuantity":1,
+     "rounding":{"mode":"halfAwayFromZero","scale":0}}
+    """);
+var cvp = await core.CalculateCostVolumeProfitAsync("30", "5", "10", 1, cvpRounding);
+if (cvp is not { MaxAmount: "30", Rows: [{ Quantity: 0, TotalCost: "10", Profit: "-10" }, { Quantity: 1, Sales: "30" }],
+        BreakEven: { Quantity: { Numerator: "2", Denominator: "3", Amount: "1", Scale: 0 }, Sales.Amount: "20" } })
+    throw new Exception("Expected the cost-volume-profit result to be decoded.");
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0"}}""");
+if ((await core.CalculateCostVolumeProfitAsync("5", "5", "0", 0, cvpRounding)).BreakEven is not null)
+    throw new Exception("Expected no break-even when the price does not exceed the variable cost.");
+RespondWith("""{"protocolVersion":1,"ok":false,"error":"CVP_AMOUNT"}""");
+await ExpectException<CoreInputException>(() => core.CalculateCostVolumeProfitAsync("x", "5", "0", 0, cvpRounding),
+    "cost-volume-profit rejection", "CVP_AMOUNT");
+foreach (var malformed in new[]
+{
+    """{"protocolVersion":1,"ok":true}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[null],"maxAmount":"0"}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":"0","sales":"0","totalCost":"0","profit":"0"}],"maxAmount":"0"}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":0,"sales":"0","totalCost":"0"}],"maxAmount":"0"}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0","breakEven":{"quantity":{"numerator":"1","denominator":"1","amount":"1","scale":0}}}}"""
+})
+{
+    RespondWith(malformed);
+    await ExpectException<InvalidDataException>(
+        () => core.CalculateCostVolumeProfitAsync("30", "5", "10", 1, cvpRounding), "malformed cost-volume-profit result");
+}
+
 // Repeated names are rejected even when no mapped property is affected.
 foreach (var response in new[]
 {
