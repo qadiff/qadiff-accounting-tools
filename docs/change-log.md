@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.0 working tree — review fixes for rejections, settings and large values — 2026-11-25
+
+- The allowance adjustment passes Core's closing balances back to Core as expression literals. An opening without the contra-asset account again counts the existing allowance as 0 instead of returning 422.
+- Rate totals and allowance amounts longer than 64 digits are calculated instead of returning 422, now that Core accepts expression literals up to its 1024-character amount limit.
+- Core rejecting the app's own lesson data (formula answers, the break-even table, rate exercises and the example journal) responds with 503 `CORE_UNAVAILABLE` instead of 422. `coreCode` is Core's code only when it has the code shape, otherwise `UNKNOWN`.
+- `PUT /api/settings/rounding` also requires a local `Host` (`localhost`, `127.0.0.1` or `[::1]`), so DNS rebinding cannot change the setting.
+- The allowance rate range is read from the shape of the canonical decimal text instead of a digit-string comparison. `SingleFlight` forgets a failed or canceled task as soon as it ends.
+
 ## 0.1.0 working tree — configurable Core timeout — 2026-11-25
 
 - `Accounting:CoreTimeoutSeconds` (environment `Accounting__CoreTimeoutSeconds`, default 30, 1 to 600) is passed to `AccountingCoreClient`. The companion project uses 2 seconds with a fake Core to test the timeout, crash, malformed-output and busy paths through the real web host.

@@ -38,9 +38,9 @@ internal static class AllowanceAdjustment
         if (rateResult.Scale != 0 || !RateDecimal.IsCanonicalInteger(required) || required[0] == '-')
             throw new InvalidDataException("Core returned an invalid allowance target.");
 
-        // Core computes the existing balance, the shortfall of receivables against the target and both adjustments.
-        var allowance = $"closing:{profile.AllowanceAccount}";
-        string[] existing = ["0", allowance, "-"];
+        // Core computes the existing balance, the shortfall of receivables against the target and both adjustments
+        // from its own closing balances, passed back as literals. An allowance account with no balance row is "0".
+        string[] existing = ["0", ClosingBalance(ledger, profile.AllowanceAccount), "-"];
         string[] difference = [required, .. existing, "-"];
         var values = await core.CalculateExpressionsAsync(
         [
@@ -48,7 +48,7 @@ internal static class AllowanceAdjustment
             new("headroom", [receivables, required, "-"]),
             new("increase", [.. difference, "0", "max"]),
             new("reversal", ["0", .. difference, "-", "0", "max"])
-        ], new ExpressionLedger(input, reporting, LessonLedger.Unit), ct);
+        ], null, ct);
         string[] ids = ["existing", "headroom", "increase", "reversal"];
         if (values.Count != ids.Length || values.Zip(ids).Any(pair => pair.First.Id != pair.Second ||
             pair.First.Denominator != "1" || !RateDecimal.IsCanonicalInteger(pair.First.Numerator)))

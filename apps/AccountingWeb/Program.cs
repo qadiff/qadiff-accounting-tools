@@ -91,8 +91,9 @@ var rateApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
 rateApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
 rateApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest request, CancellationToken ct) =>
 {
-    // The setting is shared by every learner's grading and this prototype has no accounts: only this computer may change it.
-    if (context.Connection.RemoteIpAddress is not { } remote || !IPAddress.IsLoopback(remote))
+    // The setting is shared by every learner's grading and this prototype has no accounts: only this computer may change
+    // it. The Host must name this computer too, so a page that rebinds its own domain to 127.0.0.1 cannot change it.
+    if (context.Connection.RemoteIpAddress is not { } remote || !IPAddress.IsLoopback(remote) || !IsLocalHost(request.Host))
         return Error(403, "SETTINGS_LOCAL_ONLY", "丸め設定はこのコンピューターからのみ変更できます。");
     var (update, invalid) = await ReadJson<RoundingSettingsUpdate>(request, ct);
     if (invalid is not null)
@@ -114,7 +115,7 @@ rateApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest req
 rateApi.MapPost("/rates/calculate", async (HttpRequest request, CancellationToken ct) =>
 {
     var (calculation, invalid) = await ReadJson<RateCalculationRequest>(request, ct);
-    return invalid ?? await RunRate(calculation!, roundingSettings.Current, null, ct);
+    return invalid ?? await RunRate(calculation!, roundingSettings.Current, null, lessonData: false, ct);
 });
 rateApi.MapGet("/rates/exercises", () => Results.Ok(Rates.Exercises));
 rateApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest request, CancellationToken ct) =>
@@ -132,7 +133,7 @@ rateApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest req
         return Error(409, "SETTINGS_CHANGED", "丸め設定が変更されました。最新の設定で解き直してください。");
     if (!RateDecimal.TryParse(submission.Answer, out var answer))
         return Error(400, "INVALID_ANSWER", "回答は小数点以下 18 桁以内の数値で入力してください。");
-    return await RunRate(new RateCalculationRequest(exercise.Amounts, exercise.Percentage), settings, answer, ct);
+    return await RunRate(new RateCalculationRequest(exercise.Amounts, exercise.Percentage), settings, answer, lessonData: true, ct);
 });
 app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpRequest request, CancellationToken ct) =>
 {
@@ -210,8 +211,8 @@ app.MapGet("/api/lessons/{lessonId}/break-even", async (string lessonId, Cancell
             using var lease = await coreCapacity.AcquireAsync();
             if (!lease.IsAcquired)
                 throw new CoreBusyException();
-            return await core.CalculateCostVolumeProfitAsync(chart.Price, chart.VariableCost, chart.FixedCost,
-                chart.MaxQuantity, new RoundingRule(RoundingMode.HalfAwayFromZero, 4));
+            return await CoreRejection.OnLessonData(core.CalculateCostVolumeProfitAsync(chart.Price, chart.VariableCost,
+                chart.FixedCost, chart.MaxQuantity, new RoundingRule(RoundingMode.HalfAwayFromZero, 4)));
         }, ct));
     }
     catch (CoreBusyException)
@@ -321,7 +322,8 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
     }
 }
 
-async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, CancellationToken ct)
+async Task<IResult> RunRate(
+    RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, bool lessonData, CancellationToken ct)
 {
     RatePlan plan;
     try
@@ -338,7 +340,9 @@ async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings set
         return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
     try
     {
-        return Results.Ok(await Rates.CalculateAsync(core, request, plan, settings, answer, ct));
+        // An exercise's amounts are the app's own data: Core rejecting them is a defect in the exercise (503).
+        var result = Rates.CalculateAsync(core, request, plan, settings, answer, ct);
+        return Results.Ok(await (lessonData ? CoreRejection.OnLessonData(result) : result));
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
@@ -375,6 +379,9 @@ static async Task<(T? Data, IResult? Error)> ReadJson<T>(HttpRequest request, Ca
     }
 }
 
+static bool IsLocalHost(HostString host) =>
+    host.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase) || host.Host is "127.0.0.1" or "[::1]";
+
 static IResult RequestTooLarge() => Error(413, "REQUEST_TOO_LARGE", "送信した仕訳データが大きすぎます。");
 
 // A rejection (CoreInputException) is caused by the submitted data and is the caller's to fix: 422.
@@ -383,7 +390,12 @@ static IResult CoreFailure(ILogger logger, Exception exception)
 {
     if (exception is CoreInputException rejection)
         return CoreRejection.Result(rejection);
-    logger.LogError("Accounting Core calculation failed ({ErrorType}).", exception.GetType().Name);
+    // A rejection of the app's own lesson data (CoreRejection.OnLessonData) is a defect to fix, and Core's message
+    // names only lesson data, so it is logged in full. Other failures log their type only.
+    if (exception.InnerException is CoreInputException lessonData)
+        logger.LogError("Accounting Core rejected lesson data: {CoreMessage}", lessonData.Message);
+    else
+        logger.LogError("Accounting Core calculation failed ({ErrorType}).", exception.GetType().Name);
     return Error(503, "CORE_UNAVAILABLE", "計算サービスを利用できません。時間をおいてもう一度お試しください。");
 }
 

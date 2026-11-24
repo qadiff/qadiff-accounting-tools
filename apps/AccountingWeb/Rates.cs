@@ -150,16 +150,11 @@ internal readonly partial record struct RateDecimal(string MinorUnits, int Scale
 
     public bool IsNegative => MinorUnits[0] == '-';
 
-    /// <summary>The rate is between 0 and 100 percent: compared as canonical digit strings, not as numbers.</summary>
-    public bool IsPercentage
-    {
-        get
-        {
-            var limit = "100" + new string('0', Scale);
-            return !IsNegative && (MinorUnits.Length < limit.Length ||
-                MinorUnits.Length == limit.Length && string.CompareOrdinal(MinorUnits, limit) <= 0);
-        }
-    }
+    /// <summary>
+    /// The rate is between 0 and 100 percent, read as the shape of its canonical text: a whole part of at most two
+    /// digits, or exactly 100. No numeric comparison is made.
+    /// </summary>
+    public bool IsPercentage => PercentageText().IsMatch(Normalized());
 
     public static string PowerOfTen(int exponent) => "1" + new string('0', exponent);
 
@@ -179,4 +174,7 @@ internal readonly partial record struct RateDecimal(string MinorUnits, int Scale
 
     [GeneratedRegex(@"\A(?:0|-?[1-9][0-9]*)\z", RegexOptions.CultureInvariant)]
     private static partial Regex CanonicalInteger();
+
+    [GeneratedRegex(@"\A(?:[0-9]{1,2}(?:\.[0-9]+)?|100)\z", RegexOptions.CultureInvariant)]
+    private static partial Regex PercentageText();
 }

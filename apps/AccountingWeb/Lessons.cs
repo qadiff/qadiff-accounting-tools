@@ -43,7 +43,7 @@ internal sealed class LessonLedger(Lesson lesson)
     /// </summary>
     public async Task<bool> MatchesExampleAsync(AccountingCoreClient core, IReadOnlyList<DraftEntry?> drafts, CancellationToken ct)
     {
-        var expected = example ??= await SignaturesAsync(core, lesson.Entries, ct);
+        var expected = example ??= await CoreRejection.OnLessonData(SignaturesAsync(core, lesson.Entries, ct));
         IReadOnlyList<string> actual = await SignaturesAsync(core, drafts, ct);
         return Enumerable.SequenceEqual(expected, actual, StringComparer.Ordinal);
     }

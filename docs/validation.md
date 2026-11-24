@@ -1,5 +1,22 @@
 # Executed validation
 
+## 2026-11-25, review fixes for rejections, settings and large values
+
+- `npm run verify:all` in the companion project passed with the Core change that accepts 1024-character expression literals. It built the C# demo and Web app with zero warnings, passed ProtocolRegression, and ran the C# demo against Core. It also passed the typecheck, 17 unit tests and the full Playwright suite: 334 tests, all projects.
+- New API tests:
+  - allowance with an opening that lacks the allowance account: existing `0`, increase `2000`;
+  - allowance with an 80-digit receivable: 400 `ALLOWANCE_LIMIT` for the proposed line, not 422;
+  - two 100-digit rate amounts at 50 % on total and line basis;
+  - a loopback `PUT /api/settings/rounding` with a foreign `Host`: 403.
+- Run against the previous code, the allowance and Host tests failed as expected: 422 instead of 200, and 200 instead of 403.
+- Manual check of the loopback restriction, run before the Host check was added:
+  - the app was published, bound to `0.0.0.0` and called through this computer's LAN address;
+  - `PUT` returned 403 `SETTINGS_LOCAL_ONLY` and `GET` returned 200;
+  - the same `PUT` through 127.0.0.1 returned 200.
+- Not covered by automated tests:
+  - the 503 response and log line for rejected lesson data, and the `UNKNOWN` fallback of `coreCode`, because the shipped lessons and the real Core cannot trigger them;
+  - `SingleFlight` removing a failure that no caller awaited.
+
 ## 2026-11-25, Core rejections, local-only settings and failure paths
 
 - Built the Web app with zero warnings; ran ProtocolRegression (passed).

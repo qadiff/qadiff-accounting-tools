@@ -1,5 +1,11 @@
 # Scope and decisions
 
+## 2026-11-25, who owns a Core rejection, and local-only settings
+
+- A Core rejection of data the learner sent is the learner's to fix (422 `CORE_REJECTED`). A rejection of the app's own lesson data (formula answers, break-even tables, rate exercises, the example journal) is a defect in the app and is reported like an outage (503).
+- The host passes Core's own results back to Core as literals instead of naming a ledger value that may be absent, such as `closing:` of an account with no balance row.
+- Only a request from this computer that also names this computer in `Host` may change the shared rounding setting. Read-only endpoints stay open to any host.
+
 ## 2026-11-25, signed Core amounts as debit or credit columns
 
 - Presentation boundary: the host may show a canonical signed Core amount as a debit or credit column by its leading `-` (credit, with the rest as magnitude; otherwise debit). It is implemented once, in `PeriodClosing.SideOf`, and the closing columns and next opening both use it. Nothing else may split, add or compare amounts.

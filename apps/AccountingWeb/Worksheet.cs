@@ -76,8 +76,8 @@ internal sealed partial class Worksheet
         using var lease = await capacity.AcquireAsync(cancellationToken: ct);
         if (!lease.IsAcquired)
             throw new CoreBusyException();
-        var values = await core.CalculateExpressionsAsync(
-            requests, new ExpressionLedger(input, reporting, LessonLedger.Unit), ct);
+        var values = await CoreRejection.OnLessonData(core.CalculateExpressionsAsync(
+            requests, new ExpressionLedger(input, reporting, LessonLedger.Unit), ct));
         if (values.Count != requests.Length || values.Zip(requests).Any(pair => pair.First.Id != pair.Second.Id))
             throw new InvalidDataException($"Core returned unexpected expression values for {lesson.Id}.");
         var answers = new Dictionary<string, string>(StringComparer.Ordinal);
