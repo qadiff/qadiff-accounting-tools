@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.0 working tree — SDK strictness and timeouts — 2026-11-25
+
+- Reject repeated property names in Core responses as `InvalidDataException`, matching Core's request check.
+- Raise `TimeoutException` when Core exceeds the request deadline and keep `OperationCanceledException` for caller cancellation. The Web host reports both as unavailable Core.
+- Assert the literal request JSON for ledger, statement and draft operations in the SDK regression.
+
 ## 0.1.0 working tree — portable Grade 1 exercises — 2026-11-23
 
 - Add the 1級 grade filter and original commercial accounting, industrial costing and management accounting exercises with source tables.

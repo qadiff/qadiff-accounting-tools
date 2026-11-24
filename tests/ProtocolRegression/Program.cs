@@ -235,6 +235,73 @@ RespondWith(emptyResult, error: "stub failure");
 await ExpectException<InvalidOperationException>(() => core.CalculateAsync(input), "nonzero process exit",
     $"Core exited with code {stubFailureExitCode}: stub failure");
 
+// Wire format of the ledger, statement and draft requests, written out literally so a rename would fail here.
+var ledgerInput = new AccountingInput(
+    [new("JPY", 0), new("USD", 2)],
+    [new("cash", "JPY", "1000"), new("capital", "JPY", "-1000")],
+    [new("e1", [new("cash", "USD", "250"), new("fees", "USD", "50"), new("sales", "USD", "-300")])]);
+const string ledgerInputJson = """
+    {"units":[{"id":"JPY","scale":0},{"id":"USD","scale":2}],
+     "opening":[{"account":"cash","unit":"JPY","amount":"1000"},{"account":"capital","unit":"JPY","amount":"-1000"}],
+     "entries":[{"id":"e1","postings":[
+       {"account":"cash","unit":"USD","amount":"250"},
+       {"account":"fees","unit":"USD","amount":"50"},
+       {"account":"sales","unit":"USD","amount":"-300"}]}]}
+    """;
+var ledgerResult = new AccountingResult(
+    [new("cash", "JPY", "1000", "0", "0", "1000")], [new("cash", "JPY", "1000")]);
+const string ledgerResultJson = """
+    {"rows":[{"account":"cash","unit":"JPY","opening":"1000","debit":"0","credit":"0","closing":"1000"}],
+     "carryForward":[{"account":"cash","unit":"JPY","amount":"1000"}]}
+    """;
+const string ledgerResponse = """{"protocolVersion":1,"ok":true,"result":{"rows":[],"carryForward":[]}}""";
+RespondWith(ledgerResponse, request: $$$"""{"protocolVersion":1,"operation":"calculate","input":{{{ledgerInputJson}}}}""");
+await core.CalculateAsync(ledgerInput);
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":true,"errors":[]}""",
+    request: $$$"""{"protocolVersion":1,"operation":"check","input":{{{ledgerInputJson}}},"result":{{{ledgerResultJson}}}}""");
+await core.CheckAsync(ledgerInput, ledgerResult);
+
+var reportingKinds = new (string Account, AccountKind Kind, string Wire)[]
+{
+    ("cash", AccountKind.Cash, "cash"), ("receivable", AccountKind.Asset, "asset"),
+    ("payable", AccountKind.Liability, "liability"), ("capital", AccountKind.Equity, "equity"),
+    ("sales", AccountKind.Revenue, "revenue"), ("fees", AccountKind.Expense, "expense")
+};
+var fullReporting = new StatementReporting(
+    reportingKinds.Select(kind => new ReportAccount(kind.Account, kind.Kind)).ToArray(),
+    [new("e1", 1, [new(CashActivity.Operating, "100"), new(CashActivity.Investing, "-40"),
+                   new(CashActivity.Financing, "30"), new(CashActivity.Transfer, "-90")])]);
+const string reportingJson = """
+    {"accounts":[
+       {"account":"cash","kind":"cash"},{"account":"receivable","kind":"asset"},
+       {"account":"payable","kind":"liability"},{"account":"capital","kind":"equity"},
+       {"account":"sales","kind":"revenue"},{"account":"fees","kind":"expense"}],
+     "cashAllocations":[{"entryId":"e1","postingIndex":1,"parts":[
+       {"activity":"operating","amount":"100"},{"activity":"investing","amount":"-40"},
+       {"activity":"financing","amount":"30"},{"activity":"transfer","amount":"-90"}]}]}
+    """;
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"statements":[]}}""", request:
+    $$$"""{"protocolVersion":1,"operation":"calculateStatements","input":{{{ledgerInputJson}}},"reporting":{{{reportingJson}}}}""");
+await core.CalculateStatementsAsync(ledgerInput, fullReporting);
+RespondWith("""{"protocolVersion":1,"ok":true,"valid":true,"errors":[]}""", request:
+    $$$"""{"protocolVersion":1,"operation":"checkStatements","input":{{{ledgerInputJson}}},"reporting":{{{reportingJson}}},"result":{"statements":[]}}""");
+await core.CheckStatementsAsync(ledgerInput, fullReporting, statements);
+
+var draftInput = new AccountingInput(
+    [new("JPY", 0)], [new("cash", "JPY", "500"), new("capital", "JPY", "-500")],
+    [new("d1", [new("cash", "JPY", "100"), new("sales", "JPY", "-100")])]);
+RespondWith(ledgerResponse, request: """
+    {"protocolVersion":1,"operation":"calculate","input":{
+      "units":[{"id":"JPY","scale":0}],
+      "opening":[{"account":"cash","unit":"JPY","amount":"500"},{"account":"capital","unit":"JPY","amount":"-500"}],
+      "entries":[
+        {"id":"d1","postings":[{"account":"cash","unit":"JPY","amount":"100"},{"account":"sales","unit":"JPY","amount":"-100"}]},
+        {"id":"adj","postings":[{"account":"fees","unit":"JPY","amount":"10"},{"account":"cash","unit":"JPY","amount":"-10"}]}]}}
+    """);
+var draft = await core.CalculateDraftAsync(draftInput, new AppendingPolicy());
+if (draft.Before.Entries.Select(entry => entry.Id).Single() != "d1" || draft.Proposed.Entries.Count != 2 || draft.Proposed.Entries[1].Id != "adj")
+    throw new Exception("Expected the original draft and the proposed entries to be retained.");
+
 // Failure injection: a stub that answers only after a long delay and records its process id.
 var pidFile = Path.Combine(Path.GetTempPath(), $"qadiff-protocol-regression-{Environment.ProcessId}.pid");
 try
@@ -315,4 +382,13 @@ static async Task ExpectStubStopped(string pidFile, string scenario)
     }
 
     throw new Exception($"Expected the stub Core (pid {pid}) to be killed {scenario}.");
+}
+
+sealed class AppendingPolicy : IDraftJournalPolicy
+{
+    public string Id => "append-adjustment";
+    public string Version => "1";
+
+    public IReadOnlyList<JournalEntry> Propose(IReadOnlyList<JournalEntry> draftEntries) =>
+        [.. draftEntries, new JournalEntry("adj", [new("fees", "JPY", "10"), new("cash", "JPY", "-10")])];
 }

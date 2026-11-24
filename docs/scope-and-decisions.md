@@ -1,5 +1,11 @@
 # Scope and decisions
 
+## 2026-11-25, SDK response strictness and timeout contract
+
+- Treat a response with repeated property names as malformed rather than accepting the last value, as Core does for requests.
+- Report an expired deadline as `TimeoutException` and a cancelled caller token as `OperationCanceledException`. Both terminate the Core process tree, so a caller can retry or give up on the right condition.
+- Pin the request wire format with literal JSON in the SDK regression, so renaming a property or enum value is a visible contract change.
+
 ## 2026-11-23, portable Grade 1 exercises and application workflow
 
 - Add the portable parts of the 2026 Grade 1 syllabus as original exercises with source records and independent expectations. Contract terms, rates and accounting choices are provided by the exercise. National rules and mandated presentation are represented in the scope notes. [Grade 1 scope](grade-one-scope.ja.md)

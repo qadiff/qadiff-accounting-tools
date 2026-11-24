@@ -1,5 +1,14 @@
 # Executed validation
 
+## 2026-11-25, SDK strictness, timeouts and request wire formats
+
+Local checks used macOS arm64 and .NET SDK 10.
+
+- `dotnet build` of `examples/CSharpDemo` and `apps/AccountingWeb` finished with zero warnings and errors.
+- `dotnet run --project tests/ProtocolRegression` passed. New cases cover a repeated top-level and a repeated nested property in a response (both `InvalidDataException`; the first case failed when the option was temporarily reverted), a deadline expiry (`TimeoutException`) and caller cancellation (`OperationCanceledException`, not `TimeoutException`), with the stub Core process confirmed gone after each, and literal request JSON for calculate, check, statements, statement checks and draft calculation.
+- `dotnet run --no-build --project examples/CSharpDemo -- <native Core> --statements` passed against the real Core binary.
+- The Web host and the TypeScript browser tests were not run for this change.
+
 ## 2026-11-23, portable Grade 1 exercises
 
 - The TypeScript typecheck and all 319 Playwright tests passed against the ASP.NET Core host and native Lean Core. The catalog and independent fixture checks cover 271 exercises, 933 answers and 343 syllabus positions. The 89 Grade 1 exercises cover 118 selected positions and 361 graded answers.
