@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.0 working tree — rounding settings change only from this computer — 2026-11-25
+
+- `PUT /api/settings/rounding` requires a loopback remote address; otherwise HTTP 403 `SETTINGS_LOCAL_ONLY`. `GET` is unchanged. Per-user settings or authentication remain out of scope for this prototype and are documented as required before publishing to several learners.
+
 ## 0.1.0 working tree — Core input rejections are 422 — 2026-11-25
 
 - A `CoreInputException` with no specific mapping now responds with HTTP 422 `CORE_REJECTED` and Core's code in `coreCode` on every Web endpoint that calls Core (calculate, close, allowance, rates, answers, journal totals, break-even, registers). It was HTTP 503 `CORE_UNAVAILABLE`. Specific mappings and the 503 for transport failures, timeouts and malformed responses are unchanged.

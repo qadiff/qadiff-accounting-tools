@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
@@ -85,8 +86,11 @@ var rateApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
     return await next(context);
 });
 rateApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
-rateApi.MapPut("/settings/rounding", async (HttpRequest request, CancellationToken ct) =>
+rateApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest request, CancellationToken ct) =>
 {
+    // The setting is shared by every learner's grading and this prototype has no accounts: only this computer may change it.
+    if (context.Connection.RemoteIpAddress is not { } remote || !IPAddress.IsLoopback(remote))
+        return Error(403, "SETTINGS_LOCAL_ONLY", "丸め設定はこのコンピューターからのみ変更できます。");
     var (update, invalid) = await ReadJson<RoundingSettingsUpdate>(request, ct);
     if (invalid is not null)
         return invalid;
