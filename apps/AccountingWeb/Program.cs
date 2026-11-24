@@ -251,9 +251,6 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
     {
         if (operation == BookOperation.Allowance)
         {
-            var result = await core.CalculateStatementsAsync(input, reporting, ct);
-            if (result.Statements is not [var allowanceStatement] || allowanceStatement.Unit != LessonLedger.Unit)
-                throw new InvalidDataException("Core returned an unexpected set of units.");
             return Results.Ok(await AllowanceAdjustment.CalculateAsync(core, ledger.Allowance!, input, reporting,
                 rate, roundingSettings.Current, ct));
         }
