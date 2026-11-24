@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Numerics;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
@@ -25,7 +23,8 @@ internal static class Rates
         new("single-round", "小数のある取引", "124.9995円に10％を適用します。現在の設定で手数料は何円ですか。", ["124.9995"], "10")
     ];
 
-    public static RateInput[] Prepare(RateCalculationRequest request, RoundingSettings settings)
+    /// <summary>Parses and validates the request; no amount is calculated here.</summary>
+    public static RatePlan Prepare(RateCalculationRequest request)
     {
         if (request.Amounts.Count is < 1 or > 20)
             throw new DraftInputException("INVALID_AMOUNTS", "金額は 1 件から 20 件まで入力してください。");
@@ -39,50 +38,78 @@ internal static class Rates
                 throw new DraftInputException("INVALID_AMOUNT", $"{index + 1} 件目の金額を小数点以下 18 桁以内の数値で入力してください。");
         }
 
-        var numerator = RateDecimal.FormatInteger(percentage.MinorUnits);
-        var denominator = RateDecimal.FormatInteger(BigInteger.Pow(10, percentage.Scale + 2));
-        var rounding = new RoundingRule(settings.Mode, settings.Scale);
-        if (settings.Basis == "total")
+        return new(amounts, percentage);
+    }
+
+    // The total basis sums the source amounts in Core: each is multiplied by a power of ten (written as text)
+    // to the largest scale, so the sum is an exact integer count of minor units at that scale.
+    private static async Task<RateInput[]> BuildInputsAsync(
+        AccountingCoreClient core, RatePlan plan, RoundingSettings settings, CancellationToken ct)
+    {
+        var amounts = plan.Amounts;
+        if (settings.Basis == "total" && amounts.Length > 1)
         {
             var scale = amounts.Max(amount => amount.Scale);
-            var total = amounts.Aggregate(BigInteger.Zero, (sum, amount) => sum + amount.AtScale(scale));
-            amounts = [new RateDecimal(total, scale)];
+            var tokens = new List<string>();
+            for (var index = 0; index < amounts.Length; index++)
+            {
+                tokens.AddRange([amounts[index].MinorUnits, RateDecimal.PowerOfTen(scale - amounts[index].Scale), "*"]);
+                if (index > 0)
+                    tokens.Add("+");
+            }
+
+            var total = (await core.CalculateExpressionsAsync([new ExpressionRequest("total", tokens)], null, ct)).Single();
+            if (total.Id != "total" || total.Denominator != "1" || !RateDecimal.IsCanonicalInteger(total.Numerator))
+                throw new InvalidDataException("Core returned an invalid source total.");
+            amounts = [new RateDecimal(total.Numerator, scale)];
         }
 
-        return amounts.Select(amount => new RateInput(
-            RateDecimal.FormatInteger(amount.MinorUnits), amount.Scale, numerator, denominator, rounding)).ToArray();
+        var numerator = plan.Percentage.MinorUnits;
+        var denominator = RateDecimal.PowerOfTen(plan.Percentage.Scale + 2);
+        var rounding = new RoundingRule(settings.Mode, settings.Scale);
+        return amounts.Select(amount => new RateInput(amount.MinorUnits, amount.Scale, numerator, denominator, rounding)).ToArray();
     }
 
     public static async Task<RateCalculationResult> CalculateAsync(
-        AccountingCoreClient core, RateCalculationRequest request, RateInput[] inputs,
+        AccountingCoreClient core, RateCalculationRequest request, RatePlan plan,
         RoundingSettings settings, RateDecimal? answer, CancellationToken ct)
     {
+        var inputs = await BuildInputsAsync(core, plan, settings, ct);
         var steps = new List<RateStep>(inputs.Length);
-        var total = BigInteger.Zero;
         foreach (var input in inputs)
         {
             var result = await core.CalculateRateAsync(input, ct);
-            if (result.Scale != settings.Scale || !BigInteger.TryParse(result.Amount,
-                NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var amount) ||
-                RateDecimal.FormatInteger(amount) != result.Amount)
+            if (result.Scale != settings.Scale || !RateDecimal.IsCanonicalInteger(result.Amount))
                 throw new InvalidDataException("Core returned an invalid rounded rate amount.");
-            total += amount;
             steps.Add(new RateStep(input, result));
         }
 
-        bool? correct = null;
-        if (answer is { } submitted)
+        // The total of the rounded line amounts is Core's sum; a single amount is its own total.
+        var total = steps[0].Result.Amount;
+        if (steps.Count > 1)
         {
-            var scale = Math.Max(settings.Scale, submitted.Scale);
-            correct = new RateDecimal(total, settings.Scale).AtScale(scale) == submitted.AtScale(scale);
+            var expression = new List<string> { total };
+            foreach (var step in steps.Skip(1))
+                expression.AddRange([step.Result.Amount, "+"]);
+            var sum = (await core.CalculateExpressionsAsync([new ExpressionRequest("total", expression)], null, ct)).Single();
+            if (sum.Id != "total" || sum.Denominator != "1" || !RateDecimal.IsCanonicalInteger(sum.Numerator))
+                throw new InvalidDataException("Core returned an invalid rounded total.");
+            total = sum.Numerator;
         }
 
-        return new RateCalculationResult(settings, steps, new RateTotal(RateDecimal.FormatInteger(total), settings.Scale),
+        // Grading compares normalized decimal text, so no amount is scaled or subtracted here.
+        bool? correct = answer is { } submitted
+            ? new RateDecimal(total, settings.Scale).Normalized() == submitted.Normalized()
+            : null;
+        return new RateCalculationResult(settings, steps, new RateTotal(total, settings.Scale),
             request.Amounts, request.Percentage, correct);
     }
 }
 
-internal readonly partial record struct RateDecimal(BigInteger MinorUnits, int Scale)
+internal sealed record RatePlan(RateDecimal[] Amounts, RateDecimal Percentage);
+
+/// <summary>A decimal as canonical integer text of minor units and a scale. Only Core calculates with it.</summary>
+internal readonly partial record struct RateDecimal(string MinorUnits, int Scale)
 {
     public const int MaxScale = 18;
 
@@ -115,12 +142,41 @@ internal readonly partial record struct RateDecimal(BigInteger MinorUnits, int S
         if (!match.Success || (whole.Length == 0 && fraction.Length == 0) || fraction.Length > MaxScale)
             return false;
 
-        var digits = match.Groups["sign"].Value + whole.Replace(",", "") + fraction;
-        number = new RateDecimal(BigInteger.Parse(digits, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture), fraction.Length);
+        var digits = (whole.Replace(",", "") + fraction).TrimStart('0');
+        var minor = digits.Length == 0 ? "0" : match.Groups["sign"].Value == "-" ? "-" + digits : digits;
+        number = new RateDecimal(minor, fraction.Length);
         return true;
     }
 
-    public static string FormatInteger(BigInteger number) => number.ToString(CultureInfo.InvariantCulture);
+    public bool IsNegative => MinorUnits[0] == '-';
 
-    public BigInteger AtScale(int scale) => MinorUnits * BigInteger.Pow(10, scale - Scale);
+    /// <summary>The rate is between 0 and 100 percent: compared as canonical digit strings, not as numbers.</summary>
+    public bool IsPercentage
+    {
+        get
+        {
+            var limit = "100" + new string('0', Scale);
+            return !IsNegative && (MinorUnits.Length < limit.Length ||
+                MinorUnits.Length == limit.Length && string.CompareOrdinal(MinorUnits, limit) <= 0);
+        }
+    }
+
+    public static string PowerOfTen(int exponent) => "1" + new string('0', exponent);
+
+    public static bool IsCanonicalInteger(string? text) => text is { Length: > 0 } && CanonicalInteger().IsMatch(text);
+
+    /// <summary>Decimal text without trailing fractional zeros, so equal values have equal text.</summary>
+    public string Normalized()
+    {
+        var negative = IsNegative;
+        var digits = negative ? MinorUnits[1..] : MinorUnits;
+        digits = digits.PadLeft(Scale + 1, '0');
+        var whole = digits[..(digits.Length - Scale)];
+        var fraction = digits[(digits.Length - Scale)..].TrimEnd('0');
+        var text = fraction.Length == 0 ? whole : $"{whole}.{fraction}";
+        return negative && text != "0" ? "-" + text : text;
+    }
+
+    [GeneratedRegex(@"\A(?:0|-?[1-9][0-9]*)\z", RegexOptions.CultureInvariant)]
+    private static partial Regex CanonicalInteger();
 }

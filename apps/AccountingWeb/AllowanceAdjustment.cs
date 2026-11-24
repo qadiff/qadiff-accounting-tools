@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Numerics;
 using Qadiff.Accounting;
 
 internal sealed record AllowanceProfile(
@@ -10,8 +8,8 @@ internal sealed record AllowanceResult(string Receivables, string Existing, stri
 
 internal static class AllowanceAdjustment
 {
-    public static bool TryRate(string? text, out RateDecimal rate) => RateDecimal.TryParse(text, out rate) &&
-        rate.MinorUnits >= 0 && rate.MinorUnits <= 100 * BigInteger.Pow(10, rate.Scale);
+    public static bool TryRate(string? text, out RateDecimal rate) =>
+        RateDecimal.TryParse(text, out rate) && rate.IsPercentage;
 
     public static void Validate(string lessonId, AllowanceProfile profile, IReadOnlyList<LessonAccount> accounts,
         HashSet<string> used)
@@ -30,46 +28,64 @@ internal static class AllowanceAdjustment
     {
         var ledger = await core.CalculateAsync(input, ct);
         var receivables = ClosingBalance(ledger, profile.ReceivableAccount);
-        var existing = -ClosingBalance(ledger, profile.AllowanceAccount);
-        if (receivables < 0 || existing < 0)
+        if (receivables[0] == '-')
             throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", "売掛金の借方残高と貸倒引当金の貸方残高を確認してください。");
 
-        var rateInput = new RateInput(RateDecimal.FormatInteger(receivables), 0, RateDecimal.FormatInteger(rate.MinorUnits),
-            RateDecimal.FormatInteger(BigInteger.Pow(10, rate.Scale + 2)), new(settings.Mode, 0));
+        var rateInput = new RateInput(receivables, 0, rate.MinorUnits,
+            RateDecimal.PowerOfTen(rate.Scale + 2), new(settings.Mode, 0));
         var rateResult = await core.CalculateRateAsync(rateInput, ct);
-        var required = ReadAmount(rateResult.Amount);
-        if (rateResult.Scale != 0 || required < 0 || required > receivables)
+        var required = rateResult.Amount;
+        if (rateResult.Scale != 0 || !RateDecimal.IsCanonicalInteger(required) || required[0] == '-')
             throw new InvalidDataException("Core returned an invalid allowance target.");
 
-        var difference = required - existing;
-        var increase = RateDecimal.FormatInteger(BigInteger.Max(difference, 0));
-        var reversal = RateDecimal.FormatInteger(BigInteger.Max(-difference, 0));
+        // Core computes the existing balance, the shortfall of receivables against the target and both adjustments.
+        var allowance = $"closing:{profile.AllowanceAccount}";
+        string[] existing = ["0", allowance, "-"];
+        string[] difference = [required, .. existing, "-"];
+        var values = await core.CalculateExpressionsAsync(
+        [
+            new("existing", existing),
+            new("headroom", [receivables, required, "-"]),
+            new("increase", [.. difference, "0", "max"]),
+            new("reversal", ["0", .. difference, "-", "0", "max"])
+        ], new ExpressionLedger(input, reporting, LessonLedger.Unit), ct);
+        string[] ids = ["existing", "headroom", "increase", "reversal"];
+        if (values.Count != ids.Length || values.Zip(ids).Any(pair => pair.First.Id != pair.Second ||
+            pair.First.Denominator != "1" || !RateDecimal.IsCanonicalInteger(pair.First.Numerator)))
+            throw new InvalidDataException("Core returned unexpected allowance values.");
+        var existingAmount = values[0].Numerator;
+        if (existingAmount[0] == '-')
+            throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", "売掛金の借方残高と貸倒引当金の貸方残高を確認してください。");
+        if (values[1].Numerator[0] == '-')
+            throw new InvalidDataException("Core returned an invalid allowance target.");
+
+        var increase = values[2].Numerator;
+        var reversal = values[3].Numerator;
         DraftEntry? proposal = null;
-        if (difference != 0)
+        if (increase != "0" || reversal != "0")
         {
-            var amount = RateDecimal.FormatInteger(BigInteger.Abs(difference));
+            var raise = increase != "0";
+            var amount = raise ? increase : reversal;
             if (amount.Length > 18 || input.Entries.Count >= 100)
                 throw new DraftInputException("ALLOWANCE_LIMIT", "調整仕訳は18桁以内で、全体で100仕訳まで入力できます。");
-            var ids = input.Entries.Select(entry => entry.Id).ToHashSet(StringComparer.Ordinal);
+            var ids2 = input.Entries.Select(entry => entry.Id).ToHashSet(StringComparer.Ordinal);
             var id = "allowance-adjustment";
-            for (var index = 2; ids.Contains(id); index++)
+            for (var index = 2; ids2.Contains(id); index++)
                 id = $"allowance-adjustment-{index}";
-            var debit = difference > 0 ? profile.ChargeAccount : profile.AllowanceAccount;
-            var credit = difference > 0 ? profile.AllowanceAccount : profile.ReversalAccount;
-            var title = difference > 0 ? "貸倒引当金の繰入" : "貸倒引当金の戻入";
+            var debit = raise ? profile.ChargeAccount : profile.AllowanceAccount;
+            var credit = raise ? profile.AllowanceAccount : profile.ReversalAccount;
+            var title = raise ? "貸倒引当金の繰入" : "貸倒引当金の戻入";
             proposal = new(id, title, [new(debit, PostingSide.Debit, amount), new(credit, PostingSide.Credit, amount)], true);
             var postings = new JournalEntry(id, [new(debit, LessonLedger.Unit, amount), new(credit, LessonLedger.Unit, $"-{amount}")]);
             await core.CalculateStatementsAsync(input with { Entries = [.. input.Entries, postings] }, reporting, ct);
         }
 
-        return new(RateDecimal.FormatInteger(receivables), RateDecimal.FormatInteger(existing), RateDecimal.FormatInteger(required),
-            increase, reversal, rateInput, rateResult, settings.Revision, proposal);
+        return new(receivables, existingAmount, required, increase, reversal, rateInput, rateResult, settings.Revision, proposal);
     }
 
-    private static BigInteger ClosingBalance(AccountingResult ledger, string account) =>
-        ReadAmount(ledger.Rows.SingleOrDefault(row => row.Account == account)?.Closing ?? "0");
-
-    private static BigInteger ReadAmount(string amount) => BigInteger.TryParse(amount,
-        NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var number)
-        ? number : throw new InvalidDataException("Core returned an invalid balance.");
+    private static string ClosingBalance(AccountingResult ledger, string account)
+    {
+        var closing = ledger.Rows.SingleOrDefault(row => row.Account == account)?.Closing ?? "0";
+        return RateDecimal.IsCanonicalInteger(closing) ? closing : throw new InvalidDataException("Core returned an invalid balance.");
+    }
 }

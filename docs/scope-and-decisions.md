@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-25, allowance, percentage totals and journal sums belong to Core
+
+- The user's rule that every accounting calculation happens in Core now covers these Web paths. The host may group, pick accounts, build expression tokens from text, pass Core values on and compare canonical text or a leading minus sign.
+- Consequence: summing several total-basis source amounts uses Core literals of at most 64 characters.
+
 ## 2026-11-25, worksheet views, entry totals and CVP belong to Core
 
 - Neither browser JavaScript nor the C# host computes an accounting value. Core's `calculateWorksheet`, `calculateEntryTotals` and `calculateCostVolumeProfit` supply the eight-column worksheet, account-ledger running balances, trial-balance totals, per-entry debit and credit totals and the break-even table. The browser may format amounts, compare strings, pick values by index and convert Core's values to canvas pixels.

@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Numerics;
 using System.Text.Json;
 using Qadiff.Accounting;
 
@@ -35,12 +33,20 @@ internal sealed class LessonLedger(Lesson lesson)
         lesson.Accounts.Select(account => new ReportAccount(account.Id, account.Kind)).ToArray();
     private readonly Posting[] opening = lesson.Opening
         .Select(line => ToPosting(line.Account, line.Side, line.Amount)).ToArray();
-    private readonly string[] example = Signatures(lesson.Entries);
+    private volatile string[]? example; // Cached after the first successful Core calculation.
 
     public AllowanceProfile? Allowance => lesson.Allowance;
 
-    public bool MatchesExample(IReadOnlyList<DraftEntry?> drafts) =>
-        example.SequenceEqual(Signatures(drafts), StringComparer.Ordinal);
+    /// <summary>
+    /// Compares the learner's journal with the example. Lines are grouped here; Core sums each group, and the
+    /// signatures are compared as text. The caller holds a Core capacity lease.
+    /// </summary>
+    public async Task<bool> MatchesExampleAsync(AccountingCoreClient core, IReadOnlyList<DraftEntry?> drafts, CancellationToken ct)
+    {
+        var expected = example ??= await SignaturesAsync(core, lesson.Entries, ct);
+        IReadOnlyList<string> actual = await SignaturesAsync(core, drafts, ct);
+        return Enumerable.SequenceEqual(expected, actual, StringComparer.Ordinal);
+    }
 
     public (AccountingInput Input, StatementReporting Reporting) Prepare(
         IReadOnlyList<DraftEntry?> drafts, IReadOnlyList<OpeningLine?>? nextOpening = null)
@@ -142,24 +148,40 @@ internal sealed class LessonLedger(Lesson lesson)
     private static Posting ToPosting(string account, PostingSide side, string amount) =>
         new(account, Unit, side == PostingSide.Credit ? $"-{amount}" : amount);
 
-    private static string[] Signatures(IEnumerable<DraftEntry?> entries) => entries
-        .Select(entry => JsonSerializer.Serialize(entry!.Lines
+    private static async Task<string[]> SignaturesAsync(
+        AccountingCoreClient core, IEnumerable<DraftEntry?> entries, CancellationToken ct)
+    {
+        var groups = entries.Select(entry => entry!.Lines
             .Select(line => line!)
             .GroupBy(line => (line.Account, line.Side, line.Activity))
             .OrderBy(group => group.Key.Account, StringComparer.Ordinal)
             .ThenBy(group => group.Key.Side)
             .ThenBy(group => group.Key.Activity)
-            .Select(group => new
+            .ToArray()).ToArray();
+        var requests = new List<ExpressionRequest>();
+        foreach (var group in groups.SelectMany(entry => entry))
+        {
+            var tokens = new List<string> { group.First().Amount };
+            foreach (var line in group.Skip(1))
+                tokens.AddRange([line.Amount, "+"]);
+            requests.Add(new($"g{requests.Count}", tokens));
+        }
+
+        var values = requests.Count == 0 ? [] : await core.CalculateExpressionsAsync(requests, null, ct);
+        if (values.Count != requests.Count || values.Zip(requests).Any(pair => pair.First.Id != pair.Second.Id ||
+            pair.First.Denominator != "1"))
+            throw new InvalidDataException("Core returned unexpected journal sums.");
+        var next = 0;
+        return groups.Select(entry => JsonSerializer.Serialize(entry.Select(group => new
             {
                 group.Key.Account,
                 group.Key.Side,
                 group.Key.Activity,
-                Amount = group.Aggregate(BigInteger.Zero, (sum, line) =>
-                    sum + BigInteger.Parse(line.Amount, CultureInfo.InvariantCulture))
-                    .ToString(CultureInfo.InvariantCulture)
-            })))
-        .Order(StringComparer.Ordinal)
-        .ToArray();
+                Amount = values[next++].Numerator
+            }).ToArray()))
+            .Order(StringComparer.Ordinal)
+            .ToArray();
+    }
 }
 
 internal sealed class DraftInputException(string code, string message, string? entryId = null) : Exception(message)

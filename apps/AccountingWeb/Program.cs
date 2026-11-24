@@ -270,7 +270,7 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
         {
             statement.Unit, statement.ProfitAndLoss, statement.BalanceSheet, statement.CashFlow,
             book.Ledger,
-            MatchesExample = calculation.Opening is null && ledger.MatchesExample(calculation.Entries),
+            MatchesExample = calculation.Opening is null && await ledger.MatchesExampleAsync(core, calculation.Entries, ct),
             Worksheet = sheet,
             book.AccountLedgers,
             book.EntryTotals
@@ -310,10 +310,10 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
 
 async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, CancellationToken ct)
 {
-    RateInput[] inputs;
+    RatePlan plan;
     try
     {
-        inputs = Rates.Prepare(request, settings);
+        plan = Rates.Prepare(request);
     }
     catch (DraftInputException exception)
     {
@@ -325,7 +325,7 @@ async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings set
         return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
     try
     {
-        return Results.Ok(await Rates.CalculateAsync(core, request, inputs, settings, answer, ct));
+        return Results.Ok(await Rates.CalculateAsync(core, request, plan, settings, answer, ct));
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or

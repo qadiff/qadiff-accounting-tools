@@ -1,5 +1,10 @@
 # Executed validation
 
+## 2026-11-25, allowance, percentage totals and journal sums from Core
+
+- Built the C# demo and Web app with zero warnings; ran ProtocolRegression and the demo `--statements` check against the local Core binary.
+- Ran the Playwright suite (325 tests, unchanged) with the local Core binary; all passed, including the allowance, rounding and journal-comparison tests.
+
 ## 2026-11-25, worksheet views, entry totals and CVP from Core
 
 Local checks used macOS arm64 and .NET SDK 10, with the Core binary that implements `calculateWorksheet`, `calculateEntryTotals` and `calculateCostVolumeProfit`.

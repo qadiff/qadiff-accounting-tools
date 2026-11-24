@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.0 working tree — allowance, percentage totals and journal sums from Core — 2026-11-25
+
+- Allowance existing, difference, increase and release, the percentage total (both bases), exercise grading and the journal-comparison group sums no longer use C# arithmetic; they use Core `calculateExpressions` and text comparison. `RateDecimal` now carries canonical text.
+- `MatchesExample` is asynchronous and caches the example signatures. Responses are unchanged.
+
 ## 0.1.0 working tree — worksheet views, entry totals and CVP from Core — 2026-11-25
 
 - Add typed records and `CalculateWorksheetAsync`, `CalculateEntryTotalsAsync` and `CalculateCostVolumeProfitAsync` for Core SPEC section 13. A null element in a result raises `InvalidDataException`.
