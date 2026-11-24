@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
@@ -208,7 +209,8 @@ public sealed class AccountingCoreClient
         }
         catch (Exception exception)
         {
-            if (!process.HasExited) process.Kill(entireProcessTree: true);
+            try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
+            catch (Exception killFailure) when (killFailure is InvalidOperationException or Win32Exception) { } // already exited
             await process.WaitForExitAsync(CancellationToken.None);
             // Only the deadline fired: the caller's token distinguishes a timeout from caller cancellation.
             if (exception is OperationCanceledException && deadline.IsCancellationRequested && !ct.IsCancellationRequested)
@@ -226,6 +228,8 @@ public sealed class AccountingCoreClient
         Envelope<TResult> response;
         try
         {
+            // The serializer only rejects repeated names on mapped properties, so check the raw text as well.
+            using (JsonDocument.Parse(output, new JsonDocumentOptions { AllowDuplicateProperties = false })) { }
             response = JsonSerializer.Deserialize<Envelope<TResult>>(output, ResponseJson)
                 ?? throw new InvalidDataException("Empty Core response.");
         }

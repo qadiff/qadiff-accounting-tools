@@ -374,6 +374,18 @@ foreach (var malformed in new[]
     await ExpectException<InvalidDataException>(() => core.CalculateRegisterAsync(inventoryRegister), "malformed register result");
 }
 
+// Repeated names are rejected even when no mapped property is affected.
+foreach (var response in new[]
+{
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"carryForward":[]},"extra":1,"extra":2}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"carryForward":[],"extra":1,"extra":2}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"account":"cash","unit":"JPY","debit":"1","credit":"0","extra":1,"extra":2}],"carryForward":[]}}"""
+})
+{
+    RespondWith(response);
+    await ExpectException<InvalidDataException>(() => core.CalculateAsync(input), response);
+}
+
 // Failure injection: a stub that answers only after a long delay and records its process id.
 var pidFile = Path.Combine(Path.GetTempPath(), $"qadiff-protocol-regression-{Environment.ProcessId}.pid");
 try
@@ -384,12 +396,12 @@ try
 
     var shortCore = new AccountingCoreClient(
         Environment.ProcessPath ?? throw new InvalidOperationException("Missing app executable."),
-        TimeSpan.FromMilliseconds(300));
+        TimeSpan.FromMilliseconds(1500));
     await ExpectException<TimeoutException>(() => shortCore.CalculateAsync(input), "core deadline");
     await ExpectStubStopped(pidFile, "after the deadline");
 
     File.Delete(pidFile);
-    using var callerCancel = new CancellationTokenSource(TimeSpan.FromMilliseconds(200));
+    using var callerCancel = new CancellationTokenSource(TimeSpan.FromMilliseconds(1500));
     try
     {
         await core.CalculateAsync(input, callerCancel.Token);
@@ -437,7 +449,17 @@ static async Task ExpectException<T>(Func<Task> operation, string scenario, stri
 
 static async Task ExpectStubStopped(string pidFile, string scenario)
 {
-    var pid = int.Parse(await File.ReadAllTextAsync(pidFile));
+    // The stub writes its pid first thing, but the process may still be starting when the deadline fires.
+    for (var attempt = 0; attempt < 100 && !File.Exists(pidFile); attempt++)
+        await Task.Delay(100);
+    if (!File.Exists(pidFile))
+        throw new Exception($"The stub Core never wrote its pid file {scenario}.");
+    int pid;
+    for (var attempt = 0; !int.TryParse(await File.ReadAllTextAsync(pidFile), out pid); attempt++)
+    {
+        if (attempt >= 50) throw new Exception($"The stub Core wrote no pid {scenario}.");
+        await Task.Delay(100);
+    }
     for (var attempt = 0; attempt < 50; attempt++)
     {
         try

@@ -31,12 +31,12 @@ internal static partial class Registers
         ["EVENT_FIELDS"] = "この取引の種類では指定できない項目があります。",
         ["EVENT_KIND"] = "取引の種類を確認してください。",
         ["OFFSET_ACCOUNT"] = "相手勘定には統制勘定や期首相手勘定と異なる勘定を使用してください。",
-        ["AMOUNT_NOT_POSITIVE"] = "金額・取得原価・除却する取得原価は0より大きい値を入力してください。",
-        ["AMOUNT_NEGATIVE"] = "受入原価は0以上の値を入力してください。",
+        ["AMOUNT_NOT_POSITIVE"] = "{0}は0より大きい値を入力してください。",
+        ["AMOUNT_NEGATIVE"] = "受入原価は0以上を入力してください。",
         ["QUANTITY_NOT_POSITIVE"] = "数量は0より大きい値を入力してください。",
-        ["PROCEEDS_NEGATIVE"] = "売却代金は0以上の値を入力してください。",
-        ["RESIDUAL_NEGATIVE"] = "残存価額は0以上の値を入力してください。",
-        ["ACCUMULATED_NEGATIVE"] = "期首の償却累計額は0以上の値を入力してください。",
+        ["PROCEEDS_NEGATIVE"] = "売却代金は0以上を入力してください。",
+        ["RESIDUAL_NEGATIVE"] = "残存価額は0以上を入力してください。",
+        ["ACCUMULATED_NEGATIVE"] = "期首の償却累計額は0以上を入力してください。",
         ["RESIDUAL_EXCEEDS_GROSS"] = "残存価額は取得原価以下にしてください。",
         ["LIFE_RANGE"] = "耐用期間数は1〜1200の整数を入力してください。",
         ["ELAPSED_RANGE"] = "期首までに償却した期間数は0〜1200の整数を入力してください。",
@@ -93,13 +93,14 @@ internal static partial class Registers
             {
                 return Error(400, "INVALID_REGISTER", ex.Message, ex.EventId);
             }
-            catch (CoreInputException ex) when (ReadCoreCode(ex.Message) is { } rejection)
+            catch (CoreInputException ex) when (ReadCoreCode(ex.Message, request) is { } rejection)
             {
                 return Error(400, "INVALID_REGISTER", rejection.Message, rejection.EventId);
             }
+            // A CoreInputException that reaches here is a Core rejection with no register message, so it is a service failure.
             catch (Exception ex) when (!ct.IsCancellationRequested && ex is CoreInputException or IOException or
                 InvalidDataException or InvalidOperationException or Win32Exception or UnauthorizedAccessException or
-                OperationCanceledException or TimeoutException or FormatException)
+                OperationCanceledException or TimeoutException)
             {
                 app.Logger.LogError("Accounting Core register calculation failed ({ErrorType}).", ex.GetType().Name);
                 return Error(503, "CORE_UNAVAILABLE", "台帳の照合に必要な計算サービスを利用できません。");
@@ -111,10 +112,16 @@ internal static partial class Registers
         Results.Json(new { code, message, eventId }, statusCode: status);
 
     // Core reports `CODE:eventId`; anything else is not a register rule and stays a service failure.
-    private static (string Message, string EventId)? ReadCoreCode(string message)
+    private static (string Message, string EventId)? ReadCoreCode(string message, RegisterRequest request)
     {
         var colon = message.IndexOf(':');
-        return colon > 0 && CoreMessages.TryGetValue(message[..colon], out var text) ? (text, message[(colon + 1)..]) : null;
+        if (colon <= 0 || !CoreMessages.TryGetValue(message[..colon], out var text))
+            return null;
+        var id = message[(colon + 1)..];
+        // The amount's label depends on what the event's amount means.
+        var kind = request.Events.FirstOrDefault(row => row?.Id == id)?.Kind;
+        var label = request.Register != "assets" ? "金額" : kind == "dispose" ? "除却する取得原価" : "取得原価";
+        return (string.Format(text, label), id);
     }
 
     [GeneratedRegex(@"\A(-?)([0-9]{1,30})(?:\.([0-9]{1,18}))?\z", RegexOptions.CultureInvariant)]
@@ -159,8 +166,8 @@ internal static partial class Registers
         }
     }
 
-    private static int Required(int? value, string label, RegisterEvent row) =>
-        value ?? throw new RegisterInputException($"{label}は整数を入力してください。", row.Id);
+    private static int Required(int? value, string label, RegisterEvent row, int min = 1) =>
+        value ?? throw new RegisterInputException($"{label}は{min}〜1200の整数を入力してください。", row.Id);
 
     private static (RegisterEvent[] Events, SubsidiaryRegisterRequest Core) ToCoreRequest(RegisterRequest request)
     {
@@ -221,13 +228,13 @@ internal static partial class Registers
                 throw new RegisterInputException("期首残高の行は日付と入力順で通常取引より前に置いてください。", row.Id);
         }
 
-        var coreEvents = events.Select(row => ToCoreEvent(request, row, controls)).ToArray();
+        var coreEvents = events.Select(row => ToCoreEvent(request, row)).ToArray();
         return (events, new(request.Register, new(request.Unit, request.Scale), accounts, coreEvents,
             request.Method, request.Register is "inventory" or "assets" ? RoundingMode.HalfAwayFromZero : null,
             documents ? request.AsOf?.DayNumber : null, external.Count > 0 ? external : null));
     }
 
-    private static RegisterSourceEvent ToCoreEvent(RegisterRequest request, RegisterEvent row, string[] controls)
+    private static RegisterSourceEvent ToCoreEvent(RegisterRequest request, RegisterEvent row)
     {
         string Money(string? value, string label) => Minor(value, request.Scale, label, row.Id);
         string? Offset(string fallback)
@@ -235,8 +242,6 @@ internal static partial class Registers
             if (row.Offset is null)
                 return fallback;
             Identifier(row.Offset, "相手勘定", row.Id);
-            if (controls.Contains(row.Offset) || row.Offset == OpeningOffset)
-                throw new RegisterInputException("相手勘定には統制勘定や期首相手勘定と異なる勘定を使用してください。", row.Id);
             return row.Offset;
         }
 
@@ -292,7 +297,7 @@ internal static partial class Registers
                     Item = row.Item, Amount = Money(row.Amount, "取得原価"), Residual = Money(row.Residual, "残存価額"),
                     Life = Required(row.Life, "耐用期間数", row),
                     Accumulated = opening ? Money(row.Accumulated, "期首の償却累計額") : null,
-                    Periods = opening ? Required(row.Periods, "期首までに償却した期間数", row) : null,
+                    Periods = opening ? Required(row.Periods, "期首までに償却した期間数", row, 0) : null,
                     Offset = opening ? null : Offset("cash")
                 };
             case ("assets", "depreciate"):
@@ -318,12 +323,18 @@ internal static partial class Registers
     private static object ToResponse(RegisterRequest request, RegisterEvent[] events, RegisterResult result)
     {
         var date = events.ToDictionary(row => row.Id, row => row.Date, StringComparer.Ordinal);
-        var due = new Dictionary<(string, string), DateOnly?>();
         var openedOn = new Dictionary<string, DateOnly>(StringComparer.Ordinal);
         foreach (var row in events)
         {
-            due.TryAdd((row.Party ?? "", row.Item), row.Due);
             openedOn.TryAdd(row.Item, row.Date);
+        }
+        // Core's result is untrusted: an unknown id or a missing value is a service failure (InvalidDataException).
+        DateOnly Date(string id) => date.TryGetValue(id, out var day) ? day : throw new InvalidDataException("Core result named an unknown event.");
+        T Need<T>(T? value) where T : class => value ?? throw new InvalidDataException("Core result omitted a required value.");
+        DateOnly? Day(int? day)
+        {
+            try { return day is int n ? DateOnly.FromDayNumber(n) : null; }
+            catch (ArgumentOutOfRangeException ex) { throw new InvalidDataException("Core result has an invalid day.", ex); }
         }
         Lot[]? Lots(IReadOnlyList<RegisterLot>? lots) =>
             lots?.Select(lot => new Lot(lot.Receipt, Quantity(lot.Quantity), lot.Amount)).ToArray();
@@ -334,36 +345,36 @@ internal static partial class Registers
             case "inventory":
                 movements = result.Movements.Select(m => (object)new
                 {
-                    m.Id, Date = date[m.Id], m.Kind, m.Item, Quantity = Quantity(m.Quantity!), m.Amount,
-                    BalanceQuantity = Quantity(m.BalanceQuantity!), m.BalanceAmount, Allocations = Lots(m.Allocations)
+                    m.Id, Date = Date(m.Id), m.Kind, m.Item, Quantity = Quantity(Need(m.Quantity)), m.Amount,
+                    BalanceQuantity = Quantity(Need(m.BalanceQuantity)), m.BalanceAmount, Allocations = Lots(m.Allocations)
                 }).ToArray();
                 balances = result.Balances.Select(b => (object)new
                 {
-                    b.Item, Quantity = Quantity(b.Quantity!), b.Amount, Layers = Lots(b.Layers)
+                    b.Item, Quantity = Quantity(Need(b.Quantity)), b.Amount, Layers = Lots(b.Layers)
                 }).ToArray();
                 break;
             case "assets":
                 movements = result.Movements.Select(m => (object)new
                 {
-                    m.Id, Date = date[m.Id], m.Kind, m.Item, m.Gross, m.Accumulated, m.BookValue, m.Elapsed,
+                    m.Id, Date = Date(m.Id), m.Kind, m.Item, m.Gross, m.Accumulated, m.BookValue, m.Elapsed,
                     m.Depreciation, m.DisposedCost, m.DisposedAccumulated, m.Proceeds, m.GainOrLoss
                 }).ToArray();
                 balances = result.Balances.Select(b => (object)new
                 {
-                    b.Item, OpenedOn = openedOn[b.Item!], b.Gross, b.Accumulated, b.BookValue, b.Residual, b.Life,
+                    b.Item, OpenedOn = openedOn.TryGetValue(Need(b.Item), out var opened) ? opened : throw new InvalidDataException("Core result named an unknown item."), b.Gross, b.Accumulated, b.BookValue, b.Residual, b.Life,
                     b.Elapsed, b.Disposed
                 }).ToArray();
                 break;
             default:
                 movements = result.Movements.Select(m => (object)new
                 {
-                    m.Id, Date = date[m.Id], m.Kind, m.Party, Item = m.Document, m.Amount, m.Balance
+                    m.Id, Date = Date(m.Id), m.Kind, m.Party, Item = m.Document, m.Amount, m.Balance
                 }).ToArray();
                 balances = result.Balances.Select(b => (object)new
                 {
-                    b.Party, b.Balance, Documents = b.Documents!.Select(d => new
+                    b.Party, b.Balance, Documents = Need(b.Documents).Select(d => new
                     {
-                        Id = d.Document, Due = due.GetValueOrDefault((b.Party!, d.Document)), d.Original, d.Balance,
+                        Id = d.Document, Due = Day(d.DueDay), d.Original, d.Balance,
                         d.OverdueDays
                     }).ToArray()
                 }).ToArray();
@@ -379,7 +390,7 @@ internal static partial class Registers
                 DraftMatches = row.LedgerMatches, ExternalGl = row.External, row.ExternalDifference, row.ExternalMatches
             }).ToArray(),
             Source = request.Events,
-            Drafts = result.Entries.Select(entry => new { entry.Id, Date = date[entry.Id], entry.Postings }).ToArray(),
+            Drafts = result.Entries.Select(entry => new { entry.Id, Date = Date(entry.Id), entry.Postings }).ToArray(),
             result.Opening, result.Ledger
         };
     }

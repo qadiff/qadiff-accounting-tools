@@ -9,6 +9,7 @@ Local checks used macOS arm64 and .NET SDK 10, with a frozen Core binary that im
 - `dotnet run --no-build --project examples/CSharpDemo -- <native Core> --statements` passed.
 - `specs/registers.spec.ts` in the companion project passed (7 tests) against the Web host and the frozen Core, unchanged.
 - The full companion suite (321 Playwright tests) passed against the Web host and the frozen Core, unchanged.
+- After the review fixes (duplicate unmapped properties, kill race, pid-file polling, field-specific register messages): both builds with zero warnings, `tests/ProtocolRegression` three times, the C# demo `--statements`, and the full companion suite (321 Playwright tests) all passed against the current Core binary.
 
 ## 2026-11-25, SDK strictness, timeouts and request wire formats
 
