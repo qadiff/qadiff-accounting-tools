@@ -36,7 +36,10 @@ if (string.IsNullOrWhiteSpace(executable))
     executable = builder.Configuration["Accounting:CoreExecutable"];
 if (string.IsNullOrWhiteSpace(executable))
     throw new InvalidOperationException("Set ACCOUNTING_CORE_BIN or Accounting:CoreExecutable to the Accounting Core executable.");
-var core = new AccountingCoreClient(executable);
+var timeoutSeconds = builder.Configuration.GetValue("Accounting:CoreTimeoutSeconds", 30);
+if (timeoutSeconds is < 1 or > 600)
+    throw new InvalidOperationException("Accounting:CoreTimeoutSeconds must be between 1 and 600.");
+var core = new AccountingCoreClient(executable, TimeSpan.FromSeconds(timeoutSeconds));
 
 var app = builder.Build();
 var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;

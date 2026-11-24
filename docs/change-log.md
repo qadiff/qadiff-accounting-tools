@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.0 working tree — configurable Core timeout — 2026-11-25
+
+- `Accounting:CoreTimeoutSeconds` (environment `Accounting__CoreTimeoutSeconds`, default 30, 1 to 600) is passed to `AccountingCoreClient`. The companion project uses 2 seconds with a fake Core to test the timeout, crash, malformed-output and busy paths through the real web host.
+
 ## 0.1.0 working tree — rounding settings change only from this computer — 2026-11-25
 
 - `PUT /api/settings/rounding` requires a loopback remote address; otherwise HTTP 403 `SETTINGS_LOCAL_ONLY`. `GET` is unchanged. Per-user settings or authentication remain out of scope for this prototype and are documented as required before publishing to several learners.

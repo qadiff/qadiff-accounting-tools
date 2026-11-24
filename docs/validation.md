@@ -1,5 +1,11 @@
 # Executed validation
 
+## 2026-11-25, Core rejections, local-only settings and failure paths
+
+- Built the Web app with zero warnings; ran ProtocolRegression (passed).
+- In the companion project: `npm run typecheck` and `npm run test:unit` (7 tests) passed; the full Playwright suite (331 tests, all projects) passed with the local Core binary. The new tests are one API test (an opening of 1024 nines balanced by eleven credits plus a journal adding 1 gives 422 `CORE_REJECTED` with `coreCode` `LIMIT_RESULT`) and five in `chromium-core-failures`, which runs a second web host against a fake Core with a 2 s timeout: timeout, crash and non-JSON output each give 503 `CORE_UNAVAILABLE`; 30 concurrent slow calls give only 503 `CORE_UNAVAILABLE` or `CORE_BUSY`, at least one `CORE_BUSY` and no 500; the page shows its error and recovers on the next calculation.
+- The loopback restriction on `PUT /api/settings/rounding` was exercised only from 127.0.0.1 (the existing rounding tests); a non-loopback request was not tested.
+
 ## 2026-11-25, review fixes for the worksheet views
 
 - Built the C# demo and Web app with zero warnings; ran ProtocolRegression (now covering `ticks` and `liabilitiesAndEquity`) against the stub.
