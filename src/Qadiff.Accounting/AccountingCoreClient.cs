@@ -185,10 +185,13 @@ public sealed class AccountingCoreClient
             output = await outputTask;
             error = await errorTask;
         }
-        catch
+        catch (Exception exception)
         {
             if (!process.HasExited) process.Kill(entireProcessTree: true);
             await process.WaitForExitAsync(CancellationToken.None);
+            // Only the deadline fired: the caller's token distinguishes a timeout from caller cancellation.
+            if (exception is OperationCanceledException && deadline.IsCancellationRequested && !ct.IsCancellationRequested)
+                throw new TimeoutException($"Core did not respond within {timeout}.", exception);
             throw;
         }
         if (process.ExitCode != 0)

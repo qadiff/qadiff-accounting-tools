@@ -98,7 +98,7 @@ internal static partial class Registers
             }
             catch (Exception ex) when (!ct.IsCancellationRequested && ex is CoreInputException or IOException or
                 InvalidDataException or InvalidOperationException or Win32Exception or UnauthorizedAccessException or
-                OperationCanceledException or FormatException)
+                OperationCanceledException or TimeoutException or FormatException)
             {
                 app.Logger.LogError("Accounting Core register calculation failed ({ErrorType}).", ex.GetType().Name);
                 return Error(503, "CORE_UNAVAILABLE", "台帳の照合に必要な計算サービスを利用できません。");

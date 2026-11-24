@@ -4,10 +4,16 @@ using Qadiff.Accounting;
 const string stubResponseVariable = "QADIFF_PROTOCOL_REGRESSION_RESPONSE";
 const string stubErrorVariable = "QADIFF_PROTOCOL_REGRESSION_ERROR";
 const string stubRequestVariable = "QADIFF_PROTOCOL_REGRESSION_REQUEST";
+const string stubDelayVariable = "QADIFF_PROTOCOL_REGRESSION_DELAY_MS";
+const string stubPidFileVariable = "QADIFF_PROTOCOL_REGRESSION_PID_FILE";
 const int stubFailureExitCode = 23;
 if (Environment.GetEnvironmentVariable(stubResponseVariable) is { } stubResponse)
 {
+    if (Environment.GetEnvironmentVariable(stubPidFileVariable) is { } stubPidFile)
+        await File.WriteAllTextAsync(stubPidFile, Environment.ProcessId.ToString());
     var request = await Console.In.ReadToEndAsync();
+    if (Environment.GetEnvironmentVariable(stubDelayVariable) is { } delay)
+        await Task.Delay(int.Parse(delay));
     if (Environment.GetEnvironmentVariable(stubRequestVariable) is { } expectedRequest)
     {
         using var actual = JsonDocument.Parse(request);
@@ -229,6 +235,44 @@ RespondWith(emptyResult, error: "stub failure");
 await ExpectException<InvalidOperationException>(() => core.CalculateAsync(input), "nonzero process exit",
     $"Core exited with code {stubFailureExitCode}: stub failure");
 
+// Failure injection: a stub that answers only after a long delay and records its process id.
+var pidFile = Path.Combine(Path.GetTempPath(), $"qadiff-protocol-regression-{Environment.ProcessId}.pid");
+try
+{
+    RespondWith(emptyResult);
+    Environment.SetEnvironmentVariable(stubDelayVariable, "10000");
+    Environment.SetEnvironmentVariable(stubPidFileVariable, pidFile);
+
+    var shortCore = new AccountingCoreClient(
+        Environment.ProcessPath ?? throw new InvalidOperationException("Missing app executable."),
+        TimeSpan.FromMilliseconds(300));
+    await ExpectException<TimeoutException>(() => shortCore.CalculateAsync(input), "core deadline");
+    await ExpectStubStopped(pidFile, "after the deadline");
+
+    File.Delete(pidFile);
+    using var callerCancel = new CancellationTokenSource(TimeSpan.FromMilliseconds(200));
+    try
+    {
+        await core.CalculateAsync(input, callerCancel.Token);
+        throw new Exception("Expected caller cancellation to stop the call.");
+    }
+    catch (TimeoutException)
+    {
+        throw new Exception("Caller cancellation must not be reported as a timeout.");
+    }
+    catch (OperationCanceledException)
+    {
+    }
+
+    await ExpectStubStopped(pidFile, "after caller cancellation");
+}
+finally
+{
+    Environment.SetEnvironmentVariable(stubDelayVariable, null);
+    Environment.SetEnvironmentVariable(stubPidFileVariable, null);
+    File.Delete(pidFile);
+}
+
 Console.WriteLine("C# protocol regression checks passed.");
 
 static void RespondWith(string response, string? error = null, string? request = null)
@@ -250,4 +294,25 @@ static async Task ExpectException<T>(Func<Task> operation, string scenario, stri
     }
 
     throw new Exception($"Expected {typeof(T).Name} for {scenario}.");
+}
+
+static async Task ExpectStubStopped(string pidFile, string scenario)
+{
+    var pid = int.Parse(await File.ReadAllTextAsync(pidFile));
+    for (var attempt = 0; attempt < 50; attempt++)
+    {
+        try
+        {
+            using var stub = System.Diagnostics.Process.GetProcessById(pid);
+            if (stub.HasExited) return;
+        }
+        catch (ArgumentException)
+        {
+            return;
+        }
+
+        await Task.Delay(100);
+    }
+
+    throw new Exception($"Expected the stub Core (pid {pid}) to be killed {scenario}.");
 }

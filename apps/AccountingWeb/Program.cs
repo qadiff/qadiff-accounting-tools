@@ -222,7 +222,7 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is IOException or InvalidDataException or InvalidOperationException or
-        Win32Exception or UnauthorizedAccessException or OperationCanceledException)
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
         return CoreUnavailable(app.Logger, exception);
     }
@@ -249,7 +249,7 @@ async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings set
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
-        Win32Exception or UnauthorizedAccessException or OperationCanceledException)
+        Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
         return CoreUnavailable(app.Logger, exception);
     }

@@ -6,7 +6,7 @@ The current local prototype is 0.1.0. This repository contains a CLI, C# SDK, ex
 
 Tools consumes Accounting Core JSON protocol version 1. It never copies or imports Core source from a neighboring folder. The executable path is explicit. Monetary values remain canonical integer strings, with `BigInteger` used by the independent C# example.
 
-`CalculateAsync` returns the Core calculation result. `CheckAsync` returns a verdict for the supplied input/candidate pair, including `Valid == false` for a mismatch. A version 1 response with `ok: false` and an error message raises `CoreInputException`. Malformed responses raise `InvalidDataException`, including missing required fields or a rejection without an error message. Process failure and timeout also raise transport exceptions. The default request deadline is 30 seconds and cancellation terminates the process tree.
+`CalculateAsync` returns the Core calculation result. `CheckAsync` returns a verdict for the supplied input/candidate pair, including `Valid == false` for a mismatch. A version 1 response with `ok: false` and an error message raises `CoreInputException`. Malformed responses raise `InvalidDataException`, including missing required fields or a rejection without an error message. Process failure raises `InvalidOperationException`. The default request deadline is 30 seconds. When the deadline passes, the call raises `TimeoutException`; when the caller's token is cancelled, it raises `OperationCanceledException`. Both terminate the Core process tree. Responses with repeated property names are malformed.
 
 ## Linked statements
 
