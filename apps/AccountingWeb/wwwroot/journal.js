@@ -19,59 +19,82 @@ function isComplete(lines) {
   return lines.every(line => line.account && positiveAmount.test(normalizeAmount(line.amount)));
 }
 
-function createBalance(node, entry, lessonId) {
+// One debounced request per journal: Core returns the totals of every complete entry at once, so
+// opening a lesson with many entries costs one Core call instead of one per entry.
+function createTotals(lessonId) {
+  const indicators = new Map();
   let timer;
   let request;
 
-  function cancel() {
-    clearTimeout(timer);
-    request?.abort();
-    request = undefined;
+  function show(node, text, state = "") {
+    node.textContent = text;
+    node.dataset.state = state;
   }
 
-  async function fetchTotals(current) {
+  async function fetchTotals(current, pending) {
     try {
       const response = await fetch("/api/journal/totals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lessonId: lessonId(),
-          entries: [{
+          entries: pending.map(entry => ({
             id: entry.id, memo: "",
             lines: entry.lines.map(line => ({ account: line.account, side: line.side, amount: normalizeAmount(line.amount) })),
-          }],
+          })),
         }),
         signal: current.signal,
       });
       const result = await response.json();
       if (request !== current) return;
-      const total = response.ok ? result.totals.find(item => item.entry === entry.id) : undefined;
-      if (!total) throw new Error("No totals");
-      node.textContent = "借方 " + formatAmount(total.debit) + " ／ 貸方 " + formatAmount(total.credit);
-      node.dataset.state = total.balanced ? "balanced" : "mismatch";
+      if (!response.ok) throw new Error("No totals");
+      const totals = new Map(result.totals.map(total => [total.entry, total]));
+      for (const entry of pending) {
+        const total = totals.get(entry.id);
+        show(indicators.get(entry), total ? "借方 " + formatAmount(total.debit) + " ／ 貸方 " + formatAmount(total.credit)
+          : "借方・貸方の合計を計算できませんでした", total ? (total.balanced ? "balanced" : "mismatch") : "");
+      }
     } catch {
       if (request !== current) return;
-      node.textContent = "借方・貸方の合計を計算できませんでした";
-      node.dataset.state = "";
+      for (const entry of pending) show(indicators.get(entry), "借方・貸方の合計を計算できませんでした");
     }
   }
 
-  return () => {
-    cancel();
-    if (!isComplete(entry.lines)) {
-      node.textContent = "科目と金額を確認してください";
-      node.dataset.state = "";
-      return;
+  function schedule() {
+    clearTimeout(timer);
+    request?.abort();
+    request = undefined;
+    const pending = [];
+    for (const [entry, node] of indicators) {
+      if (isComplete(entry.lines)) {
+        show(node, "借方・貸方の合計を計算しています");
+        pending.push(entry);
+      } else {
+        show(node, "科目と金額を確認してください");
+      }
     }
-    node.textContent = "借方・貸方の合計を計算しています";
-    node.dataset.state = "";
+    if (pending.length === 0) return;
     const current = new AbortController();
     request = current;
-    timer = setTimeout(() => void fetchTotals(current), totalsDelay);
+    timer = setTimeout(() => void fetchTotals(current, pending), totalsDelay);
+  }
+
+  return {
+    track(entry, node) {
+      indicators.set(entry, node);
+      return schedule;
+    },
+    reset() {
+      clearTimeout(timer);
+      request?.abort();
+      request = undefined;
+      indicators.clear();
+    },
   };
 }
 
 export function createJournal(onEdit, lessonId) {
+  const totals = createTotals(lessonId);
   const container = byId("entries");
   const addEntry = byId("add-entry");
   const entryTemplate = byId("entry-template");
@@ -166,7 +189,7 @@ export function createJournal(onEdit, lessonId) {
     const lines = card.querySelector(".posting-lines");
     const balance = card.querySelector(".entry-balance");
     const addLine = card.querySelector(".add-line");
-    const updateBalance = createBalance(balance, entry, lessonId);
+    const updateBalance = totals.track(entry, balance);
     function refreshLines(focusIndex) {
       lines.replaceChildren(...entry.lines.map((line, lineIndex) =>
         makeLine(line, lineIndex, entry, refreshLines, updateBalance)));
@@ -184,6 +207,7 @@ export function createJournal(onEdit, lessonId) {
   }
 
   function render() {
+    totals.reset();
     container.replaceChildren(...entries.map(makeEntry));
     if (entries.length === 0) {
       const description = accounts.length
