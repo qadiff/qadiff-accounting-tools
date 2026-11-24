@@ -1,5 +1,11 @@
 # Scope and decisions
 
+## 2026-11-25, register arithmetic belongs to Core
+
+- Every register calculation (balances, cost layers, depreciation, disposals, control totals and reconciliation) runs in Core's `calculateRegister`. C# may parse and validate request shape, convert decimal text to integer minor-unit strings, map accounts, sort, and attach dates. It does not add, subtract, multiply, divide, round or compare amounts. Validation of amount signs, stock sufficiency, settlement limits and period ranges is Core's, reported as `CODE:eventId`.
+- Offset accounts that collide with the gain or loss account of an asset register are now rejected by Core (`OFFSET_ACCOUNT`); they were accepted before.
+- The reconciliation fields the page reads keep their names: Core's `ledger` and `ledgerDifference` are exposed as `draftGl` and `draftDifference`.
+
 ## 2026-11-25, SDK response strictness and timeout contract
 
 - Treat a response with repeated property names as malformed rather than accepting the last value, as Core does for requests.

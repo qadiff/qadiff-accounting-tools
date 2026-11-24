@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.0 working tree — registers calculated by Core — 2026-11-25
+
+- Add typed `calculateRegister` records and `CalculateRegisterAsync` to the SDK. Requests omit null properties because Core rejects properties that do not apply to an event kind.
+- Replace the Web register state machines, rounding helper and control totals with one Core call. The adapter keeps request validation, sorting, default offset accounts, unit conversion and date attachment. The HTTP contract and response shape are unchanged. Core's register error codes map to HTTP 400 `INVALID_REGISTER` with Japanese messages. Delete `RegistersStock.cs` and `RegistersAssets.cs`.
+- Extend the SDK regression with literal inventory and asset request JSON, a decoded response and malformed-response rejection.
+
 ## 0.1.0 working tree — SDK strictness and timeouts — 2026-11-25
 
 - Reject repeated property names in Core responses as `InvalidDataException`, matching Core's request check.

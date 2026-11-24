@@ -302,6 +302,78 @@ var draft = await core.CalculateDraftAsync(draftInput, new AppendingPolicy());
 if (draft.Before.Entries.Select(entry => entry.Id).Single() != "d1" || draft.Proposed.Entries.Count != 2 || draft.Proposed.Entries[1].Id != "adj")
     throw new Exception("Expected the original draft and the proposed entries to be retained.");
 
+// Register requests omit every property that does not apply, since Core rejects unlisted event properties.
+var jpy = new UnitDefinition("JPY", 0);
+var inventoryRegister = new SubsidiaryRegisterRequest("inventory", jpy, new(Control: "inventory", OpeningOffset: "opening-offset"),
+    [new("o1", "opening", Item: "A", Quantity: "3000000", Amount: "100"),
+     new("i1", "issue", Item: "A", Quantity: "1000000", Offset: "cost-of-goods-sold")],
+    Method: "fifo", Rounding: RoundingMode.HalfAwayFromZero, External: [new("inventory", "60")]);
+const string inventoryResponse = """
+    {"protocolVersion":1,"ok":true,"result":{
+      "movements":[
+        {"id":"o1","kind":"opening","item":"A","quantity":"3000000","amount":"100","balanceQuantity":"3000000","balanceAmount":"100"},
+        {"id":"i1","kind":"issue","item":"A","quantity":"1000000","amount":"33","balanceQuantity":"2000000","balanceAmount":"67",
+         "allocations":[{"receipt":"o1","quantity":"1000000","amount":"33"}]}],
+      "balances":[{"item":"A","quantity":"2000000","amount":"67","layers":[{"receipt":"o1","quantity":"2000000","amount":"67"}]}],
+      "opening":[{"account":"inventory","unit":"JPY","amount":"100"},{"account":"opening-offset","unit":"JPY","amount":"-100"}],
+      "entries":[{"id":"i1","postings":[{"account":"cost-of-goods-sold","unit":"JPY","amount":"33"},{"account":"inventory","unit":"JPY","amount":"-33"}]}],
+      "ledger":{"rows":[],"carryForward":[]},
+      "reconciliation":[{"account":"inventory","detail":"67","ledger":"67","ledgerDifference":"0","ledgerMatches":true,
+        "external":"60","externalDifference":"-7","externalMatches":false}]}}
+    """;
+RespondWith(inventoryResponse, request: """
+    {"protocolVersion":1,"operation":"calculateRegister","register":{
+      "type":"inventory","unit":{"id":"JPY","scale":0},"accounts":{"control":"inventory","openingOffset":"opening-offset"},
+      "events":[{"id":"o1","kind":"opening","item":"A","quantity":"3000000","amount":"100"},
+                {"id":"i1","kind":"issue","item":"A","quantity":"1000000","offset":"cost-of-goods-sold"}],
+      "method":"fifo","rounding":"halfAwayFromZero","external":[{"account":"inventory","amount":"60"}]}}
+    """);
+var inventory = await core.CalculateRegisterAsync(inventoryRegister);
+if (inventory.Movements[1].Allocations?.Single().Receipt != "o1" || inventory.Movements[1].Amount != "33" ||
+    inventory.Movements[0].Allocations is not null || inventory.Balances.Single().Layers?.Single().Quantity != "2000000" ||
+    inventory.Entries.Single().Id != "i1" || inventory.Opening.Count != 2 ||
+    inventory.Reconciliation.Single() is not { LedgerMatches: true, ExternalMatches: false, ExternalDifference: "-7" })
+    throw new Exception("Expected the inventory register result to be decoded.");
+
+var assetRegister = new SubsidiaryRegisterRequest("assets", jpy,
+    new(Cost: "fixed-asset-cost", Accumulated: "accumulated-depreciation", Gain: "asset-disposal-gain",
+        Loss: "asset-disposal-loss", OpeningOffset: "opening-offset"),
+    [new("a1", "acquire", Item: "M", Amount: "1000", Residual: "100", Life: 3, Offset: "cash"),
+     new("d1", "depreciate", Item: "M", Periods: 1, Offset: "depreciation-expense")],
+    Rounding: RoundingMode.HalfAwayFromZero);
+RespondWith("""
+    {"protocolVersion":1,"ok":true,"result":{
+      "movements":[
+        {"id":"a1","kind":"acquire","item":"M","gross":"1000","accumulated":"0","bookValue":"1000","elapsed":0},
+        {"id":"d1","kind":"depreciate","item":"M","gross":"1000","accumulated":"300","bookValue":"700","elapsed":1,"depreciation":"300"}],
+      "balances":[{"item":"M","gross":"1000","accumulated":"300","bookValue":"700","residual":"100","life":3,"elapsed":1,"disposed":false}],
+      "opening":[],"entries":[],"ledger":{"rows":[],"carryForward":[]},"reconciliation":[]}}
+    """, request: """
+    {"protocolVersion":1,"operation":"calculateRegister","register":{
+      "type":"assets","unit":{"id":"JPY","scale":0},
+      "accounts":{"accumulated":"accumulated-depreciation","cost":"fixed-asset-cost","gain":"asset-disposal-gain","loss":"asset-disposal-loss","openingOffset":"opening-offset"},
+      "events":[{"id":"a1","kind":"acquire","item":"M","amount":"1000","residual":"100","life":3,"offset":"cash"},
+                {"id":"d1","kind":"depreciate","item":"M","periods":1,"offset":"depreciation-expense"}],
+      "rounding":"halfAwayFromZero"}}
+    """);
+var assets = await core.CalculateRegisterAsync(assetRegister);
+if (assets.Movements[1].Depreciation != "300" || assets.Movements[1].Elapsed != 1 ||
+    assets.Balances.Single() is not { Disposed: false, Life: 3, BookValue: "700" })
+    throw new Exception("Expected the asset register result to be decoded.");
+
+foreach (var malformed in new[]
+{
+    inventoryResponse.Replace("""{"id":"o1","kind":"opening","item":"A","quantity":"3000000","amount":"100","balanceQuantity":"3000000","balanceAmount":"100"}""", "null"),
+    inventoryResponse.Replace("""[{"receipt":"o1","quantity":"1000000","amount":"33"}]""", "[null]"),
+    inventoryResponse.Replace("\"reconciliation\":[{", "\"reconciliation\":[null,{"),
+    inventoryResponse.Replace("\"ledger\":{\"rows\":[]", "\"ledger\":{\"rows\":[null]"),
+    inventoryResponse.Replace("\"entries\":", "\"entriez\":"),
+})
+{
+    RespondWith(malformed);
+    await ExpectException<InvalidDataException>(() => core.CalculateRegisterAsync(inventoryRegister), "malformed register result");
+}
+
 // Failure injection: a stub that answers only after a long delay and records its process id.
 var pidFile = Path.Combine(Path.GetTempPath(), $"qadiff-protocol-regression-{Environment.ProcessId}.pid");
 try

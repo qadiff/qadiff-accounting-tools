@@ -57,3 +57,44 @@ public sealed record PolicyCalculation(
     AccountingInput Before, AccountingInput Proposed, AccountingResult Result);
 
 public sealed class CoreInputException(string message) : Exception(message);
+
+// Subsidiary registers (Core SPEC section 11). Optional properties are null when they do not apply and are
+// omitted from the request; amounts and quantities are canonical integer strings in minor units.
+public sealed record RegisterAccounts(
+    string? Control = null, string? OpeningOffset = null, string? Cost = null,
+    string? Accumulated = null, string? Gain = null, string? Loss = null);
+public sealed record RegisterSourceEvent(
+    string Id, string Kind, string? Party = null, string? Document = null, string? Item = null,
+    string? Quantity = null, string? Amount = null, string? Residual = null, int? Life = null,
+    string? Accumulated = null, int? Periods = null, string? Proceeds = null, string? Offset = null,
+    int? DueDay = null);
+public sealed record ExternalBalance(string Account, string Amount);
+/// <summary>The request of one register: <c>Type</c> is receivables, payables, inventory or assets.</summary>
+public sealed record SubsidiaryRegisterRequest(
+    string Type, UnitDefinition Unit, RegisterAccounts Accounts, IReadOnlyList<RegisterSourceEvent> Events,
+    string? Method = null, RoundingMode? Rounding = null, int? AsOfDay = null,
+    IReadOnlyList<ExternalBalance>? External = null);
+
+public sealed record RegisterLot(string Quantity, string Amount, string? Receipt = null);
+public sealed record RegisterDocument(string Document, string Original, string Balance, int? DueDay = null, int? OverdueDays = null);
+/// <summary>A union over the register types: properties that do not apply to the event are null.</summary>
+public sealed record RegisterMovement(
+    string Id, string Kind, string? Party = null, string? Document = null, string? Item = null,
+    string? Quantity = null, string? Amount = null, string? Balance = null,
+    string? BalanceQuantity = null, string? BalanceAmount = null, IReadOnlyList<RegisterLot>? Allocations = null,
+    string? Gross = null, string? Accumulated = null, string? BookValue = null, int? Elapsed = null,
+    string? Depreciation = null, string? DisposedCost = null, string? DisposedAccumulated = null,
+    string? Proceeds = null, string? GainOrLoss = null);
+/// <summary>A union over the register types: a party with documents, an item with stock, or an asset.</summary>
+public sealed record RegisterBalance(
+    string? Party = null, string? Balance = null, IReadOnlyList<RegisterDocument>? Documents = null,
+    string? Item = null, string? Quantity = null, string? Amount = null, IReadOnlyList<RegisterLot>? Layers = null,
+    string? Gross = null, string? Accumulated = null, string? BookValue = null, string? Residual = null,
+    int? Life = null, int? Elapsed = null, bool? Disposed = null);
+public sealed record RegisterReconciliation(
+    string Account, string Detail, string Ledger, string LedgerDifference, bool LedgerMatches,
+    string? External = null, string? ExternalDifference = null, bool? ExternalMatches = null);
+public sealed record RegisterResult(
+    IReadOnlyList<RegisterMovement> Movements, IReadOnlyList<RegisterBalance> Balances,
+    IReadOnlyList<Posting> Opening, IReadOnlyList<JournalEntry> Entries, AccountingResult Ledger,
+    IReadOnlyList<RegisterReconciliation> Reconciliation);

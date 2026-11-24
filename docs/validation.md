@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-25, registers calculated by Core
+
+Local checks used macOS arm64 and .NET SDK 10, with a frozen Core binary that implements `calculateRegister`.
+
+- `dotnet build` of `examples/CSharpDemo` and `apps/AccountingWeb` finished with zero warnings and errors.
+- `dotnet run --project tests/ProtocolRegression` passed, including literal inventory and asset register request JSON, a decoded inventory and asset response, and malformed register responses (null movement, null allocation, null reconciliation row, null ledger row, missing entries) rejected as `InvalidDataException`.
+- `dotnet run --no-build --project examples/CSharpDemo -- <native Core> --statements` passed.
+- `specs/registers.spec.ts` in the companion project passed (7 tests) against the Web host and the frozen Core, unchanged.
+- The full companion suite (321 Playwright tests) passed against the Web host and the frozen Core, unchanged.
+
 ## 2026-11-25, SDK strictness, timeouts and request wire formats
 
 Local checks used macOS arm64 and .NET SDK 10.

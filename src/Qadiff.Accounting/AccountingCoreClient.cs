@@ -10,6 +10,7 @@ public sealed class AccountingCoreClient
 {
     private static readonly JsonSerializerOptions RequestJson = new(JsonSerializerDefaults.Web)
     {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         Converters =
         {
             new JsonStringEnumConverter<AccountKind>(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
@@ -40,6 +41,14 @@ public sealed class AccountingCoreClient
         var response = await SendAsync<AccountingResult>(new { protocolVersion = 1, operation = "calculate", input }, ct);
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
         CheckLedger(result);
+        return result;
+    }
+
+    public async Task<RegisterResult> CalculateRegisterAsync(SubsidiaryRegisterRequest register, CancellationToken ct = default)
+    {
+        var response = await SendAsync<RegisterResult>(new { protocolVersion = 1, operation = "calculateRegister", register }, ct);
+        var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
+        CheckRegister(result);
         return result;
     }
 
@@ -130,6 +139,18 @@ public sealed class AccountingCoreClient
     {
         if (section.Lines.Any(line => line is null))
             throw new InvalidDataException("Core statement section contained a null line.");
+    }
+
+    private static void CheckRegister(RegisterResult result)
+    {
+        if (result.Movements.Any(row => row is null || row.Allocations?.Any(lot => lot is null) == true) ||
+            result.Balances.Any(row => row is null || row.Documents?.Any(document => document is null) == true ||
+                row.Layers?.Any(lot => lot is null) == true) ||
+            result.Opening.Any(posting => posting is null) ||
+            result.Entries.Any(entry => entry is null || entry.Postings.Any(posting => posting is null)) ||
+            result.Reconciliation.Any(row => row is null))
+            throw new InvalidDataException("Core register result contained a null element.");
+        CheckLedger(result.Ledger);
     }
 
     private static void CheckLedger(AccountingResult result)
