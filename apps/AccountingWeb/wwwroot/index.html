@@ -214,6 +214,8 @@
           </div>
           <div id="break-even" class="break-even" hidden>
             <h3>損益分岐図</h3>
+            <p id="cvp-error" class="cvp-error" role="alert" hidden>損益分岐図を読み込めませんでした。例題を選び直してください。</p>
+            <div id="cvp-body" hidden>
             <canvas id="cvp-chart" width="720" height="310" aria-hidden="true"></canvas>
             <p class="cvp-legend"><span>■ 売上高</span><span>■ 総費用</span><span>● 損益分岐点</span></p>
             <label class="cvp-volume" for="cvp-quantity">販売数量 <output id="cvp-volume"></output></label>
@@ -223,6 +225,7 @@
               <div><dt>総費用</dt><dd id="cvp-cost"></dd></div>
               <div><dt>利益</dt><dd id="cvp-profit"></dd></div>
             </dl>
+            </div>
           </div>
           <form id="worksheet-form">
             <div id="questions"></div>

@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.0 working tree — review fixes for the worksheet views — 2026-11-25
+
+- Add `LiabilitiesAndEquity` to `UnitWorksheet` and `Ticks` to `CostVolumeProfitResult`; the client rejects a result without five ticks. The balance sheet's 負債・純資産合計 row now shows Core's `liabilitiesAndEquity` instead of `assets.total`.
+- Single-flight (a per-key `Lazy<Task>` removed on failure) for formula-question answers per lesson and for `GET /api/lessons/{id}/break-even`; successes are kept, failures are not.
+- `PeriodClosing.SideOf` is the one place a signed Core amount becomes a debit or credit column; the closing columns and the next opening both use it.
+- CVP chart: hidden with an error text until the table arrives, y axis and grid at Core's `ticks`, full-height quantity marker and an always-drawn, canvas-clipped break-even dot, no value comparisons. The journal indicator keeps its text while recalculating. `Math.` removed from catalog and journal scripts.
+
 ## 0.1.0 working tree — allowance, percentage totals and journal sums from Core — 2026-11-25
 
 - Allowance existing, difference, increase and release, the percentage total (both bases), exercise grading and the journal-comparison group sums no longer use C# arithmetic; they use Core `calculateExpressions` and text comparison. `RateDecimal` now carries canonical text.

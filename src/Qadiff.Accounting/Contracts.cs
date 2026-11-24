@@ -64,7 +64,7 @@ public sealed record WorksheetTotals(
 public sealed record TrialBalanceTotals(string Opening, string Debit, string Credit, string Closing);
 public sealed record UnitWorksheet(
     string Unit, IReadOnlyList<WorksheetRow> Rows, string Profit, WorksheetProfitLine ProfitLine,
-    WorksheetTotals Totals, TrialBalanceTotals TrialBalance);
+    WorksheetTotals Totals, TrialBalanceTotals TrialBalance, string LiabilitiesAndEquity);
 public sealed record AccountLedgerLine(string Entry, string Debit, string Credit, string Balance);
 public sealed record AccountLedger(
     string Account, string Unit, string Opening, IReadOnlyList<AccountLedgerLine> Lines, string Closing);
@@ -78,9 +78,9 @@ public sealed record CostVolumeProfitRow(int Quantity, string Sales, string Tota
 /// <summary>An exact fraction in lowest terms and its rounded amount at <c>Scale</c>.</summary>
 public sealed record RoundedFraction(string Numerator, string Denominator, string Amount, int Scale);
 public sealed record BreakEvenPoint(RoundedFraction Quantity, RoundedFraction Sales);
-/// <summary><c>BreakEven</c> is null when the price does not exceed the variable cost.</summary>
+/// <summary><c>Ticks</c> are the five whole-unit y-axis values maxAmount x k/4 (k = 0..4). <c>BreakEven</c> is null when the price does not exceed the variable cost.</summary>
 public sealed record CostVolumeProfitResult(
-    IReadOnlyList<CostVolumeProfitRow> Rows, string MaxAmount, BreakEvenPoint? BreakEven = null);
+    IReadOnlyList<CostVolumeProfitRow> Rows, string MaxAmount, IReadOnlyList<string> Ticks, BreakEvenPoint? BreakEven = null);
 
 /// <summary>A trusted, external transformation of draft entries. It has no authority to post.</summary>
 public interface IDraftJournalPolicy

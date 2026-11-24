@@ -1,5 +1,10 @@
 # Executed validation
 
+## 2026-11-25, review fixes for the worksheet views
+
+- Built the C# demo and Web app with zero warnings; ran ProtocolRegression (now covering `ticks` and `liabilitiesAndEquity`) against the stub.
+- In the companion project: `npm run typecheck` and `npm run test:unit` (7 tests) passed; the full Playwright suite (325 tests) passed twice in a row with the local Core binary, with no flaky test. The curriculum comparison now also checks `worksheet`, `accountLedgers` and `entryTotals` against the independent TypeScript reference.
+
 ## 2026-11-25, allowance, percentage totals and journal sums from Core
 
 - Built the C# demo and Web app with zero warnings; ran ProtocolRegression and the demo `--statements` check against the local Core binary.

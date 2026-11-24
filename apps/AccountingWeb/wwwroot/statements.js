@@ -79,7 +79,7 @@ export function createReports() {
     });
   });
 
-  function show({ profitAndLoss: pl, balanceSheet: bs, cashFlow: cs }, names) {
+  function show({ profitAndLoss: pl, balanceSheet: bs, cashFlow: cs }, worksheet, names) {
     value(byId("overview-income"), pl.netIncome);
     value(byId("overview-assets"), bs.assets.total);
     value(byId("overview-cash"), cs.closingCash);
@@ -90,9 +90,7 @@ export function createReports() {
       ...sectionRows("費用", pl.expenses, names, "費用合計", "pl-expenses"),
       amountRow("当期純利益", pl.netIncome, { className: "total", testId: "pl-net-income" }),
     ]));
-    // Core proves assets = liabilities + total equity for every balance sheet it returns (guarantee G12),
-    // so the total is shown from Core rather than added here.
-    const liabilitiesAndEquity = bs.assets.total;
+    // The liabilities-and-equity total is Core's `liabilitiesAndEquity` from the worksheet, not a sum made here.
     const unclosedIncome = bs.openingUnclosedIncome === "0" ? []
       : [amountRow("期首の未振替損益", bs.openingUnclosedIncome)];
     panels[1].replaceChildren(bookTable([
@@ -102,7 +100,7 @@ export function createReports() {
       ...unclosedIncome,
       amountRow("当期純利益（PLから）", bs.periodNetIncome, { testId: "bs-period-net-income" }),
       amountRow("純資産合計", bs.totalEquity, { className: "subtotal", testId: "bs-total-equity" }),
-      amountRow("負債・純資産合計", liabilitiesAndEquity, { className: "total" }),
+      amountRow("負債・純資産合計", worksheet.liabilitiesAndEquity, { className: "total" }),
       amountRow("うち現金・預金", bs.cashAndEquivalents, { testId: "bs-cash" }),
     ]));
     panels[2].replaceChildren(bookTable([

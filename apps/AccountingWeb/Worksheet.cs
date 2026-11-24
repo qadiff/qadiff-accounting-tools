@@ -25,7 +25,7 @@ internal sealed partial class Worksheet
     private readonly AccountingCoreClient core;
     private readonly ConcurrencyLimiter capacity;
     private readonly Dictionary<string, LessonQuestion> questions;
-    private volatile IReadOnlyDictionary<string, string>? formulaAnswers;
+    private readonly SingleFlight<string, IReadOnlyDictionary<string, string>> formulaAnswers = new();
 
     public Worksheet(Lesson lesson, LessonLedger ledger, AccountingCoreClient core, ConcurrencyLimiter capacity)
     {
@@ -63,10 +63,13 @@ internal sealed partial class Worksheet
         }).ToArray();
     }
 
-    private async Task<IReadOnlyDictionary<string, string>> ExpectedFormulaAnswersAsync(CancellationToken ct)
+    // One Core call per lesson however many first gradings arrive together; a failure is not cached.
+    private Task<IReadOnlyDictionary<string, string>> ExpectedFormulaAnswersAsync(CancellationToken ct) =>
+        formulaAnswers.GetAsync(lesson.Id, LoadFormulaAnswersAsync, ct);
+
+    private async Task<IReadOnlyDictionary<string, string>> LoadFormulaAnswersAsync()
     {
-        if (formulaAnswers is { } cached)
-            return cached;
+        var ct = CancellationToken.None;
         var requests = questions.Values.Where(question => question.Formula is not null)
             .Select(question => new ExpressionRequest(question.Id, question.Formula!)).ToArray();
         var (input, reporting) = ledger.Prepare(lesson.Entries);
@@ -84,7 +87,7 @@ internal sealed partial class Worksheet
                 throw new InvalidDataException($"Non-integer answer in {lesson.Id}/{value.Id}.");
             answers[value.Id] = value.Numerator;
         }
-        return formulaAnswers = answers; // Only successes are cached; a failure above leaves the field unset.
+        return answers;
     }
 
     [GeneratedRegex(@"^[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$", RegexOptions.CultureInvariant)]

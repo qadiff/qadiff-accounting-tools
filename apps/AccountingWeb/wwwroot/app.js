@@ -66,7 +66,7 @@ function cancelCalculation() {
 }
 
 function showReports(statement, ledger, entries, book) {
-  reports.show(statement, names);
+  reports.show(statement, book.worksheet, names);
   books.show(ledger, names, entries, book);
   status.textContent = "3表を更新しました。";
 }

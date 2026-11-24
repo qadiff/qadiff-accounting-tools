@@ -48,17 +48,31 @@ internal static class PeriodClosing
             new(temporary, summary, FreshId("period-close-income", entryIds)), ct);
         var second = await core.CalculateClosingAsync(input with { Entries = [.. input.Entries, .. first.ClosingEntries] },
             new([summary], request.ClosingAccount!, FreshId("period-close-equity", entryIds)), ct);
-        var opening = second.Ledger.CarryForward.Select(posting => posting.Amount.StartsWith('-')
-            ? new OpeningLine(posting.Account, PostingSide.Credit, posting.Amount[1..])
-            : new OpeningLine(posting.Account, PostingSide.Debit, posting.Amount)).ToArray();
+        var opening = second.Ledger.CarryForward.Select(posting =>
+        {
+            var (side, magnitude) = SideOf(posting.Amount);
+            return new OpeningLine(posting.Account, side, magnitude);
+        }).ToArray();
         return new(summary, request.ClosingAccount!, statement, unadjusted, adjusted,
             [.. first.ClosingEntries, .. second.ClosingEntries], second.Ledger, opening,
             [.. first.ClosingEntries.Concat(second.ClosingEntries).Select(entry => (IReadOnlyList<ClosingColumn>)entry.Postings
-                .Select(posting => posting.Amount.StartsWith('-')
-                    ? new ClosingColumn(posting.Account, "0", posting.Amount[1..])
-                    : new ClosingColumn(posting.Account, posting.Amount, "0")).ToArray())],
+                .Select(posting =>
+                {
+                    var (side, magnitude) = SideOf(posting.Amount);
+                    return new ClosingColumn(posting.Account, side == PostingSide.Debit ? magnitude : "0",
+                        side == PostingSide.Credit ? magnitude : "0");
+                }).ToArray())],
             worksheet, book.AccountLedgers);
     }
+
+    /// <summary>
+    /// The one place a canonical signed Core amount is shown as a debit or credit column: a leading "-" means
+    /// credit and the rest is the magnitude, a bare amount is a debit. This is presentation of a value Core
+    /// already computed (closing entry postings and the carry-forward are signed debit-minus-credit); it does no
+    /// arithmetic and must not be copied elsewhere. See docs/scope-and-decisions.md, 2026-11-25.
+    /// </summary>
+    internal static (PostingSide Side, string Magnitude) SideOf(string amount) =>
+        amount.StartsWith('-') ? (PostingSide.Credit, amount[1..]) : (PostingSide.Debit, amount);
 
     private static string FreshId(string prefix, HashSet<string> used)
     {

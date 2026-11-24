@@ -166,6 +166,8 @@ public sealed class AccountingCoreClient
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
         if (result.Rows.Any(row => row is null))
             throw new InvalidDataException("Core result contained a null cost-volume-profit row.");
+        if (result.Ticks.Count != 5 || result.Ticks.Any(tick => tick is null))
+            throw new InvalidDataException("Core result did not contain five cost-volume-profit ticks.");
         return result;
     }
 

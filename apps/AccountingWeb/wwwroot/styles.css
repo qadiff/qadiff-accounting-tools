@@ -386,6 +386,7 @@ section { scroll-margin-top: 1.25rem; }
 .break-even { border: 1px solid var(--line); border-radius: .62rem; padding: .73rem .88rem; margin-bottom: .9rem; }
 .break-even h3 { font-size: .94rem; color: var(--green-dark); margin-bottom: .4rem; }
 .break-even canvas { display: block; width: min(100%, 45rem); height: auto; }
+.cvp-error { color: var(--red); font-size: .85rem; }
 .cvp-legend { display: flex; flex-wrap: wrap; gap: .25rem .8rem; margin-bottom: .55rem; color: var(--muted); font-size: .79rem; }
 .cvp-legend span:first-child { color: var(--green); }
 .cvp-legend span:nth-child(2) { color: #974819; }

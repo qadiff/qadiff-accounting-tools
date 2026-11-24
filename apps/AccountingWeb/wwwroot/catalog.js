@@ -1,6 +1,8 @@
 import { byId, element } from "./dom.js";
 
 const pageSize = 8;
+// The zero-based page that holds a zero-based list position.
+const pageOf = position => (position - position % pageSize) / pageSize;
 const normalize = value => value.normalize("NFKC").toLowerCase().trim();
 
 export function createCatalog(onSelect) {
@@ -45,7 +47,7 @@ export function createCatalog(onSelect) {
         updateFilters();
         matches = matchingLessons();
       }
-      page = Math.floor(matches.indexOf(lesson) / pageSize);
+      page = pageOf(matches.indexOf(lesson));
       render();
     }
 
@@ -84,11 +86,12 @@ export function createCatalog(onSelect) {
   function render() {
     const matches = matchingLessons();
     const start = page * pageSize;
-    list.replaceChildren(...matches.slice(start, start + pageSize).map(makeTopicButton));
+    const shown = matches.slice(start, start + pageSize);
+    list.replaceChildren(...shown.map(makeTopicButton));
     if (matches.length === 0)
       list.append(element("p", "該当する教材がありません。", "topic-empty"));
     const counter = matches.length > pageSize
-      ? (start + 1) + "–" + Math.min(start + pageSize, matches.length) + " / " + matches.length + "題"
+      ? (start + 1) + "–" + (start + shown.length) + " / " + matches.length + "題"
       : matches.length + "題";
     byId("lesson-count").textContent = counter;
     previous.disabled = start === 0;
@@ -183,7 +186,7 @@ export function createCatalog(onSelect) {
       }));
       const requested = new URL(location.href).searchParams.get("lesson");
       const initial = byLessonId.get(requested) ?? lessons[0];
-      page = Math.floor(lessons.indexOf(initial) / pageSize);
+      page = pageOf(lessons.indexOf(initial));
       controls.forEach(control => { control.disabled = false; });
       updateFilters();
       renderCoverage(coverage);

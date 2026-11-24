@@ -54,6 +54,7 @@ var catalog = lessons.Select(lesson => new
     }).ToArray()
 }).ToArray();
 var ledgers = lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
+var breakEvenTables = new SingleFlight<string, CostVolumeProfitResult>();
 using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
 {
     PermitLimit = 2,
@@ -194,13 +195,21 @@ app.MapGet("/api/lessons/{lessonId}/break-even", async (string lessonId, Cancell
 {
     if (lessons.FirstOrDefault(lesson => lesson.Id == lessonId)?.BreakEven is not { } chart)
         return Error(404, "UNKNOWN_BREAK_EVEN", "この例題に損益分岐図はありません。");
-    using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
-    if (!lease.IsAcquired)
-        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
     try
     {
-        return Results.Ok(await core.CalculateCostVolumeProfitAsync(chart.Price, chart.VariableCost, chart.FixedCost,
-            chart.MaxQuantity, new RoundingRule(RoundingMode.HalfAwayFromZero, 4), ct));
+        // The table is constant per lesson: one Core call, shared by concurrent requests and kept after a success.
+        return Results.Ok(await breakEvenTables.GetAsync(lessonId, async () =>
+        {
+            using var lease = await coreCapacity.AcquireAsync();
+            if (!lease.IsAcquired)
+                throw new CoreBusyException();
+            return await core.CalculateCostVolumeProfitAsync(chart.Price, chart.VariableCost, chart.FixedCost,
+                chart.MaxQuantity, new RoundingRule(RoundingMode.HalfAwayFromZero, 4));
+        }, ct));
+    }
+    catch (CoreBusyException)
+    {
+        return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or

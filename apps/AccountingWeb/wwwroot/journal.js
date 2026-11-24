@@ -14,6 +14,7 @@ function normalizeAmount(raw) {
 // An entry's debit and credit totals come from Core (/api/journal/totals); the browser only checks that
 // every line has an account and a well-formed amount before asking.
 const totalsDelay = 250;
+const calculating = "借方・貸方の合計を計算しています";
 
 function isComplete(lines) {
   return lines.every(line => line.account && positiveAmount.test(normalizeAmount(line.amount)));
@@ -67,7 +68,9 @@ function createTotals(lessonId) {
     const pending = [];
     for (const [entry, node] of indicators) {
       if (isComplete(entry.lines)) {
-        show(node, "借方・貸方の合計を計算しています");
+        // A shown result (or the calculating text) stays until the new response replaces it, so the line does
+        // not flicker on every edit. An entry that was incomplete, failed or is new has no result to keep.
+        if (!node.dataset.state && node.textContent !== calculating) show(node, calculating);
         pending.push(entry);
       } else {
         show(node, "科目と金額を確認してください");
@@ -148,7 +151,7 @@ export function createJournal(onEdit, lessonId) {
     remove.setAttribute("aria-label", "明細" + (index + 1) + "を削除");
     remove.addEventListener("click", () => {
       entry.lines.splice(index, 1);
-      refreshLines(Math.min(index, entry.lines.length - 1));
+      refreshLines(index < entry.lines.length ? index : entry.lines.length - 1);
       onEdit();
     });
     return row;
@@ -181,7 +184,7 @@ export function createJournal(onEdit, lessonId) {
     remove.addEventListener("click", () => {
       entries.splice(index, 1);
       render();
-      const nextCard = container.children[Math.min(index, entries.length - 1)];
+      const nextCard = container.children[index < entries.length ? index : entries.length - 1];
       (nextCard?.querySelector(".entry-memo") ?? addEntry).focus();
       onEdit();
     });

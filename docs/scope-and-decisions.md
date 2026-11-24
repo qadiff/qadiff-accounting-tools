@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-25, signed Core amounts as debit or credit columns
+
+- Presentation boundary: the host may show a canonical signed Core amount as a debit or credit column by its leading `-` (credit, with the rest as magnitude; otherwise debit). It is implemented once, in `PeriodClosing.SideOf`, and the closing columns and next opening both use it. Nothing else may split, add or compare amounts.
+- Browser scripts format, compare strings, pick by index and convert Core values to canvas pixels. The liabilities-and-equity total and the chart's y-axis ticks come from Core. The companion project's `Math.`/`Number(` check is a coarse guard, not a proof.
+
 ## 2026-11-25, allowance, percentage totals and journal sums belong to Core
 
 - The user's rule that every accounting calculation happens in Core now covers these Web paths. The host may group, pick accounts, build expression tokens from text, pass Core values on and compare canonical text or a leading minus sign.

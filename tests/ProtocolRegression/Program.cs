@@ -432,7 +432,7 @@ const string worksheetResponse = """
         "rows":[{"account":"cash","trialDebit":"5","trialCredit":"0","adjustmentDebit":"2","adjustmentCredit":"0","incomeDebit":"0","incomeCredit":"0","positionDebit":"7","positionCredit":"0"}],
         "profitLine":{"incomeDebit":"7","incomeCredit":"0","positionDebit":"0","positionCredit":"7"},
         "totals":{"trialDebit":"5","trialCredit":"5","adjustmentDebit":"2","adjustmentCredit":"2","incomeDebit":"7","incomeCredit":"7","positionDebit":"7","positionCredit":"7"},
-        "trialBalance":{"opening":"0","debit":"7","credit":"7","closing":"0"}}],
+        "trialBalance":{"opening":"0","debit":"7","credit":"7","closing":"0"},"liabilitiesAndEquity":"7"}],
       "accountLedgers":[{"account":"cash","unit":"JPY","opening":"0","closing":"7",
         "lines":[{"entry":"e1","debit":"5","credit":"0","balance":"5"},{"entry":"e2","debit":"2","credit":"0","balance":"7"}]}],
       "entryTotals":[{"entry":"e1","unit":"JPY","debit":"5","credit":"5","balanced":true}]}}
@@ -446,7 +446,7 @@ RespondWith(worksheetResponse, request: $$$"""
      "adjustingEntries":["e2"]}
     """);
 var worksheet = await core.CalculateWorksheetAsync(worksheetInput, worksheetReporting, ["e2"]);
-if (worksheet.Worksheets.Single() is not { Profit: "7", ProfitLine.PositionCredit: "7", TrialBalance.Debit: "7", Totals.PositionDebit: "7" } sheet ||
+if (worksheet.Worksheets.Single() is not { Profit: "7", ProfitLine.PositionCredit: "7", TrialBalance.Debit: "7", Totals.PositionDebit: "7", LiabilitiesAndEquity: "7" } sheet ||
     sheet.Rows.Single() is not { Account: "cash", TrialDebit: "5", AdjustmentDebit: "2", PositionDebit: "7" } ||
     worksheet.AccountLedgers.Single() is not { Closing: "7", Lines: [{ Entry: "e1", Balance: "5" }, { Entry: "e2", Balance: "7" }] } ||
     worksheet.EntryTotals.Single() is not { Entry: "e1", Balanced: true, Debit: "5", Credit: "5" })
@@ -467,6 +467,8 @@ foreach (var malformed in new[]
     worksheetResponse.Replace("\"entryTotals\":[{", "\"entryTotals\":[null,{"),
     worksheetResponse.Replace("\"profitLine\"", "\"profitLinez\""),
     worksheetResponse.Replace("\"profit\":\"7\"", "\"profit\":7"),
+    worksheetResponse.Replace(",\"liabilitiesAndEquity\":\"7\"", ""),
+    worksheetResponse.Replace("\"liabilitiesAndEquity\":\"7\"", "\"liabilitiesAndEquity\":7"),
     worksheetResponse.Replace("\"balanced\":true", "\"balanced\":\"true\""),
     worksheetResponse.Replace("\"balanced\":true", "\"balanced\":true,\"balanced\":false")
 })
@@ -509,17 +511,17 @@ var cvpRounding = new RoundingRule(RoundingMode.HalfAwayFromZero, 0);
 RespondWith("""
     {"protocolVersion":1,"ok":true,"result":{
       "rows":[{"quantity":0,"sales":"0","totalCost":"10","profit":"-10"},{"quantity":1,"sales":"30","totalCost":"15","profit":"15"}],
-      "maxAmount":"30",
+      "maxAmount":"30","ticks":["0","8","15","23","30"],
       "breakEven":{"quantity":{"numerator":"2","denominator":"3","amount":"1","scale":0},"sales":{"numerator":"20","denominator":"1","amount":"20","scale":0}}}}
     """, request: """
     {"protocolVersion":1,"operation":"calculateCostVolumeProfit","price":"30","variableCost":"5","fixedCost":"10","maxQuantity":1,
      "rounding":{"mode":"halfAwayFromZero","scale":0}}
     """);
 var cvp = await core.CalculateCostVolumeProfitAsync("30", "5", "10", 1, cvpRounding);
-if (cvp is not { MaxAmount: "30", Rows: [{ Quantity: 0, TotalCost: "10", Profit: "-10" }, { Quantity: 1, Sales: "30" }],
+if (cvp is not { MaxAmount: "30", Ticks: ["0", "8", "15", "23", "30"], Rows: [{ Quantity: 0, TotalCost: "10", Profit: "-10" }, { Quantity: 1, Sales: "30" }],
         BreakEven: { Quantity: { Numerator: "2", Denominator: "3", Amount: "1", Scale: 0 }, Sales.Amount: "20" } })
     throw new Exception("Expected the cost-volume-profit result to be decoded.");
-RespondWith("""{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0"}}""");
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0","ticks":["0","0","0","0","0"]}}""");
 if ((await core.CalculateCostVolumeProfitAsync("5", "5", "0", 0, cvpRounding)).BreakEven is not null)
     throw new Exception("Expected no break-even when the price does not exceed the variable cost.");
 RespondWith("""{"protocolVersion":1,"ok":false,"error":"CVP_AMOUNT"}""");
@@ -529,10 +531,12 @@ foreach (var malformed in new[]
 {
     """{"protocolVersion":1,"ok":true}""",
     """{"protocolVersion":1,"ok":true,"result":{"rows":[]}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"rows":[null],"maxAmount":"0"}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":"0","sales":"0","totalCost":"0","profit":"0"}],"maxAmount":"0"}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":0,"sales":"0","totalCost":"0"}],"maxAmount":"0"}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0","breakEven":{"quantity":{"numerator":"1","denominator":"1","amount":"1","scale":0}}}}"""
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0"}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0","ticks":["0","0","0","0"]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[null],"maxAmount":"0","ticks":["0","0","0","0","0"]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":"0","sales":"0","totalCost":"0","profit":"0"}],"maxAmount":"0","ticks":["0","0","0","0","0"]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[{"quantity":0,"sales":"0","totalCost":"0"}],"maxAmount":"0","ticks":["0","0","0","0","0"]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"rows":[],"maxAmount":"0","ticks":["0","0","0","0","0"],"breakEven":{"quantity":{"numerator":"1","denominator":"1","amount":"1","scale":0}}}}"""
 })
 {
     RespondWith(malformed);
