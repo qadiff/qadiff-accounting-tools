@@ -150,7 +150,7 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
         Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
 });
 app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken ct) =>
@@ -188,7 +188,7 @@ app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
         Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
 });
 app.MapGet("/api/lessons/{lessonId}/break-even", async (string lessonId, CancellationToken ct) =>
@@ -215,7 +215,7 @@ app.MapGet("/api/lessons/{lessonId}/break-even", async (string lessonId, Cancell
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
         Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
 });
 app.MapPost("/api/calculate", (HttpRequest request, CancellationToken ct) => RunBook(request, BookOperation.Statements, ct));
@@ -304,13 +304,13 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
                     return Error(422, "CASH_TRANSFER_UNBALANCED", "資金振替に指定した明細の借方と貸方の合計を一致させてください。", entryId);
             }
         }
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
         exception is IOException or InvalidDataException or InvalidOperationException or
         Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
 }
 
@@ -337,7 +337,7 @@ async Task<IResult> RunRate(RateCalculationRequest request, RoundingSettings set
         exception is CoreInputException or IOException or InvalidDataException or InvalidOperationException or
         Win32Exception or UnauthorizedAccessException or OperationCanceledException or TimeoutException)
     {
-        return CoreUnavailable(app.Logger, exception);
+        return CoreFailure(app.Logger, exception);
     }
 }
 
@@ -370,8 +370,12 @@ static async Task<(T? Data, IResult? Error)> ReadJson<T>(HttpRequest request, Ca
 
 static IResult RequestTooLarge() => Error(413, "REQUEST_TOO_LARGE", "送信した仕訳データが大きすぎます。");
 
-static IResult CoreUnavailable(ILogger logger, Exception exception)
+// A rejection (CoreInputException) is caused by the submitted data and is the caller's to fix: 422.
+// Transport failures, timeouts and malformed responses are an outage: 503.
+static IResult CoreFailure(ILogger logger, Exception exception)
 {
+    if (exception is CoreInputException rejection)
+        return CoreRejection.Result(rejection);
     logger.LogError("Accounting Core calculation failed ({ErrorType}).", exception.GetType().Name);
     return Error(503, "CORE_UNAVAILABLE", "計算サービスを利用できません。時間をおいてもう一度お試しください。");
 }

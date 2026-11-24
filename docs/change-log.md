@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.0 working tree — Core input rejections are 422 — 2026-11-25
+
+- A `CoreInputException` with no specific mapping now responds with HTTP 422 `CORE_REJECTED` and Core's code in `coreCode` on every Web endpoint that calls Core (calculate, close, allowance, rates, answers, journal totals, break-even, registers). It was HTTP 503 `CORE_UNAVAILABLE`. Specific mappings and the 503 for transport failures, timeouts and malformed responses are unchanged.
+
 ## 0.1.0 working tree — review fixes for the worksheet views — 2026-11-25
 
 - Add `LiabilitiesAndEquity` to `UnitWorksheet` and `Ticks` to `CostVolumeProfitResult`; the client rejects a result without five ticks. The balance sheet's 負債・純資産合計 row now shows Core's `liabilitiesAndEquity` instead of `assets.total`.

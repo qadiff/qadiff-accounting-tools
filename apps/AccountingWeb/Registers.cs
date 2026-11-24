@@ -97,8 +97,12 @@ internal static partial class Registers
             {
                 return Error(400, "INVALID_REGISTER", rejection.Message, rejection.EventId);
             }
-            // A CoreInputException that reaches here is a Core rejection with no register message, so it is a service failure.
-            catch (Exception ex) when (!ct.IsCancellationRequested && ex is CoreInputException or IOException or
+            // A Core rejection with no register message is still caused by the submitted data, not by an outage.
+            catch (CoreInputException ex)
+            {
+                return CoreRejection.Result(ex);
+            }
+            catch (Exception ex) when (!ct.IsCancellationRequested && ex is IOException or
                 InvalidDataException or InvalidOperationException or Win32Exception or UnauthorizedAccessException or
                 OperationCanceledException or TimeoutException)
             {
