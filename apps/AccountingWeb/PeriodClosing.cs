@@ -6,7 +6,7 @@ internal sealed record ClosedPeriod(
     IReadOnlyList<JournalEntry> ClosingEntries, AccountingResult Closed, IReadOnlyList<OpeningLine> NextOpening,
     IReadOnlyList<IReadOnlyList<ClosingColumn>> ClosingColumns,
     UnitWorksheet Worksheet, IReadOnlyList<AccountLedger> AccountLedgers);
-/// <summary>A closing posting split into nonnegative debit and credit columns by the sign of its canonical amount.</summary>
+/// <summary>A closing posting as the nonnegative debit and credit columns that Core calculated.</summary>
 internal sealed record ClosingColumn(string Account, string Debit, string Credit);
 
 internal static class PeriodClosing
@@ -48,31 +48,21 @@ internal static class PeriodClosing
             new(temporary, summary, FreshId("period-close-income", entryIds)), ct);
         var second = await core.CalculateClosingAsync(input with { Entries = [.. input.Entries, .. first.ClosingEntries] },
             new([summary], request.ClosingAccount!, FreshId("period-close-equity", entryIds)), ct);
-        var opening = second.Ledger.CarryForward.Select(posting =>
-        {
-            var (side, magnitude) = SideOf(posting.Amount);
-            return new OpeningLine(posting.Account, side, magnitude);
-        }).ToArray();
-        return new(summary, request.ClosingAccount!, statement, unadjusted, adjusted,
-            [.. first.ClosingEntries, .. second.ClosingEntries], second.Ledger, opening,
-            [.. first.ClosingEntries.Concat(second.ClosingEntries).Select(entry => (IReadOnlyList<ClosingColumn>)entry.Postings
-                .Select(posting =>
-                {
-                    var (side, magnitude) = SideOf(posting.Amount);
-                    return new ClosingColumn(posting.Account, side == PostingSide.Debit ? magnitude : "0",
-                        side == PostingSide.Credit ? magnitude : "0");
-                }).ToArray())],
+        // Core shows each closing posting and each next-opening balance as debit and credit columns. The
+        // carry-forward is passed as one more entry; all of these entries come from Core.
+        JournalEntry[] closingEntries = [.. first.ClosingEntries, .. second.ClosingEntries];
+        var openingId = FreshId("period-next-opening", entryIds);
+        JournalEntry[] shown = second.Ledger.CarryForward.Count == 0 ? closingEntries
+            : [.. closingEntries, new JournalEntry(openingId, second.Ledger.CarryForward)];
+        var columns = (await CoreRejection.OnLessonData(core.CalculateEntryTotalsAsync(LessonLedger.Units, shown, ct))).Lines;
+        var opening = columns.Where(line => line.Entry == openingId).Select(line => line.Debit != "0"
+            ? new OpeningLine(line.Account, PostingSide.Debit, line.Debit)
+            : new OpeningLine(line.Account, PostingSide.Credit, line.Credit)).ToArray();
+        return new(summary, request.ClosingAccount!, statement, unadjusted, adjusted, closingEntries, second.Ledger, opening,
+            [.. closingEntries.Select(entry => (IReadOnlyList<ClosingColumn>)columns.Where(line => line.Entry == entry.Id)
+                .Select(line => new ClosingColumn(line.Account, line.Debit, line.Credit)).ToArray())],
             worksheet, book.AccountLedgers);
     }
-
-    /// <summary>
-    /// The one place a canonical signed Core amount is shown as a debit or credit column: a leading "-" means
-    /// credit and the rest is the magnitude, a bare amount is a debit. This is presentation of a value Core
-    /// already computed (closing entry postings and the carry-forward are signed debit-minus-credit); it does no
-    /// arithmetic and must not be copied elsewhere. See docs/scope-and-decisions.md, 2026-11-25.
-    /// </summary>
-    internal static (PostingSide Side, string Magnitude) SideOf(string amount) =>
-        amount.StartsWith('-') ? (PostingSide.Credit, amount[1..]) : (PostingSide.Debit, amount);
 
     private static string FreshId(string prefix, HashSet<string> used)
     {

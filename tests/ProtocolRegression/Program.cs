@@ -481,15 +481,18 @@ foreach (var malformed in new[]
 var totalsUnits = new UnitDefinition[] { new("JPY", 0) };
 var totalsEntries = new JournalEntry[] { new("draft", [new("cash", "JPY", "100"), new("sales", "JPY", "-40")]) };
 const string totalsResponse = """
-    {"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]}}
+    {"protocolVersion":1,"ok":true,"result":{"lines":[{"entry":"draft","account":"cash","unit":"JPY","debit":"100","credit":"0"},
+     {"entry":"draft","account":"sales","unit":"JPY","debit":"0","credit":"40"}],
+     "totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]}}
     """;
 RespondWith(totalsResponse, request: """
     {"protocolVersion":1,"operation":"calculateEntryTotals","units":[{"id":"JPY","scale":0}],
      "entries":[{"id":"draft","postings":[{"account":"cash","unit":"JPY","amount":"100"},{"account":"sales","unit":"JPY","amount":"-40"}]}]}
     """);
 var totals = await core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries);
-if (totals.Single() is not { Entry: "draft", Unit: "JPY", Debit: "100", Credit: "40", Balanced: false })
-    throw new Exception("Expected the entry totals to be decoded.");
+if (totals.Totals.Single() is not { Entry: "draft", Unit: "JPY", Debit: "100", Credit: "40", Balanced: false } ||
+    totals.Lines is not [{ Account: "cash", Debit: "100", Credit: "0" }, { Account: "sales", Debit: "0", Credit: "40" }])
+    throw new Exception("Expected the entry totals and posting columns to be decoded.");
 RespondWith("""{"protocolVersion":1,"ok":false,"error":"DUPLICATE_ENTRY_ID:draft"}""");
 await ExpectException<CoreInputException>(() => core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries),
     "entry totals rejection", "DUPLICATE_ENTRY_ID:draft");
@@ -498,6 +501,8 @@ foreach (var malformed in new[]
     """{"protocolVersion":1,"ok":true}""",
     """{"protocolVersion":1,"ok":true,"result":{}}""",
     """{"protocolVersion":1,"ok":true,"result":{"totals":[null]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"lines":[],"totals":[]}}""",
+    """{"protocolVersion":1,"ok":true,"result":{"lines":[{"entry":"draft","account":"sales","unit":"JPY","debit":"100","credit":"0"},{"entry":"draft","account":"cash","unit":"JPY","debit":"0","credit":"40"}],"totals":[]}}""",
     """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40"}]}}""",
     """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":100,"credit":"40","balanced":false}]}}"""
 })

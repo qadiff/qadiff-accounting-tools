@@ -188,7 +188,7 @@ app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken
         var all = await core.CalculateEntryTotalsAsync(LessonLedger.Units, entries, ct);
         return Results.Ok(new
         {
-            Totals = all.Where(total => total.Unit == LessonLedger.Unit)
+            Totals = all.Totals.Where(total => total.Unit == LessonLedger.Unit)
                 .Select(total => new { total.Entry, total.Debit, total.Credit, total.Balanced }).ToArray()
         });
     }

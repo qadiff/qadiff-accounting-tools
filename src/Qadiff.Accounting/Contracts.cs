@@ -69,6 +69,10 @@ public sealed record AccountLedgerLine(string Entry, string Debit, string Credit
 public sealed record AccountLedger(
     string Account, string Unit, string Opening, IReadOnlyList<AccountLedgerLine> Lines, string Closing);
 public sealed record EntryTotal(string Entry, string Unit, string Debit, string Credit, bool Balanced);
+/// <summary>One posting as nonnegative debit and credit columns, calculated by Core.</summary>
+public sealed record PostingColumns(string Entry, string Account, string Unit, string Debit, string Credit);
+/// <summary>Each entry's totals per unit, and every posting, in request order, as debit and credit columns.</summary>
+public sealed record EntryTotalsResult(IReadOnlyList<EntryTotal> Totals, IReadOnlyList<PostingColumns> Lines);
 public sealed record WorksheetResult(
     IReadOnlyList<UnitStatements> Statements, AccountingResult Ledger, IReadOnlyList<UnitWorksheet> Worksheets,
     IReadOnlyList<AccountLedger> AccountLedgers, IReadOnlyList<EntryTotal> EntryTotals);

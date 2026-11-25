@@ -144,7 +144,7 @@ public sealed class AccountingCoreClient
         return result;
     }
 
-    public async Task<IReadOnlyList<EntryTotal>> CalculateEntryTotalsAsync(
+    public async Task<EntryTotalsResult> CalculateEntryTotalsAsync(
         IReadOnlyList<UnitDefinition> units, IReadOnlyList<JournalEntry> entries, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(units);
@@ -154,7 +154,13 @@ public sealed class AccountingCoreClient
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
         if (result.Totals.Any(total => total is null))
             throw new InvalidDataException("Core result contained a null entry total.");
-        return result.Totals;
+        // The lines must be the request's postings in order, so callers can pair them by position.
+        var postings = entries.SelectMany(entry => entry.Postings.Select(posting => (entry.Id, posting))).ToArray();
+        if (result.Lines.Count != postings.Length || result.Lines.Zip(postings).Any(pair => pair.First is null ||
+                pair.First.Entry != pair.Second.Id || pair.First.Account != pair.Second.posting.Account ||
+                pair.First.Unit != pair.Second.posting.Unit))
+            throw new InvalidDataException("Core posting columns did not match the request.");
+        return result;
     }
 
     public async Task<CostVolumeProfitResult> CalculateCostVolumeProfitAsync(
@@ -310,7 +316,6 @@ public sealed class AccountingCoreClient
         throw new CoreInputException(response.Error);
     }
 
-    private sealed record EntryTotalsResult(IReadOnlyList<EntryTotal> Totals);
 
     private sealed record ExpressionsResult(IReadOnlyList<ExpressionValue> Values);
 

@@ -1,5 +1,9 @@
 # Scope and decisions
 
+## 2026-11-25 Debit and credit columns from Core
+
+- Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label.
+
 ## 2026-11-25, who owns a Core rejection, and local-only settings
 
 - A Core rejection of data the learner sent is the learner's to fix (422 `CORE_REJECTED`). A rejection of the app's own lesson data (formula answers, break-even tables, rate exercises, the example journal) is a defect in the app and is reported like an outage (503).

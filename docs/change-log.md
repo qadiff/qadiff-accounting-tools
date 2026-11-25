@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.0 working tree — debit and credit columns from Core — 2026-11-25
+
+- The SDK's `CalculateEntryTotalsAsync` returns `EntryTotalsResult` with the totals and Core's per-posting debit and credit columns, and checks that the columns follow the request's postings in order.
+- Period closing shows the closing entries and the next opening in Core's columns, one Core call for both. `PeriodClosing.SideOf`, which split a leading `-`, is removed.
+
 ## 0.1.0 working tree — browser guard parses the scripts — 2026-11-25
 
 - The worksheet check counts correct answers with `filter` instead of a counter, so the companion project's syntax-based arithmetic guard needs no extra allowed name.
