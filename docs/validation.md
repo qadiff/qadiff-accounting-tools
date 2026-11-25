@@ -1,5 +1,31 @@
 # Executed validation
 
+## 2026-11-25, number cultures and negative inputs
+
+- `npm run verify:all` in the companion project passed with Core 9eb9449, Tools e258e8b and the companion project aac8bda in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check (14 examples, 139 boundary cases);
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 20 unit tests and 422 Playwright tests in all projects.
+- New tests:
+  - `negative-inputs.spec.ts` (7 tests) covers the rejection of negative journal amounts, register values and allowance rates, with their codes and Japanese messages.
+  - `number-cultures.spec.ts` covers the culture endpoint and module, 37 reading cases, a display-to-reading round trip in each of the 7 supported cultures, header precedence and the 409 for an unknown culture, and de-DE journals, registers, answers, allowance rates and pages.
+- Each targeted test failed when its behaviour was broken, and the Tools tree was restored after each run:
+  - reading zero-led digit groups: 2 tests failed;
+  - preferring the cookie over the header: 3 tests failed;
+  - accepting a fraction in an integer answer: the `14100.0` test failed;
+  - the journal page not sending its culture: 1 test failed;
+  - pre-filling the allowance rate canonically: 1 test failed;
+  - accepting a `-` in a journal amount: 1 test failed.
+- Manual checks:
+  - `Accounting__NumberCultures` set to `xx-YY`, to an empty value or to `de-DE,,ja-JP` stopped the host at startup with an `InvalidOperationException`. `de-DE, ja-JP` started with `de-DE` as the default.
+  - Pages rendered in `ja-JP`, `de-DE` and `sv-SE` in Playwright's Chromium with no script errors.
+  - On this machine, .NET 10 (system ICU) and Node 24 (ICU 78) disagree on `fr-CH`'s decimal separator. This is why the browser writes the host's symbols.
+- Not covered by automated tests:
+  - a failure to load `/number-culture.js`, after which the page scripts do not run;
+  - a page restored from the back/forward cache, which Playwright's Chromium does not use (the header keeps such a page's requests in its own culture);
+  - `/api/journal/totals` failing with 503, where an unreadable entry shows that its totals could not be calculated rather than that it is incomplete.
+
 ## 2026-11-25, Core posting columns, lesson-data rejections and the browser guard
 
 - `npm run verify:all` in the companion project passed with Core a2ff076, Tools 8d15552 and the companion project b0ce9e8 in about 5 minutes. The run covered the Core build, Lean guards, the standard-axiom audit for 101 theorems, `leanchecker --fresh` for both roots, every Core suite and the schema check. It built the Tools projects with zero warnings, passed ProtocolRegression and ran the C# demo against Core. It also passed the typecheck, 20 unit tests and the full Playwright suite: 338 tests, all projects.
