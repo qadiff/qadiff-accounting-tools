@@ -1,5 +1,37 @@
 # Change log
 
+## 0.1.0 working tree — number cultures — 2026-11-25
+
+- `NumberCulture` reads the numbers a learner types as text in the learner's number culture:
+  - journal amounts;
+  - worksheet and rate answers;
+  - rate amounts and percentages;
+  - the allowance rate;
+  - register amounts, quantities and general-ledger balances.
+- How the culture is set:
+  - The cultures come from `Accounting:NumberCultures`, as a list or one comma-separated value. The default list is `ja-JP`, `en-US`, `en-IN`, `de-DE`, `de-CH`, `fr-FR`, `sv-SE`.
+  - The `Number-Culture` header takes precedence, then the `number-culture` cookie. A header naming a culture the host does not offer gets 409 `UNKNOWN_NUMBER_CULTURE`.
+  - The symbols come from .NET's `CultureInfo`.
+- What the reader replaces and how it reads:
+  - It replaces the separate readers in the rate calculator, the register adapter and the worksheet grader, and the browser's journal normalization.
+  - `RateDecimal` is renamed `DecimalText`, and the worksheet grader no longer parses `BigInteger`.
+  - Grouped digits may not start with `0`, and only listed character forms are mapped or dropped, so superscript and circled digits, RLM, ALM and bidirectional overrides are rejected. White space around a number is ignored.
+  - Integer answers may not have a decimal separator.
+  - App data is read without digit groups.
+- Register inputs accept `−`, full-width digits, `+`, surrounding spaces, `.5` and the culture's digit separators. The 30-digit limit before the decimal separator no longer counts leading zeros.
+- `GET /api/culture` and the generated module `/number-culture.js` give the learner's culture and the supported cultures. In the browser:
+  - Pages import the module and send their culture in the `Number-Culture` header.
+  - Numbers are written with the host's symbols and group sizes; Intl is no longer used.
+  - Default inputs are filled in the culture.
+  - The settings page applies a choice with a button.
+  - Journal amounts are sent as typed, and the journal and register inputs allow 32 and 64 characters for digit separators.
+  - The register report and the rounding examples write negatives with the culture's sign.
+- The rate response records its inputs as canonical decimal text. The register response and the period close record name the culture of their typed text (`numberCulture`).
+- `/api/journal/totals` returns `incomplete`: the ids of entries with a line that has no account or no valid amount.
+  - Such an entry is no longer partly totalled from its readable lines.
+  - An unknown account in any line is rejected.
+  - An empty amount also shows the indicator's `incomplete` state.
+
 ## 0.1.0 working tree — debit and credit columns from Core — 2026-11-25
 
 - The SDK's `CalculateEntryTotalsAsync` returns `EntryTotalsResult` with the totals and Core's per-posting debit and credit columns, and checks that the columns follow the request's postings in order and that each line holds one canonical nonnegative column and a `0`.

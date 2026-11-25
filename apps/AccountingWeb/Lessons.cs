@@ -84,36 +84,49 @@ internal sealed class LessonLedger(Lesson lesson)
     }
 
     /// <summary>
-    /// Entries for an editor's running totals. Balance is not required, and a line without an account or with an
-    /// invalid amount is skipped. An unknown account is still rejected. Entries left with no line are dropped.
+    /// The drafts with every amount that is a whole number in the learner's number culture written as canonical
+    /// digits. Any other amount is kept as typed, so validation rejects it.
     /// </summary>
-    public IReadOnlyList<JournalEntry> PrepareDraftTotals(IReadOnlyList<DraftEntry?> drafts)
+    public static IReadOnlyList<DraftEntry?> ReadAmounts(IReadOnlyList<DraftEntry?> drafts, NumberCulture culture) =>
+        drafts.Select(draft => draft is null ? null : draft with
+        {
+            Lines = draft.Lines.Select(line =>
+                line is not null && culture.TryRead(line.Amount, out var amount) && amount.Scale == 0
+                    ? line with { Amount = amount.MinorUnits } : line).ToArray()
+        }).ToArray();
+
+    /// <summary>
+    /// Entries for an editor's running totals, which need not balance, and the ids of the entries left out because a
+    /// line has no account or no valid amount. An unknown account is still rejected.
+    /// </summary>
+    public (IReadOnlyList<JournalEntry> Entries, IReadOnlyList<string> Incomplete) PrepareDraftTotals(
+        IReadOnlyList<DraftEntry?> drafts)
     {
         if (drafts.Count > 100)
             throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
 
         var entryIds = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<JournalEntry>(drafts.Count);
+        var incomplete = new List<string>();
         foreach (var candidate in drafts)
         {
             var draft = CheckHeader(candidate, entryIds);
             var postings = new List<Posting>(draft.Lines.Count);
             foreach (var line in draft.Lines)
             {
-                if (line is null)
+                if (line is null || (line.Account.Length > 0 && !accountKinds.ContainsKey(line.Account)))
                     throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
-                if (line.Account.Length == 0 || !IsValidAmount(line.Amount))
-                    continue;
-                if (!accountKinds.ContainsKey(line.Account))
-                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
-                postings.Add(ToPosting(line.Account, line.Side, line.Amount));
+                if (line.Account.Length > 0 && IsValidAmount(line.Amount))
+                    postings.Add(ToPosting(line.Account, line.Side, line.Amount));
             }
 
-            if (postings.Count > 0)
+            if (postings.Count == draft.Lines.Count)
                 entries.Add(new(draft.Id, postings));
+            else
+                incomplete.Add(draft.Id);
         }
 
-        return entries;
+        return (entries, incomplete);
     }
 
     private static DraftEntry CheckHeader(DraftEntry? draft, HashSet<string> entryIds)

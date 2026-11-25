@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Net;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
@@ -40,6 +41,7 @@ var timeoutSeconds = builder.Configuration.GetValue("Accounting:CoreTimeoutSecon
 if (timeoutSeconds is < 1 or > 600)
     throw new InvalidOperationException("Accounting:CoreTimeoutSeconds must be between 1 and 600.");
 var core = new AccountingCoreClient(executable, TimeSpan.FromSeconds(timeoutSeconds));
+var numberCultures = new NumberCultures(builder.Configuration);
 
 var app = builder.Build();
 var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
@@ -73,7 +75,16 @@ var worksheets = lessons.Where(lesson => lesson.Questions is { Count: > 0 })
 app.UseResponseCompression();
 app.UseDefaultFiles();
 app.UseStaticFiles();
-Registers.Map(app, core, coreCapacity);
+// A page sends the number culture it showed. If the host no longer offers it, the page reloads rather than have its
+// numbers read in another culture.
+app.Use(async (context, next) =>
+{
+    if (numberCultures.HasUnknownHeader(context.Request))
+        await Error(409, "UNKNOWN_NUMBER_CULTURE", "数値の書式の設定が変わりました。ページを読み込み直してください。").ExecuteAsync(context);
+    else
+        await next(context);
+});
+Registers.Map(app, core, numberCultures, coreCapacity);
 app.MapGet("/health", () => Results.Ok());
 app.MapGet("/api/lessons", () => Results.Ok(catalog));
 app.MapGet("/api/coverage", () => Results.Ok(new
@@ -83,13 +94,22 @@ app.MapGet("/api/coverage", () => Results.Ok(new
     LessonCount = catalog.Length,
     curriculum.Topics
 }));
-var rateApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
+var noStoreApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
 {
     context.HttpContext.Response.Headers.CacheControl = "no-store";
     return await next(context);
 });
-rateApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
-rateApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest request, CancellationToken ct) =>
+// The learner's number culture with the symbols the host reads, so the browser writes numbers the same way. The
+// pages import it as a module, so it is known before their scripts run.
+noStoreApi.MapGet("/culture", (HttpRequest request) => Results.Ok(numberCultures.Describe(request)));
+app.MapGet("/number-culture.js", (HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+    var culture = JsonSerializer.Serialize(numberCultures.Describe(context.Request), json);
+    return Results.Text($"export const culture = {culture};\n", "text/javascript", Encoding.UTF8);
+});
+noStoreApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
+noStoreApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest request, CancellationToken ct) =>
 {
     // The setting is shared by every learner's grading and this prototype has no accounts: only this computer may change
     // it. The Host must name this computer too, so a page that rebinds its own domain to 127.0.0.1 cannot change it.
@@ -112,13 +132,14 @@ rateApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest req
         return Error(503, "SETTINGS_UNAVAILABLE", "丸め設定を保存できませんでした。時間をおいてもう一度お試しください。");
     }
 });
-rateApi.MapPost("/rates/calculate", async (HttpRequest request, CancellationToken ct) =>
+noStoreApi.MapPost("/rates/calculate", async (HttpRequest request, CancellationToken ct) =>
 {
     var (calculation, invalid) = await ReadJson<RateCalculationRequest>(request, ct);
-    return invalid ?? await RunRate(calculation!, roundingSettings.Current, null, lessonData: false, ct);
+    return invalid ?? await RunRate(
+        calculation!, numberCultures.For(request), roundingSettings.Current, null, lessonData: false, ct);
 });
-rateApi.MapGet("/rates/exercises", () => Results.Ok(Rates.Exercises));
-rateApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest request, CancellationToken ct) =>
+noStoreApi.MapGet("/rates/exercises", () => Results.Ok(Rates.Exercises));
+noStoreApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest request, CancellationToken ct) =>
 {
     var exercise = Rates.Exercises.FirstOrDefault(candidate => candidate.Id == id);
     if (exercise is null)
@@ -131,9 +152,10 @@ rateApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest req
     var settings = roundingSettings.Current;
     if (submission!.Revision != settings.Revision)
         return Error(409, "SETTINGS_CHANGED", "丸め設定が変更されました。最新の設定で解き直してください。");
-    if (!RateDecimal.TryParse(submission.Answer, out var answer))
+    if (!numberCultures.For(request).TryRead(submission.Answer, out var answer))
         return Error(400, "INVALID_ANSWER", "回答は小数点以下 18 桁以内の数値で入力してください。");
-    return await RunRate(new RateCalculationRequest(exercise.Amounts, exercise.Percentage), settings, answer, lessonData: true, ct);
+    return await RunRate(new RateCalculationRequest(exercise.Amounts, exercise.Percentage), NumberCulture.Canonical,
+        settings, answer, lessonData: true, ct);
 });
 app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpRequest request, CancellationToken ct) =>
 {
@@ -144,7 +166,7 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         return invalid;
     try
     {
-        return Results.Ok(new { Answers = await sheet.CheckAsync(submission!.Answers, ct) });
+        return Results.Ok(new { Answers = await sheet.CheckAsync(submission!.Answers, numberCultures.For(request), ct) });
     }
     catch (DraftInputException exception)
     {
@@ -169,9 +191,11 @@ app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken
     if (!ledgers.TryGetValue(totals!.LessonId, out var ledger))
         return Error(404, "UNKNOWN_LESSON", "指定されたレッスンが見つかりません。");
     IReadOnlyList<JournalEntry> entries;
+    IReadOnlyList<string> incomplete;
     try
     {
-        entries = ledger.PrepareDraftTotals(totals.Entries);
+        var drafts = LessonLedger.ReadAmounts(totals.Entries, numberCultures.For(request));
+        (entries, incomplete) = ledger.PrepareDraftTotals(drafts);
     }
     catch (DraftInputException exception)
     {
@@ -179,7 +203,7 @@ app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken
     }
 
     if (entries.Count == 0)
-        return Results.Ok(new { Totals = Array.Empty<object>() });
+        return Results.Ok(new { Totals = Array.Empty<object>(), Incomplete = incomplete });
     using var lease = await coreCapacity.AcquireAsync(cancellationToken: ct);
     if (!lease.IsAcquired)
         return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
@@ -189,7 +213,8 @@ app.MapPost("/api/journal/totals", async (HttpRequest request, CancellationToken
         return Results.Ok(new
         {
             Totals = all.Totals.Where(total => total.Unit == LessonLedger.Unit)
-                .Select(total => new { total.Entry, total.Debit, total.Credit, total.Balanced }).ToArray()
+                .Select(total => new { total.Entry, total.Debit, total.Credit, total.Balanced }).ToArray(),
+            Incomplete = incomplete
         });
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&
@@ -239,6 +264,8 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
         return invalid;
     if (!ledgers.TryGetValue(calculation!.LessonId, out var ledger))
         return Error(404, "UNKNOWN_LESSON", "指定されたレッスンが見つかりません。");
+    var culture = numberCultures.For(request);
+    calculation = calculation with { Entries = LessonLedger.ReadAmounts(calculation.Entries, culture) };
 
     AccountingInput input;
     StatementReporting reporting;
@@ -252,12 +279,12 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
     }
     if (operation == BookOperation.Closing && !PeriodClosing.IsClosingAccount(reporting, calculation.ClosingAccount))
         return Error(400, "INVALID_CLOSING_ACCOUNT", "純損益の振替先に純資産の勘定科目を指定してください。");
-    RateDecimal rate = default;
+    DecimalText rate = default;
     if (operation == BookOperation.Allowance)
     {
         if (ledger.Allowance is null)
             return Error(400, "UNSUPPORTED_ALLOWANCE", "この例題に貸倒引当金の調整方法はありません。");
-        if (!AllowanceAdjustment.TryRate(calculation.AllowanceRate, out rate))
+        if (!AllowanceAdjustment.TryRate(calculation.AllowanceRate, culture, out rate))
             return Error(400, "INVALID_ALLOWANCE_RATE", "見積率は0〜100％の数値で入力してください。");
     }
 
@@ -322,13 +349,13 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
     }
 }
 
-async Task<IResult> RunRate(
-    RateCalculationRequest request, RoundingSettings settings, RateDecimal? answer, bool lessonData, CancellationToken ct)
+async Task<IResult> RunRate(RateCalculationRequest request, NumberCulture culture, RoundingSettings settings,
+    DecimalText? answer, bool lessonData, CancellationToken ct)
 {
     RatePlan plan;
     try
     {
-        plan = Rates.Prepare(request);
+        plan = Rates.Prepare(request, culture);
     }
     catch (DraftInputException exception)
     {
@@ -341,7 +368,7 @@ async Task<IResult> RunRate(
     try
     {
         // An exercise's amounts are the app's own data: Core rejecting them is a defect in the exercise (503).
-        var result = Rates.CalculateAsync(core, request, plan, settings, answer, ct);
+        var result = Rates.CalculateAsync(core, plan, settings, answer, ct);
         return Results.Ok(await (lessonData ? CoreRejection.OnLessonData(result) : result));
     }
     catch (Exception exception) when (!ct.IsCancellationRequested &&

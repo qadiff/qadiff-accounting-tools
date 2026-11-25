@@ -1,6 +1,3 @@
-using System.Globalization;
-using System.Numerics;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.RateLimiting;
 using Qadiff.Accounting;
@@ -37,7 +34,9 @@ internal sealed partial class Worksheet
             question => question.Id, question => Validate(lesson.Id, question), StringComparer.Ordinal);
     }
 
-    public async Task<QuestionResult[]> CheckAsync(IReadOnlyDictionary<string, string?> answers, CancellationToken ct)
+    /// <summary>Grades the answers; numeric ones are whole numbers read in the learner's number culture.</summary>
+    public async Task<QuestionResult[]> CheckAsync(
+        IReadOnlyDictionary<string, string?> answers, NumberCulture culture, CancellationToken ct)
     {
         if (answers.Count == 0)
             throw new DraftInputException("MISSING_ANSWERS", "少なくとも1問に回答してください。");
@@ -57,8 +56,7 @@ internal sealed partial class Worksheet
             var answer = question.Formula is null ? question.Answer! : expected![question.Id];
             var correct = question.Formula is null
                 ? string.Equals(value.Trim(), answer, StringComparison.Ordinal)
-                : TryReadInteger(value, out var number) &&
-                    number.ToString(CultureInfo.InvariantCulture) == answer;
+                : culture.TryRead(value, out var number) && number.Scale == 0 && number.MinorUnits == answer;
             return new QuestionResult(question.Id, correct, answer, question.Explanation);
         }).ToArray();
     }
@@ -88,17 +86,6 @@ internal sealed partial class Worksheet
             answers[value.Id] = value.Numerator;
         }
         return answers;
-    }
-
-    [GeneratedRegex(@"^[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$", RegexOptions.CultureInvariant)]
-    private static partial Regex IntegerAnswer();
-
-    private static bool TryReadInteger(string value, out BigInteger number)
-    {
-        var text = value.Normalize(NormalizationForm.FormKC).Trim().Replace('−', '-');
-        number = default;
-        return IntegerAnswer().IsMatch(text) && BigInteger.TryParse(
-            text.Replace(",", ""), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out number);
     }
 
     [GeneratedRegex(@"^(?:\+|-|\*|/|0|-?[1-9][0-9]{0,63})$", RegexOptions.CultureInvariant)]

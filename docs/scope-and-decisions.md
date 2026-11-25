@@ -1,5 +1,19 @@
 # Scope and decisions
 
+## 2026-11-25, numbers are read in the learner's culture
+
+- Decimal separators, group separators and the way digits are grouped differ by language and region (`1.234,5` in German, `1 234,5` in French, `12,34,567` in India). The learner therefore chooses a number culture, and the C# host reads every number typed as text in it. Core still receives only canonical text. Messages and lessons stay in Japanese; translating them is a separate decision.
+- The symbols come from .NET's `CultureInfo` rather than a table of our own. A configured culture whose format the reader does not handle stops the host at startup instead of being read wrongly.
+- Reading is string handling with no numeric type, so no digit is lost. Ambiguous text is rejected rather than guessed:
+  - Digit groups must match the culture's sizes exactly and may not start with `0`, so `0.125` in German is an error, not 125.
+  - A whole-yen journal amount or an integer answer may not contain a decimal separator, so `120,000` in German is an error, not 120.
+- The reader maps a short list of characters (full-width forms, spaces, minus and apostrophe forms) and drops only marks that cannot reorder digits shown left to right (LRM, the zero-width space, the BOM), rather than applying NFKC. NFKC would read `¹` or `①` as digits, and dropping RLM would let `1<RLM>20<RLM>000` look like 100020 and be read as 120000.
+- The choice is kept per browser in a cookie, `ja-JP` by default, and changes no shared state. Each page sends the culture it showed with every request that carries typed numbers (`Number-Culture`), so its numbers are never read in a culture that another tab chose later. A culture the host no longer offers is refused with 409 so that the page reloads. Pages import the culture as a module that the host generates, so it is known before their scripts run. A top-level `await` of a request would let `load` fire before the scripts attach their handlers.
+- The browser writes numbers with the host's symbols and groups digits by the host's group sizes itself. It does not rely on Intl, which differs from .NET in its ICU data (`fr-CH` has a `.` decimal separator in .NET 10 on macOS and `,` in ICU 78), rejects some .NET culture names, and in older engines turns long digit strings into binary floating point. A number shown from the host's values reads back as the same number. Numbers inside the Japanese lesson material keep their notation.
+- Typed numbers are read in one place (`NumberCulture.TryRead`), replacing three readers with different rules. The register page therefore accepts `−` and digit separators like the other pages. The register report and the rounding examples write negatives with the culture's sign (`-` in `ja-JP`) instead of `−`.
+- The app's own data is read without digit groups. A record keeps the learner's text only together with the culture it was read in (registers, period close), or keeps canonical text (rates).
+- Because only the host can read the amounts, the journal editor sends them as typed, and `/api/journal/totals` lists the entries it cannot total as `incomplete` instead of totalling their readable lines.
+
 ## 2026-11-25 Debit and credit columns from Core
 
 - Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label. The SDK rejects a line that does not hold one canonical nonnegative column and a `0`. It cannot tell, without arithmetic, whether the filled column matches the posting's amount; that is Core's proved `sides`.

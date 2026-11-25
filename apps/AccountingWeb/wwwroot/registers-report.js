@@ -1,17 +1,10 @@
-import { byId, element, formatAmount } from "./dom.js";
+import { byId, element, formatMinor, formatNumber } from "./dom.js";
 
 const empty = "—";
 
 export function displayReport(body, controlNames, kindNames) {
   const { register, unit, scale, asOf, method, balances, movements, opening, drafts, ledger, reconciliation } = body;
-  const money = minor => {
-    if (minor === undefined) return empty;
-    const negative = minor.startsWith("-");
-    const digits = (negative ? minor.slice(1) : minor).padStart(scale + 1, "0");
-    const whole = scale ? digits.slice(0, -scale) : digits;
-    const fraction = scale ? `.${digits.slice(-scale)}` : "";
-    return `${negative ? "−" : ""}${formatAmount(whole)}${fraction}`;
-  };
+  const money = minor => minor === undefined ? empty : formatMinor(minor, scale);
   const refs = [`表示単位 ${unit}`];
   if (asOf) refs.push(`基準日 ${asOf}`);
   if (method) refs.push(method === "fifo" ? "先入先出法" : "移動平均法");
@@ -42,17 +35,20 @@ export function displayReport(body, controlNames, kindNames) {
       movements.map(row => [...source(row), row.party, row.item, money(row.amount), money(row.balance)]), [5, 6]));
   } else if (register === "inventory") {
     resultPanels.push(report("品目別在庫残高", ["品目ID", "在庫数量", "在庫原価"],
-      balances.map(row => [row.item, row.quantity, money(row.amount)]), [1, 2]));
+      balances.map(row => [row.item, formatNumber(row.quantity), money(row.amount)]), [1, 2]));
     if (method === "fifo") {
       resultPanels.push(report("残存ロット", ["品目ID", "受入取引ID", "残存数量", "残存原価"],
-        balances.flatMap(row => row.layers.map(lot => [row.item, lot.receiptId, lot.quantity, money(lot.amount)])), [2, 3]));
+        balances.flatMap(row => row.layers.map(lot => [row.item, lot.receiptId, formatNumber(lot.quantity), money(lot.amount)])),
+        [2, 3]));
     }
     detailPanels.push(report("在庫受払履歴", ["取引ID", "日付", "種類", "品目ID", "数量", "原価", "在庫数量", "在庫原価"],
-      movements.map(row => [...source(row), row.item, row.quantity, money(row.amount), row.balanceQuantity, money(row.balanceAmount)]),
+      movements.map(row => [...source(row), row.item, formatNumber(row.quantity), money(row.amount),
+        formatNumber(row.balanceQuantity), money(row.balanceAmount)]),
       [4, 5, 6, 7]));
     if (method === "fifo") {
       detailPanels.push(report("払出原価のロット別内訳", ["払出取引ID", "品目ID", "受入取引ID", "払出数量", "払出原価"],
-        movements.flatMap(row => (row.allocations ?? []).map(lot => [row.id, row.item, lot.receiptId, lot.quantity, money(lot.amount)])), [3, 4]));
+        movements.flatMap(row => (row.allocations ?? []).map(lot =>
+          [row.id, row.item, lot.receiptId, formatNumber(lot.quantity), money(lot.amount)])), [3, 4]));
     }
   } else {
     resultPanels.push(report("資産別残高",

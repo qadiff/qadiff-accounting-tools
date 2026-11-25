@@ -1,3 +1,5 @@
+import { jsonHeaders } from "./dom.js";
+
 export const settingsApi = "/api/settings/rounding";
 
 const modeLabels = {
@@ -14,17 +16,10 @@ export function describeRounding({ mode, scale, basis }) {
   return [modeLabels[mode], digits, timing].join(" · ");
 }
 
-export function formatMinorAmount(amount, scale) {
-  if (scale === 0) return amount;
-  const sign = amount.startsWith("-") ? "-" : "";
-  const digits = amount.slice(sign.length).padStart(scale + 1, "0");
-  return sign + digits.slice(0, -scale) + "." + digits.slice(-scale);
-}
-
 export async function readJson(url, method = "GET", body) {
   const options = { method, cache: "no-store" };
   if (body !== undefined) {
-    options.headers = { "Content-Type": "application/json" };
+    options.headers = jsonHeaders;
     options.body = JSON.stringify(body);
   }
   const response = await fetch(url, options).catch(() => {

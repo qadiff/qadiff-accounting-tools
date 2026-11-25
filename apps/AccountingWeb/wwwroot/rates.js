@@ -1,5 +1,5 @@
-import { byId, element } from "./dom.js";
-import { describeRounding, formatMinorAmount, readJson, settingsApi } from "./rounding-ui.js";
+import { byId, decimalText, element, formatMinor, formatNumber, inputNumber } from "./dom.js";
+import { describeRounding, readJson, settingsApi } from "./rounding-ui.js";
 
 const rateForm = byId("rate-form");
 const rateFields = byId("rate-fields");
@@ -14,6 +14,8 @@ const answerStatus = byId("rate-answer-status");
 let settings;
 let exercises = [];
 let calculationRecord;
+// The default rate in the page is canonical text; show it as the learner's culture writes it.
+byId("rate-percentage").value = inputNumber(byId("rate-percentage").defaultValue);
 
 function statusText(node, message, error = false) {
   node.textContent = message;
@@ -40,13 +42,13 @@ function describeSteps(target, data) {
     const values = element("dl");
     const { exactNumerator, exactDenominator } = result;
     const exact = /^10*$/.test(exactDenominator)
-      ? formatMinorAmount(exactNumerator, exactDenominator.length - 1).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "")
-      : exactNumerator + " / " + exactDenominator;
+      ? formatNumber(decimalText(exactNumerator, exactDenominator.length - 1).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""))
+      : `${formatNumber(exactNumerator)} / ${formatNumber(exactDenominator)}`;
     const lines = [
-      ["元の金額", formatMinorAmount(input.amount, input.sourceScale)],
-      ["割合", data.percentage + "％"],
+      ["元の金額", formatMinor(input.amount, input.sourceScale)],
+      ["割合", `${formatNumber(data.percentage)}％`],
       ["丸め前", exact],
-      ["丸め後", formatMinorAmount(result.amount, result.scale)],
+      ["丸め後", formatMinor(result.amount, result.scale)],
     ];
     for (const [title, value] of lines) {
       const row = element("div");
@@ -84,7 +86,7 @@ rateForm.addEventListener("submit", async event => {
   try {
     const data = await readJson("/api/rates/calculate", "POST", { amounts, percentage });
     showCurrent(data.settings);
-    byId("rate-result").textContent = formatMinorAmount(data.result.amount, data.result.scale);
+    byId("rate-result").textContent = formatMinor(data.result.amount, data.result.scale);
     describeSteps(byId("rate-calculation-detail"), data);
     calculationRecord = data;
     rateOutput.hidden = false;
@@ -128,7 +130,7 @@ exerciseForm.addEventListener("submit", async event => {
     const feedback = byId("rate-answer-result");
     feedback.dataset.correct = data.correct;
     feedback.textContent = data.correct ? "正解" : "不正解 · この設定での正答";
-    byId("rate-expected").textContent = formatMinorAmount(data.result.amount, data.result.scale);
+    byId("rate-expected").textContent = formatMinor(data.result.amount, data.result.scale);
     describeSteps(byId("rate-answer-detail"), data);
     exerciseOutput.hidden = false;
     statusText(answerStatus, "");

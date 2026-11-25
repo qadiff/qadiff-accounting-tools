@@ -1,4 +1,4 @@
-import { byId, element, formatAmount } from "./dom.js";
+import { byId, element, formatAmount, jsonHeaders } from "./dom.js";
 import { createBreakEvenChart } from "./cvp.js";
 
 export function createWorksheet() {
@@ -68,7 +68,7 @@ export function createWorksheet() {
     try {
       const response = await fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/answers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders,
         body: JSON.stringify({ answers }),
         signal: request.signal,
       });

@@ -1,4 +1,4 @@
-import { byId, element } from "./dom.js";
+import { byId, element, inputNumber, jsonHeaders } from "./dom.js";
 import { displayReport } from "./registers-report.js";
 
 const debtFields = {
@@ -63,7 +63,7 @@ const examples = {
   inventory: [
     example("opening", "04-01", "SKU-A", { quantity: "3", amount: "100" }),
     example("receipt", "04-05", "SKU-A", { quantity: "2", amount: "100" }),
-    example("receipt", "04-05", "SKU-B", { quantity: "1.5", amount: "60" }),
+    example("receipt", "04-05", "SKU-B", { quantity: inputNumber("1.5"), amount: "60" }),
     example("issue", "04-12", "SKU-A", { quantity: "3" }),
   ],
   assets: [
@@ -120,16 +120,16 @@ function fieldInput(field, type, value, required = false) {
     input.step = "1";
   } else if (type === "decimal") {
     input.inputMode = "decimal";
-    input.maxLength = 50;
+    input.maxLength = 64;
   } else if (type === "text") {
     input.maxLength = 128;
   }
   return input;
 }
 
+// Decimal text is sent as typed; the host reads it in the learner's number culture.
 function read(input, type) {
-  return type === "integer" && input.value !== "" ? input.valueAsNumber :
-    type === "decimal" ? input.value.normalize("NFKC") : input.value;
+  return type === "integer" && input.value !== "" ? input.valueAsNumber : input.value;
 }
 
 function labeled(label, input) {
@@ -252,7 +252,7 @@ byId("register-form").addEventListener("submit", async event => {
   try {
     const response = await fetch("/api/registers/calculate", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: jsonHeaders,
       body: JSON.stringify(payload),
     });
     const body = await response.json();

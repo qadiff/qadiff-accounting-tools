@@ -1,4 +1,5 @@
-import { byId, element } from "./dom.js";
+import { byId, element, jsonHeaders } from "./dom.js";
+import { culture } from "./number-culture.js";
 import { createAllowance } from "./allowance.js";
 import { createBooks } from "./books.js";
 import { createCatalog } from "./catalog.js";
@@ -98,7 +99,7 @@ async function calculate(closingAccount) {
     const { entries } = payload;
     const response = await fetch(close ? "/api/close-period" : "/api/calculate", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: jsonHeaders,
       body: JSON.stringify(payload),
       signal: request.signal,
     });
@@ -106,7 +107,11 @@ async function calculate(closingAccount) {
     if (request.signal.aborted) return;
     if (response.ok) {
       if (close) {
-        period.closed = { period: period.number, input: { ...payload, opening: period.opening ?? selected.opening }, result };
+        // The journal amounts are kept as typed, so the record names the culture they were read in.
+        period.closed = {
+          period: period.number, numberCulture: culture.name,
+          input: { ...payload, opening: period.opening ?? selected.opening }, result,
+        };
         period.history.push(period.closed);
         closing.open(selected, period, names);
         showReports(result.statements, result.adjusted, entries, result);

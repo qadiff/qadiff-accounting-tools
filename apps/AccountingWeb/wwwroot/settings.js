@@ -1,4 +1,5 @@
-import { byId } from "./dom.js";
+import { byId, formatNumber } from "./dom.js";
+import { culture } from "./number-culture.js";
 import { readJson, settingsApi } from "./rounding-ui.js";
 
 const form = byId("rounding-form");
@@ -8,12 +9,13 @@ const mode = byId("rounding-mode");
 const basis = byId("rounding-basis");
 const status = byId("settings-status");
 const retry = byId("reload-rounding");
+const negativeExample = rounded => `${formatNumber("-1.25")}を小数1桁にすると${formatNumber(rounded)}になります。`;
 const negativeExamples = {
-  halfAwayFromZero: "−1.25を小数1桁にすると−1.3になります。",
-  ceiling: "−1.25を小数1桁にすると−1.2になります。",
-  floor: "−1.25を小数1桁にすると−1.3になります。",
-  towardZero: "−1.25を小数1桁にすると−1.2になります。",
-  awayFromZero: "−1.25を小数1桁にすると−1.3になります。",
+  halfAwayFromZero: negativeExample("-1.3"),
+  ceiling: negativeExample("-1.2"),
+  floor: negativeExample("-1.3"),
+  towardZero: negativeExample("-1.2"),
+  awayFromZero: negativeExample("-1.3"),
 };
 
 function statusText(message, error = false) {
@@ -72,3 +74,21 @@ form.addEventListener("submit", async event => {
 });
 retry.addEventListener("click", loadSettings);
 void loadSettings();
+
+// Example numbers in the page are written in the culture.
+for (const node of document.querySelectorAll("[data-number]")) node.textContent = formatNumber(node.dataset.number);
+
+// The number culture is this browser's own choice. Applying it stores a cookie and reloads this page, with the
+// focus back on the picker; other pages use the culture when they next load.
+const picker = byId("number-culture");
+for (const item of culture.supported) picker.append(new Option(`${item.example}（${item.displayName}）`, item.name));
+picker.value = culture.name;
+byId("apply-number-culture").disabled = picker.disabled = culture.supported.length < 2;
+byId("number-culture-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const secure = location.protocol === "https:" ? "; secure" : "";
+  document.cookie = `number-culture=${encodeURIComponent(picker.value)}; path=/; max-age=31536000; samesite=lax${secure}`;
+  history.replaceState(null, "", "#number-culture");
+  location.reload();
+});
+if (location.hash === "#number-culture") picker.focus();

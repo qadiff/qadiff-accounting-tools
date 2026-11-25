@@ -9,7 +9,7 @@ internal sealed record RoundingSettings(
     [property: JsonNumberHandling(JsonNumberHandling.Strict)] int Revision)
 {
     public static bool IsValid(RoundingMode mode, int scale, string basis) =>
-        Enum.IsDefined(mode) && scale is >= 0 and <= RateDecimal.MaxScale && basis is "line" or "total";
+        Enum.IsDefined(mode) && scale is >= 0 and <= DecimalText.MaxScale && basis is "line" or "total";
 }
 
 internal sealed record RoundingSettingsUpdate(

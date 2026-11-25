@@ -1,23 +1,16 @@
-import { byId, element, formatAmount } from "./dom.js";
+import { byId, element, formatAmount, jsonHeaders } from "./dom.js";
 
 const maxEntries = 100;
 const maxLines = 20;
-const positiveAmount = /^[1-9]\d{0,17}$/;
 
-function normalizeAmount(raw) {
-  const value = raw.normalize("NFKC").trim();
-  return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value)
-    ? value.replaceAll(",", "").replace(/^0+(?=\d)/, "")
-    : value;
-}
-
-// An entry's debit and credit totals come from Core (/api/journal/totals); the browser only checks that
-// every line has an account and a well-formed amount before asking.
+// An entry's debit and credit totals come from Core (/api/journal/totals). Amounts are sent as typed: the host reads
+// them in the learner's number culture and lists the entries it cannot total as incomplete.
 const totalsDelay = 250;
 const calculating = "借方・貸方の合計を計算しています";
+const incompleteText = "科目と金額を確認してください";
 
 function isComplete(lines) {
-  return lines.every(line => line.account && positiveAmount.test(normalizeAmount(line.amount)));
+  return lines.every(line => line.account && line.amount.trim());
 }
 
 // One debounced request per journal: Core returns the totals of every complete entry at once, so
@@ -36,12 +29,12 @@ function createTotals(lessonId) {
     try {
       const response = await fetch("/api/journal/totals", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders,
         body: JSON.stringify({
           lessonId: lessonId(),
           entries: pending.map(entry => ({
             id: entry.id, memo: "",
-            lines: entry.lines.map(line => ({ account: line.account, side: line.side, amount: normalizeAmount(line.amount) })),
+            lines: entry.lines.map(line => ({ account: line.account, side: line.side, amount: line.amount })),
           })),
         }),
         signal: current.signal,
@@ -50,9 +43,11 @@ function createTotals(lessonId) {
       if (request !== current) return;
       if (!response.ok) throw new Error("No totals");
       const totals = new Map(result.totals.map(total => [total.entry, total]));
+      const incomplete = new Set(result.incomplete);
       for (const entry of pending) {
         const total = totals.get(entry.id);
-        show(indicators.get(entry), total ? "借方 " + formatAmount(total.debit) + " ／ 貸方 " + formatAmount(total.credit)
+        if (incomplete.has(entry.id)) show(indicators.get(entry), incompleteText, "incomplete");
+        else show(indicators.get(entry), total ? "借方 " + formatAmount(total.debit) + " ／ 貸方 " + formatAmount(total.credit)
           : "借方・貸方の合計を計算できませんでした", total ? (total.balanced ? "balanced" : "mismatch") : "");
       }
     } catch {
@@ -70,10 +65,11 @@ function createTotals(lessonId) {
       if (isComplete(entry.lines)) {
         // A shown result (or the calculating text) stays until the new response replaces it, so the line does
         // not flicker on every edit. An entry that was incomplete, failed or is new has no result to keep.
-        if (!node.dataset.state && node.textContent !== calculating) show(node, calculating);
+        const result = node.dataset.state === "balanced" || node.dataset.state === "mismatch";
+        if (!result && node.textContent !== calculating) show(node, calculating);
         pending.push(entry);
       } else {
-        show(node, "科目と金額を確認してください");
+        show(node, incompleteText, "incomplete");
       }
     }
     if (pending.length === 0) return;
@@ -259,7 +255,7 @@ export function createJournal(onEdit, lessonId) {
       return entries.map(entry => ({
         ...entry,
         lines: entry.lines.map(line => ({
-          ...line, amount: normalizeAmount(line.amount), activity: line.activity || null,
+          ...line, activity: line.activity || null,
         })),
       }));
     },

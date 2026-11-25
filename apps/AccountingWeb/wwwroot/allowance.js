@@ -1,5 +1,5 @@
 import { bookTable } from "./books.js";
-import { byId, formatAmount } from "./dom.js";
+import { byId, formatAmount, inputNumber, jsonHeaders } from "./dom.js";
 
 export function createAllowance(draft, apply) {
   const panel = byId("allowance-adjustment");
@@ -34,7 +34,7 @@ export function createAllowance(draft, apply) {
     try {
       const response = await fetch("/api/adjust-allowance", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders,
         body: JSON.stringify({ ...draft(), allowanceRate: rate.value }),
         signal: request.signal,
       });
@@ -78,7 +78,7 @@ export function createAllowance(draft, apply) {
     open(lesson, locked, accountNames) {
       invalidate();
       panel.hidden = !lesson.allowance;
-      rate.value = lesson.allowance?.defaultRate ?? "";
+      rate.value = lesson.allowance ? inputNumber(lesson.allowance.defaultRate) : "";
       names = accountNames;
       setLocked(locked);
     },

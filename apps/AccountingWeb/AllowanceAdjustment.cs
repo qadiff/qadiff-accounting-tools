@@ -8,8 +8,8 @@ internal sealed record AllowanceResult(string Receivables, string Existing, stri
 
 internal static class AllowanceAdjustment
 {
-    public static bool TryRate(string? text, out RateDecimal rate) =>
-        RateDecimal.TryParse(text, out rate) && rate.IsPercentage;
+    public static bool TryRate(string? text, NumberCulture culture, out DecimalText rate) =>
+        culture.TryRead(text, out rate) && rate.IsPercentage;
 
     public static void Validate(string lessonId, AllowanceProfile profile, IReadOnlyList<LessonAccount> accounts,
         HashSet<string> used)
@@ -18,13 +18,13 @@ internal static class AllowanceAdjustment
             (profile.AllowanceAccount, AccountKind.Asset), (profile.ChargeAccount, AccountKind.Expense),
             (profile.ReversalAccount, AccountKind.Revenue)];
         if (roles.Select(role => role.Id).Distinct(StringComparer.Ordinal).Count() != roles.Length ||
-            !TryRate(profile.DefaultRate, out _) || roles.Any(role => !used.Contains(role.Id) ||
+            !TryRate(profile.DefaultRate, NumberCulture.Canonical, out _) || roles.Any(role => !used.Contains(role.Id) ||
                 !accounts.Any(account => account.Id == role.Id && account.Kind == role.Kind)))
             throw new InvalidDataException($"Lesson {lessonId} has invalid allowance settings.");
     }
 
     public static async Task<AllowanceResult> CalculateAsync(AccountingCoreClient core, AllowanceProfile profile,
-        AccountingInput input, StatementReporting reporting, RateDecimal rate, RoundingSettings settings, CancellationToken ct)
+        AccountingInput input, StatementReporting reporting, DecimalText rate, RoundingSettings settings, CancellationToken ct)
     {
         var ledger = await core.CalculateAsync(input, ct);
         var receivables = ClosingBalance(ledger, profile.ReceivableAccount);
@@ -32,10 +32,10 @@ internal static class AllowanceAdjustment
             throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", "売掛金の借方残高と貸倒引当金の貸方残高を確認してください。");
 
         var rateInput = new RateInput(receivables, 0, rate.MinorUnits,
-            RateDecimal.PowerOfTen(rate.Scale + 2), new(settings.Mode, 0));
+            DecimalText.PowerOfTen(rate.Scale + 2), new(settings.Mode, 0));
         var rateResult = await core.CalculateRateAsync(rateInput, ct);
         var required = rateResult.Amount;
-        if (rateResult.Scale != 0 || !RateDecimal.IsCanonicalInteger(required) || required[0] == '-')
+        if (rateResult.Scale != 0 || !DecimalText.IsCanonicalInteger(required) || required[0] == '-')
             throw new InvalidDataException("Core returned an invalid allowance target.");
 
         // Core computes the existing balance, the shortfall of receivables against the target and both adjustments
@@ -51,7 +51,7 @@ internal static class AllowanceAdjustment
         ], null, ct);
         string[] ids = ["existing", "headroom", "increase", "reversal"];
         if (values.Count != ids.Length || values.Zip(ids).Any(pair => pair.First.Id != pair.Second ||
-            pair.First.Denominator != "1" || !RateDecimal.IsCanonicalInteger(pair.First.Numerator)))
+            pair.First.Denominator != "1" || !DecimalText.IsCanonicalInteger(pair.First.Numerator)))
             throw new InvalidDataException("Core returned unexpected allowance values.");
         var existingAmount = values[0].Numerator;
         if (existingAmount[0] == '-')
@@ -86,6 +86,6 @@ internal static class AllowanceAdjustment
     private static string ClosingBalance(AccountingResult ledger, string account)
     {
         var closing = ledger.Rows.SingleOrDefault(row => row.Account == account)?.Closing ?? "0";
-        return RateDecimal.IsCanonicalInteger(closing) ? closing : throw new InvalidDataException("Core returned an invalid balance.");
+        return DecimalText.IsCanonicalInteger(closing) ? closing : throw new InvalidDataException("Core returned an invalid balance.");
     }
 }

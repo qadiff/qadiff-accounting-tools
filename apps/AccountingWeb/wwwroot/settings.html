@@ -28,7 +28,7 @@
   <main class="shell tool-page" id="main">
     <div class="page-intro">
       <h1>計算設定</h1>
-      <p>割合計算と確認問題に使う、このWebサービス共通の設定です。</p>
+      <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式はこのブラウザーだけの設定です。</p>
     </div>
     <div class="settings-layout">
       <section class="card rate-card" aria-labelledby="rounding-title">
@@ -67,9 +67,20 @@
       <aside class="rate-note" aria-labelledby="scale-guide">
         <h2 id="scale-guide">桁数の決め方</h2>
         <p>初期値は小数4桁です。小数第5位以降を使って丸め方を判定します。</p>
-        <p>円の仕訳に使う整数額は、0桁を指定して元の金額と率から計算します。例えば12.49995を小数4桁に四捨五入すると12.5000です。同じ値を整数へ直接四捨五入すると12です。</p>
+        <p>円の仕訳に使う整数額は、0桁を指定して元の金額と率から計算します。例えば<span data-number="12.49995">12.49995</span>を小数4桁に四捨五入すると<span data-number="12.5000">12.5000</span>です。同じ値を整数へ直接四捨五入すると12です。</p>
         <a href="/rates.html">割合計算で結果を見る</a>
       </aside>
+      <section class="card rate-card" aria-labelledby="culture-title">
+        <div class="card-heading"><h2 id="culture-title">数値の書式</h2></div>
+        <form id="number-culture-form">
+          <div class="rate-field">
+            <label for="number-culture">小数点と桁区切り</label>
+            <select id="number-culture" data-testid="number-culture" aria-describedby="culture-note"></select>
+            <p class="field-note" id="culture-note">入力した数値の読み方と、画面の数値の書き方に使います。適用するとページを読み直します。</p>
+          </div>
+          <button type="submit" class="secondary-button" id="apply-number-culture" data-testid="apply-number-culture">この書式を適用</button>
+        </form>
+      </section>
     </div>
   </main>
 </body>

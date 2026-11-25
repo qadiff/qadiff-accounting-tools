@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using System.Threading.RateLimiting;
 using Qadiff.Accounting;
 
@@ -14,7 +13,7 @@ internal sealed record RegisterEvent(
     int? Life = null, int? Periods = null, string? Accumulated = null, string? Proceeds = null,
     string? Offset = null, DateOnly? Due = null);
 
-internal static partial class Registers
+internal static class Registers
 {
     private const int EventLimit = 200;
     private const int QuantityScale = 6;
@@ -52,7 +51,8 @@ internal static partial class Registers
         ["UNKNOWN_ASSET"] = "未処分の資産IDを指定してください。先に取得または期首残高を入力します。"
     };
 
-    public static void Map(WebApplication app, AccountingCoreClient core, RateLimiter? capacity = null)
+    public static void Map(
+        WebApplication app, AccountingCoreClient core, NumberCultures cultures, RateLimiter? capacity = null)
     {
         app.MapPost("/api/registers/calculate", async (HttpRequest http, CancellationToken ct) =>
         {
@@ -81,13 +81,14 @@ internal static partial class Registers
 
             try
             {
-                var (events, coreRequest) = ToCoreRequest(request);
+                var culture = cultures.For(http);
+                var (events, coreRequest) = ToCoreRequest(request, culture);
                 using var lease = capacity is null ? null : await capacity.AcquireAsync(cancellationToken: ct);
                 if (lease is { IsAcquired: false })
                     return Error(503, "CORE_BUSY", "計算が混み合っています。少し待ってからもう一度お試しください。");
 
                 var result = await core.CalculateRegisterAsync(coreRequest, ct);
-                return Results.Ok(ToResponse(request, events, result));
+                return Results.Ok(ToResponse(request, culture, events, result));
             }
             catch (RegisterInputException ex)
             {
@@ -128,21 +129,13 @@ internal static partial class Registers
         return (string.Format(text, label), id);
     }
 
-    [GeneratedRegex(@"\A(-?)([0-9]{1,30})(?:\.([0-9]{1,18}))?\z", RegexOptions.CultureInvariant)]
-    private static partial Regex NumberPattern();
+    // A number typed in the learner's culture to a canonical integer string in minor units, by string handling only.
+    private static string Minor(string? value, int scale, string label, NumberCulture culture, string? eventId = null) =>
+        culture.TryRead(value, out var number) && number.IntegerDigits <= 30 && number.TryAtScale(scale, out var minor)
+            ? minor
+            : throw new RegisterInputException($"{label}は整数部30桁以内、小数部{scale}桁以内の数値を入力してください。", eventId);
 
-    // Decimal text to a canonical integer string in minor units, by string handling only.
-    private static string Minor(string? value, int scale, string label, string? eventId = null)
-    {
-        var match = NumberPattern().Match(value ?? "");
-        var fraction = match.Groups[3].Value;
-        if (!match.Success || fraction.Length > scale)
-            throw new RegisterInputException($"{label}は整数部30桁以内、小数部{scale}桁以内の数値を入力してください。", eventId);
-        var digits = (match.Groups[2].Value + fraction.PadRight(scale, '0')).TrimStart('0');
-        return digits.Length == 0 ? "0" : match.Groups[1].Length == 0 ? digits : "-" + digits;
-    }
-
-    // Display a minor-unit quantity at the quantity scale without trailing zeros.
+    // A minor-unit quantity as canonical decimal text without trailing zeros; the browser writes it in the culture.
     private static string Quantity(string minor)
     {
         var digits = minor.PadLeft(QuantityScale + 1, '0');
@@ -173,7 +166,8 @@ internal static partial class Registers
     private static int Required(int? value, string label, RegisterEvent row, int min = 1) =>
         value ?? throw new RegisterInputException($"{label}は{min}〜1200の整数を入力してください。", row.Id);
 
-    private static (RegisterEvent[] Events, SubsidiaryRegisterRequest Core) ToCoreRequest(RegisterRequest request)
+    private static (RegisterEvent[] Events, SubsidiaryRegisterRequest Core) ToCoreRequest(
+        RegisterRequest request, NumberCulture culture)
     {
         Identifier(request.Unit, "単位ID");
         if (request.Scale is < 0 or > 18)
@@ -205,7 +199,7 @@ internal static partial class Registers
         {
             if (!controls.Contains(account))
                 throw new RegisterInputException("照合対象の統制勘定を確認してください。");
-            external.Add(new(account, Minor(value, request.Scale, "総勘定元帳残高")));
+            external.Add(new(account, Minor(value, request.Scale, "総勘定元帳残高", culture)));
         }
 
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -232,15 +226,15 @@ internal static partial class Registers
                 throw new RegisterInputException("期首残高の行は日付と入力順で通常取引より前に置いてください。", row.Id);
         }
 
-        var coreEvents = events.Select(row => ToCoreEvent(request, row)).ToArray();
+        var coreEvents = events.Select(row => ToCoreEvent(request, row, culture)).ToArray();
         return (events, new(request.Register, new(request.Unit, request.Scale), accounts, coreEvents,
             request.Method, request.Register is "inventory" or "assets" ? RoundingMode.HalfAwayFromZero : null,
             documents ? request.AsOf?.DayNumber : null, external.Count > 0 ? external : null));
     }
 
-    private static RegisterSourceEvent ToCoreEvent(RegisterRequest request, RegisterEvent row)
+    private static RegisterSourceEvent ToCoreEvent(RegisterRequest request, RegisterEvent row, NumberCulture culture)
     {
-        string Money(string? value, string label) => Minor(value, request.Scale, label, row.Id);
+        string Money(string? value, string label) => Minor(value, request.Scale, label, culture, row.Id);
         string? Offset(string fallback)
         {
             if (row.Offset is null)
@@ -283,7 +277,7 @@ internal static partial class Registers
                 });
                 return plain with
                 {
-                    Item = row.Item, Quantity = Minor(row.Quantity, QuantityScale, "数量", row.Id),
+                    Item = row.Item, Quantity = Minor(row.Quantity, QuantityScale, "数量", culture, row.Id),
                     Amount = row.Kind == "issue" ? null : Money(row.Amount, "受入原価"),
                     Offset = row.Kind switch
                     {
@@ -323,8 +317,10 @@ internal static partial class Registers
         }
     }
 
-    // Maps Core's result onto the shape the page reads and attaches the source dates by event id and item.
-    private static object ToResponse(RegisterRequest request, RegisterEvent[] events, RegisterResult result)
+    // Maps Core's result onto the shape the page reads and attaches the source dates by event id and item. The
+    // source rows are echoed as typed, with the number culture they were read in.
+    private static object ToResponse(
+        RegisterRequest request, NumberCulture culture, RegisterEvent[] events, RegisterResult result)
     {
         var date = events.ToDictionary(row => row.Id, row => row.Date, StringComparer.Ordinal);
         var openedOn = new Dictionary<string, DateOnly>(StringComparer.Ordinal);
@@ -386,7 +382,7 @@ internal static partial class Registers
         }
         return new
         {
-            request.Register, request.Unit, request.Scale, request.Method, request.AsOf,
+            request.Register, request.Unit, request.Scale, request.Method, request.AsOf, NumberCulture = culture.Name,
             Balances = balances, Movements = movements,
             Reconciliation = result.Reconciliation.Select(row => new
             {
