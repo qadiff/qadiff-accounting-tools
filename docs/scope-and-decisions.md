@@ -1,5 +1,9 @@
 # Scope and decisions
 
+## 2026-11-26, Core now checks the order of register openings
+
+- Core rejects an opening that follows an event of another kind (`OPENING_ORDER`), so SDK and CLI callers are protected too. The web register keeps its own check, which runs first: it names the row and explains the rule in the learner's language, and Core's code never reaches the page. No web code changes.
+
 ## 2026-11-25, the pages and lessons in English too
 
 - The language choice now covers everything the learner reads: headings, buttons, table headings, help notes, the lessons and their account names, as well as the messages.
