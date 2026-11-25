@@ -78,16 +78,15 @@ export function createWorksheet() {
         status.textContent = result.message ?? "答え合わせができませんでした。";
         return;
       }
-      let correct = 0;
       for (const item of result.answers) {
         const { feedback, question } = fields.get(item.id);
-        if (item.correct) correct++;
         const answer = question.options ? item.answer : formatAmount(item.answer);
         const title = item.correct ? "正解" : "正答 " + answer + (question.unit ?? "");
         feedback.replaceChildren(element("strong", title), element("span", item.explanation));
         feedback.dataset.correct = String(item.correct);
         feedback.hidden = false;
       }
+      const correct = result.answers.filter(item => item.correct).length;
       status.textContent = result.answers.length + "問中 " + correct + "問正解";
     } catch {
       if (!request.signal.aborted) status.textContent = "答え合わせができませんでした。";

@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.0 working tree — browser guard parses the scripts — 2026-11-25
+
+- The worksheet check counts correct answers with `filter` instead of a counter, so the companion project's syntax-based arithmetic guard needs no extra allowed name.
+
 ## 0.1.0 working tree — review fixes for rejections, settings and large values — 2026-11-25
 
 - The allowance adjustment passes Core's closing balances back to Core as expression literals. An opening without the contra-asset account again counts the existing allowance as 0 instead of returning 422.
