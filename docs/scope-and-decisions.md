@@ -2,7 +2,7 @@
 
 ## 2026-11-25 Debit and credit columns from Core
 
-- Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label.
+- Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label. The SDK rejects a line that does not hold one canonical nonnegative column and a `0`, so a malformed response cannot be shown on the wrong side.
 
 ## 2026-11-25, who owns a Core rejection, and local-only settings
 
@@ -12,8 +12,8 @@
 
 ## 2026-11-25, signed Core amounts as debit or credit columns
 
-- Presentation boundary: the host may show a canonical signed Core amount as a debit or credit column by its leading `-` (credit, with the rest as magnitude; otherwise debit). It is implemented once, in `PeriodClosing.SideOf`, and the closing columns and next opening both use it. Nothing else may split, add or compare amounts.
-- Browser scripts format, compare strings, pick by index and convert Core values to canvas pixels. The liabilities-and-equity total and the chart's y-axis ticks come from Core. The companion project's syntax-based check of number conversions and arithmetic operators is a name-based guard, not a proof.
+- (Replaced the same day by "Debit and credit columns from Core" above; `PeriodClosing.SideOf` is removed.) Presentation boundary: the host may show a canonical signed Core amount as a debit or credit column by its leading `-` (credit, with the rest as magnitude; otherwise debit). It is implemented once, in `PeriodClosing.SideOf`, and the closing columns and next opening both use it. Nothing else may split, add or compare amounts.
+- Browser scripts format, compare strings, pick by index and convert Core values to canvas pixels. The liabilities-and-equity total and the chart's y-axis ticks come from Core. The companion project parses the scripts and checks the HTML pages for number conversions, `Math` and arithmetic operators. It judges by names, not types or data flow, so it is a guard, not a proof.
 
 ## 2026-11-25, allowance, percentage totals and journal sums belong to Core
 

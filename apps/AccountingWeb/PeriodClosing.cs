@@ -49,17 +49,18 @@ internal static class PeriodClosing
         var second = await core.CalculateClosingAsync(input with { Entries = [.. input.Entries, .. first.ClosingEntries] },
             new([summary], request.ClosingAccount!, FreshId("period-close-equity", entryIds)), ct);
         // Core shows each closing posting and each next-opening balance as debit and credit columns. The
-        // carry-forward is passed as one more entry; all of these entries come from Core.
+        // carry-forward is passed as one more entry; all of these entries come from Core and have distinct ids.
         JournalEntry[] closingEntries = [.. first.ClosingEntries, .. second.ClosingEntries];
         var openingId = FreshId("period-next-opening", entryIds);
         JournalEntry[] shown = second.Ledger.CarryForward.Count == 0 ? closingEntries
             : [.. closingEntries, new JournalEntry(openingId, second.Ledger.CarryForward)];
-        var columns = (await CoreRejection.OnLessonData(core.CalculateEntryTotalsAsync(LessonLedger.Units, shown, ct))).Lines;
-        var opening = columns.Where(line => line.Entry == openingId).Select(line => line.Debit != "0"
+        var columns = (await CoreRejection.OnLessonData(core.CalculateEntryTotalsAsync(input.Units, shown, ct))).Lines
+            .ToLookup(line => line.Entry, StringComparer.Ordinal);
+        var opening = columns[openingId].Select(line => line.Debit != "0"
             ? new OpeningLine(line.Account, PostingSide.Debit, line.Debit)
             : new OpeningLine(line.Account, PostingSide.Credit, line.Credit)).ToArray();
         return new(summary, request.ClosingAccount!, statement, unadjusted, adjusted, closingEntries, second.Ledger, opening,
-            [.. closingEntries.Select(entry => (IReadOnlyList<ClosingColumn>)columns.Where(line => line.Entry == entry.Id)
+            [.. closingEntries.Select(entry => (IReadOnlyList<ClosingColumn>)columns[entry.Id]
                 .Select(line => new ClosingColumn(line.Account, line.Debit, line.Credit)).ToArray())],
             worksheet, book.AccountLedgers);
     }

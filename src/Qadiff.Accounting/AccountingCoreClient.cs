@@ -154,14 +154,22 @@ public sealed class AccountingCoreClient
         var result = response.Result ?? throw new InvalidDataException("Core response omitted result.");
         if (result.Totals.Any(total => total is null))
             throw new InvalidDataException("Core result contained a null entry total.");
-        // The lines must be the request's postings in order, so callers can pair them by position.
+        // The lines must be the request's postings in order, so callers can pair them by position, each with one
+        // canonical nonnegative column and a zero as Core's `sides` returns them, so callers can tell the side by "0".
         var postings = entries.SelectMany(entry => entry.Postings.Select(posting => (entry.Id, posting))).ToArray();
         if (result.Lines.Count != postings.Length || result.Lines.Zip(postings).Any(pair => pair.First is null ||
                 pair.First.Entry != pair.Second.Id || pair.First.Account != pair.Second.posting.Account ||
-                pair.First.Unit != pair.Second.posting.Unit))
+                pair.First.Unit != pair.Second.posting.Unit || !IsColumnPair(pair.First.Debit, pair.First.Credit)))
             throw new InvalidDataException("Core posting columns did not match the request.");
         return result;
     }
+
+    // A shape check of Core's strings; no amount is read as a number.
+    private static bool IsColumnPair(string debit, string credit) =>
+        IsMagnitude(debit) && IsMagnitude(credit) && (debit == "0" || credit == "0");
+
+    private static bool IsMagnitude(string value) =>
+        value.Length > 0 && value.All(char.IsAsciiDigit) && (value == "0" || value[0] != '0');
 
     public async Task<CostVolumeProfitResult> CalculateCostVolumeProfitAsync(
         string price, string variableCost, string fixedCost, int maxQuantity, RoundingRule rounding,

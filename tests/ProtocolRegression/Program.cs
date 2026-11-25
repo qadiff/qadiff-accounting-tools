@@ -496,15 +496,28 @@ if (totals.Totals.Single() is not { Entry: "draft", Unit: "JPY", Debit: "100", C
 RespondWith("""{"protocolVersion":1,"ok":false,"error":"DUPLICATE_ENTRY_ID:draft"}""");
 await ExpectException<CoreInputException>(() => core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries),
     "entry totals rejection", "DUPLICATE_ENTRY_ID:draft");
+// Valid lines and totals except for the part under test, so each case fails for its own reason.
+static string TotalsResult(string lines, string totals = """[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]""") =>
+    $$$"""{"protocolVersion":1,"ok":true,"result":{"lines":{{{lines}}},"totals":{{{totals}}}}}""";
+static string CashColumns(string debit, string credit, string firstAccount = "cash") =>
+    $$"""[{"entry":"draft","account":"{{firstAccount}}","unit":"JPY","debit":"{{debit}}","credit":"{{credit}}"},{"entry":"draft","account":"sales","unit":"JPY","debit":"0","credit":"40"}]""";
+var validLines = CashColumns("100", "0");
 foreach (var malformed in new[]
 {
     """{"protocolVersion":1,"ok":true}""",
     """{"protocolVersion":1,"ok":true,"result":{}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"totals":[null]}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"lines":[],"totals":[]}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"lines":[{"entry":"draft","account":"sales","unit":"JPY","debit":"100","credit":"0"},{"entry":"draft","account":"cash","unit":"JPY","debit":"0","credit":"40"}],"totals":[]}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40"}]}}""",
-    """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":100,"credit":"40","balanced":false}]}}"""
+    """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]}}""",
+    TotalsResult(validLines, "[null]"),
+    TotalsResult("[]"),
+    TotalsResult("""[{"entry":"draft","account":"sales","unit":"JPY","debit":"0","credit":"40"},{"entry":"draft","account":"cash","unit":"JPY","debit":"100","credit":"0"}]"""),
+    TotalsResult(CashColumns("100", "0", firstAccount: "bank")),
+    TotalsResult(CashColumns("100", "5")),
+    TotalsResult(CashColumns("-100", "0")),
+    TotalsResult(CashColumns("0100", "0")),
+    TotalsResult(CashColumns("1e2", "0")),
+    TotalsResult(CashColumns("", "0")),
+    TotalsResult(validLines, """[{"entry":"draft","unit":"JPY","debit":"100","credit":"40"}]"""),
+    TotalsResult(validLines, """[{"entry":"draft","unit":"JPY","debit":100,"credit":"40","balanced":false}]""")
 })
 {
     RespondWith(malformed);
