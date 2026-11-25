@@ -2,7 +2,7 @@
 
 ## 2026-11-25 Debit and credit columns from Core
 
-- Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label. The SDK rejects a line that does not hold one canonical nonnegative column and a `0`, so a malformed response cannot be shown on the wrong side.
+- Show signed Core amounts in debit and credit columns only as Core returns them: the closing columns and the next opening come from `calculateEntryTotals` lines, computed by Core's proved `sides`. This replaces the presentation boundary that let the host split a leading `-` (`PeriodClosing.SideOf`). The host still only compares Core's column strings to choose the side to label. The SDK rejects a line that does not hold one canonical nonnegative column and a `0`. It cannot tell, without arithmetic, whether the filled column matches the posting's amount; that is Core's proved `sides`.
 
 ## 2026-11-25, who owns a Core rejection, and local-only settings
 
@@ -13,7 +13,7 @@
 ## 2026-11-25, signed Core amounts as debit or credit columns
 
 - (Replaced the same day by "Debit and credit columns from Core" above; `PeriodClosing.SideOf` is removed.) Presentation boundary: the host may show a canonical signed Core amount as a debit or credit column by its leading `-` (credit, with the rest as magnitude; otherwise debit). It is implemented once, in `PeriodClosing.SideOf`, and the closing columns and next opening both use it. Nothing else may split, add or compare amounts.
-- Browser scripts format, compare strings, pick by index and convert Core values to canvas pixels. The liabilities-and-equity total and the chart's y-axis ticks come from Core. The companion project parses the scripts and checks the HTML pages for number conversions, `Math` and arithmetic operators. It judges by names, not types or data flow, so it is a guard, not a proof.
+- Browser scripts format, compare strings, pick by index and convert Core values to canvas pixels. The liabilities-and-equity total and the chart's y-axis ticks come from Core. The companion project parses the scripts for number conversions, `Math`, code evaluation and arithmetic operators, and checks that the pages load only same-site scripts and carry no inline code. It judges by names, not types or data flow, so it is a guard, not a proof.
 
 ## 2026-11-25, allowance, percentage totals and journal sums belong to Core
 

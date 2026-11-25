@@ -155,7 +155,8 @@ public sealed class AccountingCoreClient
         if (result.Totals.Any(total => total is null))
             throw new InvalidDataException("Core result contained a null entry total.");
         // The lines must be the request's postings in order, so callers can pair them by position, each with one
-        // canonical nonnegative column and a zero as Core's `sides` returns them, so callers can tell the side by "0".
+        // canonical nonnegative column and a "0" as Core's `sides` returns them, so callers can tell which column
+        // Core filled. Whether that column matches the posting's amount is Core's proof, not checked here.
         var postings = entries.SelectMany(entry => entry.Postings.Select(posting => (entry.Id, posting))).ToArray();
         if (result.Lines.Count != postings.Length || result.Lines.Zip(postings).Any(pair => pair.First is null ||
                 pair.First.Entry != pair.Second.Id || pair.First.Account != pair.Second.posting.Account ||

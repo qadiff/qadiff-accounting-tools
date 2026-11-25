@@ -3,7 +3,7 @@
 ## 0.1.0 working tree — debit and credit columns from Core — 2026-11-25
 
 - The SDK's `CalculateEntryTotalsAsync` returns `EntryTotalsResult` with the totals and Core's per-posting debit and credit columns, and checks that the columns follow the request's postings in order and that each line holds one canonical nonnegative column and a `0`.
-- Period closing shows the closing entries and the next opening in Core's columns, one Core call for both. `PeriodClosing.SideOf`, which split a leading `-`, is removed. The lines are grouped by entry id once, and the call uses the ledger's own units.
+- Period closing shows the closing entries and the next opening in Core's columns, one Core call for both. `PeriodClosing.SideOf`, which split a leading `-`, is removed. The lines are grouped by entry id once, and the call uses the ledger's own units. A zero posting's two `0` columns stay on the debit side, as before.
 
 ## 0.1.0 working tree — browser guard parses the scripts — 2026-11-25
 

@@ -493,15 +493,22 @@ var totals = await core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries);
 if (totals.Totals.Single() is not { Entry: "draft", Unit: "JPY", Debit: "100", Credit: "40", Balanced: false } ||
     totals.Lines is not [{ Account: "cash", Debit: "100", Credit: "0" }, { Account: "sales", Debit: "0", Credit: "40" }])
     throw new Exception("Expected the entry totals and posting columns to be decoded.");
+// A zero posting has two zero columns, which is a valid shape.
+RespondWith("""{"protocolVersion":1,"ok":true,"result":{"lines":[{"entry":"draft","account":"cash","unit":"JPY","debit":"0","credit":"0"}],"totals":[{"entry":"draft","unit":"JPY","debit":"0","credit":"0","balanced":true}]}}""");
+if ((await core.CalculateEntryTotalsAsync(totalsUnits, [new JournalEntry("draft", [new("cash", "JPY", "0")])])).Lines
+    is not [{ Debit: "0", Credit: "0" }])
+    throw new Exception("Expected a zero posting's columns to be accepted.");
 RespondWith("""{"protocolVersion":1,"ok":false,"error":"DUPLICATE_ENTRY_ID:draft"}""");
 await ExpectException<CoreInputException>(() => core.CalculateEntryTotalsAsync(totalsUnits, totalsEntries),
     "entry totals rejection", "DUPLICATE_ENTRY_ID:draft");
 // Valid lines and totals except for the part under test, so each case fails for its own reason.
 static string TotalsResult(string lines, string totals = """[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]""") =>
     $$$"""{"protocolVersion":1,"ok":true,"result":{"lines":{{{lines}}},"totals":{{{totals}}}}}""";
-static string CashColumns(string debit, string credit, string firstAccount = "cash") =>
-    $$"""[{"entry":"draft","account":"{{firstAccount}}","unit":"JPY","debit":"{{debit}}","credit":"{{credit}}"},{"entry":"draft","account":"sales","unit":"JPY","debit":"0","credit":"40"}]""";
-var validLines = CashColumns("100", "0");
+static string Line(string account, string debit, string credit, string entry = "draft", string unit = "JPY") =>
+    $$"""{"entry":"{{entry}}","account":"{{account}}","unit":"{{unit}}","debit":"{{debit}}","credit":"{{credit}}"}""";
+static string Lines(params string[] lines) => "[" + string.Join(",", lines) + "]";
+var salesLine = Line("sales", "0", "40");
+var validLines = Lines(Line("cash", "100", "0"), salesLine);
 foreach (var malformed in new[]
 {
     """{"protocolVersion":1,"ok":true}""",
@@ -509,13 +516,17 @@ foreach (var malformed in new[]
     """{"protocolVersion":1,"ok":true,"result":{"totals":[{"entry":"draft","unit":"JPY","debit":"100","credit":"40","balanced":false}]}}""",
     TotalsResult(validLines, "[null]"),
     TotalsResult("[]"),
-    TotalsResult("""[{"entry":"draft","account":"sales","unit":"JPY","debit":"0","credit":"40"},{"entry":"draft","account":"cash","unit":"JPY","debit":"100","credit":"0"}]"""),
-    TotalsResult(CashColumns("100", "0", firstAccount: "bank")),
-    TotalsResult(CashColumns("100", "5")),
-    TotalsResult(CashColumns("-100", "0")),
-    TotalsResult(CashColumns("0100", "0")),
-    TotalsResult(CashColumns("1e2", "0")),
-    TotalsResult(CashColumns("", "0")),
+    TotalsResult(Lines(salesLine, Line("cash", "100", "0"))),
+    TotalsResult(Lines(Line("cash", "100", "0"), salesLine, salesLine)),
+    TotalsResult(Lines(Line("bank", "100", "0"), salesLine)),
+    TotalsResult(Lines(Line("cash", "100", "0", entry: "other"), salesLine)),
+    TotalsResult(Lines(Line("cash", "100", "0", unit: "USD"), salesLine)),
+    TotalsResult(Lines(Line("cash", "100", "5"), salesLine)),
+    TotalsResult(Lines(Line("cash", "100", "0"), Line("sales", "40", "40"))),
+    TotalsResult(Lines(Line("cash", "-100", "0"), salesLine)),
+    TotalsResult(Lines(Line("cash", "0100", "0"), salesLine)),
+    TotalsResult(Lines(Line("cash", "1e2", "0"), salesLine)),
+    TotalsResult(Lines(Line("cash", "", "0"), salesLine)),
     TotalsResult(validLines, """[{"entry":"draft","unit":"JPY","debit":"100","credit":"40"}]"""),
     TotalsResult(validLines, """[{"entry":"draft","unit":"JPY","debit":100,"credit":"40","balanced":false}]""")
 })

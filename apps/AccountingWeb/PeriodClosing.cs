@@ -56,7 +56,7 @@ internal static class PeriodClosing
             : [.. closingEntries, new JournalEntry(openingId, second.Ledger.CarryForward)];
         var columns = (await CoreRejection.OnLessonData(core.CalculateEntryTotalsAsync(input.Units, shown, ct))).Lines
             .ToLookup(line => line.Entry, StringComparer.Ordinal);
-        var opening = columns[openingId].Select(line => line.Debit != "0"
+        var opening = columns[openingId].Select(line => line.Credit == "0"
             ? new OpeningLine(line.Account, PostingSide.Debit, line.Debit)
             : new OpeningLine(line.Account, PostingSide.Credit, line.Credit)).ToArray();
         return new(summary, request.ClosingAccount!, statement, unadjusted, adjusted, closingEntries, second.Ledger, opening,
