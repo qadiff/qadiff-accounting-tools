@@ -1,5 +1,34 @@
 # Executed validation
 
+## 2026-11-25, message languages
+
+- `npm run verify:all` in the companion project passed with Core 9eb9449, Tools fe157ff and the companion project fb5d180 in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check (14 examples, 139 boundary cases);
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 20 unit tests and 446 Playwright tests in all projects. The 422 tests that existed before this change passed with Japanese messages unchanged.
+- New tests:
+  - `message-languages.spec.ts` (23 tests) covers:
+    - the module and the header-cookie-default precedence (case-insensitive, unknown names ignored);
+    - 26 error requests in both languages, with the same status, code and ids and no Japanese characters in the English message;
+    - exact English for representative messages;
+    - English pages with `lang="en"`, and a page that keeps its language after another tab changes the cookie;
+    - the completeness of `messages.js` and the settings picker.
+  - `core-failures.spec.ts` checks `CORE_REJECTED` (with its `coreCode`) and `CORE_UNAVAILABLE` in English.
+- Each targeted behaviour, when broken, failed tests of `message-languages.spec.ts`, and the Tools tree was restored after each run:
+  - preferring the cookie over the header: 3 tests failed;
+  - an unknown header not falling back to the cookie: 1 test failed;
+  - error responses always in Japanese: 10 tests failed;
+  - the Japanese field name in an English register message: 3 tests failed;
+  - JSON requests without the language header: 3 tests failed;
+  - messages shown without `lang`: 4 tests failed;
+  - one English message left in Japanese: 1 test failed.
+- Manual checks: `Accounting__MessageLanguages` set to `fr`, to `ja,,en`, to `ja, JA` or to an empty value stopped the host at startup with an `InvalidOperationException`. `en, ja` made English the default and still honoured a `ja` header, and `en` alone ignored a `ja` header.
+- Not covered by automated tests:
+  - a failure to load `/message-language.js`, after which the page scripts do not run;
+  - the startup checks above;
+  - how a screen reader voices the marked messages (only the `lang` attribute is tested).
+
 ## 2026-11-25, number cultures and negative inputs
 
 - `npm run verify:all` in the companion project passed with Core 9eb9449, Tools e258e8b and the companion project aac8bda in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
