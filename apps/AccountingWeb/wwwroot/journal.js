@@ -1,5 +1,5 @@
 import { byId, element, formatAmount, jsonHeaders } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 
 const maxEntries = 100;
 const maxLines = 20;
@@ -7,6 +7,9 @@ const maxLines = 20;
 // An entry's debit and credit totals come from Core (/api/journal/totals). Amounts are sent as typed: the host reads
 // them in the learner's number culture and lists the entries it cannot total as incomplete.
 const totalsDelay = 250;
+const calculatingText = t("借方・貸方の合計を計算しています");
+const incompleteText = t("科目と金額を確認してください");
+const failedText = t("借方・貸方の合計を計算できませんでした");
 
 function isComplete(lines) {
   return lines.every(line => line.account && line.amount.trim());
@@ -20,7 +23,7 @@ function createTotals(lessonId) {
   let request;
 
   function show(node, message, state = "") {
-    showMessage(node, message);
+    node.textContent = message;
     node.dataset.state = state;
   }
 
@@ -45,13 +48,13 @@ function createTotals(lessonId) {
       const incomplete = new Set(result.incomplete);
       for (const entry of pending) {
         const total = totals.get(entry.id);
-        if (incomplete.has(entry.id)) show(indicators.get(entry), text.checkAccountsAndAmounts, "incomplete");
-        else show(indicators.get(entry), total ? text.totals(formatAmount(total.debit), formatAmount(total.credit))
-          : text.totalsFailed, total ? (total.balanced ? "balanced" : "mismatch") : "");
+        if (incomplete.has(entry.id)) show(indicators.get(entry), incompleteText, "incomplete");
+        else show(indicators.get(entry), total ? t("借方 {0} ／ 貸方 {1}", formatAmount(total.debit), formatAmount(total.credit))
+          : failedText, total ? (total.balanced ? "balanced" : "mismatch") : "");
       }
     } catch {
       if (request !== current) return;
-      for (const entry of pending) show(indicators.get(entry), text.totalsFailed);
+      for (const entry of pending) show(indicators.get(entry), failedText);
     }
   }
 
@@ -65,10 +68,10 @@ function createTotals(lessonId) {
         // A shown result (or the calculating text) stays until the new response replaces it, so the line does
         // not flicker on every edit. An entry that was incomplete, failed or is new has no result to keep.
         const result = node.dataset.state === "balanced" || node.dataset.state === "mismatch";
-        if (!result && node.textContent !== text.totalsCalculating) show(node, text.totalsCalculating);
+        if (!result && node.textContent !== calculatingText) show(node, calculatingText);
         pending.push(entry);
       } else {
-        show(node, text.checkAccountsAndAmounts, "incomplete");
+        show(node, incompleteText, "incomplete");
       }
     }
     if (pending.length === 0) return;
@@ -109,14 +112,14 @@ export function createJournal(onEdit, lessonId) {
     const activity = row.querySelector(".activity");
     const remove = row.querySelector(".remove-line");
     const fields = [
-      [side, "side", "借方・貸方"], [account, "account", "勘定科目"],
-      [amount, "amount", "金額"], [activity, "activity", "CS区分"],
+      [side, "side", t("借方・貸方")], [account, "account", t("勘定科目")],
+      [amount, "amount", t("金額")], [activity, "activity", t("CS区分")],
     ];
     for (const [control, key, label] of fields) {
       control.dataset.testid = key + "-" + index;
       control.setAttribute("aria-label", label + " " + (index + 1));
     }
-    const placeholder = new Option("科目を選択", "");
+    const placeholder = new Option(t("科目を選択"), "");
     account.append(placeholder, ...accounts.map(item => new Option(item.name, item.id)));
     side.value = line.side;
     account.value = line.account;
@@ -125,7 +128,7 @@ export function createJournal(onEdit, lessonId) {
 
     function updateActivity() {
       activity.disabled = !accounts.some(item => item.id === line.account && item.kind === "cash");
-      activity.options[0].textContent = activity.disabled ? "—" : "選択";
+      activity.options[0].textContent = activity.disabled ? "—" : t("選択");
       if (activity.disabled) {
         line.activity = null;
         activity.value = "";
@@ -143,7 +146,7 @@ export function createJournal(onEdit, lessonId) {
 
     remove.disabled = entry.lines.length === 1;
     remove.dataset.testid = "remove-line-" + index;
-    remove.setAttribute("aria-label", "明細" + (index + 1) + "を削除");
+    remove.setAttribute("aria-label", t("明細{0}を削除", index + 1));
     remove.addEventListener("click", () => {
       entry.lines.splice(index, 1);
       refreshLines(index < entry.lines.length ? index : entry.lines.length - 1);
@@ -154,14 +157,14 @@ export function createJournal(onEdit, lessonId) {
 
   function makeEntry(entry, index) {
     const card = entryTemplate.content.firstElementChild.cloneNode(true);
-    const number = "仕訳 " + (index + 1);
+    const number = t("仕訳 {0}", index + 1);
     card.dataset.testid = "entry-" + index;
     card.dataset.entryId = entry.id;
     card.setAttribute("aria-label", number);
     card.querySelector(".entry-number").textContent = number;
     const memo = card.querySelector(".entry-memo");
     memo.value = entry.memo;
-    memo.setAttribute("aria-label", number + "の摘要");
+    memo.setAttribute("aria-label", t("{0}の摘要", number));
     memo.addEventListener("input", () => {
       entry.memo = memo.value;
       onEdit();
@@ -175,7 +178,7 @@ export function createJournal(onEdit, lessonId) {
 
     const remove = card.querySelector(".remove-entry");
     remove.dataset.testid = "remove-entry";
-    remove.setAttribute("aria-label", number + "を削除");
+    remove.setAttribute("aria-label", t("{0}を削除", number));
     remove.addEventListener("click", () => {
       entries.splice(index, 1);
       render();
@@ -208,8 +211,8 @@ export function createJournal(onEdit, lessonId) {
     totals.reset();
     container.replaceChildren(...entries.map(makeEntry));
     if (entries.length === 0) {
-      const description = accounts.length ? text.noEntriesUseOpening : text.calculatedByQuestions;
-      container.append(showMessage(element("p", undefined, "calculation-status"), description));
+      const description = accounts.length ? t("仕訳がない場合は期首残高で計算します。") : t("この例題は確認問題で計算します。");
+      container.append(element("p", description, "calculation-status"));
     }
     addEntry.hidden = accounts.length === 0;
     addEntry.disabled = entries.length >= maxEntries;

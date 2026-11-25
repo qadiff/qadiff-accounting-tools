@@ -7,6 +7,8 @@
   <title>計算設定 | Qadiff Accounting</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/message-language.js">
+  <link rel="modulepreload" href="/text.js">
   <script type="module" src="/settings.js"></script>
 </head>
 <body>
@@ -28,7 +30,7 @@
   <main class="shell tool-page" id="main">
     <div class="page-intro">
       <h1>計算設定</h1>
-      <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式とメッセージの言語はこのブラウザーだけの設定です。</p>
+      <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式と表示言語はこのブラウザーだけの設定です。</p>
     </div>
     <div class="settings-layout">
       <section class="card rate-card" aria-labelledby="rounding-title">
@@ -67,7 +69,7 @@
       <aside class="rate-note" aria-labelledby="scale-guide">
         <h2 id="scale-guide">桁数の決め方</h2>
         <p>初期値は小数4桁です。小数第5位以降を使って丸め方を判定します。</p>
-        <p>円の仕訳に使う整数額は、0桁を指定して元の金額と率から計算します。例えば<span data-number="12.49995">12.49995</span>を小数4桁に四捨五入すると<span data-number="12.5000">12.5000</span>です。同じ値を整数へ直接四捨五入すると12です。</p>
+        <p id="scale-example"></p>
         <a href="/rates.html">割合計算で結果を見る</a>
       </aside>
       <section class="card rate-card" aria-labelledby="culture-title">
@@ -82,15 +84,14 @@
         </form>
       </section>
       <section class="card rate-card" aria-labelledby="language-title">
-        <div class="card-heading"><h2 id="language-title">メッセージの言語 <span lang="en">· Message language</span></h2></div>
+        <div class="card-heading"><h2 id="language-title">表示言語 / Language</h2></div>
         <form id="message-language-form">
           <div class="rate-field">
-            <label for="message-language">言語 <span lang="en">· Language</span></label>
+            <label for="message-language">画面と教材の言語 / Language of the pages and lessons</label>
             <select id="message-language" data-testid="message-language" aria-describedby="language-note"></select>
-            <p class="field-note" id="language-note">進み具合やエラーなどのメッセージに使います。画面の見出しと教材は日本語のままです。適用するとページを読み直します。
-              <span lang="en">Used for progress and error messages. Labels and lessons stay in Japanese. Applying reloads the page.</span></p>
+            <p class="field-note" id="language-note">画面、教材、メッセージに使います。適用するとページを読み直します。</p>
           </div>
-          <button type="submit" class="secondary-button" id="apply-message-language" data-testid="apply-message-language">この言語を適用 <span lang="en">· Apply</span></button>
+          <button type="submit" class="secondary-button" id="apply-message-language" data-testid="apply-message-language">この言語を適用 / Apply</button>
         </form>
       </section>
     </div>

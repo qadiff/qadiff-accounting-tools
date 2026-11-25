@@ -1,14 +1,14 @@
 /// <summary>
-/// A message for the learner in each language the host writes: Japanese and English. It is written in a request's
-/// language only when the response is sent (<see cref="ApiError"/>), so the code that rejects a request does not
-/// need to know the language.
+/// A text the host writes for the learner, in Japanese and English. An error message is written in the request's
+/// language only when the response is sent (<see cref="ApiError"/>), so the code that rejects a request does not need
+/// to know the language.
 /// </summary>
 internal readonly record struct Text(string Ja, string En)
 {
     public string In(MessageLanguage language) => language == MessageLanguage.English ? En : Ja;
 }
 
-/// <summary>A language the host writes its messages in, with its name in that language.</summary>
+/// <summary>A language of the pages, lessons and messages, with its name in that language.</summary>
 internal sealed record MessageLanguage(string Name, string DisplayName)
 {
     public static MessageLanguage Japanese { get; } = new("ja", "日本語");
@@ -16,10 +16,9 @@ internal sealed record MessageLanguage(string Name, string DisplayName)
 }
 
 /// <summary>
-/// The message languages a learner can choose, from <c>Accounting:MessageLanguages</c> (<c>ja</c> and <c>en</c>);
-/// the first is the default. As with number cultures, a page gets its language from the <c>message-language</c>
-/// cookie when it loads and sends it back in the <c>Message-Language</c> header, so the host's messages are in the
-/// page's language. Labels, headings and lessons stay in Japanese.
+/// The languages a learner can choose, from <c>Accounting:MessageLanguages</c> (<c>ja</c> and <c>en</c>); the first
+/// is the default. As with number cultures, a page gets its language from the <c>message-language</c> cookie when it
+/// loads and sends it back in the <c>Message-Language</c> header, so the host answers in the page's language.
 /// </summary>
 internal sealed class MessageLanguages
 {
@@ -40,7 +39,7 @@ internal sealed class MessageLanguages
 
     /// <summary>
     /// The language in the request's header, else the cookie's, else the default. An unknown name is ignored: unlike
-    /// a number culture, a message in another language changes nothing that is calculated.
+    /// a number culture, text in another language changes nothing that is read, calculated or graded.
     /// </summary>
     public MessageLanguage For(HttpRequest request) =>
         Find(all, request.Headers[Header]) ?? Find(all, request.Cookies[Cookie]) ?? all[0];

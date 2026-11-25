@@ -1,5 +1,5 @@
 import { byId, element, formatAmount } from "./dom.js";
-import { showMessage } from "./messages.js";
+import { t } from "./text.js";
 
 function value(node, amount) {
   node.textContent = formatAmount(amount);
@@ -44,7 +44,7 @@ function bookTable(rows) {
 export function openingTable(opening, names) {
   return bookTable(opening.map(line => {
     const row = amountRow(names.get(line.account), line.amount);
-    const side = element("td", line.side === "debit" ? "借方" : "貸方", "opening-side");
+    const side = element("td", line.side === "debit" ? t("借方") : t("貸方"), "opening-side");
     row.insertBefore(side, row.lastElementChild);
     return row;
   }));
@@ -87,31 +87,31 @@ export function createReports() {
     value(byId("link-income"), bs.periodNetIncome);
     value(byId("link-cash"), bs.cashAndEquivalents);
     panels[0].replaceChildren(bookTable([
-      ...sectionRows("収益", pl.revenue, names, "収益合計", "pl-revenue"),
-      ...sectionRows("費用", pl.expenses, names, "費用合計", "pl-expenses"),
-      amountRow("当期純利益", pl.netIncome, { className: "total", testId: "pl-net-income" }),
+      ...sectionRows(t("収益"), pl.revenue, names, t("収益合計"), "pl-revenue"),
+      ...sectionRows(t("費用"), pl.expenses, names, t("費用合計"), "pl-expenses"),
+      amountRow(t("当期純利益"), pl.netIncome, { className: "total", testId: "pl-net-income" }),
     ]));
     // The liabilities-and-equity total is Core's `liabilitiesAndEquity` from the worksheet, not a sum made here.
     const unclosedIncome = bs.openingUnclosedIncome === "0" ? []
-      : [amountRow("期首の未振替損益", bs.openingUnclosedIncome)];
+      : [amountRow(t("期首の未振替損益"), bs.openingUnclosedIncome)];
     panels[1].replaceChildren(bookTable([
-      ...sectionRows("資産", bs.assets, names, "資産合計", "bs-assets"),
-      ...sectionRows("負債", bs.liabilities, names, "負債合計", "bs-liabilities"),
-      ...sectionRows("純資産", bs.equity, names, "当期損益反映前の持分", "bs-booked-equity"),
+      ...sectionRows(t("資産"), bs.assets, names, t("資産合計"), "bs-assets"),
+      ...sectionRows(t("負債"), bs.liabilities, names, t("負債合計"), "bs-liabilities"),
+      ...sectionRows(t("純資産"), bs.equity, names, t("当期損益反映前の持分"), "bs-booked-equity"),
       ...unclosedIncome,
-      amountRow("当期純利益（PLから）", bs.periodNetIncome, { testId: "bs-period-net-income" }),
-      amountRow("純資産合計", bs.totalEquity, { className: "subtotal", testId: "bs-total-equity" }),
-      amountRow("負債・純資産合計", worksheet.liabilitiesAndEquity, { className: "total" }),
-      amountRow("うち現金・預金", bs.cashAndEquivalents, { testId: "bs-cash" }),
+      amountRow(t("当期純利益（PLから）"), bs.periodNetIncome, { testId: "bs-period-net-income" }),
+      amountRow(t("純資産合計"), bs.totalEquity, { className: "subtotal", testId: "bs-total-equity" }),
+      amountRow(t("負債・純資産合計"), worksheet.liabilitiesAndEquity, { className: "total" }),
+      amountRow(t("うち現金・預金"), bs.cashAndEquivalents, { testId: "bs-cash" }),
     ]));
     panels[2].replaceChildren(bookTable([
-      amountRow("期首現金", cs.openingCash, { testId: "cs-opening-cash" }),
-      labelRow("現金の増減"),
-      amountRow("営業活動", cs.operating, { testId: "cs-operating" }),
-      amountRow("投資活動", cs.investing, { testId: "cs-investing" }),
-      amountRow("財務活動", cs.financing, { testId: "cs-financing" }),
-      amountRow("現金の純増減", cs.netChange, { className: "subtotal", testId: "cs-net-change" }),
-      amountRow("期末現金", cs.closingCash, { className: "total", testId: "cs-closing-cash" }),
+      amountRow(t("期首現金"), cs.openingCash, { testId: "cs-opening-cash" }),
+      labelRow(t("現金の増減")),
+      amountRow(t("営業活動"), cs.operating, { testId: "cs-operating" }),
+      amountRow(t("投資活動"), cs.investing, { testId: "cs-investing" }),
+      amountRow(t("財務活動"), cs.financing, { testId: "cs-financing" }),
+      amountRow(t("現金の純増減"), cs.netChange, { className: "subtotal", testId: "cs-net-change" }),
+      amountRow(t("期末現金"), cs.closingCash, { className: "total", testId: "cs-closing-cash" }),
     ]));
     empty.hidden = true;
     body.hidden = false;
@@ -120,7 +120,7 @@ export function createReports() {
   return {
     show,
     hide(message) {
-      showMessage(empty, message);
+      empty.textContent = message;
       empty.hidden = false;
       body.hidden = true;
     },

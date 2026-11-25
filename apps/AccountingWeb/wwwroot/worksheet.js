@@ -1,5 +1,5 @@
 import { byId, element, formatAmount, jsonHeaders } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 import { createBreakEvenChart } from "./cvp.js";
 
 export function createWorksheet() {
@@ -26,12 +26,12 @@ export function createWorksheet() {
     const inputRow = element("div", undefined, "question-input");
     const input = element(question.options ? "select" : "input");
     if (question.options) {
-      input.append(new Option("選んでください", ""), ...question.options.map(option => new Option(option)));
+      input.append(new Option(t("選んでください"), ""), ...question.options.map(option => new Option(option)));
     } else {
       input.inputMode = "decimal";
       input.maxLength = 128;
       input.autocomplete = "off";
-      if (question.unit) input.setAttribute("aria-description", "単位 " + question.unit);
+      if (question.unit) input.setAttribute("aria-description", t("単位 {0}", question.unit));
     }
     input.id = fieldId;
     input.dataset.testid = fieldId;
@@ -58,14 +58,14 @@ export function createWorksheet() {
     const answers = Object.fromEntries([...fields].flatMap(([id, { input }]) =>
       input.value.trim() ? [[id, input.value.trim()]] : []));
     if (Object.keys(answers).length === 0) {
-      showMessage(status, text.enterAnswer);
+      status.textContent = t("回答を入力してください。");
       return;
     }
 
     const request = new AbortController();
     pending = request;
     button.disabled = true;
-    showMessage(status, text.checkingAnswers);
+    status.textContent = t("答えを確認しています。");
     try {
       const response = await fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/answers", {
         method: "POST",
@@ -76,23 +76,23 @@ export function createWorksheet() {
       const result = await response.json();
       if (request.signal.aborted) return;
       if (!response.ok) {
-        showMessage(status, result.message ?? text.checkFailed);
+        status.textContent = result.message ?? t("答え合わせができませんでした。");
         return;
       }
       for (const item of result.answers) {
         const { feedback, question } = fields.get(item.id);
         const answer = question.options ? item.answer : formatAmount(item.answer);
-        const title = showMessage(element("strong"), item.correct ? text.correct : text.correctAnswer);
-        // The answer is the lesson's own text, an option or a number with its unit, and stays in Japanese.
-        if (!item.correct) title.append(" ", Object.assign(element("span", `${answer}${question.unit ?? ""}`), { lang: "ja" }));
-        feedback.replaceChildren(title, element("span", item.explanation));
+        // A value and its unit: "141,000円" in Japanese, "141,000 yen" in English.
+        const value = question.unit ? t("{0}{1}", answer, question.unit) : answer;
+        const title = item.correct ? t("正解") : t("正答 {0}", value);
+        feedback.replaceChildren(element("strong", title), element("span", item.explanation));
         feedback.dataset.correct = String(item.correct);
         feedback.hidden = false;
       }
       const correct = result.answers.filter(item => item.correct).length;
-      showMessage(status, text.score(correct, result.answers.length));
+      status.textContent = t("{1}問中 {0}問正解", correct, result.answers.length);
     } catch {
-      if (!request.signal.aborted) showMessage(status, text.checkFailed);
+      if (!request.signal.aborted) status.textContent = t("答え合わせができませんでした。");
     } finally {
       if (pending === request) {
         pending = undefined;

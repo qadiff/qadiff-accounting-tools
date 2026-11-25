@@ -1,5 +1,5 @@
 import { byId, element, formatAmount } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 
 export function bookTable(headers, rows) {
   const table = element("table", undefined, "book-table");
@@ -32,11 +32,11 @@ function showWorkpaper(worksheet, names, journal) {
   ]);
   const { profitLine } = worksheet;
   display.push([
-    worksheet.profit.startsWith("-") ? "当期純損失" : "当期純利益", "0", "0", "0", "0",
+    worksheet.profit.startsWith("-") ? t("当期純損失") : t("当期純利益"), "0", "0", "0", "0",
     profitLine.incomeDebit, profitLine.incomeCredit, profitLine.positionDebit, profitLine.positionCredit,
   ]);
-  const headers = ["勘定科目", ...["試算表", "修正記入", "PL", "BS"].flatMap(section =>
-    [section + " 借方", section + " 貸方"])];
+  const headers = [t("勘定科目"), ...[t("試算表"), t("修正記入"), "PL", "BS"].flatMap(section =>
+    [t("{0} 借方", section), t("{0} 貸方", section)])];
   byId("workpaper-table").replaceChildren(bookTable(headers, display));
 }
 
@@ -57,13 +57,13 @@ export function createBooks() {
       return;
     }
 
-    const movements = [["期首", "0", "0", book.opening]];
+    const movements = [[t("期首"), "0", "0", book.opening]];
     for (const line of book.lines) {
       const index = journal.findIndex(entry => entry.id === line.entry);
-      const label = "仕訳 " + (index + 1) + (journal[index].memo ? " " + journal[index].memo : "");
+      const label = journal[index].memo ? t("仕訳 {0} {1}", index + 1, journal[index].memo) : t("仕訳 {0}", index + 1);
       movements.push([label, line.debit, line.credit, line.balance]);
     }
-    accountLedger.replaceChildren(bookTable(["摘要", "借方", "貸方", "残高"], movements));
+    accountLedger.replaceChildren(bookTable([t("摘要"), t("借方"), t("貸方"), t("残高")], movements));
   }
 
   function show(ledger, names, journal, { worksheet, accountLedgers }) {
@@ -76,21 +76,21 @@ export function createBooks() {
     selector.hidden = empty;
     byId("books").querySelector(".ledger-picker").hidden = empty;
     if (empty) {
-      trial.replaceChildren(showMessage(element("p", undefined, "book-note"), text.noTrialBalance));
+      trial.replaceChildren(element("p", t("試算表に表示する残高・仕訳はありません。"), "book-note"));
     } else {
       const rows = ledger.rows.map(row =>
         [names.get(row.account), row.opening, row.debit, row.credit, row.closing]);
       const { opening, debit, credit, closing } = worksheet.trialBalance;
-      rows.push(["合計", opening, debit, credit, closing]);
-      trial.replaceChildren(bookTable(["勘定科目", "期首残高", "借方合計", "貸方合計", "期末残高"], rows));
+      rows.push([t("合計"), opening, debit, credit, closing]);
+      trial.replaceChildren(bookTable([t("勘定科目"), t("期首残高"), t("借方合計"), t("貸方合計"), t("期末残高")], rows));
     }
     showAccount();
     showWorkpaper(worksheet, names, journal);
     const carry = byId("carry-balances");
     carry.replaceChildren(ledger.carryForward.length
-      ? bookTable(["勘定科目", "期末残高"], ledger.carryForward.map(row =>
+      ? bookTable([t("勘定科目"), t("期末残高")], ledger.carryForward.map(row =>
         [names.get(row.account), row.amount]))
-      : showMessage(element("p", undefined, "book-note"), text.zeroBalances));
+      : element("p", t("残高は0円です。"), "book-note"));
   }
 
   return {

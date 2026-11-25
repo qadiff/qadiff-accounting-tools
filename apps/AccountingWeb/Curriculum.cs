@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 internal sealed record CurriculumTopic(string Id, string Title, string Section, int Page);
 internal sealed record CurriculumLesson(
@@ -17,17 +18,31 @@ internal sealed record TopicCoverage(
 
 internal sealed record Curriculum(IReadOnlyList<Lesson> Lessons, IReadOnlyList<TopicCoverage> Topics)
 {
-    public static Curriculum Load(string root, JsonSerializerOptions json)
+    /// <summary>The lessons and topics in Japanese, or in English with a translation.</summary>
+    public static Curriculum Load(string root, JsonSerializerOptions json, LessonTranslation? english = null)
     {
-        var lessons = Read<Lesson[]>(Path.Combine(root, "lessons.json"), json).ToList();
+        T Read<T>(string file)
+        {
+            var path = Path.Combine(root, file);
+            var data = english is null
+                ? JsonSerializer.Deserialize<T>(File.ReadAllBytes(path), json)
+                : english.TranslateTree(file, JsonNode.Parse(File.ReadAllText(path))).Deserialize<T>(json);
+            return data ?? throw new InvalidDataException($"Unable to read {file}.");
+        }
+        LessonSource SourcePage(LessonSource source, CurriculumTopic topic) => new(english is null
+            ? $"{source.Label} p.{topic.Page}（{topic.Section}）"
+            : $"{source.Label} p.{topic.Page} ({topic.Section})", $"{source.Url}#page={topic.Page}");
+
+        var lessons = Read<Lesson[]>("lessons.json").ToList();
         var topics = new List<TopicCoverage>();
         var directory = Path.Combine(root, "curriculum");
         if (!Directory.Exists(directory))
             return new(lessons, topics);
 
-        foreach (var file in Directory.EnumerateFiles(directory, "*.json").Order(StringComparer.Ordinal))
+        foreach (var path in Directory.EnumerateFiles(directory, "*.json").Order(StringComparer.Ordinal))
         {
-            var pack = Read<CurriculumPack>(file, json);
+            var file = $"curriculum/{Path.GetFileName(path)}";
+            var pack = Read<CurriculumPack>(file);
             var packTopics = pack.Topics.ToDictionary(topic => topic.Id, StringComparer.Ordinal);
             var references = packTopics.Keys.ToDictionary(id => id, _ => new List<string>(), StringComparer.Ordinal);
             var accountIds = pack.Accounts.Select(account => account.Id).ToHashSet(StringComparer.Ordinal);
@@ -82,15 +97,5 @@ internal sealed record Curriculum(IReadOnlyList<Lesson> Lessons, IReadOnlyList<T
         if (topics.Select(topic => topic.Id).Distinct(StringComparer.Ordinal).Count() != topics.Count)
             throw new InvalidDataException("Duplicate curriculum topic IDs.");
         return new(lessons, topics);
-    }
-
-    private static LessonSource SourcePage(LessonSource source, CurriculumTopic topic) =>
-        new($"{source.Label} p.{topic.Page}（{topic.Section}）", $"{source.Url}#page={topic.Page}");
-
-    private static T Read<T>(string path, JsonSerializerOptions json)
-    {
-        using var stream = File.OpenRead(path);
-        return JsonSerializer.Deserialize<T>(stream, json)
-            ?? throw new InvalidDataException($"Unable to read {path}.");
     }
 }

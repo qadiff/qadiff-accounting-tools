@@ -8,6 +8,10 @@ internal sealed record AllowanceResult(string Receivables, string Existing, stri
 
 internal static class AllowanceAdjustment
 {
+    // The memo of the proposed entry, which becomes the learner's draft.
+    private static readonly Text ProvisionMemo = new("貸倒引当金の繰入", "Provision for doubtful accounts");
+    private static readonly Text ReversalMemo = new("貸倒引当金の戻入", "Reversal of allowance for doubtful accounts");
+
     public static bool TryRate(string? text, NumberCulture culture, out DecimalText rate) =>
         culture.TryRead(text, out rate) && rate.IsPercentage;
 
@@ -24,7 +28,8 @@ internal static class AllowanceAdjustment
     }
 
     public static async Task<AllowanceResult> CalculateAsync(AccountingCoreClient core, AllowanceProfile profile,
-        AccountingInput input, StatementReporting reporting, DecimalText rate, RoundingSettings settings, CancellationToken ct)
+        AccountingInput input, StatementReporting reporting, DecimalText rate, RoundingSettings settings,
+        MessageLanguage language, CancellationToken ct)
     {
         var ledger = await core.CalculateAsync(input, ct);
         var receivables = ClosingBalance(ledger, profile.ReceivableAccount);
@@ -74,7 +79,7 @@ internal static class AllowanceAdjustment
                 id = $"allowance-adjustment-{index}";
             var debit = raise ? profile.ChargeAccount : profile.AllowanceAccount;
             var credit = raise ? profile.AllowanceAccount : profile.ReversalAccount;
-            var title = raise ? "貸倒引当金の繰入" : "貸倒引当金の戻入";
+            var title = (raise ? ProvisionMemo : ReversalMemo).In(language);
             proposal = new(id, title, [new(debit, PostingSide.Debit, amount), new(credit, PostingSide.Credit, amount)], true);
             var postings = new JournalEntry(id, [new(debit, LessonLedger.Unit, amount), new(credit, LessonLedger.Unit, $"-{amount}")]);
             await core.CalculateStatementsAsync(input with { Entries = [.. input.Entries, postings] }, reporting, ct);

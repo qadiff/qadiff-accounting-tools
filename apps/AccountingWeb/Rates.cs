@@ -4,7 +4,11 @@ using Qadiff.Accounting;
 internal sealed record RateCalculationRequest(IReadOnlyList<string> Amounts, string Percentage);
 internal sealed record RateExerciseSubmission(
     string Answer, [property: JsonNumberHandling(JsonNumberHandling.Strict)] int Revision);
-internal sealed record RateExercise(string Id, string Title, string Prompt, IReadOnlyList<string> Amounts, string Percentage);
+internal sealed record RateExercise(string Id, Text Title, Text Prompt, IReadOnlyList<string> Amounts, string Percentage)
+{
+    public object In(MessageLanguage language) =>
+        new { Id, Title = Title.In(language), Prompt = Prompt.In(language), Amounts, Percentage };
+}
 internal sealed record RateStep(RateInput Input, RateResult Result);
 internal sealed record RateTotal(string Amount, int Scale);
 internal sealed record RateCalculationResult(
@@ -15,10 +19,20 @@ internal static class Rates
 {
     public static IReadOnlyList<RateExercise> Exercises { get; } =
     [
-        new("card-fee", "カード決済の手数料", "12,320円の売上に2.12345％の手数料がかかります。手数料は何円ですか。", ["12320"], "2.12345"),
-        new("negative-adjustment", "手数料の取消し", "−123.4565円の調整額に10％を適用します。符号も含めた手数料の調整額は何円ですか。", ["-123.4565"], "10"),
-        new("two-lines", "2明細の手数料", "123円の明細が2件あり、手数料率は10％です。現在の設定で手数料の合計は何円ですか。", ["123", "123"], "10"),
-        new("single-round", "小数のある取引", "124.9995円に10％を適用します。現在の設定で手数料は何円ですか。", ["124.9995"], "10")
+        new("card-fee", new("カード決済の手数料", "Card payment fee"),
+            new("12,320円の売上に2.12345％の手数料がかかります。手数料は何円ですか。",
+                "A fee of 2.12345% is charged on sales of 12,320 yen. How many yen is the fee?"), ["12320"], "2.12345"),
+        new("negative-adjustment", new("手数料の取消し", "Fee reversal"),
+            new("−123.4565円の調整額に10％を適用します。符号も含めた手数料の調整額は何円ですか。",
+                "Apply 10% to an adjustment of −123.4565 yen. What is the fee adjustment in yen, with its sign?"),
+            ["-123.4565"], "10"),
+        new("two-lines", new("2明細の手数料", "Fee on 2 lines"),
+            new("123円の明細が2件あり、手数料率は10％です。現在の設定で手数料の合計は何円ですか。",
+                "There are 2 lines of 123 yen, and the fee rate is 10%. With the current settings, what is the total fee in yen?"),
+            ["123", "123"], "10"),
+        new("single-round", new("小数のある取引", "A transaction with decimals"),
+            new("124.9995円に10％を適用します。現在の設定で手数料は何円ですか。",
+                "Apply 10% to 124.9995 yen. With the current settings, what is the fee in yen?"), ["124.9995"], "10")
     ];
 
     /// <summary>Reads the request in the given number culture; no amount is calculated here.</summary>

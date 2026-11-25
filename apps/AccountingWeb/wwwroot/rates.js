@@ -1,5 +1,5 @@
 import { byId, decimalText, element, formatMinor, formatNumber, inputNumber } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 import { describeRounding, readJson, settingsApi } from "./rounding-ui.js";
 
 const rateForm = byId("rate-form");
@@ -19,7 +19,7 @@ let calculationRecord;
 byId("rate-percentage").value = inputNumber(byId("rate-percentage").defaultValue);
 
 function statusText(node, message, error = false) {
-  showMessage(node, message);
+  node.textContent = message;
   node.classList.toggle("rate-error", error);
 }
 
@@ -31,28 +31,25 @@ function showCurrent(snapshot) {
     statusText(answerStatus, "");
   }
   settings = snapshot;
-  // The settings are described with the page's labels, not in the message language of the loading message.
-  const description = byId("rate-settings");
-  description.removeAttribute("lang");
-  description.textContent = describeRounding(snapshot);
+  byId("rate-settings").textContent = describeRounding(snapshot);
 }
 
 function describeSteps(target, data) {
   const summary = element("p",
-    describeRounding(data.settings) + "（設定版 " + data.settings.revision + "）", "field-note");
+    t("{0}（設定版 {1}）", describeRounding(data.settings), data.settings.revision), "field-note");
   const steps = data.steps.map(({ input, result }, index) => {
     const block = element("div", undefined, "rate-step");
-    const label = data.settings.basis === "line" ? "明細 " + (index + 1) : "合計";
+    const label = data.settings.basis === "line" ? t("明細 {0}", index + 1) : t("合計");
     const values = element("dl");
     const { exactNumerator, exactDenominator } = result;
     const exact = /^10*$/.test(exactDenominator)
       ? formatNumber(decimalText(exactNumerator, exactDenominator.length - 1).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""))
       : `${formatNumber(exactNumerator)} / ${formatNumber(exactDenominator)}`;
     const lines = [
-      ["元の金額", formatMinor(input.amount, input.sourceScale)],
-      ["割合", `${formatNumber(data.percentage)}％`],
-      ["丸め前", exact],
-      ["丸め後", formatMinor(result.amount, result.scale)],
+      [t("元の金額"), formatMinor(input.amount, input.sourceScale)],
+      [t("割合"), t("{0}％", formatNumber(data.percentage))],
+      [t("丸め前"), exact],
+      [t("丸め後"), formatMinor(result.amount, result.scale)],
     ];
     for (const [title, value] of lines) {
       const row = element("div");
@@ -86,7 +83,7 @@ rateForm.addEventListener("submit", async event => {
   rateFields.disabled = true;
   calculationRecord = undefined;
   rateOutput.hidden = true;
-  statusText(rateStatus, text.calculating);
+  statusText(rateStatus, t("計算しています。"));
   try {
     const data = await readJson("/api/rates/calculate", "POST", { amounts, percentage });
     showCurrent(data.settings);
@@ -123,17 +120,17 @@ exerciseForm.addEventListener("submit", async event => {
   const request = { answer: answerInput.value, revision: settings.revision };
   exerciseFields.disabled = true;
   exerciseOutput.hidden = true;
-  statusText(answerStatus, text.checkingAnswers);
+  statusText(answerStatus, t("答えを確認しています。"));
   try {
     const data = await readJson("/api/rates/exercises/" + encodeURIComponent(exercise.value) + "/check", "POST", request);
     if (data.settings.revision < settings.revision) {
-      statusText(answerStatus, text.settingsChanged, true);
+      statusText(answerStatus, t("丸め設定が変更されました。最新の設定で解き直してください。"), true);
       return;
     }
     showCurrent(data.settings);
     const feedback = byId("rate-answer-result");
     feedback.dataset.correct = data.correct;
-    showMessage(feedback, data.correct ? text.correct : text.incorrectRate);
+    feedback.textContent = data.correct ? t("正解") : t("不正解 · この設定での正答");
     byId("rate-expected").textContent = formatMinor(data.result.amount, data.result.scale);
     describeSteps(byId("rate-answer-detail"), data);
     exerciseOutput.hidden = false;
@@ -154,7 +151,7 @@ exerciseForm.addEventListener("submit", async event => {
 });
 
 async function load() {
-  statusText(byId("rate-settings"), text.loadingSettings);
+  statusText(byId("rate-settings"), t("設定を読み込んでいます。"));
   try {
     const [snapshot, lessons] = await Promise.all([readJson(settingsApi), readJson("/api/rates/exercises")]);
     showCurrent(snapshot);

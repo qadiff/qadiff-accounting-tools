@@ -1,5 +1,5 @@
 import { byId, formatAmount, languageHeaders } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 
 // Core's calculateCostVolumeProfit supplies every amount (sales, total cost, profit, maximum, break-even).
 // Number() below only turns Core's values into canvas pixel positions; the y axis uses Core's `ticks`.
@@ -45,10 +45,14 @@ export function createBreakEvenChart() {
       const position = step * (rows.length - 1);
       const volume = rows[(position - position % 4) / 4].quantity;
       line("#dbe5de", x(volume), top, x(volume), baseline);
-      context.fillText(formatAmount(volume) + (step === 4 ? " 個" : ""), x(volume) - 12, baseline + 22);
+      // The last label, with its unit, ends at its line so that it stays inside the chart.
+      context.textAlign = step === 4 ? "right" : "left";
+      context.fillText(step === 4 ? t("{0} 個", formatAmount(volume)) : formatAmount(volume),
+        step === 4 ? x(volume) + 12 : x(volume) - 12, baseline + 22);
     }
+    context.textAlign = "left";
     line("#50665e", left, top, left, baseline);
-    context.fillText("円", 4, 15);
+    context.fillText(t("円"), 4, 15);
     context.lineWidth = 3;
     line("#14624f", x(first.quantity), y(first.sales), x(last.quantity), y(last.sales));
     line("#b35c21", x(first.quantity), y(first.totalCost), x(last.quantity), y(last.totalCost));
@@ -72,10 +76,10 @@ export function createBreakEvenChart() {
   function update() {
     const row = table?.rows[slider.value];
     if (!row) return;
-    byId("cvp-volume").textContent = formatAmount(row.quantity) + " 個";
-    byId("cvp-sales").textContent = formatAmount(row.sales) + " 円";
-    byId("cvp-cost").textContent = formatAmount(row.totalCost) + " 円";
-    byId("cvp-profit").textContent = formatAmount(row.profit) + " 円";
+    byId("cvp-volume").textContent = t("{0} 個", formatAmount(row.quantity));
+    byId("cvp-sales").textContent = t("{0} 円", formatAmount(row.sales));
+    byId("cvp-cost").textContent = t("{0} 円", formatAmount(row.totalCost));
+    byId("cvp-profit").textContent = t("{0} 円", formatAmount(row.profit));
     byId("cvp-profit").classList.toggle("negative", row.profit.startsWith("-"));
     draw(row);
   }
@@ -107,7 +111,8 @@ export function createBreakEvenChart() {
       update();
     } catch {
       if (request !== current) return;
-      showMessage(error, text.breakEvenUnavailable).hidden = false;
+      error.textContent = t("損益分岐図を読み込めませんでした。例題を選び直してください。");
+      error.hidden = false;
     }
   };
 }

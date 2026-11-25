@@ -21,28 +21,36 @@ internal sealed partial class Worksheet
     private readonly LessonLedger ledger;
     private readonly AccountingCoreClient core;
     private readonly ConcurrencyLimiter capacity;
-    private readonly Dictionary<string, LessonQuestion> questions;
+    private readonly Dictionary<MessageLanguage, Dictionary<string, LessonQuestion>> questions;
     private readonly SingleFlight<string, IReadOnlyDictionary<string, string>> formulaAnswers = new();
 
-    public Worksheet(Lesson lesson, LessonLedger ledger, AccountingCoreClient core, ConcurrencyLimiter capacity)
+    /// <summary>
+    /// The lesson in each message language. The languages differ only in text: a formula is the same in all, and a
+    /// result is explained in the learner's language.
+    /// </summary>
+    public Worksheet(IReadOnlyDictionary<MessageLanguage, Lesson> lessons, LessonLedger ledger, AccountingCoreClient core,
+        ConcurrencyLimiter capacity)
     {
-        this.lesson = lesson;
+        lesson = lessons[MessageLanguage.Japanese];
         this.ledger = ledger;
         this.core = core;
         this.capacity = capacity;
-        questions = (lesson.Questions ?? []).ToDictionary(
-            question => question.Id, question => Validate(lesson.Id, question), StringComparer.Ordinal);
+        questions = lessons.ToDictionary(pair => pair.Key, pair => (pair.Value.Questions ?? []).ToDictionary(
+            question => question.Id, question => Validate($"{lesson.Id} ({pair.Key.Name})", question), StringComparer.Ordinal));
     }
 
-    /// <summary>Grades the answers; numeric ones are whole numbers read in the learner's number culture.</summary>
-    public async Task<QuestionResult[]> CheckAsync(
-        IReadOnlyDictionary<string, string?> answers, NumberCulture culture, CancellationToken ct)
+    /// <summary>
+    /// Grades the answers in the learner's language; numeric ones are whole numbers read in the learner's number culture.
+    /// </summary>
+    public async Task<QuestionResult[]> CheckAsync(IReadOnlyDictionary<string, string?> answers, NumberCulture culture,
+        MessageLanguage language, CancellationToken ct)
     {
         if (answers.Count == 0)
             throw new DraftInputException("MISSING_ANSWERS", Messages.MissingAnswers);
+        var shown = questions[language];
         var submitted = answers.Select(pair =>
         {
-            if (!questions.TryGetValue(pair.Key, out var question) ||
+            if (!shown.TryGetValue(pair.Key, out var question) ||
                 pair.Value is not { Length: > 0 and <= 128 } value || string.IsNullOrWhiteSpace(value))
                 throw new DraftInputException("INVALID_ANSWER", Messages.InvalidAnswers);
             return (question, value);
@@ -54,8 +62,9 @@ internal sealed partial class Worksheet
         {
             var (question, value) = item;
             var answer = question.Formula is null ? question.Answer! : expected![question.Id];
+            // A choice answer is accepted in either language: the options are distinct across languages too.
             var correct = question.Formula is null
-                ? string.Equals(value.Trim(), answer, StringComparison.Ordinal)
+                ? questions.Values.Any(byId => string.Equals(value.Trim(), byId[question.Id].Answer, StringComparison.Ordinal))
                 : culture.TryRead(value, out var number) && number.Scale == 0 && number.MinorUnits == answer;
             return new QuestionResult(question.Id, correct, answer, question.Explanation);
         }).ToArray();
@@ -68,7 +77,7 @@ internal sealed partial class Worksheet
     private async Task<IReadOnlyDictionary<string, string>> LoadFormulaAnswersAsync()
     {
         var ct = CancellationToken.None;
-        var requests = questions.Values.Where(question => question.Formula is not null)
+        var requests = questions[MessageLanguage.Japanese].Values.Where(question => question.Formula is not null)
             .Select(question => new ExpressionRequest(question.Id, question.Formula!)).ToArray();
         var (input, reporting) = ledger.Prepare(lesson.Entries);
         using var lease = await capacity.AcquireAsync(cancellationToken: ct);

@@ -48,19 +48,46 @@ builder.Services.AddSingleton(messageLanguages);
 var app = builder.Build();
 var json = app.Services.GetRequiredService<IOptions<JsonOptions>>().Value.SerializerOptions;
 using var roundingSettings = new RoundingSettingsStore(app.Configuration, json);
-var curriculum = Curriculum.Load(app.Environment.ContentRootPath, json);
-var lessons = curriculum.Lessons.Select(PeriodClosing.AddRetainedAccount).ToArray();
-var catalog = lessons.Select(lesson => new
+var root = app.Environment.ContentRootPath;
+// The lessons in each language: the same data, with the English texts from translations/en. Everything that is
+// calculated uses the Japanese lessons; the English ones only carry the English text.
+var english = new LessonTranslation(root);
+var curricula = new Dictionary<MessageLanguage, Curriculum>
 {
-    lesson.Id, lesson.Grade, lesson.Category, lesson.Title, lesson.Description,
-    lesson.Accounts, lesson.Opening, lesson.Entries, lesson.Guide, lesson.Source, lesson.TopicIds,
-    lesson.AdjustmentEntryIds, lesson.BreakEven, lesson.SourceTables, lesson.Allowance,
-    ClosingAccount = PeriodClosing.DefaultAccount(lesson),
-    Questions = lesson.Questions?.Select(question => new
+    [MessageLanguage.Japanese] = Curriculum.Load(root, json),
+    [MessageLanguage.English] = Curriculum.Load(root, json, english)
+};
+var lessons = curricula[MessageLanguage.Japanese].Lessons.Select(PeriodClosing.AddRetainedAccount).ToArray();
+// The English lessons get the accounts the host added to the Japanese ones, named as the lessons name them.
+var englishLessons = curricula[MessageLanguage.English].Lessons.Zip(lessons, (en, ja) => en with
+{
+    Accounts = [.. en.Accounts,
+        .. ja.Accounts.Skip(en.Accounts.Count).Select(account => account with { Name = english.Term(account.Name) })]
+}).ToArray();
+if (!englishLessons.Select(lesson => lesson.Id).SequenceEqual(lessons.Select(lesson => lesson.Id)))
+    throw new InvalidDataException("The English lessons are not the Japanese lessons in the same order.");
+english.Verify();
+var lessonsIn = new Dictionary<MessageLanguage, Lesson[]>
+{
+    [MessageLanguage.Japanese] = lessons, [MessageLanguage.English] = englishLessons
+};
+var catalogs = lessonsIn.ToDictionary(pair => pair.Key, pair => pair.Value.Index().Select(item => new
+{
+    item.Item.Id, item.Item.Grade, item.Item.Category, item.Item.Title, item.Item.Description,
+    item.Item.Accounts, item.Item.Opening, item.Item.Entries, item.Item.Guide, item.Item.Source, item.Item.TopicIds,
+    item.Item.AdjustmentEntryIds, item.Item.BreakEven, item.Item.SourceTables, item.Item.Allowance,
+    ClosingAccount = PeriodClosing.DefaultAccount(lessons[item.Index]),
+    Questions = item.Item.Questions?.Select(question => new
     {
         question.Id, question.Prompt, question.Unit, question.Options
     }).ToArray()
-}).ToArray();
+}).ToArray());
+// The pages' own text in English, for /message-language.js; the pages are written in Japanese.
+var pageTexts = new Dictionary<MessageLanguage, IReadOnlyDictionary<string, string>>
+{
+    [MessageLanguage.Japanese] = new Dictionary<string, string>(),
+    [MessageLanguage.English] = english.PageTexts
+};
 var ledgers = lessons.ToDictionary(lesson => lesson.Id, lesson => new LessonLedger(lesson), StringComparer.Ordinal);
 var breakEvenTables = new SingleFlight<string, CostVolumeProfitResult>();
 using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
@@ -70,9 +97,11 @@ using var coreCapacity = new ConcurrencyLimiter(new ConcurrencyLimiterOptions
     QueueProcessingOrder = QueueProcessingOrder.OldestFirst
 });
 
-var worksheets = lessons.Where(lesson => lesson.Questions is { Count: > 0 })
-    .ToDictionary(lesson => lesson.Id, lesson => new Worksheet(lesson, ledgers[lesson.Id], core, coreCapacity),
-        StringComparer.Ordinal);
+var worksheets = lessons.Index().Where(item => item.Item.Questions is { Count: > 0 }).ToDictionary(
+    item => item.Item.Id,
+    item => new Worksheet(lessonsIn.ToDictionary(pair => pair.Key, pair => pair.Value[item.Index]), ledgers[item.Item.Id],
+        core, coreCapacity),
+    StringComparer.Ordinal);
 
 app.UseResponseCompression();
 app.UseDefaultFiles();
@@ -88,26 +117,32 @@ app.Use(async (context, next) =>
 });
 Registers.Map(app, core, numberCultures, coreCapacity);
 app.MapGet("/health", () => Results.Ok());
-app.MapGet("/api/lessons", () => Results.Ok(catalog));
-app.MapGet("/api/coverage", () => Results.Ok(new
-{
-    Edition = "2026年度",
-    SourceUrl = "https://www.kentei.ne.jp/bookkeeping/exam-list",
-    LessonCount = catalog.Length,
-    curriculum.Topics
-}));
 var noStoreApi = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
 {
     context.HttpContext.Response.Headers.CacheControl = "no-store";
     return await next(context);
 });
+noStoreApi.MapGet("/lessons", (HttpRequest request) => Results.Ok(catalogs[messageLanguages.For(request)]));
+var edition = new Text("2026年度", "FY2026");
+noStoreApi.MapGet("/coverage", (HttpRequest request) =>
+{
+    var language = messageLanguages.For(request);
+    return Results.Ok(new
+    {
+        Edition = edition.In(language),
+        SourceUrl = "https://www.kentei.ne.jp/bookkeeping/exam-list",
+        LessonCount = lessons.Length,
+        curricula[language].Topics
+    });
+});
 // The learner's number culture with the symbols the host reads, so the browser writes numbers the same way, and the
 // learner's message language. The pages import them as modules, so they are known before their scripts run.
 noStoreApi.MapGet("/culture", (HttpRequest request) => Results.Ok(numberCultures.Describe(request)));
 app.MapGet("/number-culture.js", (HttpContext context) =>
-    Module(context, "culture", numberCultures.Describe(context.Request)));
-app.MapGet("/message-language.js", (HttpContext context) =>
-    Module(context, "language", messageLanguages.Describe(context.Request)));
+    Module(context, ("culture", numberCultures.Describe(context.Request))));
+app.MapGet("/message-language.js", (HttpContext context) => Module(context,
+    ("language", messageLanguages.Describe(context.Request)),
+    ("dictionary", pageTexts[messageLanguages.For(context.Request)])));
 noStoreApi.MapGet("/settings/rounding", () => Results.Ok(roundingSettings.Current));
 noStoreApi.MapPut("/settings/rounding", async (HttpContext context, HttpRequest request, CancellationToken ct) =>
 {
@@ -138,7 +173,8 @@ noStoreApi.MapPost("/rates/calculate", async (HttpRequest request, CancellationT
     return invalid ?? await RunRate(
         calculation!, numberCultures.For(request), roundingSettings.Current, null, lessonData: false, ct);
 });
-noStoreApi.MapGet("/rates/exercises", () => Results.Ok(Rates.Exercises));
+noStoreApi.MapGet("/rates/exercises", (HttpRequest request) =>
+    Results.Ok(Rates.Exercises.Select(exercise => exercise.In(messageLanguages.For(request)))));
 noStoreApi.MapPost("/rates/exercises/{id}/check", async (string id, HttpRequest request, CancellationToken ct) =>
 {
     var exercise = Rates.Exercises.FirstOrDefault(candidate => candidate.Id == id);
@@ -166,7 +202,8 @@ app.MapPost("/api/lessons/{lessonId}/answers", async (string lessonId, HttpReque
         return invalid;
     try
     {
-        return Results.Ok(new { Answers = await sheet.CheckAsync(submission!.Answers, numberCultures.For(request), ct) });
+        return Results.Ok(new { Answers = await sheet.CheckAsync(
+            submission!.Answers, numberCultures.For(request), messageLanguages.For(request), ct) });
     }
     catch (DraftInputException exception)
     {
@@ -296,7 +333,7 @@ async Task<IResult> RunBook(HttpRequest request, BookOperation operation, Cancel
         if (operation == BookOperation.Allowance)
         {
             return Results.Ok(await AllowanceAdjustment.CalculateAsync(core, ledger.Allowance!, input, reporting,
-                rate, roundingSettings.Current, ct));
+                rate, roundingSettings.Current, messageLanguages.For(request), ct));
         }
 
         // Core computes every amount of the books: statements, trial balance, worksheet, ledgers and entry totals.
@@ -379,11 +416,12 @@ async Task<IResult> RunRate(RateCalculationRequest request, NumberCulture cultur
     }
 }
 
-// A module that exports one value. It follows the learner's cookies, so it is never cached.
-IResult Module(HttpContext context, string name, object value)
+// A module that exports values. It follows the learner's cookies, so it is never cached.
+IResult Module(HttpContext context, params (string Name, object Value)[] exports)
 {
     context.Response.Headers.CacheControl = "no-store";
-    return Results.Text($"export const {name} = {JsonSerializer.Serialize(value, json)};\n", "text/javascript", Encoding.UTF8);
+    return Results.Text(string.Concat(exports.Select(item =>
+        $"export const {item.Name} = {JsonSerializer.Serialize(item.Value, json)};\n")), "text/javascript", Encoding.UTF8);
 }
 
 static async Task<(T? Data, IResult? Error)> ReadJson<T>(HttpRequest request, CancellationToken ct) where T : class

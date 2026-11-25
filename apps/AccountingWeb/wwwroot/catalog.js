@@ -1,5 +1,5 @@
 import { byId, element } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 
 const pageSize = 8;
 // The zero-based page that holds a zero-based list position.
@@ -76,7 +76,7 @@ export function createCatalog(onSelect) {
     const arrow = element("span", "›", "topic-arrow");
     arrow.setAttribute("aria-hidden", "true");
     button.append(
-      element("span", lesson.grade + "級  ·  " + lesson.category, "topic-meta"),
+      element("span", t("{0}級  ·  {1}", lesson.grade, lesson.category), "topic-meta"),
       element("span", lesson.title, "topic-name"),
       arrow,
     );
@@ -90,10 +90,10 @@ export function createCatalog(onSelect) {
     const shown = matches.slice(start, start + pageSize);
     list.replaceChildren(...shown.map(makeTopicButton));
     if (matches.length === 0)
-      list.append(showMessage(element("p", undefined, "topic-empty"), text.noLessons));
+      list.append(element("p", t("該当する教材がありません。"), "topic-empty"));
     const counter = matches.length > pageSize
-      ? (start + 1) + "–" + (start + shown.length) + " / " + matches.length + "題"
-      : matches.length + "題";
+      ? t("{0}–{1} / {2}題", start + 1, start + shown.length, matches.length)
+      : t("{0}題", matches.length);
     byId("lesson-count").textContent = counter;
     previous.disabled = start === 0;
     next.disabled = start + pageSize >= matches.length;
@@ -105,7 +105,7 @@ export function createCatalog(onSelect) {
     const selected = subject.value;
     const categories = [...new Set(indexed.filter(({ lesson }) => grade === "all" || grade === String(lesson.grade))
       .map(({ lesson }) => lesson.category))].sort((a, b) => a.localeCompare(b, "ja"));
-    subject.replaceChildren(new Option("すべての科目", ""), ...categories.map(category => new Option(category)));
+    subject.replaceChildren(new Option(t("すべての科目"), ""), ...categories.map(category => new Option(category)));
     if (categories.includes(selected)) subject.value = selected;
   }
 
@@ -155,16 +155,17 @@ export function createCatalog(onSelect) {
     if (coverage.topics.length === 0) return;
     const groups = new Map();
     for (const topic of coverage.topics) {
-      const group = topic.grade + "級 " + topic.category;
+      const group = t("{0}級 {1}", topic.grade, topic.category);
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push(topic);
     }
     byId("coverage-summary").textContent =
-      coverage.edition + "の対応" + coverage.topics.length + "論点から例題を開けます。" +
-      (coverage.topics.some(topic => topic.grade === 1) ? "1級の題材は各国で使える計算・分析です。" : "");
+      coverage.topics.some(topic => topic.grade === 1)
+        ? t("{0}の対応{1}論点から例題を開けます。1級の題材は各国で使える計算・分析です。", coverage.edition, coverage.topics.length)
+        : t("{0}の対応{1}論点から例題を開けます。", coverage.edition, coverage.topics.length);
     byId("coverage-groups").replaceChildren(...[...groups].reverse().map(([group, topics]) => {
       const details = element("details", undefined, "coverage-group");
-      const summary = element("summary", group + " · " + topics.length + "論点");
+      const summary = element("summary", t("{0} · {1}論点", group, topics.length));
       const rows = element("ul", undefined, "coverage-rows");
       rows.append(...topics.map(coverageRow));
       details.append(summary, rows);
@@ -180,7 +181,7 @@ export function createCatalog(onSelect) {
       indexed = lessons.map(lesson => ({
         lesson,
         searchText: normalize([
-          lesson.title, lesson.description, lesson.category, lesson.grade + "級",
+          lesson.title, lesson.description, lesson.category, t("{0}級", lesson.grade),
           ...(lesson.topicIds ?? []).map(id => byTopicId.get(id)?.title ?? ""),
           ...lesson.accounts.map(account => account.name),
         ].join(" ")),
@@ -210,7 +211,7 @@ export function createCatalog(onSelect) {
         item.append(link);
         list.append(item);
       }
-      area.replaceChildren(element("h3", "対応する論点"), list);
+      area.replaceChildren(element("h3", t("対応する論点")), list);
     },
   };
 }

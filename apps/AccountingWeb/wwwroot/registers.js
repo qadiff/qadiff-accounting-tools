@@ -1,5 +1,5 @@
 import { byId, element, inputNumber, jsonHeaders } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 import { displayReport } from "./registers-report.js";
 
 const debtFields = {
@@ -10,24 +10,24 @@ const debtFields = {
 };
 const modes = {
   receivables: {
-    title: "売掛金補助元帳", item: "請求ID", controls: [["accounts-receivable", "売掛金"]],
-    note: "取引先と請求を指定して入金・減額を消し込みます。",
+    title: t("売掛金補助元帳"), item: t("請求ID"), controls: [["accounts-receivable", t("売掛金")]],
+    note: t("取引先と請求を指定して入金・減額を消し込みます。"),
     kinds: debtFields,
   },
   payables: {
-    title: "買掛金補助元帳", item: "請求ID", controls: [["accounts-payable", "買掛金"]],
-    note: "仕入先と請求を指定して支払・減額を消し込みます。",
+    title: t("買掛金補助元帳"), item: t("請求ID"), controls: [["accounts-payable", t("買掛金")]],
+    note: t("仕入先と請求を指定して支払・減額を消し込みます。"),
     kinds: debtFields,
   },
   inventory: {
-    title: "在庫台帳", item: "品目ID", controls: [["inventory", "在庫"]],
-    note: "受入時に原価総額を入力します。数量は小数6桁まで扱い、払出原価は累計を四捨五入して差額を配分します。",
+    title: t("在庫台帳"), item: t("品目ID"), controls: [["inventory", t("在庫")]],
+    note: t("受入時に原価総額を入力します。数量は小数6桁まで扱い、払出原価は累計を四捨五入して差額を配分します。"),
     kinds: { opening: ["quantity", "amount"], receipt: ["quantity", "amount", "offset"], issue: ["quantity", "offset"] },
   },
   assets: {
-    title: "固定資産台帳", item: "資産ID",
-    controls: [["fixed-asset-cost", "固定資産取得原価"], ["accumulated-depreciation", "減価償却累計額"]],
-    note: "定額法で期間ごとの償却を計算します。耐用期間と償却する期間数を同じ単位で指定してください。",
+    title: t("固定資産台帳"), item: t("資産ID"),
+    controls: [["fixed-asset-cost", t("固定資産取得原価")], ["accumulated-depreciation", t("減価償却累計額")]],
+    note: t("定額法で期間ごとの償却を計算します。耐用期間と償却する期間数を同じ単位で指定してください。"),
     kinds: {
       opening: ["amount", "residual", "life", "accumulated", "periods"],
       acquire: ["amount", "residual", "life", "offset"],
@@ -37,29 +37,29 @@ const modes = {
   },
 };
 const kinds = {
-  opening: "期首残高", invoice: "請求", payment: "決済", credit: "減額", receipt: "受入", issue: "払出",
-  acquire: "取得", depreciate: "償却", dispose: "売却・除却",
+  opening: t("期首残高"), invoice: t("請求"), payment: t("決済"), credit: t("減額"), receipt: t("受入"), issue: t("払出"),
+  acquire: t("取得"), depreciate: t("償却"), dispose: t("売却・除却"),
 };
 const inputs = {
-  id: ["取引ID", "text"], date: ["日付", "date"], party: ["取引先ID", "text"],
-  amount: ["金額", "decimal"], quantity: ["数量", "decimal"], due: ["期日（任意）", "date", true],
-  offset: ["相手勘定ID（任意）", "text", true], residual: ["残存価額", "decimal"],
-  life: ["耐用期間数", "integer"], periods: ["償却期間数", "integer"],
-  accumulated: ["期首の償却累計額", "decimal"], proceeds: ["売却代金（除却のみは0）", "decimal"],
+  id: [t("取引ID"), "text"], date: [t("日付"), "date"], party: [t("取引先ID"), "text"],
+  amount: [t("金額"), "decimal"], quantity: [t("数量"), "decimal"], due: [t("期日（任意）"), "date", true],
+  offset: [t("相手勘定ID（任意）"), "text", true], residual: [t("残存価額"), "decimal"],
+  life: [t("耐用期間数"), "integer"], periods: [t("償却期間数"), "integer"],
+  accumulated: [t("期首の償却累計額"), "decimal"], proceeds: [t("売却代金（除却のみは0）"), "decimal"],
 };
 
 const example = (kind, date, item, fields) => ({ kind, date: `2026-${date}`, item, ...fields });
 const examples = {
   receivables: [
-    example("opening", "04-01", "INV-A", { party: "A社", amount: "15000", due: "2026-04-10" }),
-    example("invoice", "04-10", "INV-B", { party: "B社", amount: "24000", due: "2026-05-10" }),
-    example("payment", "04-18", "INV-A", { party: "A社", amount: "5000" }),
+    example("opening", "04-01", "INV-A", { party: t("A社"), amount: "15000", due: "2026-04-10" }),
+    example("invoice", "04-10", "INV-B", { party: t("B社"), amount: "24000", due: "2026-05-10" }),
+    example("payment", "04-18", "INV-A", { party: t("A社"), amount: "5000" }),
   ],
   payables: [
-    example("opening", "04-01", "PO-A", { party: "A商店", amount: "10000" }),
-    example("invoice", "04-02", "PO-B", { party: "B商店", amount: "6000" }),
-    example("payment", "04-10", "PO-A", { party: "A商店", amount: "4000" }),
-    example("credit", "04-15", "PO-B", { party: "B商店", amount: "1000" }),
+    example("opening", "04-01", "PO-A", { party: t("A商店"), amount: "10000" }),
+    example("invoice", "04-02", "PO-B", { party: t("B商店"), amount: "6000" }),
+    example("payment", "04-10", "PO-A", { party: t("A商店"), amount: "4000" }),
+    example("credit", "04-15", "PO-B", { party: t("B商店"), amount: "1000" }),
   ],
   inventory: [
     example("opening", "04-01", "SKU-A", { quantity: "3", amount: "100" }),
@@ -91,13 +91,13 @@ function update() {
 
 function labeledInput(field, row) {
   let [label, type, optional] = inputs[field] ?? [modes[mode].item, "text"];
-  if (field === "amount" && mode === "inventory") label = "受入原価の総額";
-  if (field === "amount" && mode === "assets") label = "取得原価";
+  if (field === "amount" && mode === "inventory") label = t("受入原価の総額");
+  if (field === "amount" && mode === "assets") label = t("取得原価");
   if (field === "amount" && row.kind === "dispose") {
-    label = "除却する取得原価（全額なら空欄）";
+    label = t("除却する取得原価（全額なら空欄）");
     optional = true;
   }
-  if (field === "periods" && row.kind === "opening") label = "期首までの償却済期間数";
+  if (field === "periods" && row.kind === "opening") label = t("期首までの償却済期間数");
 
   const input = fieldInput(field, type, row[field], !optional);
   if (field === "periods" && row.kind === "opening") input.min = "0";
@@ -141,7 +141,7 @@ function labeled(label, input) {
 
 function renderRow(row, index) {
   const group = element("fieldset", undefined, "register-row");
-  group.append(element("legend", `取引 ${index + 1}`));
+  group.append(element("legend", t("取引 {0}", index + 1)));
   const grid = element("div", undefined, "register-grid");
   const select = element("select");
   select.name = "kind";
@@ -154,11 +154,11 @@ function renderRow(row, index) {
     setFields();
     update();
   });
-  grid.append(labeledInput("id", row), labeledInput("date", row), labeled("種類", select), labeledInput("item", row));
+  grid.append(labeledInput("id", row), labeledInput("date", row), labeled(t("種類"), select), labeledInput("item", row));
   setFields();
-  const remove = element("button", "削除", "text-button");
+  const remove = element("button", t("削除"), "text-button");
   remove.type = "button";
-  remove.setAttribute("aria-label", `取引 ${index + 1} を削除`);
+  remove.setAttribute("aria-label", t("取引 {0} を削除", index + 1));
   remove.addEventListener("click", () => {
     state.rows.splice(index, 1);
     renderRows();
@@ -247,7 +247,7 @@ byId("register-form").addEventListener("submit", async event => {
   };
   const status = byId("register-status");
   update();
-  showMessage(status, text.calculating);
+  status.textContent = t("計算しています。");
   byId("register-fields").disabled = true;
   for (const button of nav) button.disabled = true;
   try {
@@ -258,16 +258,16 @@ byId("register-form").addEventListener("submit", async event => {
     });
     const body = await response.json();
     if (!response.ok) {
-      showMessage(status, body.eventId ? `${body.eventId} — ${body.message}` : body.message);
+      status.textContent = body.eventId ? `${body.eventId} — ${body.message}` : body.message;
       return;
     }
     const controlNames = new Map(modes[mode].controls);
     displayReport(body, controlNames, new Map(Object.entries(kinds)));
     byId("register-output").hidden = false;
-    showMessage(status, text.resultShown);
+    status.textContent = t("計算結果を表示しました。");
     result = { input: payload, result: body };
   } catch {
-    showMessage(status, text.resultUnavailable);
+    status.textContent = t("計算結果を取得できませんでした。もう一度お試しください。");
   } finally {
     byId("register-fields").disabled = false;
     for (const button of nav) button.disabled = false;

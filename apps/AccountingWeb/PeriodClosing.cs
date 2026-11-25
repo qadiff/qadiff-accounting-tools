@@ -16,6 +16,7 @@ internal static class PeriodClosing
     private static LessonAccount? RetainedAccount(Lesson lesson) => lesson.Accounts.FirstOrDefault(account =>
         account.Kind == AccountKind.Equity && account.Name == "繰越利益剰余金");
 
+    /// <summary>Adds the retained earnings account to a Japanese lesson unless it has one.</summary>
     public static Lesson AddRetainedAccount(Lesson lesson)
     {
         if (lesson.Accounts.Count == 0 || RetainedAccount(lesson) is not null)

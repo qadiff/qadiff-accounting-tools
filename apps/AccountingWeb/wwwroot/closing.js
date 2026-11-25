@@ -1,6 +1,6 @@
 import { bookTable } from "./books.js";
 import { byId, element } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 import { openingTable } from "./statements.js";
 
 function section(title, contents, testId) {
@@ -14,22 +14,22 @@ function section(title, contents, testId) {
 
 function renderClosing(record, names) {
   const { unadjusted, adjusted, closed, closingColumns, summaryAccount, nextOpening } = record.result;
-  const label = account => account === summaryAccount ? "損益" : names.get(account) ?? account;
+  const label = account => account === summaryAccount ? t("損益") : names.get(account) ?? account;
   const balances = ledger => new Map(ledger.rows.map(row => [row.account, row.closing]));
   const before = balances(unadjusted);
   const after = balances(adjusted);
   const rows = closed.rows.map(row => [label(row.account), before.get(row.account) ?? "0", after.get(row.account) ?? "0", row.closing]);
-  const comparison = bookTable(["科目", "整理前の残高", "整理後の残高", "締切後の残高"], rows);
+  const comparison = bookTable([t("勘定科目"), t("整理前の残高"), t("整理後の残高"), t("締切後の残高")], rows);
 
   const entries = closingColumns.map((columns, index) => {
     const rows = columns.map(column => [label(column.account), column.debit, column.credit]);
-    const title = index === 0 ? "収益と費用を損益へ振替" : "純損益を純資産へ振替";
-    return section(title, bookTable(["科目", "借方", "貸方"], rows), "closing-entry-" + index);
+    const title = index === 0 ? t("収益と費用を損益へ振替") : t("純損益を純資産へ振替");
+    return section(title, bookTable([t("勘定科目"), t("借方"), t("貸方")], rows), "closing-entry-" + index);
   });
   byId("closing-details").replaceChildren(
-    section("決算整理と締切の比較 · 借方＋／貸方−", comparison, "closing-balances"),
+    section(t("決算整理と締切の比較 · 借方＋／貸方−"), comparison, "closing-balances"),
     ...entries,
-    section("翌期首の残高", openingTable(nextOpening, names), "next-opening"),
+    section(t("翌期首の残高"), openingTable(nextOpening, names), "next-opening"),
   );
 }
 
@@ -70,22 +70,22 @@ export function createClosing(onClose, onNextPeriod) {
     byId("closing-nav").hidden = panel.hidden;
     if (panel.hidden) return;
 
-    byId("period-label").textContent = "第" + period.number + "期" + (period.closed ? " · 締切済み" : " · 入力中");
+    byId("period-label").textContent = period.closed ? t("第{0}期 · 締切済み", period.number) : t("第{0}期 · 入力中", period.number);
     account.replaceChildren(...lesson.accounts.filter(item => item.kind === "equity")
       .map(item => new Option(item.name, item.id)));
     account.value = period.closingAccount;
     start.hidden = Boolean(period.closed);
     next.hidden = !period.closed;
-    showMessage(status, period.closed ? text.closingCalculated : "");
+    status.textContent = period.closed ? t("締切仕訳と翌期首の残高を計算しました。") : "";
     setBusy(false);
 
     byId("closing-history").hidden = period.history.length === 0;
-    picker.replaceChildren(...period.history.map((record, index) => new Option("第" + record.period + "期", String(index))));
+    picker.replaceChildren(...period.history.map((record, index) => new Option(t("第{0}期", record.period), String(index))));
     if (period.history.length) {
       picker.value = String(period.history.length - 1);
       renderClosing(selectedRecord(), names);
     }
   }
 
-  return { open, setBusy, message(message) { showMessage(status, message); } };
+  return { open, setBusy, message(message) { status.textContent = message; } };
 }

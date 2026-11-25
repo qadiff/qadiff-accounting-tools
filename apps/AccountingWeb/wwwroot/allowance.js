@@ -1,6 +1,6 @@
 import { bookTable } from "./books.js";
 import { byId, formatAmount, inputNumber, jsonHeaders } from "./dom.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 
 export function createAllowance(draft, apply) {
   const panel = byId("allowance-adjustment");
@@ -31,7 +31,7 @@ export function createAllowance(draft, apply) {
     const request = new AbortController();
     pending = request;
     button.disabled = true;
-    showMessage(status, text.allowanceCalculating);
+    status.textContent = t("必要な引当額と差額を計算しています。");
     try {
       const response = await fetch("/api/adjust-allowance", {
         method: "POST",
@@ -42,7 +42,7 @@ export function createAllowance(draft, apply) {
       const result = await response.json();
       if (request.signal.aborted) return;
       if (!response.ok) {
-        showMessage(status, result.message ?? text.allowanceFailed);
+        status.textContent = result.message ?? t("引当額を計算できませんでした。");
         return;
       }
       for (const key of ["receivables", "existing", "required", "increase", "reversal"]) {
@@ -51,12 +51,12 @@ export function createAllowance(draft, apply) {
       proposal = result.entry;
       const lines = proposal?.lines.map(line => [names.get(line.account),
         line.side === "debit" ? line.amount : "0", line.side === "credit" ? line.amount : "0"]);
-      byId("allowance-proposal").replaceChildren(...(lines ? [bookTable(["科目", "借方", "貸方"], lines)] : []));
+      byId("allowance-proposal").replaceChildren(...(lines ? [bookTable([t("勘定科目"), t("借方"), t("貸方")], lines)] : []));
       add.hidden = !proposal;
       output.hidden = false;
-      showMessage(status, proposal ? text.allowanceProposed : text.allowanceUnchanged);
+      status.textContent = proposal ? t("差額の仕訳案を作成しました。") : t("調整額は0円です。");
     } catch {
-      if (!request.signal.aborted) showMessage(status, text.resultUnavailable);
+      if (!request.signal.aborted) status.textContent = t("計算結果を取得できませんでした。もう一度お試しください。");
     } finally {
       if (pending === request) {
         pending = undefined;
@@ -69,7 +69,7 @@ export function createAllowance(draft, apply) {
     if (!proposal || fields.disabled) return;
     apply(proposal);
     invalidate();
-    showMessage(status, text.allowanceAdded);
+    status.textContent = t("決算整理仕訳に追加しました。");
   });
 
   function setLocked(locked) {

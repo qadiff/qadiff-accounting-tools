@@ -1,5 +1,16 @@
 # Change log
 
+## 0.1.0 working tree — English pages and lessons — 2026-11-25
+
+- The language choice (`ja` or `en`) now covers the pages and the lessons as well as the messages. The settings card is "表示言語 / Language".
+- `translations/en`: `glossary.json` (1,186 shared terms), `lessons.json` and `curriculum/*.json` (5,467 lesson texts) and `ui.json` (409 page texts), each from Japanese to English. The host loads the curriculum a second time with every Japanese string translated and stops at startup when a dictionary and the lessons are out of step.
+- `/api/lessons`, `/api/coverage` and `/api/rates/exercises` answer in the request's language and are now `no-store`. Answers are graded against the options of the request's language. The allowance proposal's memo, the added retained earnings account, citations and the coverage edition follow the language.
+- `Worksheet` keeps the questions of each language; `RateExercise` has `Text` titles and prompts; `PeriodClosing.AddRetainedAccount` takes the account's name; `Curriculum.Load` takes the translation.
+- In the browser, `text.js` replaces `messages.js`: `t("…")` looks up a script's Japanese text, and the page's HTML is translated when the module loads. `/message-language.js` also exports `dictionary`. `<html lang>` follows the language, and messages no longer carry their own `lang`.
+- The settings page's rounding example is one sentence with its two numbers as placeholders, so English word order works.
+- In Japanese, the account column of the allowance proposal and of the closing tables is headed 勘定科目 instead of 科目 (科目 is the subject filter), and the break-even chart's last quantity label is right-aligned so that it stays inside the chart in both languages.
+- A choice answer is accepted in either language, so grading does not depend on which language a request names.
+
 ## 0.1.0 working tree — message languages — 2026-11-25
 
 - Messages are available in Japanese and English: the `message` of every error response, and the pages' progress, error, check-result and empty-state lines. Labels, headings and lessons stay in Japanese.

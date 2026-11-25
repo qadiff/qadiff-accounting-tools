@@ -1,6 +1,6 @@
 import { byId, formatNumber } from "./dom.js";
 import { language } from "./message-language.js";
-import { showMessage, text } from "./messages.js";
+import { t } from "./text.js";
 import { culture } from "./number-culture.js";
 import { readJson, settingsApi } from "./rounding-ui.js";
 
@@ -11,7 +11,7 @@ const mode = byId("rounding-mode");
 const basis = byId("rounding-basis");
 const status = byId("settings-status");
 const retry = byId("reload-rounding");
-const negativeExample = rounded => `${formatNumber("-1.25")}を小数1桁にすると${formatNumber(rounded)}になります。`;
+const negativeExample = rounded => t("{0}を小数1桁にすると{1}になります。", formatNumber("-1.25"), formatNumber(rounded));
 const negativeExamples = {
   halfAwayFromZero: negativeExample("-1.3"),
   ceiling: negativeExample("-1.2"),
@@ -21,7 +21,7 @@ const negativeExamples = {
 };
 
 function statusText(message, error = false) {
-  showMessage(status, message);
+  status.textContent = message;
   status.classList.toggle("rate-error", error);
 }
 
@@ -29,9 +29,9 @@ function explainChoice() {
   const digits = scale.valueAsNumber;
   const valid = Number.isInteger(digits) && digits >= 0 && digits <= 18;
   byId("scale-note").textContent = valid
-    ? (digits === 0 ? "整数を残し" : "小数点以下" + digits + "桁を残し") +
-      "、第" + (digits + 1) + "位以降で丸め方を判定します。"
-    : "0〜18桁を指定できます。";
+    ? (digits === 0 ? t("整数を残し、第{0}位以降で丸め方を判定します。", digits + 1)
+      : t("小数点以下{0}桁を残し、第{1}位以降で丸め方を判定します。", digits, digits + 1))
+    : t("0〜18桁を指定できます。");
   byId("mode-note").textContent = negativeExamples[mode.value] ?? "";
 }
 
@@ -45,7 +45,7 @@ function display({ mode: selectedMode, scale: digits, basis: timing }) {
 async function loadSettings() {
   fields.disabled = true;
   retry.hidden = true;
-  statusText(text.loadingSettings);
+  statusText(t("設定を読み込んでいます。"));
   try {
     display(await readJson(settingsApi));
     fields.disabled = false;
@@ -64,10 +64,10 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   const setting = { mode: mode.value, scale: scale.valueAsNumber, basis: basis.value };
   fields.disabled = true;
-  statusText(text.savingSettings);
+  statusText(t("設定を保存しています。"));
   try {
     display(await readJson(settingsApi, "PUT", setting));
-    statusText(text.settingsSaved);
+    statusText(t("設定を保存しました。"));
   } catch (error) {
     statusText(error.message, true);
   } finally {
@@ -77,8 +77,8 @@ form.addEventListener("submit", async event => {
 retry.addEventListener("click", loadSettings);
 void loadSettings();
 
-// Example numbers in the page are written in the culture.
-for (const node of document.querySelectorAll("[data-number]")) node.textContent = formatNumber(node.dataset.number);
+// The example's numbers are written in the culture.
+byId("scale-example").textContent = t("円の仕訳に使う整数額は、0桁を指定して元の金額と率から計算します。例えば{0}を小数4桁に四捨五入すると{1}です。同じ値を整数へ直接四捨五入すると12です。", formatNumber("12.49995"), formatNumber("12.5000"));
 
 // The number culture and the message language are this browser's own choices. Applying one stores its cookie and
 // reloads this page, with the focus back on its picker; other pages use it when they next load.
@@ -98,7 +98,9 @@ function choice(name, current, options) {
 }
 
 choice("number-culture", culture.name,
-  culture.supported.map(item => new Option(`${item.example}（${item.displayName}）`, item.name)));
+  culture.supported.map(item => Object.assign(new Option(t("{0}（{1}）", item.example, item.displayName), item.name), {
+    lang: item.name,
+  })));
 // Each language is named in itself.
 choice("message-language", language.name,
   language.supported.map(item => Object.assign(new Option(item.displayName, item.name), { lang: item.name })));
