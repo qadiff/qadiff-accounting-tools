@@ -1,5 +1,48 @@
 # Executed validation
 
+## 2026-11-25, English pages and lessons
+
+- `npm run verify:all` in the companion project passed with Core 9eb9449, Tools 582b0d3 and the companion project f90c9af in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check (14 examples, 139 boundary cases);
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 23 unit tests and 474 Playwright tests in all projects. The Japanese tests that existed before passed unchanged.
+- New tests:
+  - `english-pages.spec.ts` (27 tests):
+    - It scans English pages for Japanese left outside elements named in their own language: five lessons, the allowance, settings, rates, the four registers, the worksheet and the period close. It also asserts that there are no page errors, with a Japanese control.
+    - It compares the English lesson, coverage and exercise responses with the Japanese ones in structure.
+    - It checks grading, the allowance memo, the retained earnings account and the rates page in English.
+  - `ui-text.test.mjs` checks that every `t()` text and every Japanese text in the HTML has exactly one English entry, with the same placeholders.
+  - `message-languages.spec.ts` follows the new module and `<html lang>`.
+- Each targeted behaviour, when broken, failed tests of the two language specs, and the Tools tree was restored after each run:
+  - the lesson catalog always Japanese: 12 tests failed;
+  - the coverage always Japanese: 9 tests failed;
+  - choice answers graded only in Japanese: 4 tests failed;
+  - the allowance memo always Japanese: 1 test failed;
+  - the added retained earnings account keeping its Japanese name in English: 8 tests failed;
+  - templates not translated: 8 tests failed;
+  - attributes not translated: 15 tests failed;
+  - placeholders not filled: 4 tests failed.
+- Manual checks:
+  - A copy of the built host refused to start in each of these cases, and the restored copy started:
+    - a lesson text without English, together with an unused entry;
+    - Japanese left in an English text;
+    - a glossary term translated again in a file dictionary;
+    - a repeated key;
+    - a null value.
+  - The English `/api/lessons` (947 KB), `/api/coverage` and `/api/rates/exercises` contained no Japanese characters.
+  - A browser scan of the English pages found no Japanese text outside the language pickers. The same scan of the Japanese pages found about 1,570 Japanese texts per lesson page.
+- How the English was checked:
+  - A checker made sure that every text was translated with no Japanese characters, the same numbers above ten and the same placeholders. Option and account names had to stay distinct within a lesson.
+  - A language model (Claude Opus) reviewed 364 sampled entries. Of the 320 random ones, 92% were fine and 4 had meaning errors.
+  - 872 strings were corrected after that review, including the reported errors and systematic terms.
+  - No professional translator or accounting expert has reviewed the English.
+- Not covered by automated tests:
+  - A failure to load `/message-language.js` or `/text.js`. The page scripts then do not run.
+  - The moment before `text.js` has translated a page's static HTML, when its Japanese is visible. Module preloads shorten it.
+  - English wording that a mechanical check cannot judge, such as "1 lessons" for a count of one and "12 %" with a space before a percent unit.
+  - The repository's `guide.md` and the external source documents, which stay in Japanese.
+
 ## 2026-11-25, message languages
 
 - `npm run verify:all` in the companion project passed with Core 9eb9449, Tools fe157ff and the companion project fb5d180 in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
