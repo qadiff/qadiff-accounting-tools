@@ -1,5 +1,21 @@
 # Executed validation
 
+## 2026-11-25, Core posting columns, lesson-data rejections and the browser guard
+
+- `npm run verify:all` in the companion project passed with Core a2ff076, Tools 8d15552 and the companion project b0ce9e8 in about 5 minutes. The run covered the Core build, Lean guards, the standard-axiom audit for 101 theorems, `leanchecker --fresh` for both roots, every Core suite and the schema check. It built the Tools projects with zero warnings, passed ProtocolRegression and ran the C# demo against Core. It also passed the typecheck, 20 unit tests and the full Playwright suite: 338 tests, all projects.
+- ProtocolRegression rejects entry-total lines that are missing, extra or out of order, or that name another entry, account or unit. It also rejects lines whose columns are not one canonical nonnegative integer and a `0`. It accepts a zero posting's two `0` columns.
+- New tests in `chromium-core-failures`:
+  - Core rejecting a lesson's break-even table or formula answers gives 503 `CORE_UNAVAILABLE`. The response has no `coreCode` and none of Core's code or message. The host logs `Accounting Core rejected lesson data: <code>:simulated rejection`, and the same request gives 200 once the rejection stops, so the failure is not cached.
+  - An input rejection without a code gives 422 `CORE_REJECTED` with `coreCode` `UNKNOWN`, and a coded one gives only its code. Neither response contains Core's detail.
+- Each of these tests failed when the C# behaviour it targets was removed:
+  - `OnLessonData` around the break-even and expression calls (422 instead of 503);
+  - the `UNKNOWN` fallback and the code-only `coreCode`;
+  - the failure eviction in `SingleFlight` (503 instead of 200 after the rejection stopped);
+  - the lesson-data log line.
+  These mutation runs used the tests as first committed (companion 6f05ab8); later commits only added assertions.
+- The browser guard's self-tests cover each rule in [SPEC.md](SPEC.md), and the real `wwwroot` passes.
+- Not covered by automated tests: `SingleFlight` removing a failure that no caller awaited.
+
 ## 2026-11-25, review fixes for rejections, settings and large values
 
 - `npm run verify:all` in the companion project passed with the Core change that accepts 1024-character expression literals. It built the C# demo and Web app with zero warnings, passed ProtocolRegression, and ran the C# demo against Core. It also passed the typecheck, 17 unit tests and the full Playwright suite: 334 tests, all projects.
