@@ -1,4 +1,5 @@
-import { byId, element, jsonHeaders } from "./dom.js";
+import { byId, element, jsonHeaders, languageHeaders } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 import { culture } from "./number-culture.js";
 import { createAllowance } from "./allowance.js";
 import { createBooks } from "./books.js";
@@ -31,7 +32,7 @@ const journal = createJournal(() => {
   setExampleMatch(null);
   status.textContent = "";
   books.hideWorkpaper();
-  reports.hide("仕訳を変更しました。財務3表を再計算してください。");
+  reports.hide(text.journalChanged);
 }, () => selected.id);
 let selected;
 let period;
@@ -48,13 +49,11 @@ function setExampleMatch(matches) {
 byId("check-example").addEventListener("click", () => {
   const result = byId("example-result");
   result.dataset.match = String(exampleMatches);
-  result.textContent = exampleMatches
-    ? "例題の仕訳と一致しました。"
-    : "例題の仕訳と異なります。勘定科目・貸借・金額・CS区分を見比べてください。";
+  showMessage(result, exampleMatches ? text.matchesExample : text.differsFromExample);
 });
 
 function setError(message, entryId) {
-  error.textContent = message ?? "";
+  showMessage(error, message ?? "");
   error.hidden = !message;
   journal.markError(entryId);
 }
@@ -69,7 +68,7 @@ function cancelCalculation() {
 function showReports(statement, ledger, entries, book) {
   reports.show(statement, book.worksheet, names);
   books.show(ledger, names, entries, book);
-  status.textContent = "3表を更新しました。";
+  showMessage(status, text.statementsUpdated);
 }
 
 function draftRequest() {
@@ -87,13 +86,13 @@ async function calculate(closingAccount) {
     journalFields.disabled = true;
     allowance.setLocked(true);
     closing.setBusy(true);
-    closing.message("締切仕訳を計算しています。");
+    closing.message(text.closingCalculating);
   }
   setError();
   setExampleMatch(null);
-  status.textContent = "計算しています。";
+  showMessage(status, text.calculating);
   books.hideWorkpaper();
-  reports.hide("入力した仕訳から財務3表を計算しています。");
+  reports.hide(text.statementsCalculating);
   try {
     const payload = { ...draftRequest(), closingAccount };
     const { entries } = payload;
@@ -121,16 +120,16 @@ async function calculate(closingAccount) {
       }
     } else {
       status.textContent = "";
-      reports.hide("仕訳を見直してから、もう一度計算してください。");
-      setError(result.message ?? "財務3表を計算できませんでした。", result.entryId);
-      if (close) closing.message(result.message ?? "締切を実行できませんでした。");
+      reports.hide(text.reviewEntries);
+      setError(result.message ?? text.statementsFailed, result.entryId);
+      if (close) closing.message(result.message ?? text.closingFailed);
     }
   } catch {
     if (request.signal.aborted) return;
     status.textContent = "";
-    reports.hide("財務3表を表示できませんでした。");
-    setError("計算結果を取得できませんでした。もう一度お試しください。");
-    if (close) closing.message("締切の結果を取得できませんでした。もう一度お試しください。");
+    reports.hide(text.statementsUnavailable);
+    setError(text.resultUnavailable);
+    if (close) closing.message(text.closingUnavailable);
   } finally {
     if (pending === request) {
       pending = undefined;
@@ -208,8 +207,9 @@ function openLesson(lesson) {
 
 async function loadLessons() {
   const message = byId("workspace-loading");
+  showMessage(message, text.loadingTopics);
   try {
-    const responses = await Promise.all([fetch("/api/lessons"), fetch("/api/coverage")]);
+    const responses = await Promise.all(["/api/lessons", "/api/coverage"].map(url => fetch(url, { headers: languageHeaders })));
     if (responses.some(response => !response.ok)) throw new Error("Lesson request failed.");
     catalog.open(...await Promise.all(responses.map(response => response.json())));
     message.hidden = true;
@@ -217,11 +217,9 @@ async function loadLessons() {
   } catch {
     const retry = element("button", "読み込み直す", "secondary-button");
     retry.type = "button";
-    retry.addEventListener("click", () => {
-      message.textContent = "練習テーマを読み込んでいます。";
-      void loadLessons();
-    });
-    message.replaceChildren("練習テーマを読み込めませんでした。", retry);
+    retry.addEventListener("click", () => void loadLessons());
+    // The message is marked with its language; the retry button is one of the page's Japanese labels.
+    message.replaceChildren(showMessage(element("span"), text.topicsUnavailable), retry);
   }
 }
 

@@ -1,4 +1,5 @@
 import { byId, decimalText, element, formatMinor, formatNumber, inputNumber } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 import { describeRounding, readJson, settingsApi } from "./rounding-ui.js";
 
 const rateForm = byId("rate-form");
@@ -18,7 +19,7 @@ let calculationRecord;
 byId("rate-percentage").value = inputNumber(byId("rate-percentage").defaultValue);
 
 function statusText(node, message, error = false) {
-  node.textContent = message;
+  showMessage(node, message);
   node.classList.toggle("rate-error", error);
 }
 
@@ -30,7 +31,10 @@ function showCurrent(snapshot) {
     statusText(answerStatus, "");
   }
   settings = snapshot;
-  byId("rate-settings").textContent = describeRounding(snapshot);
+  // The settings are described with the page's labels, not in the message language of the loading message.
+  const description = byId("rate-settings");
+  description.removeAttribute("lang");
+  description.textContent = describeRounding(snapshot);
 }
 
 function describeSteps(target, data) {
@@ -82,7 +86,7 @@ rateForm.addEventListener("submit", async event => {
   rateFields.disabled = true;
   calculationRecord = undefined;
   rateOutput.hidden = true;
-  statusText(rateStatus, "計算しています。");
+  statusText(rateStatus, text.calculating);
   try {
     const data = await readJson("/api/rates/calculate", "POST", { amounts, percentage });
     showCurrent(data.settings);
@@ -119,17 +123,17 @@ exerciseForm.addEventListener("submit", async event => {
   const request = { answer: answerInput.value, revision: settings.revision };
   exerciseFields.disabled = true;
   exerciseOutput.hidden = true;
-  statusText(answerStatus, "答えを確認しています。");
+  statusText(answerStatus, text.checkingAnswers);
   try {
     const data = await readJson("/api/rates/exercises/" + encodeURIComponent(exercise.value) + "/check", "POST", request);
     if (data.settings.revision < settings.revision) {
-      statusText(answerStatus, "丸め設定が変更されました。最新の設定で解き直してください。", true);
+      statusText(answerStatus, text.settingsChanged, true);
       return;
     }
     showCurrent(data.settings);
     const feedback = byId("rate-answer-result");
     feedback.dataset.correct = data.correct;
-    feedback.textContent = data.correct ? "正解" : "不正解 · この設定での正答";
+    showMessage(feedback, data.correct ? text.correct : text.incorrectRate);
     byId("rate-expected").textContent = formatMinor(data.result.amount, data.result.scale);
     describeSteps(byId("rate-answer-detail"), data);
     exerciseOutput.hidden = false;
@@ -150,6 +154,7 @@ exerciseForm.addEventListener("submit", async event => {
 });
 
 async function load() {
+  statusText(byId("rate-settings"), text.loadingSettings);
   try {
     const [snapshot, lessons] = await Promise.all([readJson(settingsApi), readJson("/api/rates/exercises")]);
     showCurrent(snapshot);

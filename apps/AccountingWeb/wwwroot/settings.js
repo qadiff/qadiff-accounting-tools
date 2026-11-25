@@ -1,4 +1,6 @@
 import { byId, formatNumber } from "./dom.js";
+import { language } from "./message-language.js";
+import { showMessage, text } from "./messages.js";
 import { culture } from "./number-culture.js";
 import { readJson, settingsApi } from "./rounding-ui.js";
 
@@ -19,7 +21,7 @@ const negativeExamples = {
 };
 
 function statusText(message, error = false) {
-  status.textContent = message;
+  showMessage(status, message);
   status.classList.toggle("rate-error", error);
 }
 
@@ -43,7 +45,7 @@ function display({ mode: selectedMode, scale: digits, basis: timing }) {
 async function loadSettings() {
   fields.disabled = true;
   retry.hidden = true;
-  statusText("設定を読み込んでいます。");
+  statusText(text.loadingSettings);
   try {
     display(await readJson(settingsApi));
     fields.disabled = false;
@@ -62,10 +64,10 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   const setting = { mode: mode.value, scale: scale.valueAsNumber, basis: basis.value };
   fields.disabled = true;
-  statusText("設定を保存しています。");
+  statusText(text.savingSettings);
   try {
     display(await readJson(settingsApi, "PUT", setting));
-    statusText("設定を保存しました。");
+    statusText(text.settingsSaved);
   } catch (error) {
     statusText(error.message, true);
   } finally {
@@ -78,17 +80,25 @@ void loadSettings();
 // Example numbers in the page are written in the culture.
 for (const node of document.querySelectorAll("[data-number]")) node.textContent = formatNumber(node.dataset.number);
 
-// The number culture is this browser's own choice. Applying it stores a cookie and reloads this page, with the
-// focus back on the picker; other pages use the culture when they next load.
-const picker = byId("number-culture");
-for (const item of culture.supported) picker.append(new Option(`${item.example}（${item.displayName}）`, item.name));
-picker.value = culture.name;
-byId("apply-number-culture").disabled = picker.disabled = culture.supported.length < 2;
-byId("number-culture-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const secure = location.protocol === "https:" ? "; secure" : "";
-  document.cookie = `number-culture=${encodeURIComponent(picker.value)}; path=/; max-age=31536000; samesite=lax${secure}`;
-  history.replaceState(null, "", "#number-culture");
-  location.reload();
-});
-if (location.hash === "#number-culture") picker.focus();
+// The number culture and the message language are this browser's own choices. Applying one stores its cookie and
+// reloads this page, with the focus back on its picker; other pages use it when they next load.
+function choice(name, current, options) {
+  const picker = byId(name);
+  picker.append(...options);
+  picker.value = current;
+  byId(`apply-${name}`).disabled = picker.disabled = options.length < 2;
+  byId(`${name}-form`).addEventListener("submit", event => {
+    event.preventDefault();
+    const secure = location.protocol === "https:" ? "; secure" : "";
+    document.cookie = `${name}=${encodeURIComponent(picker.value)}; path=/; max-age=31536000; samesite=lax${secure}`;
+    history.replaceState(null, "", `#${name}`);
+    location.reload();
+  });
+  if (location.hash === `#${name}`) picker.focus();
+}
+
+choice("number-culture", culture.name,
+  culture.supported.map(item => new Option(`${item.example}（${item.displayName}）`, item.name)));
+// Each language is named in itself.
+choice("message-language", language.name,
+  language.supported.map(item => Object.assign(new Option(item.displayName, item.name), { lang: item.name })));

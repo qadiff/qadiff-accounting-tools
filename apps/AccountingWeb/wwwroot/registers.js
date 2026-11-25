@@ -1,4 +1,5 @@
 import { byId, element, inputNumber, jsonHeaders } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 import { displayReport } from "./registers-report.js";
 
 const debtFields = {
@@ -246,7 +247,7 @@ byId("register-form").addEventListener("submit", async event => {
   };
   const status = byId("register-status");
   update();
-  status.textContent = "計算しています…";
+  showMessage(status, text.calculating);
   byId("register-fields").disabled = true;
   for (const button of nav) button.disabled = true;
   try {
@@ -257,16 +258,16 @@ byId("register-form").addEventListener("submit", async event => {
     });
     const body = await response.json();
     if (!response.ok) {
-      status.textContent = body.eventId ? `${body.eventId} — ${body.message}` : body.message;
+      showMessage(status, body.eventId ? `${body.eventId} — ${body.message}` : body.message);
       return;
     }
     const controlNames = new Map(modes[mode].controls);
     displayReport(body, controlNames, new Map(Object.entries(kinds)));
     byId("register-output").hidden = false;
-    status.textContent = "計算結果を表示しました。";
+    showMessage(status, text.resultShown);
     result = { input: payload, result: body };
   } catch {
-    status.textContent = "計算結果を取得できませんでした。もう一度お試しください。";
+    showMessage(status, text.resultUnavailable);
   } finally {
     byId("register-fields").disabled = false;
     for (const button of nav) button.disabled = false;

@@ -28,7 +28,7 @@
   <main class="shell tool-page" id="main">
     <div class="page-intro">
       <h1>計算設定</h1>
-      <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式はこのブラウザーだけの設定です。</p>
+      <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式とメッセージの言語はこのブラウザーだけの設定です。</p>
     </div>
     <div class="settings-layout">
       <section class="card rate-card" aria-labelledby="rounding-title">
@@ -60,7 +60,7 @@
             </div>
             <button type="submit" class="primary-button" id="save-rounding" data-testid="save-rounding">設定を保存</button>
           </fieldset>
-          <p class="rate-status" id="settings-status" data-testid="settings-status" role="status">設定を読み込んでいます。</p>
+          <p class="rate-status" id="settings-status" data-testid="settings-status" role="status"></p>
           <button type="button" class="secondary-button" id="reload-rounding" hidden>設定を読み直す</button>
         </form>
       </section>
@@ -79,6 +79,18 @@
             <p class="field-note" id="culture-note">入力した数値の読み方と、画面の数値の書き方に使います。適用するとページを読み直します。</p>
           </div>
           <button type="submit" class="secondary-button" id="apply-number-culture" data-testid="apply-number-culture">この書式を適用</button>
+        </form>
+      </section>
+      <section class="card rate-card" aria-labelledby="language-title">
+        <div class="card-heading"><h2 id="language-title">メッセージの言語 <span lang="en">· Message language</span></h2></div>
+        <form id="message-language-form">
+          <div class="rate-field">
+            <label for="message-language">言語 <span lang="en">· Language</span></label>
+            <select id="message-language" data-testid="message-language" aria-describedby="language-note"></select>
+            <p class="field-note" id="language-note">進み具合やエラーなどのメッセージに使います。画面の見出しと教材は日本語のままです。適用するとページを読み直します。
+              <span lang="en">Used for progress and error messages. Labels and lessons stay in Japanese. Applying reloads the page.</span></p>
+          </div>
+          <button type="submit" class="secondary-button" id="apply-message-language" data-testid="apply-message-language">この言語を適用 <span lang="en">· Apply</span></button>
         </form>
       </section>
     </div>

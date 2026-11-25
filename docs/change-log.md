@@ -1,5 +1,15 @@
 # Change log
 
+## 0.1.0 working tree — message languages — 2026-11-25
+
+- Messages are available in Japanese and English: the `message` of every error response, and the pages' progress, error, check-result and empty-state lines. Labels, headings and lessons stay in Japanese.
+- `Accounting:MessageLanguages` lists the languages (`ja`, `en` by default; the first is the default). The `Message-Language` header takes precedence, then the `message-language` cookie; an unknown name is ignored.
+- `/message-language.js` gives the page's language and the offered languages. Pages send the language with every API request, and the settings page applies a choice with a button.
+- In the host, a message is a `Text` pair (`Messages`; the register messages and field names are in `Registers`), and every error response is an `ApiError`, which writes the message in the request's language. `DraftInputException` and the register input exception carry a `Text`, and their `Message` is the English text, for logs. The register messages about a field are built from its name, with the same Japanese text as before.
+- The configuration lists of number cultures and languages are read by one helper (`ConfigurationList`, in its own file), and the two generated modules are written by one helper.
+- In the browser, messages are pairs in `messages.js`, and `showMessage` writes one with its `lang`. The status texts in the HTML moved there, and the register page's progress text is 計算しています。 like the other pages.
+- The allowance panel shows its own message when a request fails or returns no JSON, not the browser's error text. A wrong answer's expected value and the retry button stay marked as Japanese inside an English message.
+
 ## 0.1.0 working tree — number cultures — 2026-11-25
 
 - `NumberCulture` reads the numbers a learner types as text in the learner's number culture:

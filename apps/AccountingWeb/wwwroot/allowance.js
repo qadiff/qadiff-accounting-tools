@@ -1,5 +1,6 @@
 import { bookTable } from "./books.js";
 import { byId, formatAmount, inputNumber, jsonHeaders } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 
 export function createAllowance(draft, apply) {
   const panel = byId("allowance-adjustment");
@@ -30,7 +31,7 @@ export function createAllowance(draft, apply) {
     const request = new AbortController();
     pending = request;
     button.disabled = true;
-    status.textContent = "必要な引当額と差額を計算しています。";
+    showMessage(status, text.allowanceCalculating);
     try {
       const response = await fetch("/api/adjust-allowance", {
         method: "POST",
@@ -40,7 +41,10 @@ export function createAllowance(draft, apply) {
       });
       const result = await response.json();
       if (request.signal.aborted) return;
-      if (!response.ok) throw new Error(result.message ?? "引当額を計算できませんでした。");
+      if (!response.ok) {
+        showMessage(status, result.message ?? text.allowanceFailed);
+        return;
+      }
       for (const key of ["receivables", "existing", "required", "increase", "reversal"]) {
         byId("allowance-" + key).textContent = formatAmount(result[key]);
       }
@@ -50,9 +54,9 @@ export function createAllowance(draft, apply) {
       byId("allowance-proposal").replaceChildren(...(lines ? [bookTable(["科目", "借方", "貸方"], lines)] : []));
       add.hidden = !proposal;
       output.hidden = false;
-      status.textContent = proposal ? "差額の仕訳案を作成しました。" : "調整額は0円です。";
-    } catch (error) {
-      if (!request.signal.aborted) status.textContent = error.message;
+      showMessage(status, proposal ? text.allowanceProposed : text.allowanceUnchanged);
+    } catch {
+      if (!request.signal.aborted) showMessage(status, text.resultUnavailable);
     } finally {
       if (pending === request) {
         pending = undefined;
@@ -65,7 +69,7 @@ export function createAllowance(draft, apply) {
     if (!proposal || fields.disabled) return;
     apply(proposal);
     invalidate();
-    status.textContent = "決算整理仕訳に追加しました。";
+    showMessage(status, text.allowanceAdded);
   });
 
   function setLocked(locked) {

@@ -39,12 +39,12 @@ internal sealed partial class Worksheet
         IReadOnlyDictionary<string, string?> answers, NumberCulture culture, CancellationToken ct)
     {
         if (answers.Count == 0)
-            throw new DraftInputException("MISSING_ANSWERS", "少なくとも1問に回答してください。");
+            throw new DraftInputException("MISSING_ANSWERS", Messages.MissingAnswers);
         var submitted = answers.Select(pair =>
         {
             if (!questions.TryGetValue(pair.Key, out var question) ||
                 pair.Value is not { Length: > 0 and <= 128 } value || string.IsNullOrWhiteSpace(value))
-                throw new DraftInputException("INVALID_ANSWER", "設問と回答の入力を確認してください。");
+                throw new DraftInputException("INVALID_ANSWER", Messages.InvalidAnswers);
             return (question, value);
         }).ToArray();
         var expected = submitted.Any(item => item.question.Formula is not null)

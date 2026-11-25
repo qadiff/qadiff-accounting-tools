@@ -1,4 +1,5 @@
-import { jsonHeaders } from "./dom.js";
+import { jsonHeaders, languageHeaders } from "./dom.js";
+import { text } from "./messages.js";
 
 export const settingsApi = "/api/settings/rounding";
 
@@ -17,17 +18,14 @@ export function describeRounding({ mode, scale, basis }) {
 }
 
 export async function readJson(url, method = "GET", body) {
-  const options = { method, cache: "no-store" };
-  if (body !== undefined) {
-    options.headers = jsonHeaders;
-    options.body = JSON.stringify(body);
-  }
+  const options = { method, cache: "no-store", headers: body === undefined ? languageHeaders : jsonHeaders };
+  if (body !== undefined) options.body = JSON.stringify(body);
   const response = await fetch(url, options).catch(() => {
-    throw new Error("通信に失敗しました。もう一度お試しください。");
+    throw new Error(text.networkFailed);
   });
   const data = await response.json().catch(() => null);
   if (!response.ok || data === null) {
-    const error = new Error(data?.message ?? "通信に失敗しました。もう一度お試しください。");
+    const error = new Error(data?.message ?? text.networkFailed);
     error.code = data?.code;
     throw error;
   }

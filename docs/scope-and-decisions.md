@@ -1,8 +1,16 @@
 # Scope and decisions
 
+## 2026-11-25, messages in Japanese and English
+
+- The learner may read the messages in Japanese or English. The language is chosen separately from the number culture, as .NET separates `CurrentUICulture` from `CurrentCulture`, so a learner can read English messages and type `1.234,5`.
+- Scope: the messages are the `message` of the host's error responses and the pages' progress, error, check-result and empty-state lines. Labels, headings, buttons, help notes, the lessons and their account names stay in Japanese. Translating the screens is a separate decision.
+- Each message is a pair in code: `Text(Ja, En)` in C# (`Messages`, with the register messages in `Registers`) and `{ja, en}` in `messages.js`. So a message cannot exist in one language only, and no resource files, satellite assemblies or string keys are needed. The host writes a message in the request's language only in the error response (`ApiError`), so the code that rejects input does not pass the language around. A register message about a field starts with the field's name in both languages, so each name is written once (`NotPositive(Field.Quantity)`).
+- The choice is kept per browser in a cookie, `ja` by default, and each page sends it back in `Message-Language`, as with the number culture. `Accept-Language` is not used: browsers send it with every request, so it would override the learner's choice or change the default from one computer to the next. An unknown language is ignored rather than refused, since a message in the default language reads nothing wrongly.
+- The pages' fixed status texts moved from the HTML into `messages.js`. The register page now shows 計算しています。 like the other pages.
+
 ## 2026-11-25, numbers are read in the learner's culture
 
-- Decimal separators, group separators and the way digits are grouped differ by language and region (`1.234,5` in German, `1 234,5` in French, `12,34,567` in India). The learner therefore chooses a number culture, and the C# host reads every number typed as text in it. Core still receives only canonical text. Messages and lessons stay in Japanese; translating them is a separate decision.
+- Decimal separators, group separators and the way digits are grouped differ by language and region (`1.234,5` in German, `1 234,5` in French, `12,34,567` in India). The learner therefore chooses a number culture, and the C# host reads every number typed as text in it. Core still receives only canonical text. Messages and lessons stay in Japanese; translating them is a separate decision (messages: see "messages in Japanese and English" above).
 - The symbols come from .NET's `CultureInfo` rather than a table of our own. A configured culture whose format the reader does not handle stops the host at startup instead of being read wrongly.
 - Reading is string handling with no numeric type, so no digit is lost. Ambiguous text is rejected rather than guessed:
   - Digit groups must match the culture's sizes exactly and may not start with `0`, so `0.125` in German is an error, not 125.

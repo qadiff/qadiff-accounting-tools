@@ -1,4 +1,5 @@
 import { byId, element, formatMinor, formatNumber } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 
 const empty = "—";
 
@@ -76,7 +77,7 @@ function report(title, columns, rows, numeric, failed = []) {
   const section = element("section", undefined, "register-report");
   section.append(element("h3", title));
   if (rows.length === 0) {
-    section.append(element("p", "該当する明細はありません。", "field-note"));
+    section.append(showMessage(element("p", undefined, "field-note"), text.noRows));
     return section;
   }
   const wrapper = element("div", undefined, "scroll-table");

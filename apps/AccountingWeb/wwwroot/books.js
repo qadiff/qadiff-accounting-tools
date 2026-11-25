@@ -1,4 +1,5 @@
 import { byId, element, formatAmount } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 
 export function bookTable(headers, rows) {
   const table = element("table", undefined, "book-table");
@@ -75,7 +76,7 @@ export function createBooks() {
     selector.hidden = empty;
     byId("books").querySelector(".ledger-picker").hidden = empty;
     if (empty) {
-      trial.replaceChildren(element("p", "試算表に表示する残高・仕訳はありません。", "book-note"));
+      trial.replaceChildren(showMessage(element("p", undefined, "book-note"), text.noTrialBalance));
     } else {
       const rows = ledger.rows.map(row =>
         [names.get(row.account), row.opening, row.debit, row.credit, row.closing]);
@@ -89,7 +90,7 @@ export function createBooks() {
     carry.replaceChildren(ledger.carryForward.length
       ? bookTable(["勘定科目", "期末残高"], ledger.carryForward.map(row =>
         [names.get(row.account), row.amount]))
-      : element("p", "残高は0円です。", "book-note"));
+      : showMessage(element("p", undefined, "book-note"), text.zeroBalances));
   }
 
   return {

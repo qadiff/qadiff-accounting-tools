@@ -11,12 +11,7 @@ internal static partial class CoreRejection
     {
         // Core reports `CODE` or `CODE:detail`; only a well-formed code is returned, never the detail.
         var code = exception.Message.Split(':')[0];
-        return Results.Json(new
-        {
-            code = "CORE_REJECTED",
-            message = "入力をCoreが受け付けませんでした。内容を確認してください。",
-            coreCode = CoreCode().IsMatch(code) ? code : "UNKNOWN"
-        }, statusCode: 422);
+        return new ApiError(422, "CORE_REJECTED", Messages.CoreRejected, CoreCode: CoreCode().IsMatch(code) ? code : "UNKNOWN");
     }
 
     /// <summary>

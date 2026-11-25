@@ -1,4 +1,5 @@
 import { byId, element } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 
 const pageSize = 8;
 // The zero-based page that holds a zero-based list position.
@@ -23,10 +24,10 @@ export function createCatalog(onSelect) {
 
   function matchingLessons() {
     const terms = normalize(search.value).split(/\s+/);
-    return indexed.filter(({ lesson, text }) =>
+    return indexed.filter(({ lesson, searchText }) =>
       (grade === "all" || grade === String(lesson.grade)) &&
       (!subject.value || subject.value === lesson.category) &&
-      terms.every(term => text.includes(term)))
+      terms.every(term => searchText.includes(term)))
       .map(item => item.lesson);
   }
 
@@ -89,7 +90,7 @@ export function createCatalog(onSelect) {
     const shown = matches.slice(start, start + pageSize);
     list.replaceChildren(...shown.map(makeTopicButton));
     if (matches.length === 0)
-      list.append(element("p", "該当する教材がありません。", "topic-empty"));
+      list.append(showMessage(element("p", undefined, "topic-empty"), text.noLessons));
     const counter = matches.length > pageSize
       ? (start + 1) + "–" + (start + shown.length) + " / " + matches.length + "題"
       : matches.length + "題";
@@ -178,7 +179,7 @@ export function createCatalog(onSelect) {
       for (const topic of coverage.topics) byTopicId.set(topic.id, topic);
       indexed = lessons.map(lesson => ({
         lesson,
-        text: normalize([
+        searchText: normalize([
           lesson.title, lesson.description, lesson.category, lesson.grade + "級",
           ...(lesson.topicIds ?? []).map(id => byTopicId.get(id)?.title ?? ""),
           ...lesson.accounts.map(account => account.name),

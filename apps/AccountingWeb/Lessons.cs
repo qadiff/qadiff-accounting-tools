@@ -52,7 +52,7 @@ internal sealed class LessonLedger(Lesson lesson)
         IReadOnlyList<DraftEntry?> drafts, IReadOnlyList<OpeningLine?>? nextOpening = null)
     {
         if (drafts.Count > 100)
-            throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
+            throw new DraftInputException("INVALID_DRAFT", Messages.TooManyEntries);
 
         var entryIds = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<JournalEntry>(drafts.Count);
@@ -65,11 +65,11 @@ internal sealed class LessonLedger(Lesson lesson)
             foreach (var line in draft.Lines)
             {
                 if (line is null || !accountKinds.TryGetValue(line.Account, out var kind))
-                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
+                    throw new DraftInputException("INVALID_ACCOUNT", Messages.InvalidAccount, draft.Id);
                 if (!IsValidAmount(line.Amount))
-                    throw new DraftInputException("INVALID_AMOUNT", "金額は1円以上の整数を18桁以内で入力してください。", draft.Id);
+                    throw new DraftInputException("INVALID_AMOUNT", Messages.InvalidAmount, draft.Id);
                 if ((kind == AccountKind.Cash) != line.Activity.HasValue)
-                    throw new DraftInputException("INVALID_ACTIVITY", "現金・現金同等物の明細にだけキャッシュフロー区分を指定してください。", draft.Id);
+                    throw new DraftInputException("INVALID_ACTIVITY", Messages.InvalidActivity, draft.Id);
 
                 var posting = ToPosting(line.Account, line.Side, line.Amount);
                 if (line.Activity is { } activity)
@@ -103,7 +103,7 @@ internal sealed class LessonLedger(Lesson lesson)
         IReadOnlyList<DraftEntry?> drafts)
     {
         if (drafts.Count > 100)
-            throw new DraftInputException("INVALID_DRAFT", "仕訳は100件まで入力できます。");
+            throw new DraftInputException("INVALID_DRAFT", Messages.TooManyEntries);
 
         var entryIds = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<JournalEntry>(drafts.Count);
@@ -115,7 +115,7 @@ internal sealed class LessonLedger(Lesson lesson)
             foreach (var line in draft.Lines)
             {
                 if (line is null || (line.Account.Length > 0 && !accountKinds.ContainsKey(line.Account)))
-                    throw new DraftInputException("INVALID_ACCOUNT", "このレッスンの勘定科目を選んでください。", draft.Id);
+                    throw new DraftInputException("INVALID_ACCOUNT", Messages.InvalidAccount, draft.Id);
                 if (line.Account.Length > 0 && IsValidAmount(line.Amount))
                     postings.Add(ToPosting(line.Account, line.Side, line.Amount));
             }
@@ -133,11 +133,11 @@ internal sealed class LessonLedger(Lesson lesson)
     {
         if (draft is null || draft.Id.Length is 0 or > 128 || draft.Id != draft.Id.Trim() ||
             draft.Id.Any(char.IsControl))
-            throw new DraftInputException("INVALID_DRAFT", "仕訳IDは前後に空白のない1〜128文字で入力してください。");
+            throw new DraftInputException("INVALID_DRAFT", Messages.InvalidEntryId);
         if (!entryIds.Add(draft.Id))
-            throw new DraftInputException("DUPLICATE_ENTRY_ID", "仕訳IDが重複しています。", draft.Id);
+            throw new DraftInputException("DUPLICATE_ENTRY_ID", Messages.DuplicateEntryId, draft.Id);
         if (draft.Memo.Length > 500 || draft.Lines.Count is 0 or > 20)
-            throw new DraftInputException("INVALID_DRAFT", "摘要は500文字以内、明細は1〜20行で入力してください。", draft.Id);
+            throw new DraftInputException("INVALID_DRAFT", Messages.InvalidEntryShape, draft.Id);
         return draft;
     }
 
@@ -153,7 +153,7 @@ internal sealed class LessonLedger(Lesson lesson)
                 !seen.Add(line.Account) || line.Amount.Length == 0 ||
                 line.Amount.Length > (line.Side == PostingSide.Credit ? 1023 : 1024) || line.Amount[0] == '0' ||
                 !line.Amount.All(char.IsAsciiDigit))
-                throw new DraftInputException("INVALID_PERIOD_OPENING", "繰越できる科目の残高を1科目に1行ずつ入力してください。");
+                throw new DraftInputException("INVALID_PERIOD_OPENING", Messages.InvalidPeriodOpening);
             return ToPosting(line.Account, line.Side, line.Amount);
         }).ToArray();
     }
@@ -197,8 +197,9 @@ internal sealed class LessonLedger(Lesson lesson)
     }
 }
 
-internal sealed class DraftInputException(string code, string message, string? entryId = null) : Exception(message)
+internal sealed class DraftInputException(string code, Text text, string? entryId = null) : Exception(text.En)
 {
     public string Code { get; } = code;
+    public Text Text { get; } = text;
     public string? EntryId { get; } = entryId;
 }

@@ -1,5 +1,7 @@
-// The learner's number culture, served by the host as a module (/number-culture.js) so it is known before any page
-// script runs. The host reads typed numbers with the same symbols.
+// The learner's number culture and message language, served by the host as modules (/number-culture.js and
+// /message-language.js) so they are known before any page script runs. The host reads typed numbers with the same
+// symbols.
+import { language } from "./message-language.js";
 import { culture } from "./number-culture.js";
 
 export const byId = id => document.getElementById(id);
@@ -11,9 +13,11 @@ export function element(tag, text, className) {
   return node;
 }
 
-// Requests that carry typed numbers name the culture this page showed, so the host reads them the same way even if
-// another tab has chosen a different culture since.
-export const jsonHeaders = { "Content-Type": "application/json", "Number-Culture": culture.name };
+// Every request names the message language this page shows, so the host's messages match the page's own. Requests
+// that carry typed numbers also name the culture this page showed, so the host reads them the same way. Both hold even
+// if another tab has chosen a different language or culture since.
+export const languageHeaders = { "Message-Language": language.name };
+export const jsonHeaders = { "Content-Type": "application/json", "Number-Culture": culture.name, ...languageHeaders };
 
 // Numbers arrive as canonical decimal text such as "-1234.5" and are written as text, with the host's sign and
 // separators. A group separator goes where the digits on its right fill the first group size and then whole groups

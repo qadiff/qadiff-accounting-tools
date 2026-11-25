@@ -29,7 +29,7 @@ internal static class AllowanceAdjustment
         var ledger = await core.CalculateAsync(input, ct);
         var receivables = ClosingBalance(ledger, profile.ReceivableAccount);
         if (receivables[0] == '-')
-            throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", "売掛金の借方残高と貸倒引当金の貸方残高を確認してください。");
+            throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", Messages.InvalidAllowanceBalance);
 
         var rateInput = new RateInput(receivables, 0, rate.MinorUnits,
             DecimalText.PowerOfTen(rate.Scale + 2), new(settings.Mode, 0));
@@ -55,7 +55,7 @@ internal static class AllowanceAdjustment
             throw new InvalidDataException("Core returned unexpected allowance values.");
         var existingAmount = values[0].Numerator;
         if (existingAmount[0] == '-')
-            throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", "売掛金の借方残高と貸倒引当金の貸方残高を確認してください。");
+            throw new DraftInputException("INVALID_ALLOWANCE_BALANCE", Messages.InvalidAllowanceBalance);
         if (values[1].Numerator[0] == '-')
             throw new InvalidDataException("Core returned an invalid allowance target.");
 
@@ -67,7 +67,7 @@ internal static class AllowanceAdjustment
             var raise = increase != "0";
             var amount = raise ? increase : reversal;
             if (amount.Length > 18 || input.Entries.Count >= 100)
-                throw new DraftInputException("ALLOWANCE_LIMIT", "調整仕訳は18桁以内で、全体で100仕訳まで入力できます。");
+                throw new DraftInputException("ALLOWANCE_LIMIT", Messages.AllowanceLimit);
             var ids2 = input.Entries.Select(entry => entry.Id).ToHashSet(StringComparer.Ordinal);
             var id = "allowance-adjustment";
             for (var index = 2; ids2.Contains(id); index++)

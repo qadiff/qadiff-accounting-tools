@@ -198,7 +198,7 @@ internal sealed class NumberCulture
 /// <summary>
 /// The number cultures a learner can choose, from <c>Accounting:NumberCultures</c>; the first is the default. A page
 /// gets its culture from the <c>number-culture</c> cookie when it loads and sends it back in the <c>Number-Culture</c>
-/// header, so the host reads a request in the culture the page showed. Messages and lessons stay in Japanese.
+/// header, so the host reads a request in the culture the page showed.
 /// </summary>
 internal sealed class NumberCultures
 {
@@ -209,11 +209,7 @@ internal sealed class NumberCultures
 
     public NumberCultures(IConfiguration configuration)
     {
-        // A list (Accounting:NumberCultures:0, :1, ...) or one comma-separated value.
-        var section = configuration.GetSection("Accounting:NumberCultures");
-        var children = section.GetChildren().ToArray();
-        var names = children.Length > 0 ? children.Select(child => child.Value).ToArray()
-            : section.Value?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+        var names = ConfigurationList.Read(configuration, "Accounting:NumberCultures");
         try
         {
             All = (names.Length > 0 ? names : Defaults).Select(name => new NumberCulture(string.IsNullOrWhiteSpace(name)

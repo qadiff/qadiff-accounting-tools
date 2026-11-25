@@ -1,4 +1,5 @@
 import { byId, element, formatAmount } from "./dom.js";
+import { showMessage } from "./messages.js";
 
 function value(node, amount) {
   node.textContent = formatAmount(amount);
@@ -119,7 +120,7 @@ export function createReports() {
   return {
     show,
     hide(message) {
-      empty.textContent = message;
+      showMessage(empty, message);
       empty.hidden = false;
       body.hidden = true;
     },

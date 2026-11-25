@@ -1,4 +1,5 @@
 import { byId, element, formatAmount, jsonHeaders } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 import { createBreakEvenChart } from "./cvp.js";
 
 export function createWorksheet() {
@@ -57,14 +58,14 @@ export function createWorksheet() {
     const answers = Object.fromEntries([...fields].flatMap(([id, { input }]) =>
       input.value.trim() ? [[id, input.value.trim()]] : []));
     if (Object.keys(answers).length === 0) {
-      status.textContent = "回答を入力してください。";
+      showMessage(status, text.enterAnswer);
       return;
     }
 
     const request = new AbortController();
     pending = request;
     button.disabled = true;
-    status.textContent = "答えを確認しています。";
+    showMessage(status, text.checkingAnswers);
     try {
       const response = await fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/answers", {
         method: "POST",
@@ -75,21 +76,23 @@ export function createWorksheet() {
       const result = await response.json();
       if (request.signal.aborted) return;
       if (!response.ok) {
-        status.textContent = result.message ?? "答え合わせができませんでした。";
+        showMessage(status, result.message ?? text.checkFailed);
         return;
       }
       for (const item of result.answers) {
         const { feedback, question } = fields.get(item.id);
         const answer = question.options ? item.answer : formatAmount(item.answer);
-        const title = item.correct ? "正解" : "正答 " + answer + (question.unit ?? "");
-        feedback.replaceChildren(element("strong", title), element("span", item.explanation));
+        const title = showMessage(element("strong"), item.correct ? text.correct : text.correctAnswer);
+        // The answer is the lesson's own text, an option or a number with its unit, and stays in Japanese.
+        if (!item.correct) title.append(" ", Object.assign(element("span", `${answer}${question.unit ?? ""}`), { lang: "ja" }));
+        feedback.replaceChildren(title, element("span", item.explanation));
         feedback.dataset.correct = String(item.correct);
         feedback.hidden = false;
       }
       const correct = result.answers.filter(item => item.correct).length;
-      status.textContent = result.answers.length + "問中 " + correct + "問正解";
+      showMessage(status, text.score(correct, result.answers.length));
     } catch {
-      if (!request.signal.aborted) status.textContent = "答え合わせができませんでした。";
+      if (!request.signal.aborted) showMessage(status, text.checkFailed);
     } finally {
       if (pending === request) {
         pending = undefined;

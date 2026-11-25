@@ -1,4 +1,5 @@
-import { byId, formatAmount } from "./dom.js";
+import { byId, formatAmount, languageHeaders } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 
 // Core's calculateCostVolumeProfit supplies every amount (sales, total cost, profit, maximum, break-even).
 // Number() below only turns Core's values into canvas pixel positions; the y axis uses Core's `ticks`.
@@ -94,7 +95,9 @@ export function createBreakEvenChart() {
     const current = new AbortController();
     request = current;
     try {
-      const response = await fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/break-even", { signal: current.signal });
+      const response = await fetch("/api/lessons/" + encodeURIComponent(lessonId) + "/break-even", {
+        headers: languageHeaders, signal: current.signal,
+      });
       if (request !== current) return;
       if (!response.ok) throw new Error("No table");
       const loaded = await response.json();
@@ -104,7 +107,7 @@ export function createBreakEvenChart() {
       update();
     } catch {
       if (request !== current) return;
-      error.hidden = false;
+      showMessage(error, text.breakEvenUnavailable).hidden = false;
     }
   };
 }

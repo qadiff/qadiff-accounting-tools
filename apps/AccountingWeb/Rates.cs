@@ -25,15 +25,15 @@ internal static class Rates
     public static RatePlan Prepare(RateCalculationRequest request, NumberCulture culture)
     {
         if (request.Amounts.Count is < 1 or > 20)
-            throw new DraftInputException("INVALID_AMOUNTS", "金額は 1 件から 20 件まで入力してください。");
+            throw new DraftInputException("INVALID_AMOUNTS", Messages.RateAmountCount);
         if (!culture.TryRead(request.Percentage, out var percentage))
-            throw new DraftInputException("INVALID_PERCENTAGE", "料率は小数点以下 18 桁以内の数値で入力してください。");
+            throw new DraftInputException("INVALID_PERCENTAGE", Messages.InvalidPercentage);
 
         var amounts = new DecimalText[request.Amounts.Count];
         for (var index = 0; index < amounts.Length; index++)
         {
             if (!culture.TryRead(request.Amounts[index], out amounts[index]))
-                throw new DraftInputException("INVALID_AMOUNT", $"{index + 1} 件目の金額を小数点以下 18 桁以内の数値で入力してください。");
+                throw new DraftInputException("INVALID_AMOUNT", Messages.InvalidRateAmount(index + 1));
         }
 
         return new(amounts, percentage);

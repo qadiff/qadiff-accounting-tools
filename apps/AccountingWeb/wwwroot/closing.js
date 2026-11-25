@@ -1,5 +1,6 @@
 import { bookTable } from "./books.js";
 import { byId, element } from "./dom.js";
+import { showMessage, text } from "./messages.js";
 import { openingTable } from "./statements.js";
 
 function section(title, contents, testId) {
@@ -75,7 +76,7 @@ export function createClosing(onClose, onNextPeriod) {
     account.value = period.closingAccount;
     start.hidden = Boolean(period.closed);
     next.hidden = !period.closed;
-    status.textContent = period.closed ? "締切仕訳と翌期首の残高を計算しました。" : "";
+    showMessage(status, period.closed ? text.closingCalculated : "");
     setBusy(false);
 
     byId("closing-history").hidden = period.history.length === 0;
@@ -86,5 +87,5 @@ export function createClosing(onClose, onNextPeriod) {
     }
   }
 
-  return { open, setBusy, message(text) { status.textContent = text; } };
+  return { open, setBusy, message(message) { showMessage(status, message); } };
 }
