@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-26, Core's amount limit and register openings
+
+- `npm run verify:all` in the companion project passed with Core 44b6f95, Tools 11d3164 and the companion project 7234082 in 302 s. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check;
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 28 unit tests and 474 Playwright tests in all projects.
+- No Tools code changed. The web register's own opening-order check runs before Core, so the browser tests of the registers pass unchanged.
+- The companion project's `verify:all` now stops before building when lake or `jsonschema` is missing, and runs Playwright with `--forbid-only`. This run used a Python with `jsonschema`.
+
 ## 2026-11-25, English pages and lessons
 
 - `npm run verify:all` in the companion project passed with Core 9eb9449, Tools 582b0d3 and the companion project f90c9af in about 5 minutes. These commits hold exactly the verified working trees. The run covered:
