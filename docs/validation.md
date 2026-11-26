@@ -1,5 +1,18 @@
 # Executed validation
 
+## 2026-11-26, Fixed English answers for every choice question
+
+- `npm run verify:all` in the companion project passed with Core 26e3115, Tools cf6da0b and the companion project c72e660 in 303 s. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check;
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 28 unit tests and 475 Playwright tests in all projects.
+- No Tools code or data changed. The companion project now fixes the English of the correct option of all 136 choice questions, in place of the 12 fixed answers. Two language models, Claude Opus and Claude Sonnet, each read all 136 against the Japanese answer, prompt and options. Neither found a wrong translation of a correct option.
+- The new test failed for each of these changes to `translations/en/glossary.json`, and named the question. The file was restored after each run.
+  - Swapping the English of the correct and a wrong option of `g3-eight-column-worksheet`/`profit-placement`, a question that the 12 earlier answers did not cover.
+  - Swapping the shared account names 支払利息 and 受取利息, which failed `g2c-intercompany-loans-and-interest`/`eliminate-credit`.
+  - Rewording the correct option 雑益, which failed `g3-cash-count`/`surplus`.
+
 ## 2026-11-26, Core's bounded JSON numbers and fixed English answers
 
 - `npm run verify:all` in the companion project passed with Core b742d06, Tools 71c80cf and the companion project e2c1854 in 309 s. These commits hold exactly the verified working trees. `LAKE` named a wrapper with another file name, and no `lake` was on PATH. The run covered:
