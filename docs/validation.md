@@ -1,5 +1,17 @@
 # Executed validation
 
+## 2026-11-26, Core's bounded JSON numbers and fixed English answers
+
+- `npm run verify:all` in the companion project passed with Core b742d06, Tools 71c80cf and the companion project e2c1854 in 309 s. These commits hold exactly the verified working trees. `LAKE` named a wrapper with another file name, and no `lake` was on PATH. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check;
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 28 unit tests and 475 Playwright tests in all projects.
+- No Tools code changed. The Web host and the C# adapters build Core's requests with small numbers, so none reaches Core's new number bound.
+- The English grading tests compare with 12 fixed answers. The dictionary was restored after each of these runs:
+  - swapping the English of the correct and a wrong option of `g3-basic-equation`/`elements` failed 3 tests;
+  - swapping a pinned grade-1 management pair, and a grade-1 transactions pair, failed the new test.
+
 ## 2026-11-26, Core's amount limit and register openings
 
 - `npm run verify:all` in the companion project passed with Core 44b6f95, Tools 11d3164 and the companion project 7234082 in 302 s. These commits hold exactly the verified working trees. The run covered:
