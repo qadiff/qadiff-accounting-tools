@@ -17,6 +17,7 @@ internal sealed class CoreBusyException : Exception;
 internal sealed partial class Worksheet
 {
     private const int MaxTokens = 256;
+    private const int MaxAnswerLength = 128;
     private readonly Lesson lesson;
     private readonly LessonLedger ledger;
     private readonly AccountingCoreClient core;
@@ -51,7 +52,7 @@ internal sealed partial class Worksheet
         var submitted = answers.Select(pair =>
         {
             if (!shown.TryGetValue(pair.Key, out var question) ||
-                pair.Value is not { Length: > 0 and <= 128 } value || string.IsNullOrWhiteSpace(value))
+                pair.Value is not { Length: > 0 and <= MaxAnswerLength } value || string.IsNullOrWhiteSpace(value))
                 throw new DraftInputException("INVALID_ANSWER", Messages.InvalidAnswers);
             return (question, value);
         }).ToArray();
@@ -104,11 +105,17 @@ internal sealed partial class Worksheet
         RegexOptions.CultureInvariant)]
     private static partial Regex ValueName();
 
+    // The page sends back a chosen option as the browser shows it, white space trimmed and runs of it collapsed, so an
+    // option that grading accepts and matches is at most MaxAnswerLength characters of words between single spaces.
+    [GeneratedRegex(@"\A\S+(?: \S+)*\z", RegexOptions.CultureInvariant)]
+    private static partial Regex Answerable();
+
     // Checks the shape of the data only. Evaluating a formula, and so its stack and unknown names, is Core's job.
     private static LessonQuestion Validate(string lessonId, LessonQuestion question)
     {
         if (question.Formula is null &&
-            question.Answer is { Length: > 0 } answer && question.Options is { Count: >= 2 } options &&
+            question.Answer is { } answer && question.Options is { Count: >= 2 } options &&
+            options.All(option => option is { Length: <= MaxAnswerLength } && Answerable().IsMatch(option)) &&
             options.Distinct(StringComparer.Ordinal).Count() == options.Count && options.Contains(answer, StringComparer.Ordinal))
             return question;
 
@@ -117,6 +124,7 @@ internal sealed partial class Worksheet
             formula.All(token => token is not null && token.Length <= 128 &&
                 (SyntaxToken().IsMatch(token) || ValueName().IsMatch(token))))
             return question;
-        throw new InvalidDataException($"Invalid question {lessonId}/{question.Id}.");
+        throw new InvalidDataException($"Invalid question {lessonId}/{question.Id}: it needs its answer among 2 or more " +
+            $"distinct options of at most {MaxAnswerLength} characters, words between single spaces, or only a formula.");
     }
 }

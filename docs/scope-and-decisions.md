@@ -1,5 +1,22 @@
 # Scope and decisions
 
+## 2026-11-26, the English revised for naturalness, and options checked at startup
+
+- **How the English was revised.**
+  - Language-model reviewers (Claude Sonnet) read all 7,062 dictionary entries in their lessons' context, in 11 parts.
+  - They proposed changes only where a careful editor would mark the English: Japanese word order and calques, grammar, non-standard accounting terms, unclear or unfaithful sentences, and options that were unnatural or not parallel.
+  - A checker held every proposal to the host's rules: the same numbers above ten and the same placeholders, no Japanese characters, options of at most 128 characters, and distinct options and account names.
+  - A language model (Claude Opus) read all 662 proposals against the Japanese. It accepted, rewrote or rejected each one, and added 15 changes of its own.
+  - Three more Sonnet reviewers read all 671 resulting changes against the Japanese, and their findings corrected 9 of them.
+  - No professional translator or accounting expert has reviewed the English.
+- **Terms kept as they were.** Some established terms are used consistently across many lessons. They stay, so that one term reads the same everywhere, even where another wording is common:
+  - 予定 is "planned", as in planned allocation rate, rather than predetermined;
+  - 圧縮記帳 is "reduction entry";
+  - 引当金繰入 is "... provision expense";
+  - 整備部門 is "servicing department", because 保守部門 is the maintenance department in the same lessons;
+  - 保証債務見返 is "Contra account for guarantee obligations".
+- **Options are checked at startup.** A learner answers a choice question by picking an option, and the page sends its text back as the browser shows it. The host therefore refuses at startup any option, in either language, that grading could not accept or match. This applies to all options, including wrong ones. A translator learns about an over-long or oddly spaced option when the host starts, not from a learner's error.
+
 ## 2026-11-26, Core now checks the order of register openings
 
 - Core rejects an opening that follows an event of another kind (`OPENING_ORDER`), so SDK and CLI callers are protected too. The web register keeps its own check, which runs first: it names the row and explains the rule in the learner's language, and Core's code never reaches the page. No web code changes.

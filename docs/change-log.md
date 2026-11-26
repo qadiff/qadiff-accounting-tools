@@ -1,5 +1,23 @@
 # Change log
 
+## 0.1.0 working tree — natural English and gradeable options — 2026-11-26
+
+- `translations/en`: 671 English texts reworded, all checked against the Japanese:
+  - 37 glossary entries (options and terms), 10 page texts and 624 lesson texts.
+  - Choice options:
+    - wrong terms: "Write off the entire receivable" becomes "Derecognize the entire receivable", and "Skip amortization" becomes "Skip depreciation" for equipment;
+    - calques: "Leave the receivable in the ledger" becomes "Keep the receivable on the books";
+    - parallel wording, so that a correct option does not stand out.
+  - Lesson texts: Japanese word order, noun piles, dangling modifiers, articles and tense, and memos in the past tense. Account names are lowercase inside sentences.
+  - Meaning errors: interest paid where it is received, "adding" where a gain and a loss are netted, a contribution margin that "accumulates" variable costs, and a sentence about costs other than sales and quality costs where the Japanese means sales and costs other than quality costs.
+  - Terms:
+    - 未収賃料 is Rent receivable;
+    - 保有目的変更の振替益 is Gain on reclassification due to change in holding purpose;
+    - 帳簿額 is Carrying amount;
+    - 原価改善 is kaizen costing everywhere, as the glossary has it;
+    - 請求書控え and 領収書控え are invoice and receipt copies, not stubs.
+- `Worksheet`: a choice option must be one the page can send back and have graded, or the host does not start. The page sends the option's text as the browser shows it: trimmed, with runs of white space collapsed. So an option is now at most 128 characters, the grading limit (one constant for both), and is words between single spaces. The error names the rule.
+
 ## 0.1.0 working tree — English pages and lessons — 2026-11-25
 
 - The language choice (`ja` or `en`) now covers the pages and the lessons as well as the messages. The settings card is "表示言語 / Language".
