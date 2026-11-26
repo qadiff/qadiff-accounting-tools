@@ -1,5 +1,24 @@
 # Executed validation
 
+## 2026-11-26, natural English and options checked at startup
+
+- `npm run verify:all` in the companion project passed with Core 26e3115, Tools b6a980a and the companion project c2ecd15 in 316 s. These commits hold exactly the verified working trees. The run covered:
+  - the Core build, Lean guards, the standard-axiom audit for 101 theorems and `leanchecker --fresh` for both roots;
+  - every Core suite and the schema check;
+  - the Tools builds with zero warnings, ProtocolRegression and the C# demo;
+  - the typecheck, 28 unit tests and 475 Playwright tests in all projects.
+- `translations/en` changed in 671 entries. "Scope and decisions" says how they were reviewed.
+  - The companion project's fixed English answers changed for the 10 correct options that were reworded.
+  - The English grading test passed for all 136 choice questions.
+  - A checker confirmed the rules for every changed text: the same numbers and placeholders, no Japanese characters, the length limits, and distinct options and account names.
+- Manual checks of the new startup rule. Each used a copy of the built host with one English option changed in `glossary.json`:
+  - The host refused to start and named the question for each of these options:
+    - an option of 129 characters, both a wrong one (`g1t-receivables-with-recourse`/`secured-borrowing`) and a correct one (`g3-checks-and-bank-accounts`/`received-check`);
+    - a space at either end;
+    - two spaces inside;
+    - a tab inside.
+  - It started with an option of exactly 128 characters, and with the unchanged option.
+
 ## 2026-11-26, Fixed English answers for every choice question
 
 - `npm run verify:all` in the companion project passed with Core 26e3115, Tools cf6da0b and the companion project c72e660 in 303 s. These commits hold exactly the verified working trees. The run covered:
