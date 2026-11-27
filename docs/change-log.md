@@ -1,8 +1,8 @@
 # Change log
 
-## One header and a shared layout for Accounting Web — 2026-11-27
+## One header and a shared layout for Accounting Web — 2026-11-28
 
-- Every page has the same header: the brand with 計算設定 and C# SDK, then 仕訳と財務3表, 補助簿・台帳 and 割合計算 as tabs, with the current page marked. The worksheet page's links to its sections (仕訳帳, 財務3表, 決算と繰越, 確認問題, 解説) moved into the lesson banner. The rates and settings pages gain the missing link to the registers. Tabs that do not fit wrap their labels and stay on one row.
+- Every page has the same header: the brand, then 仕訳と財務3表, 補助簿・台帳, 割合計算, 計算設定 and C# SDK in one style. A green bar marks the current page and a grey bar the hovered link, each on a full-width line. The links sit beside the brand where they fit and otherwise move below it together. Up to 33rem, and in English up to 60rem, they form two rows in three columns, with a line under the first row. The worksheet page's links to its sections (仕訳帳, 財務3表, 決算と繰越, 確認問題, 解説) moved into the lesson banner. The rates and settings pages gain the missing link to the registers.
 - `styles.css` is rebuilt on tokens:
   - a 4px spacing scale;
   - text at 12, 14, 16 and 20 px plus the titles and 13 px for tables;
@@ -13,7 +13,7 @@
 - Shared looks for parts with the same job:
   - outlined panels for things to fill in, and filled tiles for figures and notes;
   - one segmented control for the grade filter and the register choice;
-  - one tab marker for the header and the statements.
+  - the same bars for the current and the hovered tab in the header and the statements.
 
   Register transactions look like journal entries and keep their fields in the same four columns. Cards side by side on the rates and settings pages have equal heights. The settings page's note keeps its own height.
 - Fixes:
@@ -21,7 +21,7 @@
   - The closing account list box is styled like the other fields.
   - Numbers in scrolling tables no longer break across lines, and register reports scroll sideways on a phone instead. The closing and allowance tables still fit a phone's width.
   - A journal line on a phone gives the amount half the width.
-- New `ui.json` entries: このテーマの内容 (In this lesson) and 設定とガイド (Settings and guide).
+- New `ui.json` entry: このテーマの内容 (In this lesson).
 
 ## C# SDK guide on the Web — 2026-11-27
 

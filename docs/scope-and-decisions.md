@@ -1,10 +1,11 @@
 # Scope and decisions
 
-## 2026-11-27, one header for every page, and a shared layout system
+## 2026-11-28, one header for every page, and a shared layout system
 
-- **The header is the same on every page.** Its links no longer depend on the page or the lesson. Before, the worksheet page mixed in-page anchors with page links and hid or showed two of them per lesson. The other pages each listed a different set, and the rates and settings pages had no link to the registers. The items moved whenever the page or the lesson changed, and the navigation wrapped unevenly on narrow screens. Now the brand row carries the settings and the SDK guide. The three tools (journal and statements, registers, rates) follow as tabs. The current page is marked, including on the worksheet page.
+- **The header is the same on every page.** Its links no longer depend on the page or the lesson. Before, the worksheet page mixed in-page anchors with page links and hid or showed two of them per lesson. The other pages each listed a different set, and the rates and settings pages had no link to the registers. The items moved whenever the page or the lesson changed, and the navigation wrapped unevenly on narrow screens. Now every page lists the same five links in the same order: 仕訳と財務3表, 補助簿・台帳, 割合計算, 計算設定 and C# SDK. The current page is marked, including on the worksheet page.
+- **Every header link looks the same and has the same mark.** A green bar along the link's bottom edge marks the current page. A grey bar in the same place marks the link under the pointer. The bar always lies on a full-width line: the header's bottom line, or the first row's own line when the links take two rows. The statement tabs use the same bars. A first draft put the settings and the guide beside the brand, marked with a filled background, and the tools below as tabs. Two kinds of mark read as two kinds of link, so the draft was replaced.
 - **Links to a lesson's sections belong to the lesson.** 仕訳帳, 財務3表, 決算と繰越, 確認問題 and 解説 are a row inside the lesson banner. The closing and question links still follow the lesson there. The SDK guide's contents use the same link style.
-- **When the tabs do not fit, they stay on one row and their labels wrap.** Scrolling them sideways hid the current page's tab behind the edge and clipped the focus ring. In Japanese the tabs fit on one line from 320 px; long English labels wrap on a phone. The brand row may wrap the settings and the guide below the brand, which only English needs on a phone. For a given language and width, the header is the same on every page.
+- **The links sit beside the brand where they fit, and otherwise move below it together.** Up to 33rem (528 px), and in English up to 60rem (960 px), they form two rows in three columns: the three tools, then the settings and the guide. Each link keeps its own width, so its bar is as wide as the link. English labels wrap on a phone. Sideways scrolling was rejected: it hid links and the current page's mark behind the edge and clipped the focus ring. For a given language and width, the header is the same on every page.
 - **Layout system.** The header, the page title, the content and the footer share one width (80rem) and one left edge on every page. The tool pages are no longer narrower and centred. The scales are short:
   - spacing on a 4px step;
   - text at 12, 14, 16 and 20 px, the two titles and 13 px for dense tables;
@@ -17,7 +18,7 @@
   - a tray with a raised option is a choice of one: the grade or the register;
   - an underline bar marks the current tab, in the header and in the statements.
   - A register transaction now looks like a journal entry, a numbered badge with a delete button at the top right. Its fields keep the same four-column positions in every transaction.
-- No script, request or calculation changes. The only new texts are the labels of the two navigation landmarks, and they have English entries.
+- No script, request or calculation changes. The only new text is the label of the lesson's section links, and it has an English entry.
 
 ## 2026-11-27, C# SDK guide on the Web
 

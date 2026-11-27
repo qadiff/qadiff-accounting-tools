@@ -1,5 +1,15 @@
 # Executed validation
 
+## 2026-11-28, the header as one list of five links
+
+- The companion project's typecheck, 28 unit tests and all 476 Playwright tests in every project passed on the final working tree. `verify:all` was not run, since Core, the C# code and the lessons did not change.
+- Chromium measured the header of the five pages in Japanese and English at 16 widths from 320 to 1440 px, including both sides of the 528 and 960 px breakpoints.
+  - At every width the links had the same positions, and the header the same height, on every page.
+  - No page overflowed sideways.
+  - The link texts lined up with the brand and the content's left edge. On the brand's row the last text lined up with the content's right edge.
+  - The current page's bar lay on the header's bottom line, or on the first row's line when the links took two rows.
+- A review by a language model (Claude Sonnet) found that on two rows the bar of a first-row page floated between the rows, and that these notes overclaimed. The first row's line and the wording were added. A second review of that change found nothing significant.
+
 ## 2026-11-27, one header and a shared layout
 
 - The companion project's typecheck, 28 unit tests and all 476 Playwright tests in every project passed on the final working tree. This includes the UI text dictionary check and the 320 px and 390 px overflow assertions. `verify:all` was not run, since Core, the C# code and the lessons did not change.
