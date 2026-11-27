@@ -3,6 +3,7 @@
 ## C# SDK guide on the Web — 2026-11-27
 
 - Add `/sdk.html` to the page navigation. The Japanese and English guide covers project setup, trial-balance calculation, candidate checking, financial statements, rounding, closing and exception handling.
+- Use .NET's `RegionInfo` to look up the yen code in the guide and share one unit definition throughout the examples. Set the scale explicitly as part of that definition.
 - Let the shared navigation wrap below the brand on narrow screens so the SDK link and longer English labels fit.
 
 ## 0.1.0 working tree — natural English and gradeable options — 2026-11-26

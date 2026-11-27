@@ -62,16 +62,19 @@ dotnet run --project examples/CSharpDemo -- "$QADIFF_CORE_BIN" --statements</cod
 
         <section class="card sdk-section" id="calculate" aria-labelledby="calculate-title">
           <h2 id="calculate-title">試算表を計算</h2>
-          <p>期首の現金と資本金が100円で、当期に現金で30円の売上があった例です。金額は最小単位の整数を文字列で渡し、借方を正、貸方を負にします。この例では JPY の小数桁数を0に指定します。USD の小数桁数を2にすると、金額の文字列 "125" は1.25ドルを表します。</p>
+          <p>期首の現金と資本金が100円で、当期に現金で30円の売上があった例です。金額は最小単位の整数を文字列で渡し、借方を正、貸方を負にします。</p>
+          <p>この例では .NET の RegionInfo で日本の ISO 通貨コードを取得し、小数桁数を0とした UnitDefinition を仕訳と照合で共有します。帳簿が通貨と桁数を定め、表示用のカルチャは別に選びます。</p>
           <pre tabindex="0"><code id="calculate-example">using System;
+using System.Globalization;
 using System.Linq;
 using Qadiff.Accounting;
 
 var core = new AccountingCoreClient(args[0]);
+var yen = new UnitDefinition(new RegionInfo("JP").ISOCurrencySymbol, Scale: 0);
 var input = new AccountingInput(
-    Units: [new("JPY", 0)],
-    Opening: [new("cash", "JPY", "100"), new("capital", "JPY", "-100")],
-    Entries: [new("sale-1", [new("cash", "JPY", "30"), new("sales", "JPY", "-30")])]);
+    Units: [yen],
+    Opening: [new("cash", yen.Id, "100"), new("capital", yen.Id, "-100")],
+    Entries: [new("sale-1", [new("cash", yen.Id, "30"), new("sales", yen.Id, "-30")])]);
 
 var ledger = await core.CalculateAsync(input);
 var cash = ledger.Rows.Single(row => row.Account == "cash");
@@ -84,14 +87,14 @@ Console.WriteLine($"Cash closing = {cash.Closing}"); // 130</code></pre>
           <p>上のコードに続けて実行できます。別実装が同じ期首・仕訳・通貨定義から算出した結果を渡します。この例では、照合対象を既知の金額で組み立てます。</p>
           <pre tabindex="0"><code id="check-example">var candidate = new AccountingResult(
     Rows: [
-        new("cash", "JPY", "100", "30", "0", "130"),
-        new("capital", "JPY", "-100", "0", "0", "-100"),
-        new("sales", "JPY", "0", "0", "30", "-30")
+        new("cash", yen.Id, "100", "30", "0", "130"),
+        new("capital", yen.Id, "-100", "0", "0", "-100"),
+        new("sales", yen.Id, "0", "0", "30", "-30")
     ],
     CarryForward: [
-        new("cash", "JPY", "130"),
-        new("capital", "JPY", "-100"),
-        new("sales", "JPY", "-30")
+        new("cash", yen.Id, "130"),
+        new("capital", yen.Id, "-100"),
+        new("sales", yen.Id, "-30")
     ]);
 
 var check = await core.CheckAsync(input, candidate);
@@ -115,10 +118,10 @@ Console.WriteLine(string.Join(", ", mismatch.Errors)); // ROW_CARDINALITY:sales:
     CashAllocations: [new("sale-1", 0, [new(CashActivity.Operating, "30")])]);
 
 var statements = await core.CalculateStatementsAsync(input, reporting);
-var jpy = statements.Statements.Single();
-Console.WriteLine($"PL net income = {jpy.ProfitAndLoss.NetIncome}"); // 30
-Console.WriteLine($"BS assets = {jpy.BalanceSheet.Assets.Total}");   // 130
-Console.WriteLine($"CS closing cash = {jpy.CashFlow.ClosingCash}");  // 130</code></pre>
+var report = statements.Statements.Single(statement => statement.Unit == yen.Id);
+Console.WriteLine($"PL net income = {report.ProfitAndLoss.NetIncome}"); // 30
+Console.WriteLine($"BS assets = {report.BalanceSheet.Assets.Total}");   // 130
+Console.WriteLine($"CS closing cash = {report.CashFlow.ClosingCash}");  // 130</code></pre>
           <p>外部実装の3表は、同じ input と reporting、照合対象の StatementsResult を CheckStatementsAsync に渡して検査できます。科目と現金活動の分類は呼び出し側で指定します。</p>
         </section>
 

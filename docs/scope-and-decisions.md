@@ -4,6 +4,7 @@
 
 - Serve the SDK guide with Accounting Web and use its existing Japanese and English page text. The examples reference the SDK project and run Core as a local executable on the same host.
 - Show both SDK paths with runnable examples. The trial-balance calculation uses Core directly, and the checker examples pass a result assembled from fixed amounts and a result with a missing row.
+- Use `RegionInfo.ISOCurrencySymbol` in the guide to look up a currency code once at the application boundary. The unit definition supplies the ledger scale explicitly and gives posting and checking the same unit ID.
 
 ## 2026-11-26, the English revised for naturalness, and options checked at startup
 

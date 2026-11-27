@@ -5,6 +5,7 @@
 - The Web app built without warnings. The guide's shell commands built Core and ran the C# demo with `--statements`.
 - The C# blocks copied from the guide ran in a new .NET 10 console project referencing the SDK. They returned the expected trial balance and linked statements, accepted the complete candidate, reported `ROW_CARDINALITY:sales:JPY` for the missing row, and produced the expected rounding and closing results.
 - The companion project's typecheck, 28 unit tests, and all 29 tests in `english-pages.spec.ts` passed. Chromium also opened the Japanese guide from the app's navigation and verified the English guide's layout at a width of 390 pixels.
+- The guide's `RegionInfo("JP")` example ran in a fresh .NET 10 console project and returned the expected JPY results. The 28 unit tests passed again, and Chromium checked the revised Japanese and English examples on the running Web app.
 
 ## 2026-11-26, natural English and options checked at startup
 
