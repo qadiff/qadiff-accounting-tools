@@ -16,29 +16,33 @@
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Qadiff <small>Accounting</small></span>
-      </a>
-      <nav class="page-nav" aria-label="ナビゲーション">
+      <div class="header-top">
+        <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Qadiff <small>Accounting</small></span>
+        </a>
+        <nav class="sub-nav" aria-label="設定とガイド">
+          <a href="/settings.html">計算設定</a>
+          <a href="/sdk.html">C# SDK</a>
+        </nav>
+      </div>
+      <nav class="site-nav" aria-label="ナビゲーション">
         <a href="/">仕訳と財務3表</a>
         <a href="/registers.html" aria-current="page">補助簿・台帳</a>
         <a href="/rates.html">割合計算</a>
-        <a href="/settings.html">計算設定</a>
-        <a href="/sdk.html">C# SDK</a>
       </nav>
     </div>
   </header>
-  <main class="shell tool-page" id="main">
+  <main class="shell" id="main">
     <div class="page-intro">
       <h1>補助元帳・台帳</h1>
       <p>明細から期末残高と仕訳案を計算し、統制勘定の残高と照合します。</p>
     </div>
-    <div class="register-choices" role="group" aria-label="台帳の種類">
-      <button type="button" class="secondary-button" data-register="receivables" aria-pressed="true">売掛金</button>
-      <button type="button" class="secondary-button" data-register="payables" aria-pressed="false">買掛金</button>
-      <button type="button" class="secondary-button" data-register="inventory" aria-pressed="false">在庫</button>
-      <button type="button" class="secondary-button" data-register="assets" aria-pressed="false">固定資産</button>
+    <div class="register-choices segmented" role="group" aria-label="台帳の種類">
+      <button type="button" data-register="receivables" aria-pressed="true">売掛金</button>
+      <button type="button" data-register="payables" aria-pressed="false">買掛金</button>
+      <button type="button" data-register="inventory" aria-pressed="false">在庫</button>
+      <button type="button" data-register="assets" aria-pressed="false">固定資産</button>
     </div>
     <section class="card register-card" aria-labelledby="register-title">
       <div class="card-heading">

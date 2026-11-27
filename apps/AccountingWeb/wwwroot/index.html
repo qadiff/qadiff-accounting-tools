@@ -15,20 +15,20 @@
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Qadiff <small>Accounting</small></span>
-      </a>
-      <nav class="page-nav" aria-label="ナビゲーション">
-        <a href="#journal">仕訳帳</a>
-        <a href="#statements">財務3表</a>
-        <a href="#closing" id="closing-nav" hidden>決算と繰越</a>
-        <a href="#worksheet" id="worksheet-nav" hidden>確認問題</a>
-        <a href="#guide">解説</a>
+      <div class="header-top">
+        <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Qadiff <small>Accounting</small></span>
+        </a>
+        <nav class="sub-nav" aria-label="設定とガイド">
+          <a href="/settings.html">計算設定</a>
+          <a href="/sdk.html">C# SDK</a>
+        </nav>
+      </div>
+      <nav class="site-nav" aria-label="ナビゲーション">
+        <a href="/" aria-current="page">仕訳と財務3表</a>
         <a href="/registers.html">補助簿・台帳</a>
         <a href="/rates.html">割合計算</a>
-        <a href="/settings.html">計算設定</a>
-        <a href="/sdk.html">C# SDK</a>
       </nav>
     </div>
   </header>
@@ -42,7 +42,7 @@
     <div class="workspace">
       <aside class="topics" aria-labelledby="topics-title">
         <h2 id="topics-title">練習テーマ</h2>
-        <div class="grade-filter" role="group" aria-label="級で絞り込む">
+        <div class="grade-filter segmented" role="group" aria-label="級で絞り込む">
           <button type="button" data-grade="all" data-testid="grade-all" aria-pressed="true">すべて</button>
           <button type="button" data-grade="3" data-testid="grade-3" aria-pressed="false">3級</button>
           <button type="button" data-grade="2" data-testid="grade-2" aria-pressed="false">2級</button>
@@ -76,6 +76,13 @@
             <h2 id="lesson-title" tabindex="-1" data-testid="lesson-title"></h2>
             <p class="lesson-description" id="lesson-description"></p>
             <div id="lesson-source-tables" hidden></div>
+            <nav class="local-nav lesson-sections" aria-label="このテーマの内容">
+              <a href="#journal">仕訳帳</a>
+              <a href="#statements">財務3表</a>
+              <a href="#closing" id="closing-nav" hidden>決算と繰越</a>
+              <a href="#worksheet" id="worksheet-nav" hidden>確認問題</a>
+              <a href="#guide">解説</a>
+            </nav>
           </div>
           <details id="opening" class="opening">
             <summary>期首残高を見る</summary>

@@ -15,20 +15,25 @@
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Qadiff <small>Accounting</small></span>
-      </a>
-      <nav class="page-nav" aria-label="ナビゲーション">
+      <div class="header-top">
+        <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Qadiff <small>Accounting</small></span>
+        </a>
+        <nav class="sub-nav" aria-label="設定とガイド">
+          <a href="/settings.html" aria-current="page">計算設定</a>
+          <a href="/sdk.html">C# SDK</a>
+        </nav>
+      </div>
+      <nav class="site-nav" aria-label="ナビゲーション">
         <a href="/">仕訳と財務3表</a>
+        <a href="/registers.html">補助簿・台帳</a>
         <a href="/rates.html">割合計算</a>
-        <a href="/settings.html" aria-current="page">計算設定</a>
-        <a href="/sdk.html">C# SDK</a>
       </nav>
     </div>
   </header>
 
-  <main class="shell tool-page" id="main">
+  <main class="shell" id="main">
     <div class="page-intro">
       <h1>計算設定</h1>
       <p>端数処理は割合計算と確認問題に使う、このWebサービス共通の設定です。数値の書式と表示言語はこのブラウザーだけの設定です。</p>

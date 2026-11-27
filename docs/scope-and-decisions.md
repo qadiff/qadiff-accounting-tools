@@ -1,5 +1,24 @@
 # Scope and decisions
 
+## 2026-11-27, one header for every page, and a shared layout system
+
+- **The header is the same on every page.** Its links no longer depend on the page or the lesson. Before, the worksheet page mixed in-page anchors with page links and hid or showed two of them per lesson. The other pages each listed a different set, and the rates and settings pages had no link to the registers. The items moved whenever the page or the lesson changed, and the navigation wrapped unevenly on narrow screens. Now the brand row carries the settings and the SDK guide. The three tools (journal and statements, registers, rates) follow as tabs. The current page is marked, including on the worksheet page.
+- **Links to a lesson's sections belong to the lesson.** 仕訳帳, 財務3表, 決算と繰越, 確認問題 and 解説 are a row inside the lesson banner. The closing and question links still follow the lesson there. The SDK guide's contents use the same link style.
+- **When the tabs do not fit, they stay on one row and their labels wrap.** Scrolling them sideways hid the current page's tab behind the edge and clipped the focus ring. In Japanese the tabs fit on one line from 320 px; long English labels wrap on a phone. The brand row may wrap the settings and the guide below the brand, which only English needs on a phone. For a given language and width, the header is the same on every page.
+- **Layout system.** The header, the page title, the content and the footer share one width (80rem) and one left edge on every page. The tool pages are no longer narrower and centred. The scales are short:
+  - spacing on a 4px step;
+  - text at 12, 14, 16 and 20 px, the two titles and 13 px for dense tables;
+  - corners at three radii (control, panel, card);
+  - one height for fields and buttons, with a compact and a larger variant.
+
+  Field borders have 3:1 contrast with the white field. Parts that do the same job share one rule:
+  - an outlined panel is something to fill in: a journal entry, a register transaction, a question;
+  - a filled tile is a figure or a note to read;
+  - a tray with a raised option is a choice of one: the grade or the register;
+  - an underline bar marks the current tab, in the header and in the statements.
+  - A register transaction now looks like a journal entry, a numbered badge with a delete button at the top right. Its fields keep the same four-column positions in every transaction.
+- No script, request or calculation changes. The only new texts are the labels of the two navigation landmarks, and they have English entries.
+
 ## 2026-11-27, C# SDK guide on the Web
 
 - Serve the SDK guide with Accounting Web and use its existing Japanese and English page text. The examples reference the SDK project and run Core as a local executable on the same host.

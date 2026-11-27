@@ -1,5 +1,28 @@
 # Change log
 
+## One header and a shared layout for Accounting Web — 2026-11-27
+
+- Every page has the same header: the brand with 計算設定 and C# SDK, then 仕訳と財務3表, 補助簿・台帳 and 割合計算 as tabs, with the current page marked. The worksheet page's links to its sections (仕訳帳, 財務3表, 決算と繰越, 確認問題, 解説) moved into the lesson banner. The rates and settings pages gain the missing link to the registers. Tabs that do not fit wrap their labels and stay on one row.
+- `styles.css` is rebuilt on tokens:
+  - a 4px spacing scale;
+  - text at 12, 14, 16 and 20 px plus the titles and 13 px for tables;
+  - three radii;
+  - one field and button height.
+
+  The header, page titles, content and footer share one 80rem width and left edge, and the tool pages are no longer centred at 70rem. The work panels sit side by side from 80rem (1280 px), up from 1220 px, with more width for the journal. The page title is smaller. Field borders have 3:1 contrast.
+- Shared looks for parts with the same job:
+  - outlined panels for things to fill in, and filled tiles for figures and notes;
+  - one segmented control for the grade filter and the register choice;
+  - one tab marker for the header and the statements.
+
+  Register transactions look like journal entries and keep their fields in the same four columns. Cards side by side on the rates and settings pages have equal heights. The settings page's note keeps its own height.
+- Fixes:
+  - Register inputs no longer inherit their label's bold weight.
+  - The closing account list box is styled like the other fields.
+  - Numbers in scrolling tables no longer break across lines, and register reports scroll sideways on a phone instead. The closing and allowance tables still fit a phone's width.
+  - A journal line on a phone gives the amount half the width.
+- New `ui.json` entries: このテーマの内容 (In this lesson) and 設定とガイド (Settings and guide).
+
 ## C# SDK guide on the Web — 2026-11-27
 
 - Add `/sdk.html` to the page navigation. The Japanese and English guide covers project setup, trial-balance calculation, candidate checking, financial statements, rounding, closing and exception handling.

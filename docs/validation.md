@@ -1,5 +1,17 @@
 # Executed validation
 
+## 2026-11-27, one header and a shared layout
+
+- The companion project's typecheck, 28 unit tests and all 476 Playwright tests in every project passed on the final working tree. This includes the UI text dictionary check and the 320 px and 390 px overflow assertions. `verify:all` was not run, since Core, the C# code and the lessons did not change.
+- Chromium screenshots of the five pages were compared before and after:
+  - in Japanese at 320, 390, 768, 1280 and 1440 px;
+  - the headers in English at 390, 900, 1100 and 1440 px;
+  - the register example and the closing, allowance, break-even, eight-column workpaper, source-table and coverage panels at 390 and 1440 px.
+  - None of the checked pages overflowed sideways.
+  - The header showed the same items in the same places on every page.
+  - From 320 px the Japanese tabs fit on one line. The English tabs wrapped their labels and kept the current tab in view.
+- A review by a language model (Claude Sonnet) of the diff found that the scrolling tabs clipped the focus ring and could hide the current English tab. It also found a lost minimum height for the amounts text area, closing tables that could scroll with long amounts, field borders below 3:1 contrast, a narrow journal at 1280 px, and overstated wording in these notes. All of these were changed before the final test run.
+
 ## 2026-11-27, C# SDK guide on the Web
 
 - The Web app built without warnings. The guide's shell commands built Core and ran the C# demo with `--statements`.
