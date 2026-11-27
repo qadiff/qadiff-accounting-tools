@@ -22,6 +22,8 @@ The independent `qadiff-accounting-tools-test` repository runs Playwright agains
 
 ## Run the C# example
 
+The Web app serves a Japanese and English guide with setup and runnable SDK examples. [C# SDK guide](http://localhost:5080/sdk.html)
+
 Build Accounting Core in its own repository, then pass its native binary explicitly:
 
 ```sh

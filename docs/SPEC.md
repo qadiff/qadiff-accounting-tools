@@ -2,6 +2,8 @@
 
 The current local prototype is 0.1.0. This repository contains a CLI, C# SDK, examples and a Web worksheet.
 
+The Web app serves the C# SDK guide at `/sdk.html` and links to it from its page navigation. The guide follows the browser's selected message language.
+
 ## External contract
 
 Tools consumes Accounting Core JSON protocol version 1. It never copies or imports Core source from a neighboring folder. The executable path is explicit. Monetary values remain canonical integer strings, with `BigInteger` used by the independent C# example.

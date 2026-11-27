@@ -41,8 +41,3 @@
 .register-report .book-table :is(td, th).numeric { text-align: right; font-variant-numeric: tabular-nums; }
 .register-card details > summary { color: var(--green-dark); cursor: pointer; }
 .register-card details > div { margin-top: .65rem; }
-
-@media (max-width: 415px) {
-  .register-page .header-inner { flex-wrap: wrap; padding-block: .45rem; }
-  .register-page .page-nav { display: flex; justify-content: flex-start; gap: .2rem .55rem; }
-}

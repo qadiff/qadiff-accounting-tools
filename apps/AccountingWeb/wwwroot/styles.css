@@ -535,5 +535,6 @@ section { scroll-margin-top: 1.25rem; }
   .coverage-lessons { grid-column: 2; }
 }
 @media (max-width: 415px) {
-  .page-nav { gap: .1rem .55rem; display: grid; grid-template-columns: repeat(2, auto); }
+  .header-inner { flex-wrap: wrap; padding-block: .45rem; }
+  .page-nav { justify-content: flex-start; gap: .2rem .55rem; }
 }

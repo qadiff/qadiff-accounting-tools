@@ -1,5 +1,11 @@
 # Executed validation
 
+## 2026-11-27, C# SDK guide on the Web
+
+- The Web app built without warnings. The guide's shell commands built Core and ran the C# demo with `--statements`.
+- The C# blocks copied from the guide ran in a new .NET 10 console project referencing the SDK. They returned the expected trial balance and linked statements, accepted the complete candidate, reported `ROW_CARDINALITY:sales:JPY` for the missing row, and produced the expected rounding and closing results.
+- The companion project's typecheck, 28 unit tests, and all 29 tests in `english-pages.spec.ts` passed. Chromium also opened the Japanese guide from the app's navigation and verified the English guide's layout at a width of 390 pixels.
+
 ## 2026-11-26, natural English and options checked at startup
 
 - `npm run verify:all` in the companion project passed with Core 26e3115, Tools b6a980a and the companion project c2ecd15 in 316 s. These commits hold exactly the verified working trees. The run covered:

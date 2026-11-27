@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C# SDKの接続方法と、試算表・検査・財務3表のコード例です。">
+  <title>C# SDK ガイド | Qadiff Accounting</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/sdk.css">
+  <link rel="modulepreload" href="/message-language.js">
+  <script type="module" src="/text.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Qadiff Accounting ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Qadiff <small>Accounting</small></span>
+      </a>
+      <nav class="page-nav" aria-label="ナビゲーション">
+        <a href="/">仕訳と財務3表</a>
+        <a href="/registers.html">補助簿・台帳</a>
+        <a href="/rates.html">割合計算</a>
+        <a href="/settings.html">計算設定</a>
+        <a href="/sdk.html" aria-current="page">C# SDK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell tool-page" id="main">
+    <div class="page-intro">
+      <h1>C# SDK ガイド</h1>
+      <p>.NET 10 のアプリから、同じマシンで動く Accounting Core に仕訳を渡します。試算表を計算し、別実装の結果を検査し、財務3表を取得できます。</p>
+    </div>
+
+    <div class="sdk-layout">
+      <nav class="sdk-contents" aria-label="SDKガイドの目次">
+        <a href="#setup">セットアップ</a>
+        <a href="#calculate">試算表を計算</a>
+        <a href="#check">計算結果を検査</a>
+        <a href="#statements">財務3表</a>
+        <a href="#operations">主なAPI</a>
+        <a href="#errors">エラーの扱い</a>
+      </nav>
+
+      <div class="sdk-body">
+        <section class="card sdk-section" id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">セットアップ</h2>
+          <p>.NET 10 SDK と、Core の lean-toolchain で指定された Lean を用意します。macOS または Linux のターミナルで、Accounting Tools のルートから次を実行します。</p>
+          <p>VS Code の Remote-SSH を使っている場合は、Mac に接続したウィンドウ内のターミナルで実行します。Lake の場所を指定する場合は、LAKE に絶対パスを設定します。</p>
+          <pre tabindex="0"><code>QADIFF_LAKE="${LAKE:-$(command -v lake || printf '%s' "$HOME/.elan/bin/lake")}"
+(cd ../qadiff-accounting-core &amp;&amp; "$QADIFF_LAKE" build accounting-core)
+QADIFF_CORE_BIN="$(cd ../qadiff-accounting-core &amp;&amp; pwd)/.lake/build/bin/accounting-core"
+dotnet run --project examples/CSharpDemo -- "$QADIFF_CORE_BIN" --statements</code></pre>
+          <p>自分の .NET 10 プロジェクトで使う場合は、SDK へのプロジェクト参照を追加します。MyApp.csproj は作成済みのプロジェクトのパスに置き換えてください。</p>
+          <pre tabindex="0"><code>dotnet add /path/to/MyApp/MyApp.csproj reference src/Qadiff.Accounting/Qadiff.Accounting.csproj</code></pre>
+          <p>次の「試算表を計算」のコードをコンソールアプリの Program.cs に貼り、Core の絶対パスを引数に渡します。</p>
+          <pre tabindex="0"><code>dotnet run --project /path/to/MyApp/MyApp.csproj -- "$QADIFF_CORE_BIN"</code></pre>
+        </section>
+
+        <section class="card sdk-section" id="calculate" aria-labelledby="calculate-title">
+          <h2 id="calculate-title">試算表を計算</h2>
+          <p>期首の現金と資本金が100円で、当期に現金で30円の売上があった例です。金額は最小単位の整数を文字列で渡し、借方を正、貸方を負にします。この例では JPY の小数桁数を0に指定します。USD の小数桁数を2にすると、金額の文字列 "125" は1.25ドルを表します。</p>
+          <pre tabindex="0"><code id="calculate-example">using System;
+using System.Linq;
+using Qadiff.Accounting;
+
+var core = new AccountingCoreClient(args[0]);
+var input = new AccountingInput(
+    Units: [new("JPY", 0)],
+    Opening: [new("cash", "JPY", "100"), new("capital", "JPY", "-100")],
+    Entries: [new("sale-1", [new("cash", "JPY", "30"), new("sales", "JPY", "-30")])]);
+
+var ledger = await core.CalculateAsync(input);
+var cash = ledger.Rows.Single(row => row.Account == "cash");
+Console.WriteLine($"Cash closing = {cash.Closing}"); // 130</code></pre>
+          <p>結果の Rows に科目別の期首・借方・貸方・期末残高が入り、CarryForward に非ゼロの期末残高が入ります。期首と各仕訳は通貨ごとに貸借を合わせます。</p>
+        </section>
+
+        <section class="card sdk-section" id="check" aria-labelledby="check-title">
+          <h2 id="check-title">計算結果を検査</h2>
+          <p>上のコードに続けて実行できます。別実装が同じ期首・仕訳・通貨定義から算出した結果を渡します。この例では、照合対象を既知の金額で組み立てます。</p>
+          <pre tabindex="0"><code id="check-example">var candidate = new AccountingResult(
+    Rows: [
+        new("cash", "JPY", "100", "30", "0", "130"),
+        new("capital", "JPY", "-100", "0", "0", "-100"),
+        new("sales", "JPY", "0", "0", "30", "-30")
+    ],
+    CarryForward: [
+        new("cash", "JPY", "130"),
+        new("capital", "JPY", "-100"),
+        new("sales", "JPY", "-30")
+    ]);
+
+var check = await core.CheckAsync(input, candidate);
+Console.WriteLine($"Candidate valid = {check.Valid}"); // True
+
+var incomplete = candidate with { Rows = [candidate.Rows[0], candidate.Rows[1]] };
+var mismatch = await core.CheckAsync(input, incomplete);
+Console.WriteLine($"Incomplete candidate valid = {mismatch.Valid}"); // False
+Console.WriteLine(string.Join(", ", mismatch.Errors)); // ROW_CARDINALITY:sales:JPY</code></pre>
+        </section>
+
+        <section class="card sdk-section" id="statements" aria-labelledby="statements-title">
+          <h2 id="statements-title">財務3表</h2>
+          <p>上と同じ input に、科目の区分と現金明細の活動区分を追加します。現金の仕訳明細は仕訳IDと0から数えた明細位置で指定します。この売上では先頭の現金30円を営業活動に割り当てます。</p>
+          <pre tabindex="0"><code id="statements-example">var reporting = new StatementReporting(
+    Accounts: [
+        new("cash", AccountKind.Cash),
+        new("capital", AccountKind.Equity),
+        new("sales", AccountKind.Revenue)
+    ],
+    CashAllocations: [new("sale-1", 0, [new(CashActivity.Operating, "30")])]);
+
+var statements = await core.CalculateStatementsAsync(input, reporting);
+var jpy = statements.Statements.Single();
+Console.WriteLine($"PL net income = {jpy.ProfitAndLoss.NetIncome}"); // 30
+Console.WriteLine($"BS assets = {jpy.BalanceSheet.Assets.Total}");   // 130
+Console.WriteLine($"CS closing cash = {jpy.CashFlow.ClosingCash}");  // 130</code></pre>
+          <p>外部実装の3表は、同じ input と reporting、照合対象の StatementsResult を CheckStatementsAsync に渡して検査できます。科目と現金活動の分類は呼び出し側で指定します。</p>
+        </section>
+
+        <section class="card sdk-section" id="operations" aria-labelledby="operations-title">
+          <h2 id="operations-title">主なAPI</h2>
+          <dl class="sdk-reference">
+            <dt><code>CalculateRateAsync</code> / <code>CheckRateAsync</code></dt>
+            <dd>元の金額の桁数と、率の分子・分母、結果の丸め方式と桁数を指定します。</dd>
+            <dt><code>CalculateClosingAsync</code> / <code>CheckClosingAsync</code></dt>
+            <dd>締める科目と振替先を指定し、締切仕訳と締切後の残高を取得します。Ledger.CarryForward が次期の期首残高です。</dd>
+            <dt><code>CalculateRegisterAsync</code></dt>
+            <dd>売掛・買掛・在庫・固定資産の明細から仕訳案と残高を計算します。</dd>
+            <dt><code>CalculateWorksheetAsync</code> / <code>CalculateEntryTotalsAsync</code></dt>
+            <dd>精算表と勘定元帳、または仕訳ごとの借方・貸方合計を取得します。</dd>
+            <dt><code>CalculateExpressionsAsync</code> / <code>CalculateCostVolumeProfitAsync</code></dt>
+            <dd>正確な分数で数式を評価し、数量別の利益や損益分岐点を計算できます。</dd>
+            <dt><code>CalculateDraftAsync</code></dt>
+            <dd>IDraftJournalPolicy が提案した仕訳を含む元帳全体を Core で検証し、計算します。</dd>
+          </dl>
+          <h3>丸めと締めのコード例</h3>
+          <p>2.12345% を分数で渡し、小数4桁に丸めます。当期の3表は締切前の元帳で計算し、以下の Ledger.CarryForward を次期首に使います。</p>
+          <pre tabindex="0"><code id="operations-example">var rate = await core.CalculateRateAsync(
+    new RateInput("12320", 0, "212345", "10000000",
+        new RoundingRule(RoundingMode.HalfAwayFromZero, 4)));
+Console.WriteLine($"Rounded minor units = {rate.Amount}"); // 2616090
+
+var closingRule = new ClosingRule(["sales"], "retained", "close-1");
+var closed = await core.CalculateClosingAsync(input, closingRule);
+var nextOpening = closed.Ledger.CarryForward;
+var retained = nextOpening.Single(posting => posting.Account == "retained");
+Console.WriteLine($"Next opening retained = {retained.Amount}"); // -30</code></pre>
+        </section>
+
+        <section class="card sdk-section" id="errors" aria-labelledby="errors-title">
+          <h2 id="errors-title">エラーの扱い</h2>
+          <dl class="sdk-reference">
+            <dt><code>Valid == false</code></dt>
+            <dd>検査対象の結果が元の仕訳から計算した結果と異なります。Errors に不一致の箇所が入ります。</dd>
+            <dt><code>CoreInputException</code></dt>
+            <dd>Core が入力を拒否しました。例外に貸借不一致などの理由が入ります。</dd>
+            <dt><code>FileNotFoundException</code> / <code>Win32Exception</code> / <code>InvalidOperationException</code></dt>
+            <dd>Core のパス、実行権限、プロセスの終了状態を確認します。</dd>
+            <dt><code>InvalidDataException</code></dt>
+            <dd>応答形式またはプロトコルの版を確認します。</dd>
+            <dt><code>TimeoutException</code> / <code>OperationCanceledException</code></dt>
+            <dd>Core からの応答を待つ既定時間は30秒です。時間切れは TimeoutException になり、呼び出し側が CancellationToken を取り消すと OperationCanceledException になります。</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

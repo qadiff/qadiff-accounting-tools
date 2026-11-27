@@ -1,5 +1,10 @@
 # Scope and decisions
 
+## 2026-11-27, C# SDK guide on the Web
+
+- Serve the SDK guide with Accounting Web and use its existing Japanese and English page text. The examples reference the SDK project and run Core as a local executable on the same host.
+- Show both SDK paths with runnable examples. The trial-balance calculation uses Core directly, and the checker examples pass a result assembled from fixed amounts and a result with a missing row.
+
 ## 2026-11-26, the English revised for naturalness, and options checked at startup
 
 - **How the English was revised.**
